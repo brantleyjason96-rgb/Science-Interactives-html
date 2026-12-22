@@ -106,7 +106,7 @@ const checkStory=o=>o.join()===STORY.join()?{ok:true,msg:'storyOk'}:{ok:false,ms
 /* ===== TEXT. A language is added as another entry here once it is reviewed. ===== */
 const TEXT={en:{
 title:'Break, Move or Drop?',examples:'Examples',scenes:'Scenes',story:'Story',
-example:'Example',scene:'Scene',of:'of',replay:'Replay',look:'Look inside the dashed line.',large:'The sand is drawn large so you can see it.',
+example:'Example',scene:'Scene',of:'of',replay:'Replay',look:'Look inside the dashed line.',large:'The sand is drawn large so you can see it.',rust:'Real rusting takes much longer.',
 start:'Start',middle:'Middle',end:'End',
 reset:'Start over',resetSure:'Press again to erase your work',
 qE:'What evidence do you see?',qL:'What is the name for this?',found:'Your evidence:',
@@ -193,7 +193,7 @@ function show(focus){
  stopVoice();steps();const st=S.part===2;$('work').hidden=st;$('story').hidden=!st;
  if(st){cancelAnimationFrame(raf);cards();feedback('sfb','sfbrow',null,'');$('scheck').hidden=false;if(focus)$('storyq').focus()}
  else{$('name').textContent=`${T(S.part?'scene':'example')} ${S.i+1} ${T('of')} ${S.list.length}: ${T('n_'+cur())}`;
-  $('cap').textContent=T('s_'+cur());$('look').textContent=T('look')+(BIGSAND.includes(cur())?' '+T('large'):'');S.step='E';ask();feedback('fb','fbrow',null,'');play();if(focus)$('name').focus({preventScroll:true})}
+  $('cap').textContent=T('s_'+cur());$('look').textContent=T('look')+(BIGSAND.includes(cur())?' '+T('large'):cur()==='iron'?' '+T('rust'):'');S.step='E';ask();feedback('fb','fbrow',null,'');play();if(focus)$('name').focus({preventScroll:true})}
  if(focus)scrollTo(0,0)}
 $('form').onsubmit=e=>e.preventDefault();
 $('opts').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('check').click()}};

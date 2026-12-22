@@ -1,0 +1,683 @@
+# Unit 5 websites: plan and build spec
+
+Updated Dec 22, 2026 · the teacher · Replaces the Dec 21 build plan
+
+Fifteen student sites for weathering, erosion, deposition and the rock cycle. Each one has a spec to approve before building and tests to pass before students use it.
+
+## Start here in a new session
+
+Say: “Read `website-builder-html/unit-5/PLAN.md` and continue with Next steps.” Then attach the teacher-only zip if the work needs an answer key.
+
+- **Rules of the road:** one site at a time, five checkpoints, and nothing moves on without the teacher’s approval. Student Chromebooks only. Short, plain sentences.
+- **This repository is public.** Never add answer keys, student information or the full build spec. `.gitignore` blocks the key files.
+- **Change a page:** edit its `src` folder, run `python3 src/build.py` from the activity folder, then run its tests.
+- **Test a page:** from this folder, run `node tests/break-move-or-drop.test.js chromebook` (also `keyboard`, `narrow`, `calm`, `rules`, `speed`) and `node tests/weathering-chamber.test.js` (add `slow` for speed). They need Playwright with Chromium.
+- **Build paper sheets:** run `node paper-sheets/build.js` from `weathering-chamber`. It makes the student sheets. It also makes the key if `teacher-key.js` from the teacher-only zip is in that folder.
+- **W9 paper sheets:** copy the layout from `weathering-chamber/paper-sheets/build.js`, and keep the key in a separate, private file.
+- **Private previews:** both pages also have private claude.ai links in the teacher’s account: “Break, Move or Drop?” and “Weathering Chamber.” Update those when a page changes.
+
+## What changed since Dec 21
+
+| Change | Status |
+| --- | --- |
+| Student Chromebooks are the only target. No phone version. | Decided |
+| W9 asks for evidence first, then the process name. | Decided |
+| W9 rules table, with new hints for wrong names and the final story. | Decided |
+| W9 uses realistic animated scenes. | Decided and built |
+| Realistic scenes for the other landscape and lab sites. | Decided |
+| Photos of classroom samples for rock types. | Decided |
+| One shared design with five page layouts. | Decided; used in W9 |
+| New build order, with the hub built after four sites are ready. | Decided |
+
+## Where things stand
+
+- **W9:** built in English. The scenes are approved and the rusting note is in. It passed 50 of 50 automated checks. It still needs its paper sheets, key and the school checks.
+- **W4:** the spec, rules and English draft are approved. It passed 96 of 96 automated checks. The paper sheet and answer key are made and waiting for review. Checkpoint 4 still needs the school checks.
+- **All other sites:** not started.
+- **Biggest open question:** W9 is about 350 KB. Test it in a Google Sites embed on a student Chromebook before converting other sites to realistic scenes.
+
+## Build order
+
+The first five sites include all four must-finish sites, plus W7, which reuses W2’s water and grain rules.
+
+| Order | Site | Needed by | Depends on | Last checkpoint passed |
+| --- | --- | --- | --- | --- |
+| 1 | W9 Break, Move or Drop? | Jan 11 | Nothing | 3. Draft (tests in progress) |
+| 2 | W4 Weathering Chamber | Jan 11 | W9 look, embed test | 3. Draft (tests in progress) |
+| 3 | W2 Stream Table Lab | Jan 18 | Tray lab settings (found) | Not started |
+| 4 | W7 Sediment Drop | Jan 25 | W2 grain sizes | Not started |
+| 5 | W1 Rock Cycle Lab | Feb 8 | Board game rules, sample photos | Not started |
+| 6 | W15 Unit 5 Hub | When four sites are ready | Four class-ready sites | Not started |
+| 7 | W3 Ice Over Michigan | Jan 25 | Checked map sources | Not started |
+| 8 | W5 Crystal Cooler | Feb 1 | Sample photos | Not started |
+| 9 | W8 Rock Detective | Feb 1 | Rock sample list and photos | Not started |
+| 10 | W6 Squeeze and Heat | Feb 8 | W1 look, sample photos | Not started |
+| 11 | W11 Save the Shoreline | Feb 15 | Debate roles (T6) | Not started |
+| 12 | W14 Roger’s Next Trip | Flexible | W1 rules | Not started |
+| 13 | W10 Time Machine | Flexible | Fast or Slow cards (G4) | Not started |
+| 14 | W12 Tombstone Data Lab | Flexible | Nothing | Not started |
+| 15 | W13 Before and After | Flexible | Chosen NASA images | Not started |
+
+If time runs short, finish W9, W2, W1 and W4, then add the rest as they pass.
+
+**Two trade-offs in this order:**
+
+- The hub misses its first date of Jan 11. Until it is ready, use a list of links on the class site.
+- W3 and W5 come after W1, so they are the most likely to miss their dates. If they matter more than finishing W1 early, move them ahead of it.
+
+## Shared design
+
+**Screen:** the main work fits in 1366 × 600, the estimated space left on a 1366 × 768 Chromebook. It also works at 1000 wide inside Google Sites.
+
+| Layout | Students | Sites |
+| --- | --- | --- |
+| Decide | Look at evidence, choose an answer, get a hint | W9, W8, W13 |
+| Lab | Set the controls, run it, read the results | W2, W3, W4, W5, W6, W7, W11, W12 |
+| Path | Choose a process and watch the rock change | W1, W14 |
+| Timeline | Move the slider, then place event cards | W10 |
+| Hub | Choose a week, then one activity | W15 |
+
+- **Frame:** picture on the left, work on the right. Timeline and Hub use the full width.
+- **Main button:** one filled blue button for each step. Hints appear directly under it.
+- **Feedback:** “Yes.” or “Not yet.” comes first, then one hint.
+- **Process icons:** a cracked rock (weathering), pieces with an arrow (erosion) and a pile (deposition). The word always appears too. The same icons go on paper sheets.
+- **Text:** 17 px or larger for reading, 15 px or larger for small labels. Short sentences, one action each.
+- **Speaker button:** beside each block of text.
+- **Languages:** English on top, the student’s language under it.
+
+## Realistic visuals
+
+| Use | Visual |
+| --- | --- |
+| Landscapes and labs: W2, W3, W4, W7, W9, W11 | Animated scenes made with scanned rock, sand, ice and soil |
+| Rock types: W1, W5, W6, W8, W14 | Photos of the actual classroom samples |
+| Satellite views: W13 | NASA images with date, place and credit |
+| Graphs, time and links: W10, W12, W15 | Matching style, kept simple; no photos of real graves |
+| Icons, buttons and paper sheets | Simple black and white |
+
+- **Motion:** a scene plays once for about 5 seconds, then stops. Reduced motion shows three still pictures: start, middle and end.
+- **Look here:** a dashed ring marks the part to study.
+- **Honest size and time:** if something is drawn large, sped up or simplified in a way that could mislead, the page says so in one short sentence.
+- **Rock names:** never name a rock from a texture that only looks similar. Use a labeled sample or a labeled source.
+- **Sources:** textures come from Poly Haven and ambientCG. Both are free to use, with no credit required (CC0).
+
+### Photos needed from the teacher
+
+One clear photo of each sample, in daylight on a plain background. If a sample is missing, use a labeled public domain photo instead.
+
+| Site | Samples |
+| --- | --- |
+| W1 and W14 | One igneous, one sedimentary, one metamorphic, and loose sediment |
+| W5 | Granite, rhyolite, obsidian |
+| W6 | Shale, slate, schist, gneiss, limestone, marble, sandstone, quartzite |
+| W8 | Every numbered sample students will classify |
+
+## How each site is built
+
+- One self-contained page per site, with no logins, saved answers or outside downloads.
+- One set of rules drives the picture, the feedback and the answer key.
+- Each page goes on its own Google Sites page through **Insert → Embed → Embed code**.
+- **If the embed box refuses W9:** host the pages at a web address and embed the link. W4’s draft is 176 KB, about half of W9, and works either way.
+
+## Checkpoints
+
+Every site stops at five checkpoints. Work does not move on until the pass rule is met, so a wrong idea gets caught before it is built.
+
+| Checkpoint | What Claude shows | What the teacher decides | Pass rule |
+| --- | --- | --- | --- |
+| 1. Spec | Goal, controls, screens and what is left out | Is this the activity I want? | Every spec line approved or changed |
+| 2. Rules | A plain table of every input and its result, before any artwork | Is the science right for 8th grade? | No wrong or arguable rows |
+| 3. Draft | A working page in English | Does it match the spec? Is it clear? | Each spec line marked yes; changes listed |
+| 4. Tests | Results of the shared tests and the site’s own tests | Are any failures acceptable? | All pass, or the teacher accepts the exception in writing |
+| 5. Class-ready | Final page, paper sheet (Gen Ed and ML versions) and key | Does it work on a student Chromebook in the class site? | Chromebook check done; translations reviewed or turned off |
+
+**Change rule:** a new idea after checkpoint 2 goes on a “next version” list unless it fixes an error. A change to the rules sends the site back to checkpoint 2.
+
+## Tests every site must pass
+
+One set of rules drives the picture, the feedback and the answer key on each site, so they cannot disagree.
+
+| Area | Test | Pass rule |
+| --- | --- | --- |
+| Match to spec | Compare the page with its approved spec, line by line | Nothing missing and nothing extra |
+| Science | Run every input combination, or a full grid of slider values | Every result matches the approved rules table |
+| Feedback | Give a wrong answer to every question | Names the likely mistake, gives a next step, never reveals the answer |
+| Answer key | Generate the key from the site’s rules and compare it with the paper sheet | No differences |
+| Student path | Complete the activity start to finish, with mistakes, then reset | No dead ends or errors |
+| Reading level | Review all English text | Short sentences, one action each, same term every time |
+| Languages | For each reviewed language, switch to it on every screen | No missing text; Arabic reads right to left; numbers stay correct |
+| Read-aloud | Press every speaker button | Correct text is sent; a missing voice shows a note |
+| Keyboard | Finish the activity without a mouse | Every control reachable, with a visible focus outline |
+| Color | View in grayscale | Nothing depends on color alone |
+| Screen fit | Check at 1366 × 600, at 1000 × 600 and inside a strict embed frame | No sideways scrolling; main button visible without scrolling |
+| Motion | Turn on reduced motion | Same information without animation |
+| Privacy | Watch network traffic and browser storage | No names collected; no answers sent or saved |
+| Connection loss | Load the page, then disconnect | Activity still finishes |
+| Speed | Run every scene on a simulated slow computer (4× slower) | Each scene starts in about 1 second and shows about 20 or more frames per second |
+| Visual honesty | Compare each picture with the rules table at start, middle and end | The picture shows the approved answer; large or sped-up parts are noted |
+
+Claude can run these in a test browser. The student Chromebook, the Google Sites embed and the sound of each voice need a check at school. Haitian Creole may have no Chromebook voice, so plan on text only.
+
+## Weathering sites
+
+### W9 Break, Move or Drop?
+
+**Goal:** tell weathering, erosion and deposition apart from evidence.
+
+**Status:** spec, rules and English draft approved Dec 22; checkpoint 4 tests in progress.
+
+- **Layout:** Decide.
+- **Students control:** the evidence they see, then the process name, for each short animated scene.
+- **Flow:** try three examples, sort 12 scenes, then put a three-step story in order.
+- **Buttons:** replay, check, next and start over. Students can retry as often as they need.
+- **Left out:** timers, points and leaderboards.
+
+**Approved rules**
+
+Students choose the evidence first, then the name. **A** = “The rock broke or changed in place.” **B** = “The pieces are moving to a new place.” **C** = “The pieces stopped and settled.”
+
+| Scene | What students see | Cause |
+| --- | --- | --- |
+| Example 1 | Salt crystals grow in sandstone. Thin flakes break off. | Salt |
+| Example 2 | Waves pull sand off a beach. | Water |
+| Example 3 | A flood leaves mud on a field. | Water |
+| Boulder | Water freezes in a boulder crack. The crack gets wider. | Ice |
+| Tree root | A tree root grows in a crack. The rock splits. | Living thing |
+| Iron rock | Iron in a rock reacts with air and water. The rock turns red-brown and crumbles. | Air and water |
+| Limestone wall | Acidic rain falls on a limestone wall. Small holes form. | Water |
+| River | A river carries sand downstream. | Water |
+| Windy beach | Wind lifts dry sand off a beach. | Wind |
+| Glacier | A glacier drags rocks across the land. | Ice |
+| Hillside | Loose rock and soil slide down a hill. | Gravity |
+| River and lake | A river enters a lake and slows. Sand drops to the bottom. | Water |
+| Beach grass | Wind slows behind beach grass. Sand piles up. | Wind |
+| Melting glacier | A glacier melts. It leaves a pile of rocks. | Ice |
+| Cliff | Falling rocks stop at the bottom of a cliff and pile up. | Gravity |
+
+The approved evidence and answers are in `break-move-or-drop/src/page.html` (look for `SCENES`).
+
+Students choose only weathering, erosion or deposition. “Physical” and “chemical” appear in the message after a correct answer. The paper sheet uses scene names, because numbers would give away the groups.
+
+| Correct evidence | Student chose | Hint |
+| --- | --- | --- |
+| A | B | Did the pieces move away? Look at where they are now. |
+| A | C | Did something carry pieces here? Look at the rock itself. |
+| B | A | Look at the pieces when the scene starts. Are they already loose? |
+| B | C | Watch the end. What are the pieces doing? |
+| C | A | Where did these pieces come from? Watch from the start. |
+| C | B | Watch the end. Do the pieces keep moving? |
+
+| Right evidence, wrong name | Hint |
+| --- | --- |
+| Weathering | Weathering means rock breaks or changes in place. Does your evidence say that? |
+| Erosion | Erosion means pieces move to a new place. Does your evidence say that? |
+| Deposition | Deposition means pieces stop and settle. Does your evidence say that? |
+
+| Story order | Response |
+| --- | --- |
+| Crack, settle, carry | How did the pieces get to the lake? Check your last two cards. |
+| Starts with carry | What is the stream carrying? Where did those pieces come from? |
+| Starts with settle | Look at your first card. What had to happen before the pieces could settle? |
+
+**Picture rules:** erosion scenes end with the pieces still moving. Broken pieces stay beside the rock in weathering scenes.
+
+**Site tests**
+
+- [x] Four scenes for each process, shuffled each time.
+- [x] Scenes cover water, wind, ice and gravity.
+- [ ] Two reviewers would give each scene the same single answer.
+- [x] Choosing “moving” for a cracking rock prompts “Did the pieces move away?”
+
+**Shared test results, Dec 22**
+
+| Area | Result |
+| --- | --- |
+| Every answer and hint, all six story orders, start over | Pass |
+| Keyboard only, reduced motion, offline, privacy | Pass |
+| Chromebook size, 1000 wide and strict embed frame | Pass |
+| Grayscale | Pass, checked by eye |
+| Speed | Needs the Chromebook check. On a simulated slow computer, scenes started in up to 1.3 seconds. River, Hillside and Windy beach ran slowest, at about 12 frames per second |
+| Read-aloud | Correct text is sent for a scene, and a missing voice shows a note; the other buttons need a check on the final version |
+| Reading level and visual honesty | The teacher’s review |
+| Answer key and paper sheet | Not made yet |
+| Languages | Not translated yet; off |
+| Student Chromebook, Google Sites and voice sound | Needs a check at school |
+
+**Check closely**
+
+- **Limestone wall:** rain also carries dissolved limestone away. The scene shows only the holes forming, so weathering stays the one best answer. The holes are drawn large.
+- **Iron rock:** it rusts in five seconds, so the page says “Real rusting takes much longer.”
+- **Hillside:** some textbooks call this mass movement. W9 uses erosion caused by gravity.
+- **Glacier:** the rocks show through the ice so students can see them move.
+
+### W4 Weathering Chamber
+
+**Status:** spec, rules and English draft approved Dec 22; checkpoint 4 tests in progress.
+
+**Goal:** explain how rock type, climate and time change the rate of weathering.
+
+- **Layout:** Lab.
+- **Pictures:** a glass chamber with a realistic rock. Cracks, holes and crumbling match the settings.
+- **Students control:** rock, climate and years.
+- **Left out:** moving sediment away (that is erosion), acid rain, living things, exact temperatures, real measurements, timers and points.
+
+**Controls**
+
+| Control | Choices |
+| --- | --- |
+| Rock | Limestone, sandstone, granite |
+| Climate | Warm and wet, freeze and thaw, hot and dry, always frozen |
+| Years | 0, 100, 1,000, 10,000 |
+| Buttons | Run the chamber, replay, next, start over |
+
+**What students see after a run**
+
+- The rock changes for about 5 seconds while a year counter moves.
+- Two bars show the result: **chemical weathering** and **physical weathering**. Each bar also has words: none, very little, some or a lot.
+- One sentence names the cause, such as “Water froze in the cracks and pushed them wider.”
+- A note stays on screen: “These amounts are simplified. They are not real measurements.”
+
+**Flow**
+
+| Step | Students do | They move on when |
+| --- | --- | --- |
+| 1. Predict | See three rocks in a warm, wet chamber for 10,000 years. Choose the rock that will change most, then run all three. | They have run it and compared the result with their prediction |
+| 2. Run | Choose one rock, one climate and a number of years. Read the bars. | They have finished three different runs |
+| 3. Compare | Keep one run as Chamber A. Change **one** setting for Chamber B. Run both side by side, then choose which setting caused the difference. | They have made one fair comparison and named the setting |
+| 4. Build | Choose a rock and climate to meet each goal. Years stay at 10,000. | They have met all three goals |
+
+**Build goals:** most ice wedging, most chemical weathering, and least total weathering.
+
+**Feedback**
+
+- A prediction is never marked wrong. The page says whether it matches the result, then asks what is different about the rock.
+- Changing two settings in Compare shows a fair-test hint and does not run.
+- If Chambers A and B come out the same, the page says that is a real result and asks students to try another setting.
+- A missed Build goal gets a hint about water, temperature or the rock. It never names the answer.
+
+**Key words, explained where they first appear**
+
+- **Climate:** the usual weather in a place over many years.
+- **Chemical weathering:** water and air change what the rock is made of.
+- **Physical weathering:** rock breaks into smaller pieces.
+- **Ice wedging:** water freezes in a crack and pushes it wider.
+
+**Paper sheet:** a prediction, a table for three runs, one fair comparison, and a claim: “___ changed the amount of weathering because ___.” Students use evidence from two runs. The sheet also has a short table for the Build answers, because the site saves nothing.
+
+**Science ideas the rules table must follow**
+
+- Chemical weathering is fastest where it is warm and wet, and limestone changes faster than granite there.
+- Ice wedging needs water and repeated freezing and thawing.
+- Hot and dry, and always frozen, both weather slowly because there is little liquid water.
+- More years never means less weathering.
+
+**Decided:** the page says this sandstone has many tiny spaces that hold water. The years are 0, 100, 1,000 and 10,000, and the page says the steps are not even.
+
+**Approved rules**
+
+Each bar runs from 0 to 20. Students see the bar and the word, never the number. None = 0, very little = under 5, some = 5 to under 13, a lot = 13 to 20.
+
+**Results, sentences and Build answers:** the approved values are in `weathering-chamber/src/rules.js`. The page, the paper key and the tests all read that file.
+
+**Predict** (warm and wet, 10,000 years)
+
+The result comes from `rules.js`.
+
+| Student predicted | Message |
+| --- | --- |
+| The rock that changed most | Your prediction matches the result. What is different about this rock? |
+| Another rock | The result is different from your prediction. Which rock changed most? What is different about it? |
+
+**Run**
+
+| Student does | Message |
+| --- | --- |
+| Leaves a setting empty | Choose a rock, a climate and the years first. |
+| Repeats a setup | You already ran this. Change one setting. |
+
+**Compare**
+
+| Student does | Message |
+| --- | --- |
+| Changes nothing | Change one setting for Chamber B first. |
+| Changes two or three settings | You changed more than one setting. How will you know which one caused the difference? Change only one. |
+| Gets the same result in both | Both chambers changed the same amount. That is a real result. Try another setting. |
+| Names the wrong setting | Look at both chambers. Which setting is not the same? |
+| Names the right setting | Yes. Only the rock (or climate, or years) was different, so it caused the difference. |
+
+**Build** (10,000 years)
+
+Goals, best answers and hints are in `rules.js` (look for `GOALS`).
+
+A correct answer shows “Yes.” and the sentence for that rock and climate. For ice wedging, only the freeze and thaw chamber counts, because other physical weathering is not ice wedging.
+
+**Picture rules**
+
+- Chemical weathering shows as holes, worn edges and dull color. Physical weathering shows as cracks and broken pieces.
+- The amount shown always follows the bars. Broken pieces stay beside the rock.
+
+**Check closely**
+
+- **Speed over time:** the bars reach 10% at 100 years and 40% at 1,000 years, so students can see early change. A steady rate would give 1% and 10%, which would look like no change. The note about simplified amounts covers this.
+- **Rainwater:** “a little acidic” means natural rain, not acid rain from pollution.
+- **Limestone:** some of it dissolves and leaves in water. The page shows only the holes, as in W9.
+- **Sandstone in warm, wet climates:** the real rate depends on what holds its grains together. Some sandstones last longer than granite.
+- **Hot and dry:** small physical change comes from heating and cooling. Scientists still study how much this does alone.
+
+**Site tests**
+
+- [x] Zero years gives zero damage, and more years never gives less.
+- [x] Limestone weathers chemically faster than granite in the warm, wet chamber.
+- [x] Ice wedging needs water and repeated freezing and thawing; always frozen shows very little.
+- [x] Broken pieces stay beside the rock.
+- [x] The page says the amounts are simplified, not real measurements.
+- [x] All 48 combinations of rock, climate and years match the approved rules table.
+- [ ] The picture, the bars and the sentence agree for every run.
+- [x] Compare runs only when exactly one setting is different.
+- [x] Each Build goal has one best answer, or accepts every tied answer.
+- [x] Both chambers and the main button fit on the Chromebook screen without scrolling.
+
+**Shared test results, Dec 22**
+
+| Area | Result |
+| --- | --- |
+| All 48 combinations, every Build setup and the main hints | Pass |
+| Keyboard only, reduced motion, offline, privacy | Pass |
+| Chromebook size, 1000 wide and strict embed frame | Pass |
+| Grayscale | Pass, checked by eye |
+| Speed | About 20 or more frames per second; up to a 0.7-second pause at the start of Predict |
+| Read-aloud | Correct text is sent, and a missing voice shows a note |
+| Answer key and paper sheet | Made. The key matches the page for all 48 combinations; Gen Ed and ML have the same 8 items. Waiting for the teacher’s review |
+| Languages | Not translated yet; off |
+| Student Chromebook, Google Sites and voice sound | Needs a check at school |
+
+**Draft notes, Dec 22**
+
+- The freeze and thaw chamber says “Three freezes stand for many.” It is hidden with reduced motion, because no freezes play.
+
+- Rock surfaces come from images labeled limestone, sandstone and granite at the source. The sandstone layers are drawn on.
+- The rocks are one drawn shape, so only the rock type, climate and years change what students see.
+- **Still to check:** a student Chromebook, Google Sites, voice sound, reading level, and the ML key word translations (Arabic and Haitian Creole most of all). Other languages are off.
+
+### W12 Tombstone Data Lab
+
+**Goal:** use a graph to compare weathering rates and support a claim.
+
+- **Layout:** Lab.
+- **Pictures:** clean graphs and simple drawn markers.
+- **Students control:** which markers to plot, the comparison and the claim.
+- **Flow:** read one marker, graph a set, calculate a rate, then write a claim with two data points.
+- **Left out:** real names, real cemeteries and photos of real graves.
+
+**Site tests**
+
+- [ ] Data is labeled as invented for practice on the graph and paper sheet.
+- [ ] Rate equals depth lost divided by years for every marker.
+- [ ] Marble shows a higher rate than granite in the same climate.
+- [ ] Comparing different rocks with different ages triggers a fair-comparison hint.
+- [ ] Marker dates and ages agree everywhere, unlike item 10 on the current exam.
+
+## Erosion and deposition sites
+
+### W2 Stream Table Lab
+
+**Goal:** plan a fair test and explain how water speed affects what moves and what drops.
+
+- **Layout:** Lab.
+- **Pictures:** a realistic stream table with moving water and four easy-to-compare grain sizes.
+- **Students control:** slope, flow and grain size (sand, small gravel, pebbles, stone).
+- **Flow:** pick one variable to test, predict, run three trials, read the table and graph, then write a conclusion.
+- **Settings from the class tray lab:** tray height of 1, 2 or 3 books, 1 cup of water poured the same way each time, damp sand with a handful of pebbles, and distance moved in cm. Sample results: 10, 18 and 30 cm.
+- **Not in the class lab:** small gravel, stone and changing the flow. The site adds these.
+- **Left out:** clay, because sticky clay does not follow the simple size pattern.
+
+**Site tests**
+
+- [ ] With flow at zero, nothing moves at any slope.
+- [ ] Raising slope or flow never moves less sediment.
+- [ ] At the same setting, smaller grains move at least as far as larger ones.
+- [ ] Changing two variables shows a fair-test hint and marks the trial.
+- [ ] Sediment drops where the water slows.
+- [ ] Slope settings and grain names match the tray lab sheet.
+- [ ] The page says when grains are drawn larger than real life.
+
+### W3 Ice Over Michigan
+
+**Goal:** connect glacial erosion and deposition to landforms students know.
+
+- **Layout:** Lab.
+- **Pictures:** realistic ice and landforms beside a simple, sourced map.
+- **Students control:** the position of the ice front, and the match between landform and cause.
+- **Flow:** move the ice forward, pause it, melt it back, inspect the land, then explain one Michigan feature.
+- **Left out:** exact ice positions by year, unless a checked source supports them.
+
+**Site tests**
+
+- [ ] Scratches appear only where ice has been.
+- [ ] Ice keeps flowing toward its front even while the front melts back.
+- [ ] A ridge (moraine) forms where the front pauses.
+- [ ] A kettle lake appears only after a buried ice block melts.
+- [ ] Great Lakes text says ice deepened existing low areas and meltwater helped fill them.
+- [ ] Map and dates cite a geological survey or state source.
+
+### W7 Sediment Drop
+
+**Goal:** predict where different sediments settle and explain layers.
+
+- **Layout:** Lab.
+- **Pictures:** the W9 river and lake, with four sediment sizes and layers that build up.
+- **Students control:** river speed, sediment mix and number of floods.
+- **Flow:** predict the drop order, release the river into a lake, view the delta from above and the side, then decode a mystery set of layers.
+- **Left out:** tides, waves and salt water.
+
+**Site tests**
+
+- [ ] Order from the river mouth outward is pebbles, sand, silt, clay.
+- [ ] A faster river carries each size at least as far.
+- [ ] Each new flood layer lands on top of older layers.
+- [ ] Total sediment dropped plus still floating equals the amount released.
+
+### W11 Save the Shoreline
+
+**Goal:** weigh the trade-offs of protecting a Lake Michigan shoreline.
+
+- **Layout:** Lab.
+- **Pictures:** a realistic beach, waves and homes that change over 20 years.
+- **Students control:** a budget, lake level, and choices such as a seawall, groin, added sand, plants or moving a home.
+- **Flow:** read four viewpoints, choose a plan, run 20 years, check the neighbors’ beach, revise, then defend the plan.
+- **Left out:** real addresses, and a “best” answer.
+
+**Site tests**
+
+- [ ] No plan is best on cost, homes, beach and neighbors all at once.
+- [ ] A groin traps sand on one side and starves the other.
+- [ ] A seawall protects land behind it but does not rebuild the beach.
+- [ ] Higher lake levels increase erosion for the same plan.
+- [ ] Costs are labeled as game money.
+- [ ] Each viewpoint gets similar length and equally fair wording.
+
+## Rock sites
+
+### W1 Rock Cycle Lab
+
+**Goal:** model how any rock can become another, and name the energy behind each change.
+
+- **Layout:** Path.
+- **Pictures:** classroom sample photos for the rocks; realistic magma and sediment.
+- **Students control:** the starting material and one of five processes at a time.
+- **Flow:** explore freely, predict the next material, reach a target in the fewest steps, then draw the path on paper.
+- **Left out:** a fixed circle with one direction.
+
+| Start | Melt | Cool | Weather and erode | Compact and cement | Heat and pressure |
+| --- | --- | --- | --- | --- | --- |
+| Magma | Hint | Igneous | Hint | Hint | Hint |
+| Igneous | Magma | Hint | Sediment | Hint | Metamorphic |
+| Sedimentary | Magma | Hint | Sediment | Hint | Metamorphic |
+| Metamorphic | Magma | Hint | Sediment | Hint | Metamorphic |
+| Sediment | Hint | Hint | Hint | Sedimentary | Hint |
+
+**Site tests**
+
+- [ ] All 25 combinations match this table: 11 changes and 14 hints.
+- [ ] Each hint explains why the process does not apply yet.
+- [ ] Rock photos are labeled samples, and the page does not suggest that every rock of a type looks the same.
+- [ ] Heat and pressure keeps the rock solid; only melting makes magma.
+- [ ] Sunlight and gravity are linked to weathering and erosion; Earth’s inner heat to melting and metamorphism.
+- [ ] Every target can be reached, and “fewest steps” is correct.
+- [ ] Names and paths match the board game.
+
+### W5 Crystal Cooler
+
+**Goal:** use crystal size as evidence of where an igneous rock formed.
+
+- **Layout:** Lab.
+- **Pictures:** realistic magma, a drawn view of growing crystals, then sample photos.
+- **Students control:** cooling place, from deep underground to lava meeting water.
+- **Flow:** predict crystal size, cool the magma, compare three results, then identify mystery textures.
+- **Left out:** detailed mineral chemistry.
+
+**Site tests**
+
+- [ ] Slower cooling never gives smaller crystals.
+- [ ] Deep gives large crystals, surface gives tiny ones, very fast cooling gives glass.
+- [ ] Crystals stop growing once the rock is solid.
+- [ ] The same starting melt gives granite, rhyolite or obsidian, depending on cooling.
+
+### W6 Squeeze and Heat
+
+**Goal:** explain how solid rock changes, and where metamorphism ends and melting begins.
+
+- **Layout:** Lab.
+- **Pictures:** sample photos before and after, with a drawn view of the grains changing.
+- **Students control:** parent rock (shale, limestone, sandstone), depth and heat.
+- **Flow:** predict, bury the rock, watch grains change, then sort layered and non-layered results.
+- **Left out:** exact temperatures as facts to memorize.
+
+**Site tests**
+
+- [ ] Shale changes in order: slate, schist, gneiss.
+- [ ] Limestone becomes marble, and sandstone becomes quartzite.
+- [ ] Marble and quartzite are shown without bands.
+- [ ] Layers form at right angles to the strongest squeeze.
+- [ ] Past the melting point, the result is called magma, not metamorphic rock.
+
+### W8 Rock Detective
+
+**Goal:** classify a rock from evidence and explain the choice.
+
+- **Layout:** Decide.
+- **Pictures:** one photo of each numbered sample, with a virtual hand lens.
+- **Students control:** the sample number and each clue, with a virtual hand lens.
+- **Flow:** observe the real sample, answer clue questions, get a rock type, then defend it with two clues.
+- **Left out:** identifying a rock by color alone, and photo recognition.
+
+**Site tests**
+
+- [ ] Each numbered sample leads to one correct rock type.
+- [ ] One reasonable misreading leads to a “look again” clue, not a wrong name.
+- [ ] Clue words match the three rock exploration sheets.
+- [ ] Photos show the actual classroom samples.
+
+### W14 Roger’s Next Trip
+
+**Goal:** write a cause-and-effect story using rock cycle vocabulary.
+
+- **Layout:** Path.
+- **Pictures:** the same rock photos and materials as W1.
+- **Students control:** Roger’s starting rock and each event that happens to him.
+- **Flow:** make at least three changes, collect a sentence frame at each stop, then print the outline.
+- **Left out:** a finished story written for the student.
+
+**Site tests**
+
+- [ ] Every event follows the W1 table.
+- [ ] The outline lists events in the order chosen, with the correct process names.
+- [ ] No path traps the student before three changes.
+- [ ] The printed outline fits one page and leaves space to write.
+
+## Whole-unit sites
+
+### W10 Time Machine
+
+**Goal:** compare changes across time scales, from seconds to millions of years.
+
+- **Layout:** Timeline.
+- **Pictures:** one realistic landscape shown at several speeds.
+- **Students control:** a time slider and the placement of event cards.
+- **Flow:** watch one landscape at several speeds, place 10 events, then explain one that has both fast and slow parts.
+- **Left out:** exact ages for events that vary widely.
+
+**Site tests**
+
+- [ ] Each slider step is labeled in words and numbers.
+- [ ] The page explains that each step is much bigger than the last.
+- [ ] Every event accepts a sensible range, not one exact time.
+- [ ] Event order matches the Fast or Slow line-up cards.
+
+### W13 Before and After
+
+**Goal:** use satellite images as evidence of surface change.
+
+- **Layout:** Decide.
+- **Pictures:** paired NASA satellite images.
+- **Students control:** a divider between two images, and markers on what changed.
+- **Flow:** observe, mark the change, name the process, then state how long it took.
+- **Left out:** images without a clear date, place and source.
+
+**Site tests**
+
+- [ ] Six image pairs, each checked against its NASA source page.
+- [ ] Both images show the same area at the same scale.
+- [ ] Date, place and credit appear with every pair.
+- [ ] Set includes water, wind, ice and a human-caused change.
+- [ ] Each image has a text description that does not give the answer.
+
+### W15 Unit 5 Hub
+
+**Goal:** let students find the right activity in one click.
+
+- **Layout:** Hub.
+- **Pictures:** one small picture from each site.
+- **Students control:** week, activity and language.
+- **Flow:** open this week, choose a site or sheet, or use the absent-student list.
+- **Left out:** logins, grades and student names.
+
+**Site tests**
+
+- [ ] At least four class-ready sites are listed at launch.
+- [ ] Every link opens while signed in to a student account.
+- [ ] Only class-ready sites appear.
+- [ ] Any activity takes two clicks or fewer.
+- [ ] Titles match the sites, slides and paper sheets.
+
+## Decisions for the teacher
+
+Languages and reviewers affect every site. Until an item is decided, the plan uses the default shown.
+
+**Decided**
+
+- [x] **Turn-in:** students turn in the paper sheet, and the site saves nothing.
+- [x] **Device:** student Chromebooks only.
+- [x] **W9 rules and realistic style.**
+- [x] **W4 spec, rules and English draft.**
+- [x] **Updated build spec:** shared design, sample photos, realistic scenes and build order.
+
+**Needed now**
+
+- [x] **W9 review:** scenes approved, with the rusting note.
+- [ ] **Embed test:** does W9 paste into Google Sites and run smoothly on a student Chromebook?
+
+**Needed later**
+
+- [ ] **Languages:** Spanish, Haitian Creole and Arabic. Should Portuguese or French be added?
+- [ ] **Translation reviewer:** who can check each language? A language stays off until it is reviewed.
+- [ ] **Weathering terms:** “physical (mechanical)” and “chemical,” since current files disagree. W9 now says “physical” and “chemical.”
+- [ ] **Rock photos:** W1 needs them first, then W5, W8, W6 and W14. W8 also needs the numbered sample list.
+- [x] **Tray lab settings for W2:** found in the teacher’s Erosion and Deposition Lab (Dec 11).
+
+## Next steps
+
+1. Claude makes the W9 paper sheets (Gen Ed and ML) and key. Use scene names, not numbers.
+2. The teacher tests W9 and W4 in Google Sites on a student Chromebook. If W9 is slow, Claude speeds up its slowest scenes.
+3. A fluent speaker checks the ML key words, especially Arabic and Haitian Creole.
+4. Claude writes the W2 Stream Table Lab spec for checkpoint 1.

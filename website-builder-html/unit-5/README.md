@@ -2,11 +2,13 @@
 
 8th grade Earth Science. Weathering, erosion, deposition and the rock cycle. Standard: MS-ESS2-2.
 
+**Working on this unit?** Start with the [plan and build spec](PLAN.md). It has the design, all 15 planned sites, test results and next steps.
+
 ## Activities
 
 | Activity | Students | Status |
 | --- | --- | --- |
-| [Break, Move or Drop?](break-move-or-drop/break-move-or-drop-source.html) (W9) | Look at 15 scenes, choose the evidence, then name the process | English draft; scenes in review |
+| [Break, Move or Drop?](break-move-or-drop/break-move-or-drop-source.html) (W9) | Look at 15 scenes, choose the evidence, then name the process | English draft approved; Chromebook check needed |
 | [Weathering Chamber](weathering-chamber/weathering-chamber-source.html) (W4) | Choose a rock, climate and years, then compare the results | English draft approved; Chromebook check needed |
 
 ## Paper sheets
@@ -15,7 +17,7 @@
 | --- | --- | --- |
 | Weathering Chamber | [PDF](weathering-chamber/paper-sheets/W4_Weathering_Chamber_Gen_Ed.pdf) | [PDF](weathering-chamber/paper-sheets/W4_Weathering_Chamber_ML.pdf) (key word translations need a fluent speaker's check) |
 
-Answer keys are not stored here, because this repository is public.
+Answer keys are not stored here, because this repository is public. To rebuild the sheets, run `node paper-sheets/build.js` from the `weathering-chamber` folder.
 
 ## Add one to Google Sites
 
@@ -27,7 +29,7 @@ Each page is one file. It needs no login and saves nothing.
 
 ## Change one
 
-Edit the files in the activity's `src` folder, then run `python3 src/build.py` from the activity's folder. This rebuilds the `-source.html` file. Do not edit the `-source.html` file directly.
+Edit the files in the activity's `src` folder, then run `python3 src/build.py` from the activity's folder. This rebuilds the `-source.html` file. Do not edit the `-source.html` file directly. Tests are in the [tests](tests) folder.
 
 ## Design
 
