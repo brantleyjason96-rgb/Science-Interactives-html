@@ -33,20 +33,21 @@ Say: “Read `website-builder-html/unit-5/PLAN.md` and continue with Next steps.
 
 - **W9:** built in English. The scenes are approved and the rusting note is in. It passed 50 of 50 automated checks. The paper sheets and key are made and waiting for review. It still needs the school checks.
 - **W4:** the spec, rules and English draft are approved. It passed 96 of 96 automated checks. The paper sheet and answer key are made and waiting for review. Checkpoint 4 still needs the school checks.
-- **W2:** the spec, rules and English draft are approved (sand only for now). It passed 95 of 95 page checks, plus 6 speed checks. The paper sheets and key are made and waiting for review. It still needs the school checks.
+- **W2:** the spec, rules and English draft are approved (sand only for now). It passed 95 of 95 page checks, plus 6 speed checks. The paper sheets are approved. It still needs the school checks.
+- **W7:** the spec is waiting for checkpoint 1.
 - **All other sites:** not started.
 - **Biggest open question:** W9 is about 350 KB. Test it in a Google Sites embed on a student Chromebook before converting other sites to realistic scenes.
 
 ## Build order
 
-The first five sites include all four must-finish sites, plus W7, which reuses W2’s water, sand and pebble rules. W7 adds silt and clay.
+The first five sites include all four must-finish sites, plus W7, which reuses the river and lake pictures from W9. W7 has its own rules for gravel, sand, silt and clay.
 
 | Order | Site | Needed by | Depends on | Last checkpoint passed |
 | --- | --- | --- | --- | --- |
 | 1 | W9 Break, Move or Drop? | Jan 11 | Nothing | 3. Draft (tests in progress) |
 | 2 | W4 Weathering Chamber | Jan 11 | W9 look, embed test | 3. Draft (tests in progress) |
 | 3 | W2 Stream Table Lab | Jan 18 | Tray lab settings (found) | 3. Draft (tests in progress) |
-| 4 | W7 Sediment Drop | Jan 25 | W2 sand and pebble rules | Not started |
+| 4 | W7 Sediment Drop | Jan 25 | W9 river and lake pictures | None yet (spec in review) |
 | 5 | W1 Rock Cycle Lab | Feb 8 | Board game rules, sample photos | Not started |
 | 6 | W15 Unit 5 Hub | When four sites are ready | Four class-ready sites | Not started |
 | 7 | W3 Ice Over Michigan | Jan 25 | Checked map sources | Not started |
@@ -545,20 +546,96 @@ Students do all four steps **twice**, with a different variable each time. A thi
 
 ### W7 Sediment Drop
 
-**Goal:** predict where different sediments settle and explain layers.
+**Status:** spec waiting for checkpoint 1.
+
+**Goal:** predict where different sediments settle, and use layers as evidence of how fast a river was moving.
 
 - **Layout:** Lab.
-- **Pictures:** the W9 river and lake, with four sediment sizes and layers that build up.
-- **Students control:** river speed, sediment mix and number of floods.
-- **Flow:** predict the drop order, release the river into a lake, view the delta from above and the side, then decode a mystery set of layers.
-- **Left out:** tides, waves and salt water.
+- **When to use it:** the week of Jan 25, with the settling jar. The jar sorts sediment from bottom to top. The lake sorts it from near to far.
+- **Pictures:** a realistic river entering a lake, cut away from the side. Four sizes of sediment drop to the lake floor and build up in layers. The W9 river and lake is the starting point.
+- **Students control:** river speed, and the order of three floods.
+- **Left out:** tides, waves, salt water, clay clumping, exact speeds and distances, real measurements, timers and points.
+
+**Proposed changes from the first plan**
+
+| First plan | Now | Why |
+| --- | --- | --- |
+| Pebbles, sand, silt, clay | **Gravel**, sand, silt, clay | Matches the unit vocabulary list and the sediment slide |
+| Students change the sediment mix | Every flood carries the same mix | With only speed changing, each layer is clear evidence of river speed |
+| Students choose the number of floods | Always three floods | Three layers are enough to compare and fit on the screen |
+
+**Controls**
+
+| Control | Choices |
+| --- | --- |
+| River speed | Slow, medium, fast |
+| Flood order (Layers step) | A speed for flood 1, flood 2 and flood 3 |
+| Buttons | Start the flood, replay, see from above, next, start over |
+
+**What students see after a flood**
+
+- Muddy water flows into the lake and slows down. Grains drop for about 5 seconds.
+- The lake floor has labeled places: **near the river, middle** and **far**. Some gravel may stop in the river, and some clay may still be floating.
+- A magnifier shows the grains at one place, so silt and clay do not depend on color alone.
+- One sentence names the cause, such as “The water slowed in the lake. The gravel dropped first.”
+- Notes stay on screen: “This is a model. The grains and layers are drawn larger than real life.”
+
+**Flow**
+
+| Step | Students do | They move on when |
+| --- | --- | --- |
+| 1. Predict | Put the four sizes in order, from the first to drop to the last. | They have ordered all four |
+| 2. Sort | Run one flood at each speed, each time in a clean lake. The table shows where most of each size settled. Then they choose two patterns: which size drops first, and what a faster river does. | They have run all three speeds and named both patterns |
+| 3. Layers | Choose a speed for each of three floods, using at least two different speeds. Watch the layers build and see the delta from above. Then choose the oldest layer, and the layer from the fastest flood. | They have named both layers |
+| 4. Mystery | See a core, which is a tall sample of layers from the middle of a lake. Choose the three river speeds that made it, then run them to compare. | Their layers match two mystery cores |
+
+**Feedback**
+
+- A prediction is never marked wrong. The page says whether it matches the results.
+- If all three floods have the same speed, a hint asks for at least two different speeds, so there is something to compare.
+- A wrong pattern gets a hint to look at the table. A wrong layer gets a hint about which layer had to be there first, or about grain size.
+- A mystery answer always runs. The student’s core appears beside the mystery core. If they do not match, the hint asks which layer has different grains. It never names the speed.
+
+**Key words, explained where they first appear**
+
+- **Sediment:** small pieces of rock, such as gravel, sand, silt and clay.
+- **Deposition:** moving sediment drops and settles in a new place.
+- **Delta:** sediment dropped where a river slows and meets a lake or the sea.
+- **Core:** a tall, thin sample that shows layers.
+
+**Last screen:** “Over millions of years, layers like these can become sedimentary rock.” This leads into the From Sediment to Rock sheet.
+
+**Paper sheet:** a prediction, a table of where each size settled at three speeds, a drawing of three labeled layers, the two mystery cores, and a claim with evidence and reasoning: “The river was fastest when the ___ layer formed because ___.”
+
+**Science ideas the rules table must follow**
+
+- Water slows when a river enters a lake. Slower water cannot carry larger grains.
+- At one speed, larger grains never travel farther than smaller grains.
+- A faster river carries each size at least as far.
+- In the middle of the lake, each speed leaves a different main size: larger grains mean a faster river. This is what makes the mystery cores fair.
+- Each new layer lands on top, so the oldest layer is on the bottom.
+- All the sediment is counted: what settled plus what is still floating equals what the river brought.
+
+**Check closely**
+
+- **Jar and lake:** in the jar, the largest grains are at the bottom. In the lake, a layer of larger grains can sit on top of a layer of smaller grains, because a faster flood came later. Students may mix these up.
+- **Simple layers:** real layers are often mixed, and fine mud settles between floods. The model shows the main size from each flood.
+- **Clay:** real clay often clumps and sinks sooner. The model leaves this out.
+
+**Ideas to add later:** changing the sediment mix, more than three floods, and a dry year with no flood.
 
 **Site tests**
 
-- [ ] Order from the river mouth outward is pebbles, sand, silt, clay.
+- [ ] Order from the river outward is gravel, sand, silt, clay.
 - [ ] A faster river carries each size at least as far.
 - [ ] Each new flood layer lands on top of older layers.
 - [ ] Total sediment dropped plus still floating equals the amount released.
+- [ ] Each speed leaves a different main size in the middle of the lake.
+- [ ] Each mystery core has exactly one correct set of speeds.
+- [ ] Hints never name the correct speed.
+- [ ] The picture, table, magnifier and sentence agree for every flood.
+- [ ] Silt and clay can be told apart in grayscale.
+- [ ] The lake, table and main button fit on the Chromebook screen without scrolling.
 
 ### W11 Save the Shoreline
 
@@ -749,7 +826,8 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 
 - [x] **W9 review:** scenes approved, with the rusting note.
 - [x] **W2 English draft:** approved, with sand only.
-- [ ] **Paper sheets:** review W9, W4 and W2, both versions.
+- [ ] **Paper sheets:** review W9 and W4, both versions. W2 is approved.
+- [ ] **W7 spec:** approve or change it, including the three proposed changes.
 - [ ] **Embed test:** does W9 paste into Google Sites and run smoothly on a student Chromebook?
 
 **Needed later**
@@ -762,7 +840,7 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 
 ## Next steps
 
-1. The teacher reviews the W9, W4 and W2 paper sheets and keys.
+1. The teacher reviews the W9 and W4 paper sheets and keys.
 2. The teacher tests W9, W4 and W2 in Google Sites on a student Chromebook. If W9 is slow, Claude speeds up its slowest scenes.
 3. A fluent speaker checks the ML key words, especially Arabic and Haitian Creole.
-4. Claude writes the W7 Sediment Drop spec, after the teacher says to start.
+4. The teacher reviews the W7 spec. Claude then writes its rules table.
