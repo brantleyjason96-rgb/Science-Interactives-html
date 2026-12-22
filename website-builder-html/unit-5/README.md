@@ -15,9 +15,10 @@
 
 | Activity | Gen Ed | ML |
 | --- | --- | --- |
+| Break, Move or Drop? | [PDF](break-move-or-drop/paper-sheets/W9_Break_Move_or_Drop_Gen_Ed.pdf) | [PDF](break-move-or-drop/paper-sheets/W9_Break_Move_or_Drop_ML.pdf) (key word translations need a fluent speaker's check) |
 | Weathering Chamber | [PDF](weathering-chamber/paper-sheets/W4_Weathering_Chamber_Gen_Ed.pdf) | [PDF](weathering-chamber/paper-sheets/W4_Weathering_Chamber_ML.pdf) (key word translations need a fluent speaker's check) |
 
-Answer keys are not stored here, because this repository is public. To rebuild the sheets, run `node paper-sheets/build.js` from the `weathering-chamber` folder.
+Answer keys are not stored here, because this repository is public. To rebuild the sheets, run `node paper-sheets/build.js` from the activity's folder.
 
 ## Add one to Google Sites
 

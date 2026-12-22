@@ -12,8 +12,8 @@ Say: “Read `website-builder-html/unit-5/PLAN.md` and continue with Next steps.
 - **This repository is public.** Never add answer keys, student information or the full build spec. `.gitignore` blocks the key files.
 - **Change a page:** edit its `src` folder, run `python3 src/build.py` from the activity folder, then run its tests.
 - **Test a page:** from this folder, run `node tests/break-move-or-drop.test.js chromebook` (also `keyboard`, `narrow`, `calm`, `rules`, `speed`) and `node tests/weathering-chamber.test.js` (add `slow` for speed). They need Playwright with Chromium.
-- **Build paper sheets:** run `node paper-sheets/build.js` from `weathering-chamber`. It makes the student sheets. It also makes the key if `teacher-key.js` from the teacher-only zip is in that folder.
-- **W9 paper sheets:** copy the layout from `weathering-chamber/paper-sheets/build.js`, and keep the key in a separate, private file.
+- **Build paper sheets:** run `node paper-sheets/build.js` from the activity folder. It makes the student sheets. It also makes the key if that activity’s `teacher-key.js` from the teacher-only zip is in its `paper-sheets` folder. Move the key files out again before you commit.
+- **New paper sheets:** use the shared layout in `paper-kit/kit.js`. See `break-move-or-drop/paper-sheets/build.js` for an example.
 - **Private previews:** both pages also have private claude.ai links in the teacher’s account: “Break, Move or Drop?” and “Weathering Chamber.” Update those when a page changes.
 
 ## What changed since Dec 21
@@ -31,7 +31,7 @@ Say: “Read `website-builder-html/unit-5/PLAN.md` and continue with Next steps.
 
 ## Where things stand
 
-- **W9:** built in English. The scenes are approved and the rusting note is in. It passed 50 of 50 automated checks. It still needs its paper sheets, key and the school checks.
+- **W9:** built in English. The scenes are approved and the rusting note is in. It passed 50 of 50 automated checks. The paper sheets and key are made and waiting for review. It still needs the school checks.
 - **W4:** the spec, rules and English draft are approved. It passed 96 of 96 automated checks. The paper sheet and answer key are made and waiting for review. Checkpoint 4 still needs the school checks.
 - **All other sites:** not started.
 - **Biggest open question:** W9 is about 350 KB. Test it in a Google Sites embed on a student Chromebook before converting other sites to realistic scenes.
@@ -239,7 +239,7 @@ Students choose only weathering, erosion or deposition. “Physical” and “ch
 | Speed | Needs the Chromebook check. On a simulated slow computer, scenes started in up to 1.3 seconds. River, Hillside and Windy beach ran slowest, at about 12 frames per second |
 | Read-aloud | Correct text is sent for a scene, and a missing voice shows a note; the other buttons need a check on the final version |
 | Reading level and visual honesty | The teacher’s review |
-| Answer key and paper sheet | Not made yet |
+| Answer key and paper sheet | Made. The key matches the page for all 15 scenes; Gen Ed and ML have the same 5 items. Waiting for review |
 | Languages | Not translated yet; off |
 | Student Chromebook, Google Sites and voice sound | Needs a check at school |
 
@@ -677,7 +677,7 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 
 ## Next steps
 
-1. Claude makes the W9 paper sheets (Gen Ed and ML) and key. Use scene names, not numbers.
+1. The teacher reviews the W9 and W4 paper sheets and keys.
 2. The teacher tests W9 and W4 in Google Sites on a student Chromebook. If W9 is slow, Claude speeds up its slowest scenes.
 3. A fluent speaker checks the ML key words, especially Arabic and Haitian Creole.
 4. Claude writes the W2 Stream Table Lab spec for checkpoint 1.

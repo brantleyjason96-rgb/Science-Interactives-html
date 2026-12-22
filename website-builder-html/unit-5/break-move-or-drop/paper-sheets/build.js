@@ -1,0 +1,38 @@
+// Builds the Gen Ed and ML sheets from one outline. Scene names, answers and icons come from the page itself.
+const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
+const kit=require('../../paper-kit/kit.js')('Break, Move or Drop?','use evidence to tell weathering, erosion and deposition apart.');
+const {T,first,pages,doc,cer,save,L,bl,q,part,cap,frame}=kit;
+(async()=>{
+const b=await chromium.launch(),p=await b.newPage();await p.goto('file://'+path.join(__dirname,'../break-move-or-drop-source.html'));await p.waitForSelector('body[data-ready]');
+await p.check('#a-A');await p.click('#check'); // the first example is A, so the process buttons and their icons appear
+const D=await p.evaluate(()=>({key:SCENES,text:TEXT.en,icon:Object.fromEntries(['W','E','D'].map(k=>[k,document.querySelector('#a-'+k).parentElement.querySelector('svg').outerHTML]))}));await b.close();
+const EX=['salt','waves','flood'],name=k=>D.text['n_'+k],twelve=Object.keys(D.key).filter(k=>!EX.includes(k)).sort((a,b)=>name(a).localeCompare(name(b))); // A to Z, so the order gives nothing away
+const ico=(k,s)=>D.icon[k].replace('<svg ',`<svg width="${s}" height="${s}" style="vertical-align:middle;flex:none" `);
+const bub='<u style="display:inline-block;width:18px;height:18px;border:1.5px solid #111;border-radius:50%;background:#fff;vertical-align:middle"></u>',full=bub.replace('#fff','#111');
+const table=(keys,h,model)=>`<table class="key"><thead><tr><th style="width:124px">Scene</th>${['Changed in place','Moving','Settled'].map((x,i)=>`<th style="width:${[82,66,66][i]}px;text-align:center">${x}</th>`).join('')}<th style="width:170px">Process</th><th>Cause</th></tr></thead><tbody>${keys.map(k=>k===model?`<tr class="given" style="height:${h}px"><th scope="row">${name(k)}</th><td style="text-align:center">${full}</td><td style="text-align:center">${bub}</td><td style="text-align:center">${bub}</td><td>weathering</td><td>salt</td></tr>`:`<tr style="height:${h}px"><th scope="row">${name(k)}</th>${`<td style="text-align:center">${bub}</td>`.repeat(3)}<td><br></td><td><br></td></tr>`).join('')}</tbody></table>`;
+const bank=(t,w)=>`<div class="gray bank" style="padding:6px 12px;margin-top:6px"><b>${t}</b>${w.map(x=>`<span>${x}</span>`).join('')}</div>`;
+const procs=`<div class="gray bank" style="padding:6px 12px;gap:20px"><b>Process:</b>${[['W','weathering'],['E','erosion'],['D','deposition']].map(([k,w])=>`<div style="display:flex;gap:7px;align-items:center">${ico(k,30)}${w}</div>`).join('')}</div>`;
+const causes=bank('Cause:',['air','gravity','ice','living thing','salt','water','wind']);
+const A=(ml,h)=>part('A','Examples')+`<p class="dir">${ml?'Step 1. <b>Fill in</b> the bubble for the evidence you see.<br>Step 2. <b>Write</b> the process and the cause.':'<b>Fill in</b> the bubble for your evidence. Then <b>write</b> the process and the cause.'}</p>`+q(1,cap('Table 1. Three examples (the first one is done)')+table(EX,h,'salt'));
+const B=(ml,h)=>part('B','Scenes')+q(2,cap('Table 2. Twelve scenes. <span style="font-weight:400">Your scenes come in a different order. <b>Find</b> each name.</span>')+table(twelve,h));
+const C=ml=>part('C','Story')+`<p class="dir">${ml?'Step 1. <b>Write</b> 1, 2 or 3 to put the story in order.<br>Step 2. <b>Write</b> the process for each part.':'<b>Number</b> the story in order. Then <b>write</b> the process for each part.'}</p>`+q(3,cap('Table 3. How rock moves from a cliff to a lake')+`<table><thead><tr><th style="width:90px">1, 2 or 3</th><th>Part of the story</th><th style="width:220px">Process</th></tr></thead><tbody>${['settle','crack','carry'].map(k=>`<tr style="height:${ml?42:36}px"><td><br></td><td class="given">${D.text[k]}</td><td><br></td></tr>`).join('')}</tbody></table>`);
+const E1=ml=>q(4,`Weathering can be physical or chemical. <b>Write</b> one scene for each.${cap('Table 4. Two kinds of weathering')}<table><thead><tr><th style="width:120px">Kind</th><th style="width:170px">Scene</th><th>How do you know?</th></tr></thead><tbody>${['Physical','Chemical'].map(k=>`<tr style="height:${ml?62:54}px"><th scope="row">${k}</th><td><br></td><td><br></td></tr>`).join('')}</tbody></table>${ml?frame('Frame: “The rock broke into ______.”','Frame: “______ changed what the rock is made of.”'):''}`);
+const E2=ml=>q(5,`<b>Choose</b> one erosion scene and one deposition scene. How are they different?<div style="height:6px"></div>`+cer('Claim','Name both scenes',`${bl(190)} shows erosion, and<br>${bl(190)} shows deposition.`.replace('<br>','<div style="height:8px"></div>'))+cer('Evidence','What did the pieces do?',(ml?frame('“In ______, the ______ kept moving.”','“In ______, the ______ stopped and settled.”'):'')+L(ml?3:2))+cer('Reasoning','What made them move or stop?',(ml?frame('“The ______ moved the ______.”','“The ______ stopped because the ______ slowed (or melted).”'):'')+L(ml?3:2)));
+const EH=ml=>part('D','Explain')+`<p class="dir">${ml?'<b>Use</b> your tables to help you.':'<b>Use</b> evidence from your tables.'}</p>`;
+
+// Machine-drafted translations: a fluent speaker must check them before printing.
+const w=['dezagregasyon','meteorización','météorisation','intemperismo'];
+const KW=[[ico('W',30)+'<br>weathering','rock breaks or changes in place','التجوية',w[0]+' wòch',w[1],w[2],w[3]],
+[ico('E',30)+'<br><b>erosion</b>','pieces move to a new place','التعرية','<b>ewozyon</b>','<b>erosión</b>','<b>érosion</b>','<b>erosão</b>'],
+[ico('D',30)+'<br><b>deposition</b>','pieces stop and settle','الترسيب','depo sediman','<b>deposición</b>','<b>dépôt</b>','<b>deposição</b>'],
+['<b>physical</b> weathering','rock breaks into smaller pieces','التجوية الفيزيائية',w[0]+' <b>fizik</b>',w[1]+' <b>física</b>',w[2]+' <b>physique</b>',w[3]+' <b>físico</b>'],
+['<b>chemical</b> weathering','water and air change what the rock is made of','التجوية الكيميائية',w[0]+' <b>chimik</b>',w[1]+' <b>química</b>',w[2]+' <b>chimique</b>',w[3]+' <b>químico</b>']];
+const kw=`<div class="gray"><b>Key words</b> (Bold = looks like the English word)<table class="key" style="font-size:15px;line-height:18px;table-layout:fixed;background:#fff"><thead><tr>${[['English',87],['In simple words',118],['Arabic',80],['Haitian Creole',107],['Spanish',103],['French',101],['Portuguese',100]].map(([t,w])=>`<th style="width:${w}px;padding:3px 4px">${t}</th>`).join('')}</tr></thead><tbody>${KW.map(r=>`<tr>${r.map((c,i)=>i===2?`<td dir="rtl" lang="ar">${c}</td>`:`<td lang="${['en','en','','ht','es','fr','pt'][i]}" style="padding:3px 4px">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const talk=`<div style="border:2px solid #111;margin-top:12px;padding:12px;display:flex;justify-content:space-around">${['W','E','D'].map((k,i)=>`<div style="text-align:center"><b>Picture ${i+1}</b><br>${ico(k,110)}</div>`).join('')}</div><p class="frame">Figure 1. Three processes. Work with a partner before you start.</p>${frame('<b>Partner A says:</b> “I see ______ in Picture ______.”','<b>Partner B says:</b> “This is ______ because the pieces ______.”')}`;
+
+const gen=doc(`${T} Gen Ed`,pages([first+procs+causes+A(0,26)+B(0,26),C(0)+EH(0)+E1(0)+E2(0)],'Gen Ed',1));
+const ml=doc(`${T} ML`,pages([first+kw+talk,procs+causes+A(1,30)+B(1,30),C(1)+EH(1)+E1(1),part('D','Explain, continued')+E2(1)],'ML',1));
+// The answer key is private. It is built only when teacher-key.js is in this folder.
+const K=path.join(__dirname,'teacher-key.js'),key=fs.existsSync(K)?require(K)({...kit,D,EX,twelve,name}):null;
+await save(__dirname,'W9_Break_Move_or_Drop_',[['Gen_Ed',gen],['ML',ml],...(key?[['Teacher_Key',key]]:[])]);
+})();
