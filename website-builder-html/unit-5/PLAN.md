@@ -33,7 +33,7 @@ Say: “Read `website-builder-html/unit-5/PLAN.md` and continue with Next steps.
 
 - **W9:** built in English. The scenes are approved and the rusting note is in. It passed 50 of 50 automated checks. The paper sheets and key are made and waiting for review. It still needs the school checks.
 - **W4:** the spec, rules and English draft are approved. It passed 96 of 96 automated checks. The paper sheet and answer key are made and waiting for review. Checkpoint 4 still needs the school checks.
-- **W2:** the spec is written and waiting for checkpoint 1.
+- **W2:** the spec is approved. The rules table is waiting for checkpoint 2.
 - **All other sites:** not started.
 - **Biggest open question:** W9 is about 350 KB. Test it in a Google Sites embed on a student Chromebook before converting other sites to realistic scenes.
 
@@ -45,7 +45,7 @@ The first five sites include all four must-finish sites, plus W7, which reuses W
 | --- | --- | --- | --- | --- |
 | 1 | W9 Break, Move or Drop? | Jan 11 | Nothing | 3. Draft (tests in progress) |
 | 2 | W4 Weathering Chamber | Jan 11 | W9 look, embed test | 3. Draft (tests in progress) |
-| 3 | W2 Stream Table Lab | Jan 18 | Tray lab settings (found) | None (spec in review) |
+| 3 | W2 Stream Table Lab | Jan 18 | Tray lab settings (found) | Spec (rules in review) |
 | 4 | W7 Sediment Drop | Jan 25 | W2 sand and pebble rules | Not started |
 | 5 | W1 Rock Cycle Lab | Feb 8 | Board game rules, sample photos | Not started |
 | 6 | W15 Unit 5 Hub | When four sites are ready | Four class-ready sites | Not started |
@@ -422,7 +422,7 @@ A correct answer shows “Yes.” and the sentence for that rock and climate. Fo
 
 ### W2 Stream Table Lab
 
-**Status:** spec waiting for checkpoint 1.
+**Status:** spec approved Dec 22. Rules table waiting for checkpoint 2.
 
 **Goal:** plan a fair test and explain how water speed affects what moves and what drops.
 
@@ -437,14 +437,14 @@ A correct answer shows “Yes.” and the sentence for that rock and climate. Fo
 | Control | Choices | In the class lab? |
 | --- | --- | --- |
 | Slope | 1 book, 2 books, 3 books | Yes |
-| Water flow | None, slow, medium, fast | Only one pour. Medium stands for it |
+| Water flow (how fast the cup is poured) | None, slow, medium, fast | Only one pour. Medium stands for it |
 | Grain size | Sand, small gravel, pebbles, stone | Sand, with a handful of pebbles |
 | Buttons | Run the trial, replay, next, start over | |
 
 **What students see after a trial**
 
 - The grains move for about 5 seconds, then stop. A ruler on the tray shows **distance moved** in cm.
-- **Water speed** shows in two places, on the tray and in the pan, in words: none, slow, medium or fast.
+- **Water speed** shows as a bar and a word: none, slow, medium or fast. It drops to “almost still” before the grains stop.
 - One sentence names the cause, such as “The steeper tray made the water faster. It carried the sand farther.”
 - A note stays on screen: “This is a model. Your class tray will give different numbers.”
 - A second note says the grains are drawn larger than real life.
@@ -458,14 +458,14 @@ A correct answer shows “Yes.” and the sentence for that rock and climate. Fo
 | 3. Test | Run three trials. Change only the test variable. The table fills in. | They have three fair trials |
 | 4. Results | Read the table and bar graph. Choose the pattern. Then find where the grains settled, and choose why. | They have named the pattern and the reason |
 
-After step 4, students write their conclusion on paper. They can also press **Test another variable**.
+Students do all four steps **twice**, with a different variable each time. A third test is optional. Then they write their conclusion on paper.
 
 **Feedback**
 
 - A prediction is never marked wrong. The page says whether it matches the results.
 - If students change a second variable, the trial still runs. It is marked **Not a fair test**, does not count, and shows a hint: “Two things changed. How will you know which one moved the grains?”
 - If nothing moves, the page says that 0 cm is a real result.
-- A wrong pattern gets a hint to compare the first and last bars. A wrong reason gets a hint to compare the water speed on the tray and in the pan. Hints never name the answer.
+- A wrong pattern gets a hint to compare the first and last bars. A wrong reason gets a hint to look at the speed bar when the grains stopped. Hints never name the answer.
 
 **Key words, explained where they first appear**
 
@@ -474,20 +474,18 @@ After step 4, students write their conclusion on paper. They can also press **Te
 - **Sediment:** small pieces of rock, such as sand and gravel.
 - **Slope:** how steep the tray is.
 
-**Paper sheet:** the plan (test variable and two that stay the same), a prediction, a three-trial table, a bar graph to draw, and a claim with evidence and reasoning: “When ___ increases, sediment moves ___ because the water ___.”
+**Paper sheet:** the plan (test variable and two that stay the same), a prediction, a three-trial table for each of the two tests, one bar graph to draw, and a claim with evidence and reasoning: “When ___ increases, sediment moves ___ because the water ___.”
 
 **Science ideas the rules table must follow**
 
 - A steeper slope or more flow makes the water faster. Faster water moves sediment farther and can move larger grains.
 - At the same setting, larger grains never move farther than smaller ones. Some do not move at all.
 - With no water flow, nothing moves at any slope.
-- Water slows in the pan, so sediment that reaches it settles there. This is deposition.
+- Sediment settles where the water slows, on the tray or in the pan. This is deposition.
 
-**Three open choices**
+**Decided Dec 22:** sand with medium flow matches the class lab’s sample data. Each student must test **two** variables, and the third is optional. The grain names are sand, small gravel, pebbles and stone.
 
-- [ ] **Should the model match the class key?** Default: yes. Sand with medium flow moves 10, 18 and 30 cm at 1, 2 and 3 books, the same as the sample data.
-- [ ] **How many variables must each student test?** Default: one, with a second as an extra. Testing two takes longer but shows more of the pattern.
-- [ ] **Are the grain names right?** Default: sand, small gravel, pebbles, stone, with a size picture for each. These are everyday names. Scientists would call many hand-sized stones cobbles.
+**Rules table:** waiting for checkpoint 2. The full table is in the teacher-only build spec, because it holds the answers.
 
 **Site tests**
 
@@ -501,6 +499,7 @@ After step 4, students write their conclusion on paper. They can also press **Te
 - [ ] All 48 combinations of slope, flow and grain size match the approved rules table.
 - [ ] The picture, distance, water speed and sentence agree for every trial.
 - [ ] The table and graph show only the three fair trials.
+- [ ] Students must finish two tests with different variables. A test where nothing moved does not count.
 - [ ] The tray, table and main button fit on the Chromebook screen without scrolling.
 
 ### W3 Ice Over Michigan
@@ -727,7 +726,7 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 **Needed now**
 
 - [x] **W9 review:** scenes approved, with the rusting note.
-- [ ] **W2 spec:** approve or change it, including its three open choices.
+- [ ] **W2 rules table:** approve or change it, including where the pan starts.
 - [ ] **Embed test:** does W9 paste into Google Sites and run smoothly on a student Chromebook?
 
 **Needed later**
@@ -743,4 +742,4 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 1. The teacher reviews the W9 and W4 paper sheets and keys.
 2. The teacher tests W9 and W4 in Google Sites on a student Chromebook. If W9 is slow, Claude speeds up its slowest scenes.
 3. A fluent speaker checks the ML key words, especially Arabic and Haitian Creole.
-4. The teacher reviews the W2 spec and its three open choices. Claude then writes the W2 rules table for checkpoint 2.
+4. The teacher reviews the W2 rules table. Claude then builds the W2 English draft for checkpoint 3.
