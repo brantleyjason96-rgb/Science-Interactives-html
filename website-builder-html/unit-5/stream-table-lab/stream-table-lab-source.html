@@ -62,17 +62,22 @@ button[aria-disabled=true]{opacity:.55;cursor:default}
 #count{margin:0 0 6px}
 @media(max-width:1100px){.chips.y label{font-size:15px}.chips.r label{font-size:15px}#work{gap:14px}form{padding:8px 12px}.grp{margin-bottom:4px}.grp legend{margin-bottom:2px}.chips{gap:5px}.chips label{min-height:36px;padding:2px 7px}#form button.main,#form button.alt{min-height:44px}}
 canvas{aspect-ratio:640/250}.top{min-height:40px;margin-bottom:4px}.top button{min-height:40px}
-.under{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:6px;align-items:start}
-.speed{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:10px;align-items:center;font-size:16px}.speed .track{margin:0}
-table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:650;padding-bottom:4px}
-th,td{border:1px solid var(--line);padding:2px 8px;text-align:left}td:first-child{white-space:nowrap}main{padding-bottom:4px}caption{line-height:1.2}thead th{background:var(--panel)}td:last-child,th:last-child{text-align:right}
-.why{margin-top:6px;font-size:17px}
-.chips.slope{grid-template-columns:repeat(3,minmax(0,1fr))}.chips.flow{grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}
+.top{min-height:44px;margin-bottom:6px}.tools{display:flex;gap:10px}.tools button{min-height:44px;padding-block:6px}
+header{padding-inline:max(20px,calc((100vw - 1320px)/2 + 20px))}main{padding-bottom:4px}
+.under{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;margin-top:8px;align-items:start}.under.g{grid-template-columns:320px}.under.g>:first-child{display:none}
+.speed{display:grid;grid-template-columns:auto 86px 1fr;gap:4px 10px;align-items:center;font-size:16px;line-height:1.3;min-height:21px}.speed .track{margin:0}#word{white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.3;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:650;line-height:1.3;padding-bottom:5px}
+th,td{border:1px solid var(--line);padding:2px 9px;text-align:left;white-space:nowrap}thead th{background:var(--panel)}td:last-child,th:last-child{text-align:right}
+.why{margin:8px 0 0;font-size:17px;line-height:1.4;min-height:1.4em}#note{margin-top:6px;line-height:1.3}
+#qs{margin-top:4px;white-space:pre-line}.fb p+p{margin-top:6px}#opts{margin-bottom:12px}#opts>label:last-child{margin-bottom:0}.btns+.fb{margin-top:10px}
+.grp{margin-bottom:10px}.grp:last-child{margin-bottom:0}.grp legend{margin-bottom:6px}.chips{gap:8px}#held>p{margin:10px 0!important}
+.chips.slope{grid-template-columns:repeat(3,minmax(0,1fr))}.chips.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.chips.flow.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .chips canvas{width:30px;height:30px;aspect-ratio:1;flex:none;background:none;border-radius:0;margin-left:auto}
 .grp legend small{font-weight:400;font-size:15px;color:var(--soft)}
-#graph{border:1px solid var(--line);border-radius:10px;padding:10px 14px}#graph svg{display:block;width:100%;height:auto}
-#graph text{fill:var(--ink);font:16px system-ui,"Segoe UI",Roboto,Arial,sans-serif}#graph .b{font-weight:700}#graph .bar{fill:var(--act)}#graph .grid{stroke:var(--line);opacity:.45}#graph .axis{stroke:var(--ink);stroke-width:2}
-@media(max-width:1100px){.why,.speed{font-size:16px}table{font-size:15px}th,td{padding:2px 6px}.under{gap:12px}.chips.flow{grid-template-columns:repeat(auto-fit,minmax(62px,1fr))}}
+#graph{border:1px solid var(--line);border-radius:10px;aspect-ratio:640/250}#graph svg{display:block;width:100%;height:100%}
+#graph text{fill:var(--ink);font:15px system-ui,"Segoe UI",Roboto,Arial,sans-serif}#graph .b{font-weight:700}#graph .bar{fill:var(--act)}#graph .grid{stroke:var(--line);opacity:.45}#graph .axis{stroke:var(--ink);stroke-width:2}
+@media(max-width:1100px){.why{font-size:16px}.under{grid-template-columns:minmax(0,1fr) 216px;gap:16px}.speed{grid-template-columns:auto 1fr}#word{grid-column:1/-1;min-height:1.3em}th,td{padding:2px 7px;font-size:15px}
+.chips{gap:7px}.chips label{min-height:40px}.chips.flow.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.grp{margin-bottom:8px}.grp legend{margin-bottom:5px}}
 @media(max-width:760px){#work{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -81,17 +86,17 @@ th,td{border:1px solid var(--line);padding:2px 8px;text-align:left}td:first-chil
 <main>
  <section id="work">
   <div>
-   <div class="top"><h2 id="name" tabindex="-1"></h2><button id="replay" type="button" data-t="replay"></button></div>
+   <div class="top"><h2 id="name" tabindex="-1"></h2><div class="tools"><button id="replay" type="button" data-t="replay"></button><button class="spk" type="button" data-say="pic" id="speakpic"></button></div></div>
    <canvas id="pic" width="960" height="375" role="img"></canvas>
    <div id="graph" hidden></div>
    <div class="under">
     <div>
      <div class="speed" id="speed"><b data-t="speed"></b><div class="track"><i id="bar"></i></div><span id="word"></span></div>
-     <div class="say why"><div><p id="why"></p></div><button class="spk" type="button" data-say="pic"></button></div>
+     <p class="why" id="why"></p>
     </div>
     <div id="data"></div>
    </div>
-   <p class="small" id="note" style="margin-top:6px"></p>
+   <p class="small" id="note"></p>
   </div>
   <form id="form">
    <div class="say" id="q"><div><h2 id="qt" tabindex="-1"></h2><p class="small" id="qs"></p></div><button class="spk" type="button" data-say="q"></button></div>
@@ -140,7 +145,7 @@ tS:'A fair test changes only one variable.',keep:'Keep the same:',tGo:'Run the t
 rep_slope:'You already tested this. Choose a different slope.',rep_flow:'You already tested this. Choose a different water flow.',rep_grain:'You already tested this. Choose a different grain size.',
 unfair:'Not a fair test.',unfairWhy:'Two things changed. How will you know which one moved the sand?',
 zero_slope:'smaller grains or more water',zero_flow:'smaller grains or a steeper tray',zero_grain:'a steeper tray or more water',zero:'Nothing moved in all three trials. That is a real result. To find a pattern, plan again with',again:'Plan again',done3:'You have three fair trials. Write them on your paper.',
-cap:'Fair trials',cm:'Distance moved (cm)',
+cap:'Fair trials',cm:'Distance moved (cm)',cmT:'Distance (cm)',
 pQ_slope:'As slope increases, the sand moves ___.',pQ_flow:'As water flow increases, the sand moves ___.',pQ_grain:'As grain size increases, the sand moves ___.',pS:'Look at the graph and the table.',check:'Check answer',pick:'Choose one answer first.',pWrong:'Compare the first bar and the last bar. Which one is taller?',
 right_slope:'As slope increases, the sand moves farther.',right_flow:'As water flow increases, the sand moves farther.',right_grain:'As grain size increases, the sand moves less far.',
 match:'Your prediction matches the results.',diff:'The results are different from your prediction. What did you notice?',
@@ -209,9 +214,9 @@ const pileOf=(k,cm)=>once('heap'+k+'-'+cm,()=>{const{r,n}=SET[k],col=r*1.8/CM,w=
    const h=ht[j]++;return{x:-r/CM-(j+(i&&h%2&&j<cols-1?.5:0)+(i?(R(i+5)-.5)*.35:0))*col,h:h*r*1.5}})};
  const u=N(n).map(i=>i?(R(i)+R(i+77))/2:0).sort((p,q)=>p-q),A=pile(-w,u.map(v=>-r/CM-w*v)),B=pile(-w-cm,u.map(v=>-r/CM-w*v-cm*(1-Math.pow(1-v,.55))));
  return u.map((v,i)=>({i,s:A[i].x,h0:A[i].h,e:cm+B[i].x,h1:B[i].h}))});
-const plate=(g,x,y,txt,px=13)=>{g.font=`700 ${px}px system-ui,"Segoe UI",Roboto,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';const w=g.measureText(txt).width+12;g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=1.5;g.beginPath();g.roundRect(x-w/2,y-px*.75,w,px*1.5,4);g.fill();g.stroke();g.fillStyle='#111';g.fillText(txt,x,y+.5)};
+const plate=(g,x,y,txt,px=15)=>{g.font=`700 ${px}px system-ui,"Segoe UI",Roboto,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';const w=g.measureText(txt).width+12;g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=1.5;g.beginPath();g.roundRect(x-w/2,y-px*.75,w,px*1.5,4);g.fill();g.stroke();g.fillStyle='#111';g.fillText(txt,x,y+.5)};
 const ruler=(g,x,y,from,to,dir)=>{const w=(to-from)*CM;g.fillStyle='#f6e7b4';g.strokeStyle='#4b3d17';g.lineWidth=1;g.beginPath();g.rect(x,y,w,16);g.fill();g.stroke();g.beginPath();for(let c=from;c<=to;c++){const q=x+(c-from)*CM;g.moveTo(q,y);g.lineTo(q,y+(c%5?3.5:6))}g.stroke();
- g.fillStyle='#1c1608';g.font='600 10.5px system-ui,"Segoe UI",Roboto,Arial,sans-serif';g.textBaseline='middle';for(let c=from;c<=to;c+=5){g.textAlign=c===from&&dir?'left':c===to?'right':'center';if(!(c===from&&from===PAN))g.fillText(c,x+(c-from)*CM+(c===to?-2:c===from?2:0),y+11)}};
+ g.fillStyle='#1c1608';g.font='600 12.5px system-ui,"Segoe UI",Roboto,Arial,sans-serif';g.textBaseline='middle';for(let c=from;c<=to;c+=5){g.textAlign=c===from&&dir?'left':c===to?'right':'center';if(!(c===from&&from===PAN))g.fillText(c,x+(c-from)*CM+(c===to?-2:c===from?2:0),y+11.2)}};
 const sceneBack=s=>once('back'+s,()=>layer(g=>{
  g.fillStyle=lin(g,0,0,0,TOP,[0,'#cbd8da'],[1,'#eef2ef']);g.fillRect(0,0,W,H);
  soft(g,14,g=>{g.fillStyle='rgba(255,255,255,.8)';poly(g,[[330,-20],[470,-20],[400,170],[230,170]]);g.fill()});
@@ -228,7 +233,7 @@ const sceneBack=s=>once('back'+s,()=>layer(g=>{
  // pan
  g.fillStyle='rgba(226,236,240,.55)';poly(g,[[PX0,170],[PX1,170],[PX1-3,FLOOR+5],[PX0+3,FLOOR+5]]);g.fill();
 }));
-const cup=(g,x,y,f,t)=>{const tip=f?ease(seg(t,0,.06))*(1-ease(seg(t,.58,.7))):0,an=tip*(.72+f*.1),left=f?1-seg(t,.05,.56):1;g.save();g.translate(x,y);g.rotate(an);g.translate(-44,-8);
+const cup=(g,x,y,f,t)=>{const tip=f?ease(seg(t,0,.06))*(1-ease(seg(t,.58,.7))):0,an=tip*(.72+f*.1),left=f?1-seg(t,.05,.56):1;g.save();g.translate(x,y);g.rotate(an);g.scale(.86,.86);g.translate(-44,-8);
  // the lip is at (44, 8), so the water leaves from one fixed point
  g.beginPath();g.moveTo(3,4);g.lineTo(44,8);g.lineTo(39,44);g.lineTo(8,44);g.closePath();g.fillStyle='rgba(236,246,250,.62)';g.fill();g.save();g.clip();g.translate(24,44);g.rotate(-an);g.fillStyle='rgba(74,150,180,.75)';g.fillRect(-60,-34*left*(1-.35*tip),120,90);g.restore();
  g.strokeStyle='#47606b';g.lineWidth=1.8;g.stroke();g.beginPath();g.moveTo(5,12);g.quadraticCurveTo(-13,12,-10,26);g.quadraticCurveTo(-8,36,7,35);g.lineWidth=4;g.stroke();g.strokeStyle='#a3261d';g.lineWidth=1.3;g.beginPath();N(3).forEach(i=>{g.moveTo(27,17+i*8);g.lineTo(37,17+i*8)});g.stroke();g.restore()};
@@ -242,7 +247,7 @@ function tray(c,set,t){
  const inPan=(D-PAN)*CM;let wedge=null;if(inPan>0){const hgt=Math.min(FLOOR+3-POOL,inPan*.62);wedge={x0:END[0],x1:END[0]+inPan,h:hgt};const p=rough([[PX0-4,FLOOR+5],[PX0-4,FLOOR+3-hgt],[END[0]+inPan*.25,FLOOR+3-hgt*.86],[END[0]+inPan*.7,FLOOR+3-hgt*.32],[END[0]+inPan,FLOOR+3],[END[0]+inPan,FLOOR+5]],2,2,4);poly(g,p);g.fillStyle=k?fillTex(g,'rock',.3):fillTex(g,'sand',.3);g.fill();g.fillStyle=k?'rgba(120,100,78,.35)':'rgba(255,226,166,.28)';g.fill()}
  g.restore();
  // tray, with its ruler on the near side
- g.save();g.translate(END[0],END[1]);g.rotate(a);const x0=-PAN*CM;g.fillStyle=lin(g,0,0,0,5,[0,'#f7fafb'],[1,'#8c9ba1']);g.strokeStyle='#4d5b61';g.lineWidth=1;g.beginPath();g.moveTo(x0-88,-30);g.lineTo(x0-84,-30);g.lineTo(x0-82,0);g.lineTo(6,0);g.lineTo(6,4);g.lineTo(x0-85,4);g.closePath();g.fill();g.stroke();
+ g.save();g.translate(END[0],END[1]);g.rotate(a);const x0=-PAN*CM;g.fillStyle=lin(g,0,0,0,5,[0,'#f7fafb'],[1,'#8c9ba1']);g.strokeStyle='#4d5b61';g.lineWidth=1;g.beginPath();g.moveTo(x0-88,-20);g.lineTo(x0-84,-20);g.lineTo(x0-82,0);g.lineTo(6,0);g.lineTo(6,4);g.lineTo(x0-85,4);g.closePath();g.fill();g.stroke();
  g.fillStyle='rgba(20,30,34,.12)';g.fillRect(x0-82,-1.5,-x0+88,1.5);ruler(g,x0,4,0,PAN,true);
  g.fillStyle='#b3261e';g.fillRect(x0-1.4,-10,2.8,14);
  // water sheet, behind the grains
@@ -261,7 +266,7 @@ function tray(c,set,t){
  g.save();g.beginPath();for(let x=PX0+1;x<=PX1-1;x+=5)g.lineTo(x,pool+Math.sin(x*.07-run*40)*(.4+1.6*v*(f/3)));g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=1.8;g.stroke();g.strokeStyle='#4d5b61';g.lineWidth=2;poly(g,[[PX0,170],[PX0+3,FLOOR+5],[PX1-3,FLOOR+5],[PX1,170]]);g.beginPath();g.moveTo(PX0,170);g.lineTo(PX0+3,FLOOR+5);g.lineTo(PX1-3,FLOOR+5);g.lineTo(PX1,170);g.stroke();g.restore();
  ruler(g,END[0],FLOOR+5,PAN,46,false);
  // pour
- const tp=onTray(s,POUR,0),lip=[tp[0]-3,tp[1]-[72,60,42][s]];if(f&&t>.045&&t<.6){const w=[0,2.2,4.6,7.6][f]*Math.min(1,seg(t,.045,.08),1-seg(t,.55,.6)),y1=mix(lip[1],tp[1]-2,seg(t,.045,.08));g.fillStyle=lin(g,lip[0]-w/2,0,lip[0]+w,0,[0,'rgba(200,232,242,.9)'],[1,'rgba(70,146,178,.85)']);poly(g,[[lip[0]-w*.4,lip[1]],[lip[0]+w*.6,lip[1]],[lip[0]+w*.7+1,y1],[lip[0]-w*.4+1,y1]]);g.fill()}
+ const tp=onTray(s,POUR,0),lip=[tp[0]-3,tp[1]-[70,60,44][s]];if(f&&t>.045&&t<.6){const w=[0,2.2,4.6,7.6][f]*Math.min(1,seg(t,.045,.08),1-seg(t,.55,.6)),y1=mix(lip[1],tp[1]-2,seg(t,.045,.08));g.fillStyle=lin(g,lip[0]-w/2,0,lip[0]+w,0,[0,'rgba(200,232,242,.9)'],[1,'rgba(70,146,178,.85)']);poly(g,[[lip[0]-w*.4,lip[1]],[lip[0]+w*.6,lip[1]],[lip[0]+w*.7+1,y1],[lip[0]-w*.4+1,y1]]);g.fill()}
  cup(g,lip[0]+185*(f?1-ease(seg(t,0,.045)):1),lip[1],f,t);   // the cup waits beside the pile, then moves in to pour
  // where the front of the grains stopped
  if(t>=1&&ready){const x=r.pan?END[0]+(r.cm-PAN)*CM:onTray(s,r.cm)[0],y=r.pan?FLOOR+4:onTray(s,r.cm)[1],up=r.pan?74:r.cm<8?44:52,lx=x+(r.cm<8?26:0);g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-up+22);g.lineTo(lx,y-up+8);g.stroke();g.strokeStyle='#111';g.lineWidth=1.8;g.stroke();plate(g,lx,y-up,r.cm+' cm')}
@@ -288,13 +293,14 @@ function play(after){cancelAnimationFrame(raf);const end=()=>{draw(S.shown,1,tru
  setBusy(true);const t0=performance.now(),f=n=>{const t=Math.min(1,Math.max(0,(n-t0)/5000));if(t>=1)return end();draw(S.shown,t,false);raf=requestAnimationFrame(f)};f(t0)}
 function setBusy(b){busy=b;$('fs').disabled=b||!!S.lock;for(const k of['go','replay'])$(k).setAttribute('aria-disabled',b);if(b)$('go').textContent=T('running')}
 const sorted=()=>[...S.rows].sort((a,b)=>a[S.v]-b[S.v]);
-function table(){$('data').innerHTML=S.v&&S.step>1?`<table><caption>${T('cap')}</caption><thead><tr><th scope="col">${T(S.v)}</th><th scope="col">${T('cm')}</th></tr></thead><tbody>${N(3).map(i=>{const r=(S.step===2?S.rows:sorted())[i];return`<tr><td>${r?name(S.v,r[S.v]):'&nbsp;'}</td><td>${r?trial(r).cm:''}</td></tr>`}).join('')}</tbody></table>`:''}
-function graph(){const L=sorted(),top=Math.max(...L.map(r=>trial(r).cm)),st=top>25?10:top>10?5:top>4?2:1,mx=Math.ceil(top/st)*st,y=v=>232-v/mx*176;
- $('graph').innerHTML=`<svg viewBox="0 0 720 276" role="img" aria-label="${T('cm')}. ${L.map(r=>name(S.v,r[S.v])+': '+trial(r).cm).join('. ')}."><text x="8" y="16" class="b">${T('cm')}</text>${N(Math.round(mx/st)+1).map(i=>`<line class="grid" x1="54" x2="712" y1="${y(i*st)}" y2="${y(i*st)}"/><text x="44" y="${y(i*st)+5}" text-anchor="end">${i*st}</text>`).join('')}${L.map((r,i)=>{const v=trial(r).cm,x=54+(i+.5)*219;return`<rect class="bar" x="${x-52}" width="104" y="${y(v)}" height="${232-y(v)}" rx="3"/><text x="${x}" y="${y(v)-7}" text-anchor="middle" class="b">${v}</text><text x="${x}" y="254" text-anchor="middle">${name(S.v,r[S.v])}</text>`}).join('')}<line class="axis" x1="54" x2="712" y1="232" y2="232"/><text x="383" y="274" text-anchor="middle" class="b">${T(S.v)}</text></svg>`}
-const view=g=>{$('graph').hidden=!g;$('pic').style.display=g?'none':'';$('speed').hidden=g;document.querySelector('.why').hidden=g;if(g)$('replay').hidden=true};
+function table(){$('data').innerHTML=S.v&&S.step>1?`<table><caption>${T('cap')}</caption><thead><tr><th scope="col">${T(S.v)}</th><th scope="col">${T('cmT')}</th></tr></thead><tbody>${N(3).map(i=>{const r=(S.step===2?S.rows:sorted())[i];return`<tr><td>${r?name(S.v,r[S.v]):'&nbsp;'}</td><td>${r?trial(r).cm:''}</td></tr>`}).join('')}</tbody></table>`:''}
+function graph(){const L=sorted(),B=$('graph'),w=B.clientWidth,h=B.clientHeight,top=Math.max(...L.map(r=>trial(r).cm)),st=top>25?10:top>10?5:top>4?2:1,mx=Math.ceil(top/st)*st,x0=58,x1=w-18,y0=h-58,y=v=>y0-v/mx*(y0-62),col=(x1-x0)/3;
+ // Drawn at its real size, so the labels are the same size on every screen
+ B.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${T('cm')}. ${L.map(r=>name(S.v,r[S.v])+': '+trial(r).cm).join('. ')}."><text x="16" y="25" class="b">${T('cm')}</text>${N(Math.round(mx/st)+1).map(i=>`<line class="grid" x1="${x0}" x2="${x1}" y1="${y(i*st)}" y2="${y(i*st)}"/><text x="${x0-10}" y="${y(i*st)+5}" text-anchor="end">${i*st}</text>`).join('')}${L.map((r,i)=>{const v=trial(r).cm,x=x0+(i+.5)*col,b=col*.24;return`<rect class="bar" x="${x-b}" width="${b*2}" y="${y(v)}" height="${y0-y(v)}" rx="3"/><text x="${x}" y="${y(v)-8}" text-anchor="middle" class="b">${v}</text><text x="${x}" y="${y0+20}" text-anchor="middle">${name(S.v,r[S.v])}</text>`}).join('')}<line class="axis" x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}"/><text x="${(x0+x1)/2}" y="${y0+43}" text-anchor="middle" class="b">${T(S.v)}</text></svg>`}
+const view=g=>{$('graph').hidden=!g;$('pic').style.display=g?'none':'';$('speed').hidden=g;$('why').hidden=g;document.querySelector('.under').classList.toggle('g',g);$('speakpic').hidden=g;if(g)$('replay').hidden=true};
 
 /* --- controls --- */
-const group=(k,sel)=>`<fieldset class="grp"><legend>${T(k)} <small>(${T(k+'D')})</small></legend><div class="chips ${k}">${VARS[k].map((v,i)=>k==='flow'&&S.v!=='flow'&&!i?'':`<label><input type="radio" name="${k}" id="${k}-${i}" value="${i}"${sel===i?' checked':''}><span>${v}</span>${k==='grain'?`<canvas width="60" height="60" data-size="${i}" aria-hidden="true"></canvas>`:''}</label>`).join('')}</div></fieldset>`;
+const group=(k,sel)=>`<fieldset class="grp"><legend>${T(k)} <small>(${T(k+'D')})</small></legend><div class="chips ${k}${k==='flow'&&S.v==='flow'?' n4':''}">${VARS[k].map((v,i)=>k==='flow'&&S.v!=='flow'&&!i?'':`<label><input type="radio" name="${k}" id="${k}-${i}" value="${i}"${sel===i?' checked':''}><span>${v}</span>${k==='grain'?`<canvas width="60" height="60" data-size="${i}" aria-hidden="true"></canvas>`:''}</label>`).join('')}</div></fieldset>`;
 const sizes=()=>$('opts').querySelectorAll('[data-size]').forEach(c=>sizePic(c,+c.dataset.size));
 const radios=(n,L)=>L.map(([v,t])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}"><span>${t}</span></label>`).join('');
 const val=n=>$('form').querySelector(`input[name="${n}"]:checked`)?.value;
@@ -314,7 +320,7 @@ function plan(){S.mode='plan';ask(T(S.v&&S.done.length?'aQ2':'aQ'),T('aS'));cons
  $('opts').innerHTML=`<div class="chips slope" style="grid-template-columns:repeat(${L.length},minmax(0,1fr))">${L.map(k=>`<label><input type="radio" name="v" id="v-${k}" value="${k}"${S.v===k?' checked':''}><span>${T(k)}</span></label>`).join('')}</div><div id="held"></div>`;
  heldGroups();button(T('next'));rest(S.held);note('cup')}
 function predict(){S.mode='predict';ask(T('gQ_'+S.v));$('opts').innerHTML=radios('g',['farther','less','same'].map(k=>[k,T(k)]));button(T('next'));rest(S.held);note('cup')}
-function test(){S.mode='test';S.pick={...S.held};ask(T('tQ_'+S.v),`${T('tS')} ${T('keep')} ${others().map(k=>(k==='flow'?T('flow').toLowerCase()+' ':'')+name(k,S.held[k]).toLowerCase()).join(', ')}.`);
+function test(){S.mode='test';S.pick={...S.held};ask(T('tQ_'+S.v),`${T('tS')}\n${T('keep')} ${others().map(k=>(k==='flow'?T('flow').toLowerCase()+' ':'')+name(k,S.held[k]).toLowerCase()).join(', ')}.`);
  $('opts').innerHTML=[S.v,...others()].map(k=>group(k,S.pick[k])).join('');sizes();button(T('tGo'));rest(S.pick);note()}
 function results(){S.mode='pattern';view(true);graph();ask(T('pQ_'+S.v),T('pS'));$('opts').innerHTML=radios('p',['farther','less','same'].map(k=>[k,T(k)]));button(T('check'))}
 function settle(){S.mode='where';lock(false);say('','');view(false);S.far=S.rows.reduce((a,b)=>trial(b).cm>trial(a).cm?b:a);S.shown={...S.far};draw(S.shown,1,true);$('why').textContent='';$('replay').hidden=calm.matches;

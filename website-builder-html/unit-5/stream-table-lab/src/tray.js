@@ -19,9 +19,9 @@ const pileOf=(k,cm)=>once('heap'+k+'-'+cm,()=>{const{r,n}=SET[k],col=r*1.8/CM,w=
    const h=ht[j]++;return{x:-r/CM-(j+(i&&h%2&&j<cols-1?.5:0)+(i?(R(i+5)-.5)*.35:0))*col,h:h*r*1.5}})};
  const u=N(n).map(i=>i?(R(i)+R(i+77))/2:0).sort((p,q)=>p-q),A=pile(-w,u.map(v=>-r/CM-w*v)),B=pile(-w-cm,u.map(v=>-r/CM-w*v-cm*(1-Math.pow(1-v,.55))));
  return u.map((v,i)=>({i,s:A[i].x,h0:A[i].h,e:cm+B[i].x,h1:B[i].h}))});
-const plate=(g,x,y,txt,px=13)=>{g.font=`700 ${px}px system-ui,"Segoe UI",Roboto,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';const w=g.measureText(txt).width+12;g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=1.5;g.beginPath();g.roundRect(x-w/2,y-px*.75,w,px*1.5,4);g.fill();g.stroke();g.fillStyle='#111';g.fillText(txt,x,y+.5)};
+const plate=(g,x,y,txt,px=15)=>{g.font=`700 ${px}px system-ui,"Segoe UI",Roboto,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';const w=g.measureText(txt).width+12;g.fillStyle='#fff';g.strokeStyle='#111';g.lineWidth=1.5;g.beginPath();g.roundRect(x-w/2,y-px*.75,w,px*1.5,4);g.fill();g.stroke();g.fillStyle='#111';g.fillText(txt,x,y+.5)};
 const ruler=(g,x,y,from,to,dir)=>{const w=(to-from)*CM;g.fillStyle='#f6e7b4';g.strokeStyle='#4b3d17';g.lineWidth=1;g.beginPath();g.rect(x,y,w,16);g.fill();g.stroke();g.beginPath();for(let c=from;c<=to;c++){const q=x+(c-from)*CM;g.moveTo(q,y);g.lineTo(q,y+(c%5?3.5:6))}g.stroke();
- g.fillStyle='#1c1608';g.font='600 10.5px system-ui,"Segoe UI",Roboto,Arial,sans-serif';g.textBaseline='middle';for(let c=from;c<=to;c+=5){g.textAlign=c===from&&dir?'left':c===to?'right':'center';if(!(c===from&&from===PAN))g.fillText(c,x+(c-from)*CM+(c===to?-2:c===from?2:0),y+11)}};
+ g.fillStyle='#1c1608';g.font='600 12.5px system-ui,"Segoe UI",Roboto,Arial,sans-serif';g.textBaseline='middle';for(let c=from;c<=to;c+=5){g.textAlign=c===from&&dir?'left':c===to?'right':'center';if(!(c===from&&from===PAN))g.fillText(c,x+(c-from)*CM+(c===to?-2:c===from?2:0),y+11.2)}};
 const sceneBack=s=>once('back'+s,()=>layer(g=>{
  g.fillStyle=lin(g,0,0,0,TOP,[0,'#cbd8da'],[1,'#eef2ef']);g.fillRect(0,0,W,H);
  soft(g,14,g=>{g.fillStyle='rgba(255,255,255,.8)';poly(g,[[330,-20],[470,-20],[400,170],[230,170]]);g.fill()});
@@ -38,7 +38,7 @@ const sceneBack=s=>once('back'+s,()=>layer(g=>{
  // pan
  g.fillStyle='rgba(226,236,240,.55)';poly(g,[[PX0,170],[PX1,170],[PX1-3,FLOOR+5],[PX0+3,FLOOR+5]]);g.fill();
 }));
-const cup=(g,x,y,f,t)=>{const tip=f?ease(seg(t,0,.06))*(1-ease(seg(t,.58,.7))):0,an=tip*(.72+f*.1),left=f?1-seg(t,.05,.56):1;g.save();g.translate(x,y);g.rotate(an);g.translate(-44,-8);
+const cup=(g,x,y,f,t)=>{const tip=f?ease(seg(t,0,.06))*(1-ease(seg(t,.58,.7))):0,an=tip*(.72+f*.1),left=f?1-seg(t,.05,.56):1;g.save();g.translate(x,y);g.rotate(an);g.scale(.86,.86);g.translate(-44,-8);
  // the lip is at (44, 8), so the water leaves from one fixed point
  g.beginPath();g.moveTo(3,4);g.lineTo(44,8);g.lineTo(39,44);g.lineTo(8,44);g.closePath();g.fillStyle='rgba(236,246,250,.62)';g.fill();g.save();g.clip();g.translate(24,44);g.rotate(-an);g.fillStyle='rgba(74,150,180,.75)';g.fillRect(-60,-34*left*(1-.35*tip),120,90);g.restore();
  g.strokeStyle='#47606b';g.lineWidth=1.8;g.stroke();g.beginPath();g.moveTo(5,12);g.quadraticCurveTo(-13,12,-10,26);g.quadraticCurveTo(-8,36,7,35);g.lineWidth=4;g.stroke();g.strokeStyle='#a3261d';g.lineWidth=1.3;g.beginPath();N(3).forEach(i=>{g.moveTo(27,17+i*8);g.lineTo(37,17+i*8)});g.stroke();g.restore()};
@@ -52,7 +52,7 @@ function tray(c,set,t){
  const inPan=(D-PAN)*CM;let wedge=null;if(inPan>0){const hgt=Math.min(FLOOR+3-POOL,inPan*.62);wedge={x0:END[0],x1:END[0]+inPan,h:hgt};const p=rough([[PX0-4,FLOOR+5],[PX0-4,FLOOR+3-hgt],[END[0]+inPan*.25,FLOOR+3-hgt*.86],[END[0]+inPan*.7,FLOOR+3-hgt*.32],[END[0]+inPan,FLOOR+3],[END[0]+inPan,FLOOR+5]],2,2,4);poly(g,p);g.fillStyle=k?fillTex(g,'rock',.3):fillTex(g,'sand',.3);g.fill();g.fillStyle=k?'rgba(120,100,78,.35)':'rgba(255,226,166,.28)';g.fill()}
  g.restore();
  // tray, with its ruler on the near side
- g.save();g.translate(END[0],END[1]);g.rotate(a);const x0=-PAN*CM;g.fillStyle=lin(g,0,0,0,5,[0,'#f7fafb'],[1,'#8c9ba1']);g.strokeStyle='#4d5b61';g.lineWidth=1;g.beginPath();g.moveTo(x0-88,-30);g.lineTo(x0-84,-30);g.lineTo(x0-82,0);g.lineTo(6,0);g.lineTo(6,4);g.lineTo(x0-85,4);g.closePath();g.fill();g.stroke();
+ g.save();g.translate(END[0],END[1]);g.rotate(a);const x0=-PAN*CM;g.fillStyle=lin(g,0,0,0,5,[0,'#f7fafb'],[1,'#8c9ba1']);g.strokeStyle='#4d5b61';g.lineWidth=1;g.beginPath();g.moveTo(x0-88,-20);g.lineTo(x0-84,-20);g.lineTo(x0-82,0);g.lineTo(6,0);g.lineTo(6,4);g.lineTo(x0-85,4);g.closePath();g.fill();g.stroke();
  g.fillStyle='rgba(20,30,34,.12)';g.fillRect(x0-82,-1.5,-x0+88,1.5);ruler(g,x0,4,0,PAN,true);
  g.fillStyle='#b3261e';g.fillRect(x0-1.4,-10,2.8,14);
  // water sheet, behind the grains
@@ -71,7 +71,7 @@ function tray(c,set,t){
  g.save();g.beginPath();for(let x=PX0+1;x<=PX1-1;x+=5)g.lineTo(x,pool+Math.sin(x*.07-run*40)*(.4+1.6*v*(f/3)));g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=1.8;g.stroke();g.strokeStyle='#4d5b61';g.lineWidth=2;poly(g,[[PX0,170],[PX0+3,FLOOR+5],[PX1-3,FLOOR+5],[PX1,170]]);g.beginPath();g.moveTo(PX0,170);g.lineTo(PX0+3,FLOOR+5);g.lineTo(PX1-3,FLOOR+5);g.lineTo(PX1,170);g.stroke();g.restore();
  ruler(g,END[0],FLOOR+5,PAN,46,false);
  // pour
- const tp=onTray(s,POUR,0),lip=[tp[0]-3,tp[1]-[72,60,42][s]];if(f&&t>.045&&t<.6){const w=[0,2.2,4.6,7.6][f]*Math.min(1,seg(t,.045,.08),1-seg(t,.55,.6)),y1=mix(lip[1],tp[1]-2,seg(t,.045,.08));g.fillStyle=lin(g,lip[0]-w/2,0,lip[0]+w,0,[0,'rgba(200,232,242,.9)'],[1,'rgba(70,146,178,.85)']);poly(g,[[lip[0]-w*.4,lip[1]],[lip[0]+w*.6,lip[1]],[lip[0]+w*.7+1,y1],[lip[0]-w*.4+1,y1]]);g.fill()}
+ const tp=onTray(s,POUR,0),lip=[tp[0]-3,tp[1]-[70,60,44][s]];if(f&&t>.045&&t<.6){const w=[0,2.2,4.6,7.6][f]*Math.min(1,seg(t,.045,.08),1-seg(t,.55,.6)),y1=mix(lip[1],tp[1]-2,seg(t,.045,.08));g.fillStyle=lin(g,lip[0]-w/2,0,lip[0]+w,0,[0,'rgba(200,232,242,.9)'],[1,'rgba(70,146,178,.85)']);poly(g,[[lip[0]-w*.4,lip[1]],[lip[0]+w*.6,lip[1]],[lip[0]+w*.7+1,y1],[lip[0]-w*.4+1,y1]]);g.fill()}
  cup(g,lip[0]+185*(f?1-ease(seg(t,0,.045)):1),lip[1],f,t);   // the cup waits beside the pile, then moves in to pour
  // where the front of the grains stopped
  if(t>=1&&ready){const x=r.pan?END[0]+(r.cm-PAN)*CM:onTray(s,r.cm)[0],y=r.pan?FLOOR+4:onTray(s,r.cm)[1],up=r.pan?74:r.cm<8?44:52,lx=x+(r.cm<8?26:0);g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-up+22);g.lineTo(lx,y-up+8);g.stroke();g.strokeStyle='#111';g.lineWidth=1.8;g.stroke();plate(g,lx,y-up,r.cm+' cm')}

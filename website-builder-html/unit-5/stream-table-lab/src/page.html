@@ -62,17 +62,22 @@ button[aria-disabled=true]{opacity:.55;cursor:default}
 #count{margin:0 0 6px}
 @media(max-width:1100px){.chips.y label{font-size:15px}.chips.r label{font-size:15px}#work{gap:14px}form{padding:8px 12px}.grp{margin-bottom:4px}.grp legend{margin-bottom:2px}.chips{gap:5px}.chips label{min-height:36px;padding:2px 7px}#form button.main,#form button.alt{min-height:44px}}
 canvas{aspect-ratio:640/250}.top{min-height:40px;margin-bottom:4px}.top button{min-height:40px}
-.under{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:6px;align-items:start}
-.speed{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:10px;align-items:center;font-size:16px}.speed .track{margin:0}
-table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:650;padding-bottom:4px}
-th,td{border:1px solid var(--line);padding:2px 8px;text-align:left}td:first-child{white-space:nowrap}main{padding-bottom:4px}caption{line-height:1.2}thead th{background:var(--panel)}td:last-child,th:last-child{text-align:right}
-.why{margin-top:6px;font-size:17px}
-.chips.slope{grid-template-columns:repeat(3,minmax(0,1fr))}.chips.flow{grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}
+.top{min-height:44px;margin-bottom:6px}.tools{display:flex;gap:10px}.tools button{min-height:44px;padding-block:6px}
+header{padding-inline:max(20px,calc((100vw - 1320px)/2 + 20px))}main{padding-bottom:4px}
+.under{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;margin-top:8px;align-items:start}.under.g{grid-template-columns:320px}.under.g>:first-child{display:none}
+.speed{display:grid;grid-template-columns:auto 86px 1fr;gap:4px 10px;align-items:center;font-size:16px;line-height:1.3;min-height:21px}.speed .track{margin:0}#word{white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.3;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:650;line-height:1.3;padding-bottom:5px}
+th,td{border:1px solid var(--line);padding:2px 9px;text-align:left;white-space:nowrap}thead th{background:var(--panel)}td:last-child,th:last-child{text-align:right}
+.why{margin:8px 0 0;font-size:17px;line-height:1.4;min-height:1.4em}#note{margin-top:6px;line-height:1.3}
+#qs{margin-top:4px;white-space:pre-line}.fb p+p{margin-top:6px}#opts{margin-bottom:12px}#opts>label:last-child{margin-bottom:0}.btns+.fb{margin-top:10px}
+.grp{margin-bottom:10px}.grp:last-child{margin-bottom:0}.grp legend{margin-bottom:6px}.chips{gap:8px}#held>p{margin:10px 0!important}
+.chips.slope{grid-template-columns:repeat(3,minmax(0,1fr))}.chips.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.chips.flow.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .chips canvas{width:30px;height:30px;aspect-ratio:1;flex:none;background:none;border-radius:0;margin-left:auto}
 .grp legend small{font-weight:400;font-size:15px;color:var(--soft)}
-#graph{border:1px solid var(--line);border-radius:10px;padding:10px 14px}#graph svg{display:block;width:100%;height:auto}
-#graph text{fill:var(--ink);font:16px system-ui,"Segoe UI",Roboto,Arial,sans-serif}#graph .b{font-weight:700}#graph .bar{fill:var(--act)}#graph .grid{stroke:var(--line);opacity:.45}#graph .axis{stroke:var(--ink);stroke-width:2}
-@media(max-width:1100px){.why,.speed{font-size:16px}table{font-size:15px}th,td{padding:2px 6px}.under{gap:12px}.chips.flow{grid-template-columns:repeat(auto-fit,minmax(62px,1fr))}}
+#graph{border:1px solid var(--line);border-radius:10px;aspect-ratio:640/250}#graph svg{display:block;width:100%;height:100%}
+#graph text{fill:var(--ink);font:15px system-ui,"Segoe UI",Roboto,Arial,sans-serif}#graph .b{font-weight:700}#graph .bar{fill:var(--act)}#graph .grid{stroke:var(--line);opacity:.45}#graph .axis{stroke:var(--ink);stroke-width:2}
+@media(max-width:1100px){.why{font-size:16px}.under{grid-template-columns:minmax(0,1fr) 216px;gap:16px}.speed{grid-template-columns:auto 1fr}#word{grid-column:1/-1;min-height:1.3em}th,td{padding:2px 7px;font-size:15px}
+.chips{gap:7px}.chips label{min-height:40px}.chips.flow.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.grp{margin-bottom:8px}.grp legend{margin-bottom:5px}}
 @media(max-width:760px){#work{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -81,17 +86,17 @@ th,td{border:1px solid var(--line);padding:2px 8px;text-align:left}td:first-chil
 <main>
  <section id="work">
   <div>
-   <div class="top"><h2 id="name" tabindex="-1"></h2><button id="replay" type="button" data-t="replay"></button></div>
+   <div class="top"><h2 id="name" tabindex="-1"></h2><div class="tools"><button id="replay" type="button" data-t="replay"></button><button class="spk" type="button" data-say="pic" id="speakpic"></button></div></div>
    <canvas id="pic" width="960" height="375" role="img"></canvas>
    <div id="graph" hidden></div>
    <div class="under">
     <div>
      <div class="speed" id="speed"><b data-t="speed"></b><div class="track"><i id="bar"></i></div><span id="word"></span></div>
-     <div class="say why"><div><p id="why"></p></div><button class="spk" type="button" data-say="pic"></button></div>
+     <p class="why" id="why"></p>
     </div>
     <div id="data"></div>
    </div>
-   <p class="small" id="note" style="margin-top:6px"></p>
+   <p class="small" id="note"></p>
   </div>
   <form id="form">
    <div class="say" id="q"><div><h2 id="qt" tabindex="-1"></h2><p class="small" id="qs"></p></div><button class="spk" type="button" data-say="q"></button></div>
@@ -121,7 +126,7 @@ tS:'A fair test changes only one variable.',keep:'Keep the same:',tGo:'Run the t
 rep_slope:'You already tested this. Choose a different slope.',rep_flow:'You already tested this. Choose a different water flow.',rep_grain:'You already tested this. Choose a different grain size.',
 unfair:'Not a fair test.',unfairWhy:'Two things changed. How will you know which one moved the sand?',
 zero_slope:'smaller grains or more water',zero_flow:'smaller grains or a steeper tray',zero_grain:'a steeper tray or more water',zero:'Nothing moved in all three trials. That is a real result. To find a pattern, plan again with',again:'Plan again',done3:'You have three fair trials. Write them on your paper.',
-cap:'Fair trials',cm:'Distance moved (cm)',
+cap:'Fair trials',cm:'Distance moved (cm)',cmT:'Distance (cm)',
 pQ_slope:'As slope increases, the sand moves ___.',pQ_flow:'As water flow increases, the sand moves ___.',pQ_grain:'As grain size increases, the sand moves ___.',pS:'Look at the graph and the table.',check:'Check answer',pick:'Choose one answer first.',pWrong:'Compare the first bar and the last bar. Which one is taller?',
 right_slope:'As slope increases, the sand moves farther.',right_flow:'As water flow increases, the sand moves farther.',right_grain:'As grain size increases, the sand moves less far.',
 match:'Your prediction matches the results.',diff:'The results are different from your prediction. What did you notice?',
@@ -156,13 +161,14 @@ function play(after){cancelAnimationFrame(raf);const end=()=>{draw(S.shown,1,tru
  setBusy(true);const t0=performance.now(),f=n=>{const t=Math.min(1,Math.max(0,(n-t0)/5000));if(t>=1)return end();draw(S.shown,t,false);raf=requestAnimationFrame(f)};f(t0)}
 function setBusy(b){busy=b;$('fs').disabled=b||!!S.lock;for(const k of['go','replay'])$(k).setAttribute('aria-disabled',b);if(b)$('go').textContent=T('running')}
 const sorted=()=>[...S.rows].sort((a,b)=>a[S.v]-b[S.v]);
-function table(){$('data').innerHTML=S.v&&S.step>1?`<table><caption>${T('cap')}</caption><thead><tr><th scope="col">${T(S.v)}</th><th scope="col">${T('cm')}</th></tr></thead><tbody>${N(3).map(i=>{const r=(S.step===2?S.rows:sorted())[i];return`<tr><td>${r?name(S.v,r[S.v]):'&nbsp;'}</td><td>${r?trial(r).cm:''}</td></tr>`}).join('')}</tbody></table>`:''}
-function graph(){const L=sorted(),top=Math.max(...L.map(r=>trial(r).cm)),st=top>25?10:top>10?5:top>4?2:1,mx=Math.ceil(top/st)*st,y=v=>232-v/mx*176;
- $('graph').innerHTML=`<svg viewBox="0 0 720 276" role="img" aria-label="${T('cm')}. ${L.map(r=>name(S.v,r[S.v])+': '+trial(r).cm).join('. ')}."><text x="8" y="16" class="b">${T('cm')}</text>${N(Math.round(mx/st)+1).map(i=>`<line class="grid" x1="54" x2="712" y1="${y(i*st)}" y2="${y(i*st)}"/><text x="44" y="${y(i*st)+5}" text-anchor="end">${i*st}</text>`).join('')}${L.map((r,i)=>{const v=trial(r).cm,x=54+(i+.5)*219;return`<rect class="bar" x="${x-52}" width="104" y="${y(v)}" height="${232-y(v)}" rx="3"/><text x="${x}" y="${y(v)-7}" text-anchor="middle" class="b">${v}</text><text x="${x}" y="254" text-anchor="middle">${name(S.v,r[S.v])}</text>`}).join('')}<line class="axis" x1="54" x2="712" y1="232" y2="232"/><text x="383" y="274" text-anchor="middle" class="b">${T(S.v)}</text></svg>`}
-const view=g=>{$('graph').hidden=!g;$('pic').style.display=g?'none':'';$('speed').hidden=g;document.querySelector('.why').hidden=g;if(g)$('replay').hidden=true};
+function table(){$('data').innerHTML=S.v&&S.step>1?`<table><caption>${T('cap')}</caption><thead><tr><th scope="col">${T(S.v)}</th><th scope="col">${T('cmT')}</th></tr></thead><tbody>${N(3).map(i=>{const r=(S.step===2?S.rows:sorted())[i];return`<tr><td>${r?name(S.v,r[S.v]):'&nbsp;'}</td><td>${r?trial(r).cm:''}</td></tr>`}).join('')}</tbody></table>`:''}
+function graph(){const L=sorted(),B=$('graph'),w=B.clientWidth,h=B.clientHeight,top=Math.max(...L.map(r=>trial(r).cm)),st=top>25?10:top>10?5:top>4?2:1,mx=Math.ceil(top/st)*st,x0=58,x1=w-18,y0=h-58,y=v=>y0-v/mx*(y0-62),col=(x1-x0)/3;
+ // Drawn at its real size, so the labels are the same size on every screen
+ B.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${T('cm')}. ${L.map(r=>name(S.v,r[S.v])+': '+trial(r).cm).join('. ')}."><text x="16" y="25" class="b">${T('cm')}</text>${N(Math.round(mx/st)+1).map(i=>`<line class="grid" x1="${x0}" x2="${x1}" y1="${y(i*st)}" y2="${y(i*st)}"/><text x="${x0-10}" y="${y(i*st)+5}" text-anchor="end">${i*st}</text>`).join('')}${L.map((r,i)=>{const v=trial(r).cm,x=x0+(i+.5)*col,b=col*.24;return`<rect class="bar" x="${x-b}" width="${b*2}" y="${y(v)}" height="${y0-y(v)}" rx="3"/><text x="${x}" y="${y(v)-8}" text-anchor="middle" class="b">${v}</text><text x="${x}" y="${y0+20}" text-anchor="middle">${name(S.v,r[S.v])}</text>`}).join('')}<line class="axis" x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}"/><text x="${(x0+x1)/2}" y="${y0+43}" text-anchor="middle" class="b">${T(S.v)}</text></svg>`}
+const view=g=>{$('graph').hidden=!g;$('pic').style.display=g?'none':'';$('speed').hidden=g;$('why').hidden=g;document.querySelector('.under').classList.toggle('g',g);$('speakpic').hidden=g;if(g)$('replay').hidden=true};
 
 /* --- controls --- */
-const group=(k,sel)=>`<fieldset class="grp"><legend>${T(k)} <small>(${T(k+'D')})</small></legend><div class="chips ${k}">${VARS[k].map((v,i)=>k==='flow'&&S.v!=='flow'&&!i?'':`<label><input type="radio" name="${k}" id="${k}-${i}" value="${i}"${sel===i?' checked':''}><span>${v}</span>${k==='grain'?`<canvas width="60" height="60" data-size="${i}" aria-hidden="true"></canvas>`:''}</label>`).join('')}</div></fieldset>`;
+const group=(k,sel)=>`<fieldset class="grp"><legend>${T(k)} <small>(${T(k+'D')})</small></legend><div class="chips ${k}${k==='flow'&&S.v==='flow'?' n4':''}">${VARS[k].map((v,i)=>k==='flow'&&S.v!=='flow'&&!i?'':`<label><input type="radio" name="${k}" id="${k}-${i}" value="${i}"${sel===i?' checked':''}><span>${v}</span>${k==='grain'?`<canvas width="60" height="60" data-size="${i}" aria-hidden="true"></canvas>`:''}</label>`).join('')}</div></fieldset>`;
 const sizes=()=>$('opts').querySelectorAll('[data-size]').forEach(c=>sizePic(c,+c.dataset.size));
 const radios=(n,L)=>L.map(([v,t])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}"><span>${t}</span></label>`).join('');
 const val=n=>$('form').querySelector(`input[name="${n}"]:checked`)?.value;
@@ -182,7 +188,7 @@ function plan(){S.mode='plan';ask(T(S.v&&S.done.length?'aQ2':'aQ'),T('aS'));cons
  $('opts').innerHTML=`<div class="chips slope" style="grid-template-columns:repeat(${L.length},minmax(0,1fr))">${L.map(k=>`<label><input type="radio" name="v" id="v-${k}" value="${k}"${S.v===k?' checked':''}><span>${T(k)}</span></label>`).join('')}</div><div id="held"></div>`;
  heldGroups();button(T('next'));rest(S.held);note('cup')}
 function predict(){S.mode='predict';ask(T('gQ_'+S.v));$('opts').innerHTML=radios('g',['farther','less','same'].map(k=>[k,T(k)]));button(T('next'));rest(S.held);note('cup')}
-function test(){S.mode='test';S.pick={...S.held};ask(T('tQ_'+S.v),`${T('tS')} ${T('keep')} ${others().map(k=>(k==='flow'?T('flow').toLowerCase()+' ':'')+name(k,S.held[k]).toLowerCase()).join(', ')}.`);
+function test(){S.mode='test';S.pick={...S.held};ask(T('tQ_'+S.v),`${T('tS')}\n${T('keep')} ${others().map(k=>(k==='flow'?T('flow').toLowerCase()+' ':'')+name(k,S.held[k]).toLowerCase()).join(', ')}.`);
  $('opts').innerHTML=[S.v,...others()].map(k=>group(k,S.pick[k])).join('');sizes();button(T('tGo'));rest(S.pick);note()}
 function results(){S.mode='pattern';view(true);graph();ask(T('pQ_'+S.v),T('pS'));$('opts').innerHTML=radios('p',['farther','less','same'].map(k=>[k,T(k)]));button(T('check'))}
 function settle(){S.mode='where';lock(false);say('','');view(false);S.far=S.rows.reduce((a,b)=>trial(b).cm>trial(a).cm?b:a);S.shown={...S.far};draw(S.shown,1,true);$('why').textContent='';$('replay').hidden=calm.matches;
