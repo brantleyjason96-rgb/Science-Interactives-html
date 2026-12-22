@@ -11,7 +11,7 @@ Say: “Read `website-builder-html/unit-5/PLAN.md` and continue with Next steps.
 - **Rules of the road:** one site at a time, five checkpoints, and nothing moves on without the teacher’s approval. Student Chromebooks only. Short, plain sentences.
 - **This repository is public.** Never add answer keys, student information or the full build spec. `.gitignore` blocks the key files.
 - **Change a page:** edit its `src` folder, run `python3 src/build.py` from the activity folder, then run its tests.
-- **Test a page:** from this folder, run `node tests/break-move-or-drop.test.js chromebook` (also `keyboard`, `narrow`, `calm`, `rules`, `speed`) and `node tests/weathering-chamber.test.js` (add `slow` for speed). They need Playwright with Chromium.
+- **Test a page:** from this folder, run `node tests/break-move-or-drop.test.js chromebook` (also `keyboard`, `narrow`, `calm`, `rules`, `speed`) and `node tests/weathering-chamber.test.js` or `node tests/stream-table-lab.test.js` (add `slow` for speed). They need Playwright with Chromium.
 - **Build paper sheets:** run `node paper-sheets/build.js` from the activity folder. It makes the student sheets. It also makes the key if that activity’s `teacher-key.js` from the teacher-only zip is in its `paper-sheets` folder. Move the key files out again before you commit.
 - **New paper sheets:** use the shared layout in `paper-kit/kit.js`. See `break-move-or-drop/paper-sheets/build.js` for an example.
 - **Private previews:** both pages also have private claude.ai links in the teacher’s account: “Break, Move or Drop?” and “Weathering Chamber.” Update those when a page changes.
@@ -33,7 +33,7 @@ Say: “Read `website-builder-html/unit-5/PLAN.md` and continue with Next steps.
 
 - **W9:** built in English. The scenes are approved and the rusting note is in. It passed 50 of 50 automated checks. The paper sheets and key are made and waiting for review. It still needs the school checks.
 - **W4:** the spec, rules and English draft are approved. It passed 96 of 96 automated checks. The paper sheet and answer key are made and waiting for review. Checkpoint 4 still needs the school checks.
-- **W2:** the spec is approved. The rules table is waiting for checkpoint 2.
+- **W2:** the spec and rules are approved. The English draft is waiting for checkpoint 3.
 - **All other sites:** not started.
 - **Biggest open question:** W9 is about 350 KB. Test it in a Google Sites embed on a student Chromebook before converting other sites to realistic scenes.
 
@@ -45,7 +45,7 @@ The first five sites include all four must-finish sites, plus W7, which reuses W
 | --- | --- | --- | --- | --- |
 | 1 | W9 Break, Move or Drop? | Jan 11 | Nothing | 3. Draft (tests in progress) |
 | 2 | W4 Weathering Chamber | Jan 11 | W9 look, embed test | 3. Draft (tests in progress) |
-| 3 | W2 Stream Table Lab | Jan 18 | Tray lab settings (found) | Spec (rules in review) |
+| 3 | W2 Stream Table Lab | Jan 18 | Tray lab settings (found) | Rules (draft in review) |
 | 4 | W7 Sediment Drop | Jan 25 | W2 sand and pebble rules | Not started |
 | 5 | W1 Rock Cycle Lab | Feb 8 | Board game rules, sample photos | Not started |
 | 6 | W15 Unit 5 Hub | When four sites are ready | Four class-ready sites | Not started |
@@ -422,7 +422,14 @@ A correct answer shows “Yes.” and the sentence for that rock and climate. Fo
 
 ### W2 Stream Table Lab
 
-**Status:** spec approved Dec 22. Rules table waiting for checkpoint 2.
+**Status:** spec and rules approved Dec 22. English draft waiting for checkpoint 3.
+
+**Changed Dec 22: sand only.** The tray starts with sand already on it. Students test slope and water flow, and both are required. Grain size is built but switched off. Where this section mentions grain size, a third variable, or a test where nothing moves, it describes the later version.
+
+**Ideas to add later** (each needs its own rules first, except grain size)
+
+- **Other grain sizes:** small gravel, pebbles and stone. Add `'grain'` to `READY` in `rules.js`, then change “sand” back to “grains” in the page text and check the messages for three variables.
+- **Ways to limit erosion:** for example, plants, a rock barrier or a fence across the slope. W11 Save the Shoreline also covers this.
 
 **Goal:** plan a fair test and explain how water speed affects what moves and what drops.
 
@@ -485,7 +492,17 @@ Students do all four steps **twice**, with a different variable each time. A thi
 
 **Decided Dec 22:** sand with medium flow matches the class lab’s sample data. Each student must test **two** variables, and the third is optional. The grain names are sand, small gravel, pebbles and stone.
 
-**Rules table:** waiting for checkpoint 2. The full table is in the teacher-only build spec, because it holds the answers.
+**Rules table:** approved Dec 22. The full table is in the teacher-only build spec, because it holds the answers.
+
+**Draft test results, Dec 22**
+
+| Area | Result |
+| --- | --- |
+| All 12 sand setups, all 15 fair tests, every hint | Pass |
+| Keyboard only, reduced motion, offline, privacy, strict embed frame | Pass |
+| 1366 × 600 and 1000 × 600, no scrolling | Pass |
+| Speed on a simulated slow computer | About 30 frames per second |
+| Student Chromebook, Google Sites and voice sound | Needs a check at school |
 
 **Site tests**
 
@@ -726,7 +743,7 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 **Needed now**
 
 - [x] **W9 review:** scenes approved, with the rusting note.
-- [ ] **W2 rules table:** approve or change it, including where the pan starts.
+- [ ] **W2 English draft:** approve or change it.
 - [ ] **Embed test:** does W9 paste into Google Sites and run smoothly on a student Chromebook?
 
 **Needed later**
@@ -742,4 +759,4 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 1. The teacher reviews the W9 and W4 paper sheets and keys.
 2. The teacher tests W9 and W4 in Google Sites on a student Chromebook. If W9 is slow, Claude speeds up its slowest scenes.
 3. A fluent speaker checks the ML key words, especially Arabic and Haitian Creole.
-4. The teacher reviews the W2 rules table. Claude then builds the W2 English draft for checkpoint 3.
+4. The teacher reviews the W2 English draft. Claude then makes the W2 paper sheets and key.

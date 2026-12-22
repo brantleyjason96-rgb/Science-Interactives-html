@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stream Table Lab</title>
+<meta name="claude:search" content="Interactive 8th grade Earth Science lab on erosion and deposition. Students plan a fair test on a realistic stream table, change slope or water flow, run three trials, read a table and bar graph, and explain where sediment settles. Also known as a stream table simulator.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1c21);--ink:light-dark(#12242b,#eef5f6);--soft:light-dark(#4a5d64,#b4c5ca);
+--head:light-dark(#0b4454,#08303c);--panel:light-dark(#e3eff0,#17303a);--line:light-dark(#71888f,#7d979f);
+--act:light-dark(#0a5a86,#8fd0f2);--actink:light-dark(#fff,#07212e);--field:light-dark(#fff,#0e1c21);
+--ok:light-dark(#14622f,#8fdca6);--no:light-dark(#96260f,#ffb39f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--head);color:#fff;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:7px 20px}
+h1{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:0;font-weight:750;flex:1 1 auto}
+ol.steps{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:15px}
+.steps li{padding:3px 0;border-bottom:3px solid transparent}
+.steps li[aria-current]{border-color:#fff;font-weight:700}
+main{max-width:1320px;margin:auto;padding:8px 20px 12px}
+#work{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+h2{font-size:20px;line-height:1.25;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:6px}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say>:first-child{flex:1}
+.cap{margin-top:6px;font-size:19px}.cap p{margin:0}
+.small{color:var(--soft);font-size:15px;margin:1px 0 0}
+form{background:var(--panel);border-radius:12px;padding:16px}
+fieldset{border:0;margin:0;padding:0}
+#q{margin-bottom:10px}
+label{display:flex;gap:12px;align-items:center;min-height:50px;padding:8px 12px;margin-bottom:8px;background:var(--field);border:2px solid var(--line);border-radius:9px;cursor:pointer}
+label:has(:checked){border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act);font-weight:650}
+input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--act)}
+button{font:inherit;font-weight:650;min-height:44px;padding:8px 18px;border-radius:9px;border:2px solid var(--act);background:transparent;color:var(--act);cursor:pointer}
+button.main{background:var(--act);color:var(--actink);width:100%;min-height:50px;font-size:18px}
+button.spk{width:44px;padding:0;flex:none;display:grid;place-items:center}
+header button{border-color:#fff;color:#fff}
+:focus-visible{outline:3px solid light-dark(#b3005e,#ffd1ea);outline-offset:3px}
+header :focus-visible{outline-color:#fff}
+[tabindex="-1"]:focus{outline:0}
+.found{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.fb{min-height:64px;margin:12px 0 0}
+.fb p{margin:0}.fb b{color:var(--no)}.fb.ok b{color:var(--ok)}
+
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:#b9c7cc}
+.name{font-size:16px;margin:0 0 4px;font-weight:650;line-height:1.3}
+.track{height:14px;border:2px solid var(--ink);border-radius:4px;background:var(--field);margin:3px 0;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--ink)}
+.why{margin-top:8px;font-size:18px}.why p{margin:0;min-height:1.45em}
+form{padding:12px 14px}form h2{font-size:19px}
+.grp{margin-bottom:8px}.grp legend{font-weight:650;padding:0;margin-bottom:4px;font-size:16px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.chips.r{grid-template-columns:repeat(3,minmax(0,1fr))}.chips.y{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chips label{min-height:40px;padding:4px 8px;margin:0;gap:7px;font-size:16px;line-height:1.15}.chips input{width:17px;height:17px}.chips.y label{padding:4px 6px;gap:5px}
+#opts>label{min-height:46px}#opts{margin-bottom:10px}
+.btns{display:grid;gap:8px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+button.alt{background:transparent;color:var(--act);width:100%;min-height:50px;font-size:18px}
+button[aria-disabled=true]{opacity:.55;cursor:default}
+.fb{margin-top:8px}fieldset:disabled label{cursor:default}
+#count{margin:0 0 6px}
+@media(max-width:1100px){.chips.y label{font-size:15px}.chips.r label{font-size:15px}#work{gap:14px}form{padding:8px 12px}.grp{margin-bottom:4px}.grp legend{margin-bottom:2px}.chips{gap:5px}.chips label{min-height:36px;padding:2px 7px}#form button.main,#form button.alt{min-height:44px}}
+canvas{aspect-ratio:640/250}.top{min-height:40px;margin-bottom:4px}.top button{min-height:40px}
+.under{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:6px;align-items:start}
+.speed{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:10px;align-items:center;font-size:16px}.speed .track{margin:0}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:650;padding-bottom:4px}
+th,td{border:1px solid var(--line);padding:2px 8px;text-align:left}td:first-child{white-space:nowrap}main{padding-bottom:4px}caption{line-height:1.2}thead th{background:var(--panel)}td:last-child,th:last-child{text-align:right}
+.why{margin-top:6px;font-size:17px}
+.chips.slope{grid-template-columns:repeat(3,minmax(0,1fr))}.chips.flow{grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}
+.chips canvas{width:30px;height:30px;aspect-ratio:1;flex:none;background:none;border-radius:0;margin-left:auto}
+.grp legend small{font-weight:400;font-size:15px;color:var(--soft)}
+#graph{border:1px solid var(--line);border-radius:10px;padding:10px 14px}#graph svg{display:block;width:100%;height:auto}
+#graph text{fill:var(--ink);font:16px system-ui,"Segoe UI",Roboto,Arial,sans-serif}#graph .b{font-weight:700}#graph .bar{fill:var(--act)}#graph .grid{stroke:var(--line);opacity:.45}#graph .axis{stroke:var(--ink);stroke-width:2}
+@media(max-width:1100px){.why,.speed{font-size:16px}table{font-size:15px}th,td{padding:2px 6px}.under{gap:12px}.chips.flow{grid-template-columns:repeat(auto-fit,minmax(62px,1fr))}}
+@media(max-width:760px){#work{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><h1 data-t="title"></h1><ol class="steps" id="steps"></ol><button id="reset" type="button"></button></header>
+<main>
+ <section id="work">
+  <div>
+   <div class="top"><h2 id="name" tabindex="-1"></h2><button id="replay" type="button" data-t="replay"></button></div>
+   <canvas id="pic" width="960" height="375" role="img"></canvas>
+   <div id="graph" hidden></div>
+   <div class="under">
+    <div>
+     <div class="speed" id="speed"><b data-t="speed"></b><div class="track"><i id="bar"></i></div><span id="word"></span></div>
+     <div class="say why"><div><p id="why"></p></div><button class="spk" type="button" data-say="pic"></button></div>
+    </div>
+    <div id="data"></div>
+   </div>
+   <p class="small" id="note" style="margin-top:6px"></p>
+  </div>
+  <form id="form">
+   <div class="say" id="q"><div><h2 id="qt" tabindex="-1"></h2><p class="small" id="qs"></p></div><button class="spk" type="button" data-say="q"></button></div>
+   <fieldset id="fs" aria-labelledby="qt" style="margin-top:8px"><div id="opts"></div></fieldset>
+   <div class="btns"><button class="main" id="go" type="button"></button></div>
+   <div class="say fb" id="fbrow"><div id="fb" aria-live="polite"></div><button class="spk" type="button" data-say="fb" hidden></button></div>
+  </form>
+ </section>
+ <p class="small" id="voice" role="status"></p>
+</main>
+<script>
+/* ===== RULES ===== */
+__RULES__
+/* ===== TEXT for the page. The trial sentences are in the rules above. ===== */
+const TEXT={en:{
+title:'Stream Table Lab',plan:'Plan',predict:'Predict',test:'Test',results:'Results',replay:'Replay',
+reset:'Start over',resetSure:'Press again to erase your work',speak:'Read aloud',noVoice:'This device has no voice for this language. Please read the text.',
+slope:'Slope',flow:'Water flow',grain:'Grain size',slopeD:'how steep the tray is',flowD:'how fast the cup is poured',grainD:'not real size',
+speed:'Water speed',still:'almost still',fastest:'Fastest:',end:'Now:',next:'Next',yes:'Yes.',no:'Not yet.',running:'Running',
+head:'Test',of:'of',
+note:'This is a model. Your class tray will give different numbers. The sand is drawn larger than real life.',cup:'Every trial uses 1 cup of water.',sed:'Sediment is small pieces of rock, such as sand and gravel.',
+aQ:'Which variable will you test?',aQ2:'Now test the other variable.',aS:'A variable is something you can change in a test.',aKeep:'Now set the other variable. It stays the same.',aPick:'Choose one variable to test. Then set the other one.',
+gQ_slope:'When the slope increases, the sand will move ___.',gQ_flow:'When the water flow increases, the sand will move ___.',gQ_grain:'When the grain size increases, the sand will move ___.',
+farther:'farther',less:'less far',same:'the same distance',gPick:'Choose one prediction first.',
+tQ_slope:'Run three trials. Change only the slope.',tQ_flow:'Run three trials. Change only the water flow.',tQ_grain:'Run three trials. Change only the grain size.',
+tS:'A fair test changes only one variable.',keep:'Keep the same:',tGo:'Run the trial',tPick_slope:'Choose a slope first.',tPick_flow:'Choose a water flow first.',tPick_grain:'Choose a grain size first.',
+rep_slope:'You already tested this. Choose a different slope.',rep_flow:'You already tested this. Choose a different water flow.',rep_grain:'You already tested this. Choose a different grain size.',
+unfair:'Not a fair test.',unfairWhy:'Two things changed. How will you know which one moved the sand?',
+zero_slope:'smaller grains or more water',zero_flow:'smaller grains or a steeper tray',zero_grain:'a steeper tray or more water',zero:'Nothing moved in all three trials. That is a real result. To find a pattern, plan again with',again:'Plan again',done3:'You have three fair trials. Write them on your paper.',
+cap:'Fair trials',cm:'Distance moved (cm)',
+pQ_slope:'As slope increases, the sand moves ___.',pQ_flow:'As water flow increases, the sand moves ___.',pQ_grain:'As grain size increases, the sand moves ___.',pS:'Look at the graph and the table.',check:'Check answer',pick:'Choose one answer first.',pWrong:'Compare the first bar and the last bar. Which one is taller?',
+right_slope:'As slope increases, the sand moves farther.',right_flow:'As water flow increases, the sand moves farther.',right_grain:'As grain size increases, the sand moves less far.',
+match:'Your prediction matches the results.',diff:'The results are different from your prediction. What did you notice?',
+far:'Your farthest trial',wQ:'Where did the sand settle?',onTray:'On the tray',inPan:'In the pan',wWrong:'Look at the ruler. Where did the sand stop?',
+yQ:'Why did it settle there?',slowed:'The water slowed down.',sped:'The water sped up.',heavier:'The sand got heavier.',h_sped:'Look at the speed bar when the sand stopped. Did it go up or down?',h_heavier:'Did the sand change, or did the water change?',
+dep:'When water slows, it drops sediment. This is deposition.',
+end1:'You tested one variable. Now test the other one.',end2:'You tested both variables. Complete your paper sheet.',more1:'Test the other variable'
+}};
+const VOICE={en:'en',es:'es',ht:'ht',ar:'ar'};let lang='en';
+const T=k=>{const v=TEXT[lang][k];if(v===undefined)throw Error('Missing text: '+k);return v};
+</script>
+<script>const TEXDATA=__TEX__;</script>
+<script>
+__ENGINE__
+__TRAY__
+</script>
+<script>
+{/* ===== PAGE ===== */
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)'),STEPS=['plan','predict','test','results'],V=READY,BASE=V.includes('grain')?{}:{grain:0},LAST=V.length;
+let S,raf=0,busy=false,sure=0;
+const newTest=()=>{const left=V.filter(k=>!S.done.includes(k));Object.assign(S,{step:0,mode:'plan',v:left.length===1?left[0]:null,held:{},pick:{},rows:[],guess:null})};
+const fresh=()=>{S={done:[],shown:null};newTest()};
+const name=(k,i)=>VARS[k][i],others=()=>V.filter(k=>k!==S.v);
+
+/* --- picture, speed bar, table and graph --- */
+function draw(some,t,done){const set={...BASE,...some};tray($('pic'),set,t);const full=V.every(k=>set[k]!==undefined),r=full?trial(set):null,v=r?r.level*flowAt(t):0;
+ $('bar').style.width=(done&&r?.level?.3:v)/9*100+'%';
+ $('word').textContent=!r?'':done?(r.level?`${T('fastest')} ${r.word}. ${T('end')} ${T('still')}.`:r.word):t&&r.level?(v>.5?speedWord(Math.max(1,Math.round(v))):v>0?T('still'):''):'';
+ $('pic').setAttribute('aria-label',`${V.filter(k=>set[k]!==undefined).map(k=>`${T(k)}: ${name(k,set[k])}`).join('. ')}.${done&&r?` ${T('cm')}: ${r.cm}. ${T(r.pan?'inPan':'onTray')}.`:''}`)}
+function rest(set){cancelAnimationFrame(raf);S.shown={...set};draw(S.shown,0,false);$('why').textContent='';$('replay').hidden=true}
+function play(after){cancelAnimationFrame(raf);const end=()=>{draw(S.shown,1,true);setBusy(false);after?.()};if(calm.matches)return end();
+ setBusy(true);const t0=performance.now(),f=n=>{const t=Math.min(1,Math.max(0,(n-t0)/5000));if(t>=1)return end();draw(S.shown,t,false);raf=requestAnimationFrame(f)};f(t0)}
+function setBusy(b){busy=b;$('fs').disabled=b||!!S.lock;for(const k of['go','replay'])$(k).setAttribute('aria-disabled',b);if(b)$('go').textContent=T('running')}
+const sorted=()=>[...S.rows].sort((a,b)=>a[S.v]-b[S.v]);
+function table(){$('data').innerHTML=S.v&&S.step>1?`<table><caption>${T('cap')}</caption><thead><tr><th scope="col">${T(S.v)}</th><th scope="col">${T('cm')}</th></tr></thead><tbody>${N(3).map(i=>{const r=(S.step===2?S.rows:sorted())[i];return`<tr><td>${r?name(S.v,r[S.v]):'&nbsp;'}</td><td>${r?trial(r).cm:''}</td></tr>`}).join('')}</tbody></table>`:''}
+function graph(){const L=sorted(),top=Math.max(...L.map(r=>trial(r).cm)),st=top>25?10:top>10?5:top>4?2:1,mx=Math.ceil(top/st)*st,y=v=>232-v/mx*176;
+ $('graph').innerHTML=`<svg viewBox="0 0 720 276" role="img" aria-label="${T('cm')}. ${L.map(r=>name(S.v,r[S.v])+': '+trial(r).cm).join('. ')}."><text x="8" y="16" class="b">${T('cm')}</text>${N(Math.round(mx/st)+1).map(i=>`<line class="grid" x1="54" x2="712" y1="${y(i*st)}" y2="${y(i*st)}"/><text x="44" y="${y(i*st)+5}" text-anchor="end">${i*st}</text>`).join('')}${L.map((r,i)=>{const v=trial(r).cm,x=54+(i+.5)*219;return`<rect class="bar" x="${x-52}" width="104" y="${y(v)}" height="${232-y(v)}" rx="3"/><text x="${x}" y="${y(v)-7}" text-anchor="middle" class="b">${v}</text><text x="${x}" y="254" text-anchor="middle">${name(S.v,r[S.v])}</text>`}).join('')}<line class="axis" x1="54" x2="712" y1="232" y2="232"/><text x="383" y="274" text-anchor="middle" class="b">${T(S.v)}</text></svg>`}
+const view=g=>{$('graph').hidden=!g;$('pic').style.display=g?'none':'';$('speed').hidden=g;document.querySelector('.why').hidden=g;if(g)$('replay').hidden=true};
+
+/* --- controls --- */
+const group=(k,sel)=>`<fieldset class="grp"><legend>${T(k)} <small>(${T(k+'D')})</small></legend><div class="chips ${k}">${VARS[k].map((v,i)=>k==='flow'&&S.v!=='flow'&&!i?'':`<label><input type="radio" name="${k}" id="${k}-${i}" value="${i}"${sel===i?' checked':''}><span>${v}</span>${k==='grain'?`<canvas width="60" height="60" data-size="${i}" aria-hidden="true"></canvas>`:''}</label>`).join('')}</div></fieldset>`;
+const sizes=()=>$('opts').querySelectorAll('[data-size]').forEach(c=>sizePic(c,+c.dataset.size));
+const radios=(n,L)=>L.map(([v,t])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}"><span>${t}</span></label>`).join('');
+const val=n=>$('form').querySelector(`input[name="${n}"]:checked`)?.value;
+function say(kind,msg,extra=''){$('fb').innerHTML=msg?`<p>${kind?`<b>${kind}</b> `:''}${msg}</p>${extra?`<p>${extra}</p>`:''}`:'';$('fbrow').classList.toggle('ok',kind===T('yes'));$('fbrow').querySelector('.spk').hidden=!msg}
+const ask=(q,s='')=>{$('qt').textContent=q.replace(' ___','\u00a0___');$('qs').textContent=s};
+const button=a=>{$('go').hidden=!a;$('go').textContent=a||''};
+const lock=b=>{S.lock=b;$('fs').disabled=b};
+
+function show(focus){
+ stopVoice();setBusy(false);lock(false);say('','');view(false);const n=S.done.length+1;
+ $('name').textContent=`${T('head')} ${n} ${T('of')} ${LAST}`;
+ $('steps').innerHTML=STEPS.map((k,i)=>`<li${i===S.step?' aria-current="step"':''}>${T(k)}</li>`).join('');
+ [plan,predict,test,results][S.step]();table();if(focus){$('name').focus({preventScroll:true});scrollTo(0,0)}}
+const note=(...k)=>{$('note').textContent=[T('note'),...k.map(T)].join(' ')};
+function heldGroups(){$('held').innerHTML=S.v?`<p class="small" style="margin:6px 0">${T('aKeep')}</p>`+others().map(k=>group(k,S.held[k])).join(''):'';sizes()}
+function plan(){S.mode='plan';ask(T(S.v&&S.done.length?'aQ2':'aQ'),T('aS'));const L=V.filter(k=>!S.done.includes(k));
+ $('opts').innerHTML=`<div class="chips slope" style="grid-template-columns:repeat(${L.length},minmax(0,1fr))">${L.map(k=>`<label><input type="radio" name="v" id="v-${k}" value="${k}"${S.v===k?' checked':''}><span>${T(k)}</span></label>`).join('')}</div><div id="held"></div>`;
+ heldGroups();button(T('next'));rest(S.held);note('cup')}
+function predict(){S.mode='predict';ask(T('gQ_'+S.v));$('opts').innerHTML=radios('g',['farther','less','same'].map(k=>[k,T(k)]));button(T('next'));rest(S.held);note('cup')}
+function test(){S.mode='test';S.pick={...S.held};ask(T('tQ_'+S.v),`${T('tS')} ${T('keep')} ${others().map(k=>(k==='flow'?T('flow').toLowerCase()+' ':'')+name(k,S.held[k]).toLowerCase()).join(', ')}.`);
+ $('opts').innerHTML=[S.v,...others()].map(k=>group(k,S.pick[k])).join('');sizes();button(T('tGo'));rest(S.pick);note()}
+function results(){S.mode='pattern';view(true);graph();ask(T('pQ_'+S.v),T('pS'));$('opts').innerHTML=radios('p',['farther','less','same'].map(k=>[k,T(k)]));button(T('check'))}
+function settle(){S.mode='where';lock(false);say('','');view(false);S.far=S.rows.reduce((a,b)=>trial(b).cm>trial(a).cm?b:a);S.shown={...S.far};draw(S.shown,1,true);$('why').textContent='';$('replay').hidden=calm.matches;
+ $('name').textContent=`${T('far')}: ${name(S.v,S.far[S.v])}`;note('sed');ask(T('wQ'));$('opts').innerHTML=radios('w',[['tray',T('onTray')],['pan',T('inPan')]]);button(T('check'));$('name').focus({preventScroll:true});scrollTo(0,0)}
+function reason(){S.mode='why';ask(T('yQ'));$('opts').innerHTML=radios('y',['sped','slowed','heavier'].map(k=>[k,T(k)]));button(T('check'));$('qt').focus({preventScroll:true})}
+
+$('opts').onchange=e=>{const k=e.target.name,i=+e.target.value;
+ if(k==='v'){S.v=e.target.value;for(const h of Object.keys(S.held))if(h===S.v||(h==='flow'&&!S.held.flow))delete S.held[h];heldGroups();rest(S.held);say('','');return}
+ if(!V.includes(k))return;if(S.mode==='plan'){S.held[k]=i;rest(S.held)}else{S.pick[k]=i;rest(S.pick)}say('','')};
+$('opts').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}};
+$('form').onsubmit=e=>e.preventDefault();
+
+const GO={
+ plan(){if(!S.v||others().some(k=>S.held[k]===undefined))return say('',T('aPick'));S.step=1;show(true)},
+ predict(){const g=val('g');if(!g)return say('',T('gPick'));S.guess=g;S.step=2;show(true)},
+ test(){const p=S.pick,fair=others().every(k=>p[k]===S.held[k]);if(p[S.v]===undefined)return say('',T('tPick_'+S.v));if(fair&&S.rows.some(r=>r[S.v]===p[S.v]))return say('',T('rep_'+S.v));say('','');
+  S.shown={...BASE,...p};play(()=>{const r=trial(S.shown);$('replay').hidden=calm.matches;button(T('tGo'));$('why').textContent=r.why;
+   if(!fair)return say(T('unfair'),T('unfairWhy'));const prev=S.rows.at(-1);if(prev)$('why').textContent+=' '+compareTrials(prev,S.shown,S.v);S.rows.push({...S.shown});table();
+   if(S.rows.length<3)return;lock(true);if(S.rows.every(r=>!trial(r).cm)){S.mode='again';button(T('again'));return say('',`${T('zero')} ${T('zero_'+S.v)}.`)}
+   S.mode='toResults';button(T('next'));say('',T('done3'))})},
+ again(){const v=S.v,h=S.held;newTest();S.v=v;S.held=h;show(true)},
+ toResults(){S.step=3;show(true)},
+ pattern(){const p=val('p');if(!p)return say('',T('pick'));if(p!==PATTERN[S.v])return say(T('no'),T('pWrong'));lock(true);S.mode='toSettle';button(T('next'));say(T('yes'),T('right_'+S.v),T(S.guess===p?'match':'diff'))},
+ toSettle(){settle()},
+ where(){const w=val('w');if(!w)return say('',T('pick'));if((w==='pan')!==trial(S.far).pan)return say(T('no'),T('wWrong'));reason();say(T('yes'),T(w==='pan'?'inPan':'onTray')+'.')},
+ why(){const y=val('y');if(!y)return say('',T('pick'));if(y!=='slowed')return say(T('no'),T('h_'+y));lock(true);S.done.push(S.v);const n=S.done.length;S.mode='newTest';button(n<LAST?T('more'+n):'');say(T('yes'),T('dep'),T('end'+n));if(n===LAST)$('name').focus({preventScroll:true})},
+ newTest(){newTest();show(true)}};
+$('go').onclick=()=>{if(busy)return;stopVoice();GO[S.mode]()};
+$('replay').onclick=()=>{if(busy)return;const a=$('go').textContent;play(()=>{$('go').textContent=a})};
+const rlabel=()=>{$('reset').textContent=T(sure?'resetSure':'reset')};
+$('reset').onclick=()=>{if(!sure){sure=1;rlabel();return}sure=0;rlabel();cancelAnimationFrame(raf);fresh();show(true)};
+$('reset').onblur=()=>{sure=0;rlabel()};
+
+/* Read-aloud uses the device's own voices. */
+const synth=window.speechSynthesis;function stopVoice(){synth?.cancel();$('voice').textContent=''}
+const blank=s=>s.replace(/___/g,'blank');
+const words={q:()=>blank([$('qt').textContent,$('qs').textContent,...[...$('opts').querySelectorAll('legend,label span,p')].map(e=>e.textContent+(e.tagName==='LEGEND'?':':e.tagName==='P'?'':'.'))].join(' ')),fb:()=>[...$('fb').children].map(p=>p.textContent).join(' '),
+ pic:()=>[$('name').textContent+'.',$('pic').getAttribute('aria-label'),$('word').textContent&&T('speed')+': '+$('word').textContent,$('why').textContent,$('note').textContent].filter(Boolean).join(' ')};
+synth?.getVoices();
+document.querySelectorAll('.spk').forEach(b=>{b.setAttribute('aria-label',T('speak'));b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+ b.onclick=()=>{stopVoice();const v=synth?.getVoices().find(v=>v.lang.toLowerCase().startsWith(VOICE[lang]));if(!v){$('voice').textContent=T('noVoice');return}const u=new SpeechSynthesisUtterance(words[b.dataset.say]());u.voice=v;u.lang=v.lang;u.rate=.9;synth.speak(u)}});
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+rlabel();fresh();loadTex().then(()=>{show(false);document.body.dataset.ready=1});
+}
+</script>
+</body>
+</html>
