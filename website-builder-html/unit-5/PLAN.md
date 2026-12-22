@@ -426,6 +426,8 @@ A correct answer shows “Yes.” and the sentence for that rock and climate. Fo
 
 **Changed Dec 22: sand only.** The tray starts with sand already on it. Students test slope and water flow, and both are required. Grain size is built but switched off. Where this section mentions grain size, a third variable, or a test where nothing moves, it describes the later version.
 
+**Pour point:** in the picture, the water lands on the back of the sand pile, just behind the tape line. Distance is still measured from the tape line.
+
 **Ideas to add later** (each needs its own rules first, except grain size)
 
 - **Other grain sizes:** small gravel, pebbles and stone. Add `'grain'` to `READY` in `rules.js`, then change “sand” back to “grains” in the page text and check the messages for three variables.

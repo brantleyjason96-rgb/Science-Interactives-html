@@ -1,6 +1,7 @@
 /* The stream table, seen from the side. tray(canvas, {slope, flow, grain}, t) draws one moment, with t from 0 to 1.
    Distances come from the rules: the front of the grains is always at front(t) x trial(set).cm on the ruler. */
 const CM=11,TOP=166,END=[388,162],BOOK=27,PX0=394,PX1=628,POOL=182,FLOOR=227;       // tray end, pan and pool, in drawing units
+const POUR=-4.8;                // cm: the water lands on the back of the pile, so it runs through the sand
 const tilt=s=>Math.atan((s+1)*BOOK/(END[0]-100));
 // Water speed over time, from 0 to 1: it rises, holds, then drops to almost still at t = .8. The grains stop at t = .9.
 const flowAt=t=>t<.05?0:t<.18?ease(seg(t,.05,.18)):t<.55?1:t<.8?mix(1,.06,ease(seg(t,.55,.8))):t<.9?mix(.06,0,seg(t,.8,.9)):0;
@@ -55,7 +56,7 @@ function tray(c,set,t){
  g.fillStyle='rgba(20,30,34,.12)';g.fillRect(x0-82,-1.5,-x0+88,1.5);ruler(g,x0,4,0,PAN,true);
  g.fillStyle='#b3261e';g.fillRect(x0-1.4,-10,2.8,14);
  // water sheet, behind the grains
- if(wet>0&&th>0){const w=(-x0+6)*wet;g.save();g.beginPath();g.moveTo(x0,1);for(let x=0;x<=w;x+=6)g.lineTo(x0+x,-th-Math.sin(x*.16-run*60)*th*.16);g.lineTo(x0+w,1);g.closePath();g.fillStyle='rgba(70,150,182,.62)';g.fill();g.restore()}
+ if(wet>0&&th>0){const p0=x0+POUR*CM,w=(-p0+6)*wet;g.save();g.beginPath();g.moveTo(p0,1);for(let x=0;x<=w;x+=6)g.lineTo(p0+x,-th-Math.sin(x*.16-run*60)*th*.16);g.lineTo(p0+w,1);g.closePath();g.fillStyle='rgba(70,150,182,.62)';g.fill();g.restore()}
  g.restore();
  // grains
  const spr=sprites(k),L=pileOf(k,r.cm),q=r.cm?D/r.cm:0,ca=Math.cos(a),sa=Math.sin(a),moving=v>0&&r.cm>0;
@@ -64,14 +65,14 @@ function tray(c,set,t){
   const sp=spr[m.i%spr.length];if(G.r<2.5)g.drawImage(sp.c,x-sp.w/2,y-sp.h/2,sp.w,sp.h);   // sand is too small to see it turn
   else put(g,sp,x,y,m.i+(go>r.cm*.25?q*r.cm*CM/G.r*.35:0))}
  // moving water in front, with streaks that travel at the water speed
- g.save();g.translate(END[0],END[1]);g.rotate(a);if(wet>0&&th>0){const w=(-x0+6)*wet;g.save();g.beginPath();g.rect(x0,-th-3,w,th+4);g.clip();g.fillStyle='rgba(120,196,218,.28)';g.fillRect(x0,-th,w,th);g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=1.2;g.beginPath();N(16).forEach(i=>{const x=((R(i)+run*(1+r.level*.75))%1)*(-x0+30),l=5+r.level*2.6;g.moveTo(x0+x,-th*(.25+R(i+5)*.8));g.lineTo(x0+x-l,-th*(.25+R(i+5)*.8))});g.stroke();g.restore()}g.restore();
+ g.save();g.translate(END[0],END[1]);g.rotate(a);if(wet>0&&th>0){const p0=x0+POUR*CM,w=(-p0+6)*wet;g.save();g.beginPath();g.rect(p0,-th-3,w,th+4);g.clip();g.fillStyle='rgba(120,196,218,.28)';g.fillRect(p0,-th,w,th);g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=1.2;g.beginPath();N(16).forEach(i=>{const x=((R(i)+run*(1+r.level*.75))%1)*(-p0+30),l=5+r.level*2.6;g.moveTo(p0+x,-th*(.25+R(i+5)*.8));g.lineTo(p0+x-l,-th*(.25+R(i+5)*.8))});g.stroke();g.restore()}g.restore();
  if(wet>=1&&th>0){g.fillStyle='rgba(120,190,210,.75)';poly(g,[[END[0]+3,END[1]-th],[END[0]+8+r.level*.8,END[1]+3],[END[0]+10+r.level,pool+1],[END[0]+4,pool+1]]);g.fill()}
  // pool surface, front glass and pan ruler
  g.save();g.beginPath();for(let x=PX0+1;x<=PX1-1;x+=5)g.lineTo(x,pool+Math.sin(x*.07-run*40)*(.4+1.6*v*(f/3)));g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=1.8;g.stroke();g.strokeStyle='#4d5b61';g.lineWidth=2;poly(g,[[PX0,170],[PX0+3,FLOOR+5],[PX1-3,FLOOR+5],[PX1,170]]);g.beginPath();g.moveTo(PX0,170);g.lineTo(PX0+3,FLOOR+5);g.lineTo(PX1-3,FLOOR+5);g.lineTo(PX1,170);g.stroke();g.restore();
  ruler(g,END[0],FLOOR+5,PAN,46,false);
  // pour
- const tp=onTray(s,0,0),lip=[tp[0]-3,tp[1]-[74,64,50][s]];if(f&&t>.045&&t<.6){const w=[0,2.2,4.6,7.6][f]*Math.min(1,seg(t,.045,.08),1-seg(t,.55,.6)),y1=mix(lip[1],tp[1]-2,seg(t,.045,.08));g.fillStyle=lin(g,lip[0]-w/2,0,lip[0]+w,0,[0,'rgba(200,232,242,.9)'],[1,'rgba(70,146,178,.85)']);poly(g,[[lip[0]-w*.4,lip[1]],[lip[0]+w*.6,lip[1]],[lip[0]+w*.7+1,y1],[lip[0]-w*.4+1,y1]]);g.fill()}
- cup(g,lip[0]+90*(f?1-ease(seg(t,0,.045)):1),lip[1],f,t);   // the cup waits beside the pile, then moves in to pour
+ const tp=onTray(s,POUR,0),lip=[tp[0]-3,tp[1]-[72,60,42][s]];if(f&&t>.045&&t<.6){const w=[0,2.2,4.6,7.6][f]*Math.min(1,seg(t,.045,.08),1-seg(t,.55,.6)),y1=mix(lip[1],tp[1]-2,seg(t,.045,.08));g.fillStyle=lin(g,lip[0]-w/2,0,lip[0]+w,0,[0,'rgba(200,232,242,.9)'],[1,'rgba(70,146,178,.85)']);poly(g,[[lip[0]-w*.4,lip[1]],[lip[0]+w*.6,lip[1]],[lip[0]+w*.7+1,y1],[lip[0]-w*.4+1,y1]]);g.fill()}
+ cup(g,lip[0]+185*(f?1-ease(seg(t,0,.045)):1),lip[1],f,t);   // the cup waits beside the pile, then moves in to pour
  // where the front of the grains stopped
  if(t>=1&&ready){const x=r.pan?END[0]+(r.cm-PAN)*CM:onTray(s,r.cm)[0],y=r.pan?FLOOR+4:onTray(s,r.cm)[1],up=r.pan?74:r.cm<8?44:52,lx=x+(r.cm<8?26:0);g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-up+22);g.lineTo(lx,y-up+8);g.stroke();g.strokeStyle='#111';g.lineWidth=1.8;g.stroke();plate(g,lx,y-up,r.cm+' cm')}
 }
