@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | [Break, Move or Drop?](break-move-or-drop/break-move-or-drop-source.html) (W9) | Look at 15 scenes, choose the evidence, then name the process | English draft approved; Chromebook check needed |
 | [Weathering Chamber](weathering-chamber/weathering-chamber-source.html) (W4) | Choose a rock, climate and years, then compare the results | English draft approved; Chromebook check needed |
+| [Stream Table Lab](stream-table-lab/stream-table-lab-source.html) (W2) | Plan a fair test, change slope or water flow, then explain where the sand settles | English draft approved; Chromebook check needed |
 
 ## Paper sheets
 
@@ -17,6 +18,7 @@
 | --- | --- | --- |
 | Break, Move or Drop? | [PDF](break-move-or-drop/paper-sheets/W9_Break_Move_or_Drop_Gen_Ed.pdf) | [PDF](break-move-or-drop/paper-sheets/W9_Break_Move_or_Drop_ML.pdf) (key word translations need a fluent speaker's check) |
 | Weathering Chamber | [PDF](weathering-chamber/paper-sheets/W4_Weathering_Chamber_Gen_Ed.pdf) | [PDF](weathering-chamber/paper-sheets/W4_Weathering_Chamber_ML.pdf) (key word translations need a fluent speaker's check) |
+| Stream Table Lab | [PDF](stream-table-lab/paper-sheets/W2_Stream_Table_Lab_Gen_Ed.pdf) | [PDF](stream-table-lab/paper-sheets/W2_Stream_Table_Lab_ML.pdf) (key word translations need a fluent speaker's check) |
 
 Answer keys are not stored here, because this repository is public. To rebuild the sheets, run `node paper-sheets/build.js` from the activity's folder.
 
