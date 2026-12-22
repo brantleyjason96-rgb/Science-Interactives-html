@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break, Move or Drop?</title>
+<meta name="claude:search" content="Interactive 8th grade Earth Science activity on weathering, erosion and deposition. Students watch short illustrated scenes, choose the evidence they see, name the process, then put a three-step story in order. Large realistic animated landscape beside a simple question panel. Also known as a weathering, erosion and deposition sorting activity.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1c21);--ink:light-dark(#12242b,#eef5f6);--soft:light-dark(#4a5d64,#b4c5ca);
+--head:light-dark(#0b4454,#08303c);--panel:light-dark(#e3eff0,#17303a);--line:light-dark(#71888f,#7d979f);
+--act:light-dark(#0a5a86,#8fd0f2);--actink:light-dark(#fff,#07212e);--field:light-dark(#fff,#0e1c21);
+--ok:light-dark(#14622f,#8fdca6);--no:light-dark(#96260f,#ffb39f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--head);color:#fff;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:7px 20px}
+h1{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:0;font-weight:750;flex:1 1 auto}
+ol.steps{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:15px}
+.steps li{padding:3px 0;border-bottom:3px solid transparent}
+.steps li[aria-current]{border-color:#fff;font-weight:700}
+main{max-width:1320px;margin:auto;padding:8px 20px 12px}
+#work{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start}
+h2{font-size:20px;line-height:1.25;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:6px}
+.scene canvas,.card canvas{display:block;width:100%;height:auto;aspect-ratio:2;border-radius:10px;background:#cfe6ee}.ico{width:44px;height:44px;flex:none}
+.stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+figure{margin:0}figcaption{font-size:15px;font-weight:700;margin-top:3px}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say>:first-child{flex:1}
+.cap{margin-top:6px;font-size:19px}.cap p{margin:0}
+.small{color:var(--soft);font-size:15px;margin:1px 0 0}
+form{background:var(--panel);border-radius:12px;padding:16px}
+fieldset{border:0;margin:0;padding:0}
+#q{margin-bottom:10px}
+label{display:flex;gap:12px;align-items:center;min-height:50px;padding:8px 12px;margin-bottom:8px;background:var(--field);border:2px solid var(--line);border-radius:9px;cursor:pointer}
+label:has(:checked){border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act);font-weight:650}
+input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--act)}
+button{font:inherit;font-weight:650;min-height:44px;padding:8px 18px;border-radius:9px;border:2px solid var(--act);background:transparent;color:var(--act);cursor:pointer}
+button.main{background:var(--act);color:var(--actink);width:100%;min-height:50px;font-size:18px}
+button.spk{width:44px;padding:0;flex:none;display:grid;place-items:center}
+header button{border-color:#fff;color:#fff}
+:focus-visible{outline:3px solid light-dark(#b3005e,#ffd1ea);outline-offset:3px}
+header :focus-visible{outline-color:#fff}
+[tabindex="-1"]:focus{outline:0}
+.found{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.fb{min-height:64px;margin:12px 0 0}
+.fb p{margin:0}.fb b{color:var(--no)}.fb.ok b{color:var(--ok)}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:12px 0}
+.card{background:var(--panel);border-radius:12px;padding:12px}
+.card p{margin:8px 0;font-size:18px;min-height:2.9em}
+.card h3{margin:0 0 6px;font-size:17px}
+.mv{display:flex;gap:8px;flex-wrap:wrap}.mv button{flex:1 1 90px;padding:6px}
+button:disabled{opacity:.45;cursor:default}
+#storyact{max-width:640px}
+@media(max-width:760px){#work{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <h1 data-t="title"></h1>
+ <ol class="steps" id="steps"></ol>
+ <button id="reset" type="button"></button>
+</header>
+<main>
+ <section id="work">
+  <div>
+   <div class="top"><h2 id="name" tabindex="-1"></h2><button id="replay" type="button" data-t="replay"></button></div>
+   <div class="scene" id="scene"></div>
+   <div class="say cap"><div><p id="cap"></p><p class="small" id="look"></p></div><button class="spk" type="button" data-say="cap"></button></div>
+  </div>
+  <form id="form">
+   <p class="found" id="found" hidden></p>
+   <fieldset id="fs" aria-labelledby="qt"><div class="say" id="q"><h2 id="qt" tabindex="-1"></h2><button class="spk" type="button" data-say="q"></button></div><div id="opts"></div></fieldset>
+   <button class="main" id="check" type="button"></button>
+   <div class="say fb" id="fbrow"><div id="fb" aria-live="polite"></div><button class="spk" type="button" data-say="fb" hidden></button></div>
+  </form>
+ </section>
+ <section id="story" hidden>
+  <div class="say"><div><h2 id="storyq" tabindex="-1" data-t="storyQ"></h2><p class="small" data-t="storyHow"></p></div><button class="spk" type="button" data-say="story"></button></div>
+  <ol id="cards"></ol>
+  <div id="storyact"><button class="main" id="scheck" type="button" data-t="checkOrder"></button>
+  <div class="say fb" id="sfbrow"><div id="sfb" aria-live="polite"></div><button class="spk" type="button" data-say="sfb" hidden></button></div></div>
+ </section>
+ <p class="small" id="voice" role="status"></p>
+</main>
+
+<script>
+/* ===== RULES (approved at checkpoint 2). The page, hints and answer key all read these. ===== */
+const LABEL={A:'W',B:'E',C:'D'};            // evidence -> process
+const SCENES={                               // id: evidence
+ salt:'A',waves:'B',flood:'C',               // examples
+ boulder:'A',root:'A',iron:'A',acid:'A',
+ river:'B',wind:'B',glacier:'B',slide:'B',
+ lake:'C',grass:'C',melt:'C',cliff:'C'};
+const BIGSAND=['waves','river','wind','lake','grass']; // shows the “drawn large” note
+const EXAMPLES=['salt','waves','flood'];
+const MAIN=Object.keys(SCENES).filter(s=>!EXAMPLES.includes(s));
+const STORY=['crack','carry','settle'];
+// Each check returns {ok, msg}. msg is a text key.
+const checkEvidence=(s,c)=>c===SCENES[s]?{ok:true,msg:'evidenceOk'}:{ok:false,msg:'ev'+SCENES[s]+c};
+const checkLabel=(s,c)=>c===LABEL[SCENES[s]]?{ok:true,msg:'done_'+s}:{ok:false,msg:'lab'+c};
+const checkStory=o=>o.join()===STORY.join()?{ok:true,msg:'storyOk'}:{ok:false,msg:o[0]==='crack'?'stLast':o[0]==='carry'?'stCarry':'stSettle'};
+
+/* ===== TEXT. A language is added as another entry here once it is reviewed. ===== */
+const TEXT={en:{
+title:'Break, Move or Drop?',examples:'Examples',scenes:'Scenes',story:'Story',
+example:'Example',scene:'Scene',of:'of',replay:'Replay',look:'Look inside the dashed line.',large:'The sand is drawn large so you can see it.',
+start:'Start',middle:'Middle',end:'End',
+reset:'Start over',resetSure:'Press again to erase your work',
+qE:'What evidence do you see?',qL:'What is the name for this?',found:'Your evidence:',
+A:'The rock broke or changed in place.',B:'The pieces are moving to a new place.',C:'The pieces stopped and settled.',
+W:'Weathering',E:'Erosion',D:'Deposition',
+checkE:'Check evidence',checkL:'Check name',next:'Next',goScenes:'Go to the 12 scenes',goStory:'Go to the story',
+pick:'Choose one answer first.',no:'Not yet.',yes:'Yes.',evidenceOk:'Your evidence matches the scene. Now name it.',
+evAB:'Did the pieces move away? Look at where they are now.',
+evAC:'Did something carry pieces here? Look at the rock itself.',
+evBA:'Look at the pieces when the scene starts. Are they already loose?',
+evBC:'Watch the end. What are the pieces doing?',
+evCA:'Where did these pieces come from? Watch from the start.',
+evCB:'Watch the end. Do the pieces keep moving?',
+labW:'Weathering means rock breaks or changes in place. Does your evidence say that?',
+labE:'Erosion means pieces move to a new place. Does your evidence say that?',
+labD:'Deposition means pieces stop and settle. Does your evidence say that?',
+storyQ:'Put the story in order.',storyHow:'Move the cards. Then check the order.',
+first:'First',second:'Second',third:'Third',earlier:'Move earlier',later:'Move later',checkOrder:'Check order',
+crack:'Ice cracks a cliff.',carry:'A stream carries the pieces away.',settle:'The pieces settle in a lake.',
+storyOk:'Weathering made the pieces. Erosion moved them. Deposition dropped them.',
+stLast:'How did the pieces get to the lake? Check your last two cards.',
+stCarry:'What is the stream carrying? Where did those pieces come from?',
+stSettle:'Look at your first card. What had to happen before the pieces could settle?',
+finished:'You finished. Complete your paper sheet.',
+speak:'Read aloud',noVoice:'This device has no voice for this language. Please read the text.',
+n_salt:'Sandstone',s_salt:'Salt crystals grow in sandstone. Thin flakes break off.',done_salt:'Salt crystals grew and broke the rock. This is physical weathering.',
+n_waves:'Beach waves',s_waves:'Waves pull sand off a beach.',done_waves:'Waves moved the sand away.',
+n_flood:'Flooded field',s_flood:'A flood leaves mud on a field.',done_flood:'The water slowed and dropped the mud.',
+n_boulder:'Boulder',s_boulder:'Water freezes in a boulder crack. The crack gets wider.',done_boulder:'Ice pushed the crack wider. This is physical weathering.',
+n_root:'Tree root',s_root:'A tree root grows in a crack. The rock splits.',done_root:'The root pushed the rock apart. This is physical weathering.',
+n_iron:'Iron rock',s_iron:'Iron in a rock reacts with air and water. The rock turns red-brown and crumbles.',done_iron:'Air and water changed the iron. This is chemical weathering.',
+n_acid:'Limestone wall',s_acid:'Acidic rain falls on a limestone wall. Small holes form.',done_acid:'Acid changed the limestone. This is chemical weathering.',
+n_river:'River',s_river:'A river carries sand downstream.',done_river:'Water moved the sand.',
+n_wind:'Windy beach',s_wind:'Wind lifts dry sand off a beach.',done_wind:'Wind moved the sand.',
+n_glacier:'Glacier',s_glacier:'A glacier drags rocks across the land.',done_glacier:'Ice moved the rocks.',
+n_slide:'Hillside',s_slide:'Loose rock and soil slide down a hill.',done_slide:'Gravity moved the rock and soil.',
+n_lake:'River and lake',s_lake:'A river enters a lake and slows. Sand drops to the bottom.',done_lake:'The water slowed and dropped the sand.',
+n_grass:'Beach grass',s_grass:'Wind slows behind beach grass. Sand piles up.',done_grass:'The wind slowed and dropped the sand.',
+n_melt:'Melting glacier',s_melt:'A glacier melts. It leaves a pile of rocks.',done_melt:'The ice melted and dropped the rocks.',
+n_cliff:'Cliff',s_cliff:'Falling rocks stop at the bottom of a cliff and pile up.',done_cliff:'The rocks stopped and piled up.'
+}};
+const VOICE={en:'en',es:'es',ht:'ht',ar:'ar'};
+let lang='en';
+const T=k=>{const v=TEXT[lang][k];if(v===undefined)throw Error('Missing text: '+k);return v};
+</script>
+
+<script>const TEXDATA=__TEX__;</script>
+<script>
+__SCENES__</script>
+
+<script>
+{/* ===== PAGE ===== */
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion: reduce)');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S,raf=0,sure=0;
+const dots=a=>a.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#111"/>`).join(''),ln='fill="none" stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
+const ICON=Object.fromEntries(Object.entries({W:`<path d="M22 92L18 60L42 28L78 26L102 58L98 92Z" ${ln}/><path d="M62 27L52 48L66 62L54 90" ${ln}/>`,E:dots([[26,48],[34,72],[52,58]])+`<path d="M22 92H98M66 58H98M84 42L100 58L84 74" ${ln}/>`,D:`<path d="M60 16V44M46 32L60 46L74 32M18 100H102" ${ln}/>`+dots([[36,90],[52,90],[68,90],[84,90],[44,76],[60,76],[76,76],[60,63]])}).map(([k,s])=>[k,`<svg class="ico" viewBox="0 0 120 120" aria-hidden="true"><rect x="3" y="3" width="114" height="114" rx="16" fill="#fff" stroke="#111" stroke-width="4"/>${s}</svg>`]));
+
+function fresh(){S={part:0,i:0,list:EXAMPLES,step:'E',order:shuffle(STORY)};while(checkStory(S.order).ok)S.order=shuffle(STORY)}
+const cur=()=>S.list[S.i];
+
+const pic=(alt,t=0)=>`<canvas width="${W*K}" height="${H*K}" role="img" aria-label="${alt}" data-at="${t}"></canvas>`;
+const stills={};   // story pictures, drawn once
+function play(){
+ cancelAnimationFrame(raf);const id=cur(),alt=T('s_'+id);
+ $('replay').hidden=calm.matches;
+ if(calm.matches){$('scene').innerHTML='<div class="stills">'+[[.02,'start'],[.5,'middle'],[1,'end']].map(([t,k])=>`<figure>${pic(T(k)+'. '+alt,t)}<figcaption>${T(k)}</figcaption></figure>`).join('')+'</div>';document.querySelectorAll('#scene canvas').forEach(c=>draw(c,id,+c.dataset.at));return}
+ $('scene').innerHTML=pic(alt);const c=$('scene').firstChild;
+ const t0=performance.now();
+ const step=n=>{const t=Math.min(1,Math.max(0,(n-t0)/5000));draw(c,id,t);if(t<1)raf=requestAnimationFrame(step)};
+ step(t0);
+}
+function steps(){$('steps').innerHTML=['examples','scenes','story'].map((k,i)=>`<li${i===S.part?' aria-current="step"':''}>${T(k)}</li>`).join('')}
+function feedback(box,row,ok,msg){
+ $(box).innerHTML=msg?`<p>${ok===null?'':`<b>${T(ok?'yes':'no')}</b> `}${T(msg)}</p>`:'';
+ $(row).classList.toggle('ok',!!ok);$(row).querySelector('.spk').hidden=!msg}
+function ask(){
+ const E=S.step==='E';
+ $('qt').textContent=T(E?'qE':'qL');
+ $('found').hidden=E;$('found').textContent=E?'':T('found')+' '+T(SCENES[cur()]);
+ $('opts').innerHTML=(E?shuffle(['A','B','C']):['W','E','D']).map(k=>`<label><input type="radio" name="a" id="a-${k}" value="${k}">${E?'':ICON[k]}<span>${T(k)}</span></label>`).join('');
+ $('fs').hidden=false;$('check').textContent=T(E?'checkE':'checkL')}
+function show(focus){
+ stopVoice();steps();const st=S.part===2;$('work').hidden=st;$('story').hidden=!st;
+ if(st){cancelAnimationFrame(raf);cards();feedback('sfb','sfbrow',null,'');$('scheck').hidden=false;if(focus)$('storyq').focus()}
+ else{$('name').textContent=`${T(S.part?'scene':'example')} ${S.i+1} ${T('of')} ${S.list.length}: ${T('n_'+cur())}`;
+  $('cap').textContent=T('s_'+cur());$('look').textContent=T('look')+(BIGSAND.includes(cur())?' '+T('large'):'');S.step='E';ask();feedback('fb','fbrow',null,'');play();if(focus)$('name').focus({preventScroll:true})}
+ if(focus)scrollTo(0,0)}
+$('form').onsubmit=e=>e.preventDefault();
+$('opts').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('check').click()}};
+$('check').onclick=()=>{
+ if(S.step==='N'){
+  if(S.i+1<S.list.length)S.i++;else if(S.part===0){S.part=1;S.i=0;S.list=shuffle(MAIN)}else S.part=2;
+  return show(true)}
+ const c=$('form').elements.a;if(!c.value)return feedback('fb','fbrow',null,'pick');
+ const r=S.step==='E'?checkEvidence(cur(),c.value):checkLabel(cur(),c.value);
+ stopVoice();
+ if(r.ok&&S.step==='E'){S.step='L';ask();$('qt').focus({preventScroll:true})}
+ else if(r.ok){S.step='N';$('found').textContent+=' '+T(c.value)+'.';$('fs').hidden=true;
+  $('check').textContent=T(S.i+1<S.list.length?'next':S.part?'goStory':'goScenes');$('check').focus({preventScroll:true})}
+ feedback('fb','fbrow',r.ok,r.msg)};
+$('replay').onclick=play;
+
+function cards(done){
+ $('cards').innerHTML=S.order.map((k,i)=>`<li class="card"><h3>${T(['first','second','third'][i])}</h3>${pic(T(k))}<p>${T(k)}</p>${done?'':`<div class="mv"><button type="button" id="e-${k}" data-k="${k}" data-d="-1" aria-label="${T('earlier')}: ${T(k)}"${i?'':' disabled'}>${T('earlier')}</button><button type="button" id="l-${k}" data-k="${k}" data-d="1" aria-label="${T('later')}: ${T(k)}"${i<2?'':' disabled'}>${T('later')}</button></div>`}</li>`).join('');
+ document.querySelectorAll('#cards canvas').forEach((c,i)=>{const k=S.order[i];if(!stills[k]){draw(c,k,k==='carry'?.45:1);stills[k]=c}else c.replaceWith(stills[k])})}
+$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ const i=S.order.indexOf(b.dataset.k),j=i+ +b.dataset.d;[S.order[i],S.order[j]]=[S.order[j],S.order[i]];
+ cards();feedback('sfb','sfbrow',null,'');const n=$(b.id);(n.disabled?$((b.id[0]==='e'?'l-':'e-')+b.dataset.k):n).focus()};
+$('scheck').onclick=()=>{const r=checkStory(S.order);stopVoice();feedback('sfb','sfbrow',r.ok,r.msg);
+ if(r.ok){cards(true);$('scheck').hidden=true;$('sfb').innerHTML+=`<p>${T('finished')}</p>`;$('storyq').focus({preventScroll:true})}};
+
+const rlabel=()=>{$('reset').textContent=T(sure?'resetSure':'reset')};
+$('reset').onclick=()=>{if(!sure){sure=1;rlabel();return}sure=0;rlabel();fresh();show(true)};
+$('reset').onblur=()=>{sure=0;rlabel()};
+
+/* Read-aloud uses the device's own voices. */
+const synth=window.speechSynthesis;
+function stopVoice(){synth?.cancel();$('voice').textContent=''}
+const words={cap:()=>$('cap').textContent+' '+$('look').textContent,q:()=>[$('qt').textContent,...[...$('opts').querySelectorAll('span')].map(s=>s.textContent)].join(' '),
+ fb:()=>$('fb').textContent,sfb:()=>[...$('sfb').children].map(p=>p.textContent).join(' '),
+ story:()=>[T('storyQ'),T('storyHow'),...S.order.map((k,i)=>T(['first','second','third'][i])+'. '+T(k))].join(' ')};
+synth?.getVoices();
+document.querySelectorAll('.spk').forEach(b=>{b.setAttribute('aria-label',T('speak'));
+ b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+ b.onclick=()=>{stopVoice();const v=synth?.getVoices().find(v=>v.lang.toLowerCase().startsWith(VOICE[lang]));
+  if(!v){$('voice').textContent=T('noVoice');return}
+  const u=new SpeechSynthesisUtterance(words[b.dataset.say]());u.voice=v;u.lang=v.lang;u.rate=.9;synth.speak(u)}});
+
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+calm.addEventListener('change',()=>{if(S.part<2)play()});
+rlabel();fresh();loadTex().then(()=>{show(false);document.body.dataset.ready=1});
+}
+</script>
+</body>
+</html>

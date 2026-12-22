@@ -1,0 +1,39 @@
+# Unit 5: Changes to Earth's Surface
+
+8th grade Earth Science. Weathering, erosion, deposition and the rock cycle. Standard: MS-ESS2-2.
+
+## Activities
+
+| Activity | Students | Status |
+| --- | --- | --- |
+| [Break, Move or Drop?](break-move-or-drop/break-move-or-drop-source.html) (W9) | Look at 15 scenes, choose the evidence, then name the process | English draft; scenes in review |
+| [Weathering Chamber](weathering-chamber/weathering-chamber-source.html) (W4) | Choose a rock, climate and years, then compare the results | English draft approved; Chromebook check needed |
+
+## Paper sheets
+
+| Activity | Gen Ed | ML |
+| --- | --- | --- |
+| Weathering Chamber | [PDF](weathering-chamber/paper-sheets/W4_Weathering_Chamber_Gen_Ed.pdf) | [PDF](weathering-chamber/paper-sheets/W4_Weathering_Chamber_ML.pdf) (key word translations need a fluent speaker's check) |
+
+Answer keys are not stored here, because this repository is public.
+
+## Add one to Google Sites
+
+1. Open the file that ends in `-source.html` and copy all of its code.
+2. In Google Sites, choose **Insert > Embed > Embed code** and paste it.
+3. Check it on a student Chromebook. Google Sites has not been tested with these files yet.
+
+Each page is one file. It needs no login and saves nothing.
+
+## Change one
+
+Edit the files in the activity's `src` folder, then run `python3 src/build.py` from the activity's folder. This rebuilds the `-source.html` file. Do not edit the `-source.html` file directly.
+
+## Design
+
+- [Unit 5 site design](design/unit-5-site-design.html): the shared layout plan. Its "Pictures" rule is out of date, because the sites now use realistic scenes.
+- [Realistic scene test](design/realistic-scene-test.html): the comparison that led to that change.
+
+## Credits
+
+Surface textures are from [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://docs.ambientcg.com/license/) (CC0). The paper sheets use Atkinson Hyperlegible Next and Noto Naskh Arabic (SIL Open Font License).

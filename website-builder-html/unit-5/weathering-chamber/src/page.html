@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weathering Chamber</title>
+<meta name="claude:search" content="Interactive 8th grade Earth Science lab on weathering rates. Students choose a rock, a climate and a number of years, run a realistic glass chamber, read chemical and physical weathering bars, compare two chambers fairly, then build setups that meet three goals. Also known as a weathering simulator.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1c21);--ink:light-dark(#12242b,#eef5f6);--soft:light-dark(#4a5d64,#b4c5ca);
+--head:light-dark(#0b4454,#08303c);--panel:light-dark(#e3eff0,#17303a);--line:light-dark(#71888f,#7d979f);
+--act:light-dark(#0a5a86,#8fd0f2);--actink:light-dark(#fff,#07212e);--field:light-dark(#fff,#0e1c21);
+--ok:light-dark(#14622f,#8fdca6);--no:light-dark(#96260f,#ffb39f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--head);color:#fff;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:7px 20px}
+h1{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:0;font-weight:750;flex:1 1 auto}
+ol.steps{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:15px}
+.steps li{padding:3px 0;border-bottom:3px solid transparent}
+.steps li[aria-current]{border-color:#fff;font-weight:700}
+main{max-width:1320px;margin:auto;padding:8px 20px 12px}
+#work{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start}
+h2{font-size:20px;line-height:1.25;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:6px}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say>:first-child{flex:1}
+.cap{margin-top:6px;font-size:19px}.cap p{margin:0}
+.small{color:var(--soft);font-size:15px;margin:1px 0 0}
+form{background:var(--panel);border-radius:12px;padding:16px}
+fieldset{border:0;margin:0;padding:0}
+#q{margin-bottom:10px}
+label{display:flex;gap:12px;align-items:center;min-height:50px;padding:8px 12px;margin-bottom:8px;background:var(--field);border:2px solid var(--line);border-radius:9px;cursor:pointer}
+label:has(:checked){border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act);font-weight:650}
+input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--act)}
+button{font:inherit;font-weight:650;min-height:44px;padding:8px 18px;border-radius:9px;border:2px solid var(--act);background:transparent;color:var(--act);cursor:pointer}
+button.main{background:var(--act);color:var(--actink);width:100%;min-height:50px;font-size:18px}
+button.spk{width:44px;padding:0;flex:none;display:grid;place-items:center}
+header button{border-color:#fff;color:#fff}
+:focus-visible{outline:3px solid light-dark(#b3005e,#ffd1ea);outline-offset:3px}
+header :focus-visible{outline-color:#fff}
+[tabindex="-1"]:focus{outline:0}
+.found{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.fb{min-height:64px;margin:12px 0 0}
+.fb p{margin:0}.fb b{color:var(--no)}.fb.ok b{color:var(--ok)}
+
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:#b9c7cc}
+#pics{display:grid;gap:14px}#pics[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}#pics[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.name{font-size:16px;margin:0 0 4px;font-weight:650;line-height:1.3}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 22px;margin-top:8px;font-size:16px}
+[data-n="2"] .bars,[data-n="3"] .bars{grid-template-columns:minmax(0,1fr)}
+.bars p{margin:0;display:flex;justify-content:space-between;gap:8px;line-height:1.3}.bars small{display:block;font-size:15px;color:var(--soft);line-height:1.25}
+.track{height:14px;border:2px solid var(--ink);border-radius:4px;background:var(--field);margin:3px 0;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--ink)}
+.phys .track i{background:repeating-linear-gradient(135deg,var(--ink) 0 4px,var(--field) 4px 8px)}
+[data-n="1"] canvas{aspect-ratio:640/270}
+.why{margin-top:8px;font-size:18px}.why p{margin:0;min-height:1.45em}
+form{padding:12px 14px}form h2{font-size:19px}
+.grp{margin-bottom:8px}.grp legend{font-weight:650;padding:0;margin-bottom:4px;font-size:16px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.chips.r{grid-template-columns:repeat(3,minmax(0,1fr))}.chips.y{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chips label{min-height:40px;padding:4px 8px;margin:0;gap:7px;font-size:16px;line-height:1.15}.chips input{width:17px;height:17px}.chips.y label{padding:4px 6px;gap:5px}
+#opts>label{min-height:46px}
+.btns{display:grid;gap:8px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+button.alt{background:transparent;color:var(--act);width:100%;min-height:50px;font-size:18px}
+button[aria-disabled=true]{opacity:.55;cursor:default}
+.fb{margin-top:8px}fieldset:disabled label{cursor:default}
+#count{margin:0 0 6px}
+@media(max-width:1100px){.chips.y label{font-size:15px}.chips.r label{font-size:15px}#work{gap:14px}form{padding:8px 12px}.grp{margin-bottom:4px}.grp legend{margin-bottom:2px}.chips{gap:5px}.chips label{min-height:36px;padding:2px 7px}#form button.main,#form button.alt{min-height:44px}}
+@media(max-width:760px){#work{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><h1 data-t="title"></h1><ol class="steps" id="steps"></ol><button id="reset" type="button"></button></header>
+<main>
+ <section id="work">
+  <div>
+   <div class="top"><h2 id="name" tabindex="-1"></h2><button id="replay" type="button" data-t="replay"></button></div>
+   <div id="pics" data-n="1"></div>
+   <div class="say why"><div><p id="why"></p><p class="small" id="note"></p></div><button class="spk" type="button" data-say="pic"></button></div>
+  </div>
+  <form id="form">
+   <div class="say" id="q"><div><h2 id="qt" tabindex="-1"></h2><p class="small" id="qs"></p></div><button class="spk" type="button" data-say="q"></button></div>
+   <fieldset id="fs" aria-labelledby="qt" style="margin-top:8px"><div id="opts"></div></fieldset>
+   <p class="small" id="count"></p>
+   <div class="btns"><button class="main" id="go" type="button"></button><button class="alt" id="more" type="button" hidden></button></div>
+   <div class="say fb" id="fbrow"><div id="fb" aria-live="polite"></div><button class="spk" type="button" data-say="fb" hidden></button></div>
+  </form>
+ </section>
+ <p class="small" id="voice" role="status"></p>
+</main>
+<script>
+/* ===== RULES ===== */
+__RULES__
+/* ===== TEXT for the page. The run sentences and Build hints are in the rules above. ===== */
+const TEXT={en:{
+title:'Weathering Chamber',predict:'Predict',run:'Run',compare:'Compare',build:'Build',replay:'Replay',
+reset:'Start over',resetSure:'Press again to erase your work',speak:'Read aloud',noVoice:'This device has no voice for this language. Please read the text.',
+rock:'Rock',climate:'Climate',years:'Years',yearsN:'years',next:'Next',yes:'Yes.',no:'Not yet.',running:'Running',
+chem:'Chemical weathering',phys:'Physical weathering',chemDef:'Water and air change what the rock is made of.',physDef:'Rock breaks into smaller pieces.',
+note:'These amounts are simplified. They are not real measurements.',steps:'The time steps are not even.',freezes:'Three freezes stand for many.',sandy:'This sandstone has many tiny spaces that hold water.',
+pTitle:'Warm and wet, 10,000 years',pQ:'Which rock will change most?',pS:'Climate is the usual weather in a place over many years.',pGo:'Run all three',pPick:'Choose one rock first.',
+pMatch:'Your prediction matches the result. What is different about this rock?',pDiff:'The result is different from your prediction. Which rock changed most? What is different about it?',
+rTitle:'Your chamber',rQ:'Set up the chamber.',rS:'Do three different runs. Write each one on your paper.',rGo:'Run the chamber',rPick:'Choose a rock, a climate and the years first.',rSame:'You already ran this. Change one setting.',rCount:'Runs finished:',rDone:'Write this run on your paper.',
+cTitle:'Compare two chambers',A:'Chamber A',B:'Chamber B',cA:'Choose one of your runs for Chamber A.',cAGo:'Use this run',cAPick:'Choose one run first.',
+cQ:'Change one setting for Chamber B.',cS:'Keep the other two settings the same.',cGo:'Run both',
+cNone:'Change one setting for Chamber B first.',cMany:'You changed more than one setting. How will you know which one caused the difference? Change only one.',cTie:'Both chambers changed the same amount. That is a real result. Try another setting.',
+cWhy:'Which setting caused the difference?',cCheck:'Check answer',cWhyPick:'Choose one setting first.',cWrong:'Look at both chambers. Which setting is not the same?',
+cRight_rock:'Only the rock was different, so it caused the difference.',cRight_climate:'Only the climate was different, so it caused the difference.',cRight_years:'Only the years were different, so they caused the difference.',cAgain:'Compare again',
+goal:'Goal',of:'of',bS:'Years stay at 10,000.',bIce:'Ice wedging: water freezes in a crack and pushes it wider.',bPick:'Choose a rock and a climate first.',bNext:'Next goal',finished:'You finished. Complete your paper sheet.'
+}};
+const VOICE={en:'en',es:'es',ht:'ht',ar:'ar'};let lang='en';
+const T=k=>{const v=TEXT[lang][k];if(v===undefined)throw Error('Missing text: '+k);return v};
+</script>
+<script>const TEXDATA=__TEX__;</script>
+<script>
+__ENGINE__
+__CHAMBER__
+</script>
+<script>
+{/* ===== PAGE ===== */
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)'),STEPS=['predict','run','compare','build'],G=Object.keys(GOALS);
+const num=y=>y.toLocaleString('en-US'),same=(a,b)=>a.rock===b.rock&&a.climate===b.climate&&a.years===b.years;
+let S,raf=0,busy=false,shown=[],sure=0;
+const fresh=()=>{S={step:0,mode:'ask',runs:[],pick:{},A:null,goal:0}};
+
+/* --- pictures and bars --- */
+const bar=(k,i,big)=>`<div class="${k}"><p><b>${T(k)}</b><span id="w-${k}-${i}"></span></p><div class="track"><i id="b-${k}-${i}"></i></div>${big?`<small>${T(k+'Def')}</small>`:''}</div>`;
+// list: [{rock,climate,years,label}]
+function pics(list){cancelAnimationFrame(raf);const n=list.length,h=270,v=[0,640,470,330][n];shown=list;$('pics').dataset.n=n;
+ $('pics').innerHTML=list.map((s,i)=>`<div>${s.label?`<p class="name">${s.label}</p>`:''}<canvas id="c-${i}" width="${Math.round(v*(n===1?1.5:n===2?1.2:1.1))}" height="${Math.round(h*(n===1?1.5:n===2?1.2:1.1))}" role="img"></canvas><div class="bars">${bar('chem',i,n===1)}${bar('phys',i,n===1)}</div></div>`).join('');
+ list.forEach((s,i)=>frame(s,i,0,false))}
+function frame(s,i,t,done){const has=s.rock&&s.climate&&s.years!==undefined,r=has?run(s.rock,s.climate,s.years):{chemical:0,physical:0},c=$('c-'+i),v=[0,640,470,330][shown.length];
+ chamber(c,s,r.chemical,r.physical,s.years===0?0:t,v);
+ [['chem',r.chemical,0],['phys',r.physical,1]].forEach(([k,a,j])=>{$(`b-${k}-${i}`).style.width=a*t*5+'%';$(`w-${k}-${i}`).textContent=done?r.words[j]:''});
+ c.setAttribute('aria-label',s.rock?`${s.rock}${s.climate?', '+s.climate.toLowerCase():''}${has?', '+num(s.years)+' '+T('yearsN'):''}.${done?` ${T('chem')}: ${r.words[0]}. ${T('phys')}: ${r.words[1]}.`:''}`:T('rTitle'))}
+function play(after){cancelAnimationFrame(raf);const end=()=>{shown.forEach((s,i)=>frame(s,i,1,true));setBusy(false);after?.()};
+ if(calm.matches||shown.every(s=>!s.years))return end();
+ setBusy(true);const t0=performance.now(),top=Math.max(...shown.map(s=>s.years));
+ const f=n=>{const t=Math.min(1,Math.max(0,(n-t0)/5000));if(t>=1)return end();shown.forEach((s,i)=>frame(s,i,ease(t),false));$('why').textContent=`${num(Math.round(top*ease(t)))} ${T('yearsN')}`;raf=requestAnimationFrame(f)};f(t0)}
+function setBusy(b){busy=b;$('fs').disabled=b||S.lock;for(const k of['go','replay','more'])$(k).setAttribute('aria-disabled',b);if(b)$('go').textContent=T('running')}
+
+/* --- controls --- */
+const groups=which=>which.map(k=>{const L={rock:ROCKS,climate:CLIMATES,years:YEARS}[k];return `<fieldset class="grp"><legend>${T(k)}</legend><div class="chips ${k[0]==='c'?'':k[0]}">${L.map((v,i)=>`<label><input type="radio" name="${k}" id="${k}-${i}" value="${i}"${S.pick[k]===v?' checked':''}><span>${k==='years'?num(v):v}</span></label>`).join('')}</div></fieldset>`}).join('');
+const radios=(name,L)=>L.map(([v,t])=>`<label><input type="radio" name="${name}" id="${name}-${v}" value="${v}"><span>${t}</span></label>`).join('');
+const val=n=>$('form').querySelector(`input[name="${n}"]:checked`)?.value;
+const describe=s=>`${s.rock}, ${s.climate.toLowerCase()}, ${num(s.years)} ${T('yearsN')}`;
+function say(ok,msg,extra=''){$('fb').innerHTML=msg?`<p>${ok===null?'':`<b>${T(ok?'yes':'no')}</b> `}${msg}</p>${extra?`<p>${extra}</p>`:''}`:'';$('fbrow').classList.toggle('ok',!!ok);$('fbrow').querySelector('.spk').hidden=!msg}
+const ask=(q,s='')=>{$('qt').textContent=q;$('qs').textContent=s};
+const buttons=(a,b)=>{$('go').hidden=!a;$('go').textContent=a||'';$('more').hidden=!b;$('more').textContent=b||''};
+const notes=()=>{$('note').textContent=[T('note'),S.step?T('steps'):'',shown.some(s=>s.climate===CLIMATES[1])&&!calm.matches?T('freezes'):'',shown.some(s=>s.rock==='Sandstone')?T('sandy'):''].filter(Boolean).join(' ')};
+const lock=b=>{S.lock=b;$('fs').disabled=b};
+
+function show(focus){
+ stopVoice();setBusy(false);lock(false);say(null,'');$('why').textContent='';$('count').textContent='';$('replay').hidden=true;
+ $('steps').innerHTML=STEPS.map((k,i)=>`<li${i===S.step?' aria-current="step"':''}>${T(k)}</li>`).join('');
+ [predict,runs,comp,build][S.step]();notes();if(focus){$('name').focus({preventScroll:true});scrollTo(0,0)}}
+function predict(){S.mode='ask';$('name').textContent=T('pTitle');ask(T('pQ'),T('pS'));$('opts').innerHTML=radios('p',ROCKS.map((r,i)=>[i,r]));buttons(T('pGo'));
+ pics(ROCKS.map(rock=>({rock,climate:CLIMATES[0],years:10000,label:rock})))}
+function count(){$('count').textContent=S.step===1?`${T('rCount')} ${S.runs.length}`:''}
+function runs(){S.mode='set';S.pick={};$('name').textContent=T('rTitle');ask(T('rQ'),T('rS'));$('opts').innerHTML=groups(['climate','rock','years']);buttons(T('rGo'));count();pics([{...S.pick}])}
+function comp(){S.mode='A';S.pick={};$('name').textContent=T('cTitle');ask(T('cA'));const L=S.runs.slice(-4);$('opts').innerHTML=radios('a',L.map((r,i)=>[S.runs.indexOf(r),describe(r)]));buttons(T('cAGo'));pics([{label:T('A')},{label:T('B')}])}
+const pair=()=>[{...S.A,label:`${T('A')}: ${describe(S.A)}`},{...S.pick,label:`${T('B')}: ${describe(S.pick)}`}];
+function compB(){S.mode='B';ask(T('cQ'),T('cS'));$('opts').innerHTML=groups(['climate','rock','years']);buttons(T('cGo'));pics(pair());notes();$('qt').focus({preventScroll:true})}
+function build(){S.mode='goal';S.pick={years:10000};const g=GOALS[G[S.goal]];$('name').textContent=`${T('goal')} ${S.goal+1} ${T('of')} ${G.length}: ${g.name}`;ask(T('rQ'),(G[S.goal]==='ice'?T('bIce')+' ':'')+T('bS'));$('opts').innerHTML=groups(['climate','rock']);buttons(T('rGo'));pics([{...S.pick}])}
+
+// A changed setting puts a fresh rock in the chamber.
+$('opts').onchange=e=>{const k=e.target.name;if(!['rock','climate','years'].includes(k))return;S.pick[k]={rock:ROCKS,climate:CLIMATES,years:YEARS}[k][+e.target.value];
+ pics(S.mode==='B'?pair():[{...S.pick}]);$('why').textContent='';$('replay').hidden=true;say(null,'');notes();if(S.mode==='set')buttons(T('rGo'),S.runs.length>=3?T('next'):'')};
+$('opts').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}};
+$('form').onsubmit=e=>e.preventDefault();
+const why=()=>{$('why').textContent=shown.length===1?run(shown[0].rock,shown[0].climate,shown[0].years).why:'';$('replay').hidden=calm.matches||shown.every(s=>!s.years)};
+
+$('go').onclick=()=>{if(busy)return;stopVoice();const p=S.pick;
+ if(S.mode==='ask'){const v=val('p');if(v===undefined)return say(null,T('pPick'));S.guess=ROCKS[+v];S.lock=true;return play(()=>{lock(true);why();S.mode='next';buttons(T('next'));const best=ROCKS.reduce((a,b)=>run(b,CLIMATES[0],10000).total>run(a,CLIMATES[0],10000).total?b:a);say(null,T(S.guess===best?'pMatch':'pDiff'))})}
+ if(S.mode==='next'){S.step++;return show(true)}
+ if(S.mode==='set'){if(!p.rock||!p.climate||p.years===undefined)return say(null,T('rPick'));if(S.runs.some(r=>same(r,p)))return say(null,T('rSame'));say(null,'');
+  const r={...p};return play(()=>{S.runs.push(r);why();count();buttons(T('rGo'),S.runs.length>=3?T('next'):'');say(null,T('rDone'))})}
+ if(S.mode==='A'){const v=val('a');if(v===undefined)return say(null,T('cAPick'));S.A=S.runs[+v];S.pick={...S.A};say(null,'');return compB()}
+ if(S.mode==='B'){const d=compare(S.A,p);if(!d.changed.length)return say(null,T('cNone'));if(d.changed.length>1)return say(null,T('cMany'));say(null,'');
+  return play(()=>{why();buttons(T('cGo'));if(d.same)return say(null,T('cTie'));S.mode='why';S.changed=d.changed[0];ask(T('cWhy'));$('opts').innerHTML=radios('w',['climate','rock','years'].map(k=>[k,T(k)]));buttons(T('cCheck'));$('qt').focus({preventScroll:true})})}
+ if(S.mode==='why'){const v=val('w');if(!v)return say(null,T('cWhyPick'));if(v!==S.changed)return say(false,T('cWrong'));lock(true);S.mode='next';buttons(T('next'),T('cAgain'));return say(true,T('cRight_'+v))}
+ if(S.mode==='goal'){if(!p.rock||!p.climate)return say(null,T('bPick'));say(null,'');
+  return play(()=>{why();const r=checkGoal(G[S.goal],p.rock,p.climate);buttons(T('rGo'));if(!r.ok)return say(false,r.msg);lock(true);if(S.goal<G.length-1){S.mode='goalNext';buttons(T('bNext'));say(true,r.msg)}else{S.mode='end';buttons('');say(true,r.msg,T('finished'));$('name').focus({preventScroll:true})}})}
+ if(S.mode==='goalNext'){S.goal++;show(true)}};
+$('more').onclick=()=>{if(busy)return;if(S.step===1)S.step=2;show(true)};
+$('replay').onclick=()=>{if(busy)return;const labels=[$('go').textContent,$('why').textContent];play(()=>{$('go').textContent=labels[0];$('why').textContent=labels[1]})};
+const rlabel=()=>{$('reset').textContent=T(sure?'resetSure':'reset')};
+$('reset').onclick=()=>{if(!sure){sure=1;rlabel();return}sure=0;rlabel();cancelAnimationFrame(raf);fresh();show(true)};
+$('reset').onblur=()=>{sure=0;rlabel()};
+
+/* Read-aloud uses the device's own voices. */
+const synth=window.speechSynthesis;function stopVoice(){synth?.cancel();$('voice').textContent=''}
+const words={q:()=>[$('qt').textContent,$('qs').textContent,...[...$('opts').querySelectorAll('legend,label span')].map(e=>e.textContent+(e.tagName==='LEGEND'?':':'.'))].join(' '),fb:()=>[...$('fb').children].map(p=>p.textContent).join(' '),
+ pic:()=>[$('name').textContent+'.',...shown.map((s,i)=>$('w-chem-'+i).textContent?$('c-'+i).getAttribute('aria-label'):''),$('why').textContent,shown.length===1?T('chem')+': '+T('chemDef')+' '+T('phys')+': '+T('physDef'):'',$('note').textContent].filter(Boolean).join(' ')};
+synth?.getVoices();
+document.querySelectorAll('.spk').forEach(b=>{b.setAttribute('aria-label',T('speak'));b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+ b.onclick=()=>{stopVoice();const v=synth?.getVoices().find(v=>v.lang.toLowerCase().startsWith(VOICE[lang]));if(!v){$('voice').textContent=T('noVoice');return}const u=new SpeechSynthesisUtterance(words[b.dataset.say]());u.voice=v;u.lang=v.lang;u.rate=.9;synth.speak(u)}});
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+rlabel();fresh();loadTex().then(()=>{show(false);document.body.dataset.ready=1});
+}
+</script>
+</body>
+</html>

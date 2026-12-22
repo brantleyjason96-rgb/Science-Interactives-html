@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 5 site design</title>
+<meta name="claude:search" content="Design plan for fifteen Unit 5 Earth Science student sites on weathering, erosion, deposition and the rock cycle. Shows a sample lab screen, five page layouts and the sites that use each, shared process icons, rock and sediment patterns, colors and type. Also known as a style guide or design system.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1c21);--ink:light-dark(#12242b,#eef5f6);--soft:light-dark(#4a5d64,#b4c5ca);--head:light-dark(#0b4454,#08303c);--panel:light-dark(#e3eff0,#17303a);--line:light-dark(#71888f,#7d979f);--act:light-dark(#0a5a86,#8fd0f2);--actink:light-dark(#fff,#07212e);--no:light-dark(#96260f,#ffb39f);--ok:light-dark(#14622f,#8fdca6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+section{padding:34px max(5vw,16px)}section>*{max-width:1240px;margin-inline:auto}
+.hero{background:var(--head);color:#fff;padding-block:30px 40px}.tint{background:var(--panel)}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 auto 8px}h2{font-size:27px;line-height:1.15;margin:0 auto 6px}h3{font-size:18px;margin:10px 0 2px}
+p{max-width:70ch;margin:0 0 12px}section>p{margin-inline:auto;max-width:1240px}
+svg{display:block;width:100%;height:auto}
+.screen{background:var(--bg);color:var(--ink);border-radius:12px;overflow:hidden;margin-top:18px;border:2px solid #fff}
+.bar{background:light-dark(#0b4454,#08303c);color:#fff;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:10px 20px}.bar b{font-size:21px;flex:1 1 auto}.bar span{font-size:15px}.bar .on{border-bottom:3px solid #fff;font-weight:700}
+.body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding:16px 20px}
+.body svg{border-radius:10px}.side{background:var(--panel);border-radius:12px;padding:14px;font-size:16px}
+.side strong{display:block;margin-bottom:6px;font-size:18px}.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pick span{border:2px solid var(--line);background:var(--bg);border-radius:9px;padding:6px 12px}.pick .on{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act);font-weight:650}
+.main{background:var(--act);color:var(--actink);border-radius:9px;padding:11px;text-align:center;font-weight:650;font-size:18px}
+.note{font-size:15px;margin-top:10px}
+.lay{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:26px;margin-top:18px}
+.lay p{font-size:16px;margin:0}.lay .who{font-weight:650;margin-top:6px}
+.wire{border:2px solid var(--line);border-radius:8px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;margin-top:16px}
+.row figure{margin:0;text-align:center;font-size:16px;font-weight:650}.row svg{max-width:120px;margin:0 auto 6px}
+.row small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.three{max-width:760px;margin-inline:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.three-wrap{margin-inline:auto}
+dl{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:0 20px;margin-top:14px}dt,dd{margin:0;padding:11px 0;border-top:1px solid var(--line)}dt{font-weight:700}
+@media(max-width:700px){.body{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<section class="hero"><h1>One design for all 15 sites</h1>
+<p>Built for student Chromebooks. Students learn one screen in W9, then use it all unit. This sketch shows how W4 could look. Its choices and results still need your approval.</p>
+<div class="screen"><div class="bar"><b>Weathering Chamber</b><span>Predict</span><span class="on">Run</span><span>Compare</span><span>Build</span></div>
+<div class="body"><div id="chamber"></div><div class="side"><strong>Choose a climate.</strong><div class="pick"><span>Warm and wet</span><span class="on">Freeze and thaw</span><span>Hot and dry</span><span>Always frozen</span></div><strong>Choose a rock.</strong><div class="pick"><span>Limestone</span><span>Sandstone</span><span class="on">Granite</span></div><strong>Choose the years.</strong><div class="pick"><span>0</span><span>100</span><span class="on">1,000</span><span>10,000</span></div><div class="main">Run the chamber</div><p class="note">Hints and results always appear here, under the main button.</p></div></div></div>
+</section>
+<section><h2>Five layouts cover every site</h2><p>In the first three, the picture is on the left and the work is on the right. Timeline and Hub need the full width.</p><div class="lay" id="lay"></div></section>
+<section class="tint"><h2>Three process icons, always with the word</h2><p>The same icons go on the sites, slides and paper sheets. They work in black and white.</p><div class="three-wrap"><div class="row three" id="proc"></div></div></section>
+<section><h2>Each material looks the same everywhere</h2><p>A pattern identifies each one, so students never depend on color. The rock patterns stand for the three rock types in W1 and W14. W5, W6 and W8 show real textures, because marble has no bands and obsidian has no crystals. Sediment sizes are not to scale.</p><div class="row" id="mat"></div><div class="row" id="sed"></div></section>
+<section class="tint"><h2>Rules every screen follows</h2><dl>
+<dt>Screen</dt><dd>The main work fits in 1366 × 600. That is my estimate of the space left on a 1366 × 768 Chromebook after the browser bars, to be confirmed at school. It still works at 1000 wide inside Google Sites. No phone version.</dd>
+<dt>One job at a time</dt><dd>One question, or one set of controls, then one filled blue button. Blue always means “press this.”</dd>
+<dt>Feedback</dt><dd>“Yes.” or “Not yet.” comes first, in words. Then one hint. It always appears under the main button.</dd>
+<dt>Language support</dt><dd>English on top, the student’s language under it. A speaker button sits beside each block of text. Each new language stays off until it is reviewed.</dd>
+<dt>Words</dt><dd>Short sentences, one action each. Text is 17 px or larger for reading and 15 px for small labels.</dd>
+<dt>Motion</dt><dd>A scene plays once for about 5 seconds, then stops. With reduced motion on, it becomes three still pictures.</dd>
+<dt>Pictures</dt><dd>Flat, drawn landscapes with a dashed ring for “look here.” Real photos appear only in W8 and W13.</dd>
+<dt>Paper sheet</dt><dd>Same title, scene names, icons and step names as the site.</dd></dl></section>
+<script>{
+const $=i=>document.getElementById(i),N=n=>[...Array(n).keys()],R=i=>{const x=Math.sin(i*127.1+11.7)*43758.5;return x-Math.floor(x)};
+$('chamber').innerHTML=`<svg viewBox="0 0 640 320" role="img" aria-label="Sketch: a granite rock in a glass chamber. Ice fills its cracks and broken pieces lie beside it."><rect width="640" height="320" fill="#c9dce6"/><path d="M0 262H640V320H0Z" fill="#6c7a80"/><rect x="70" y="26" width="500" height="240" rx="18" fill="#eef7fb" stroke="#24505f" stroke-width="5"/><path d="M74 232H566V250Q566 262 552 262H88Q74 262 74 250Z" fill="#b9a987"/>${N(24).map(i=>`<circle cx="${92+R(i)*455}" cy="${46+R(i+40)*160}" r="3.5" fill="#fff" stroke="#6f9db3"/>`).join('')}<path d="M190 236L176 178L220 112L300 78L388 88L444 140L460 200L446 236Z" fill="#b9a9a4" stroke="#38342f" stroke-width="3"/>${N(70).map(i=>{const x=212+R(i)*216,y=128+R(i+90)*98;return `<rect x="${x}" y="${y}" width="7" height="6" transform="rotate(${R(i+7)*90} ${x} ${y})" fill="${['#4c4744','#f4ece8','#d8938a'][i%3]}"/>`}).join('')}<path d="M300 78L312 82L309 130L320 172L306 128Z" fill="#dff4fd" stroke="#2c5d73" stroke-width="2.5"/><path d="M388 88L399 97L378 140L372 176L370 136Z" fill="#dff4fd" stroke="#2c5d73" stroke-width="2.5"/>${[[472,228,11],[494,232,8],[482,238,7],[512,234,10]].map(([x,y,r])=>`<path d="M${x-r} ${y}L${x-r/2} ${y-r}L${x+r*.7} ${y-r*.8}L${x+r} ${y+r*.3}L${x} ${y+r*.7}Z" fill="#b9a9a4" stroke="#38342f" stroke-width="2"/>`).join('')}</svg>`;
+// wireframes
+const b=(x,y,w,h,f='var(--panel)',r=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="var(--line)" stroke-width="2"/>`,m=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="26" rx="6" fill="var(--act)"/>`,tx=(x,y,s)=>`<text x="${x}" y="${y}" font-size="19" fill="var(--ink)" text-anchor="middle" font-family="system-ui,sans-serif">${s}</text>`;
+const W=[
+['Decide','Look at evidence, choose an answer, get a hint.','W9, W8, W13',b(16,50,330,196)+tx(181,155,'Picture')+[0,1,2].map(i=>b(366,50+i*44,218,34,'var(--bg)')).join('')+m(366,186,218)],
+['Lab','Set the controls, run it, read the results.','W2, W3, W4, W5, W6, W7, W11, W12',b(16,50,330,140)+tx(181,127,'Picture')+b(16,200,330,46,'var(--bg)')+tx(181,230,'Results')+[0,1].map(i=>b(366,50+i*60,218,48,'var(--bg)')).join('')+tx(475,81,'Control 1')+tx(475,141,'Control 2')+m(366,186,218)],
+['Path','Choose a process and watch the rock change.','W1, W14',b(16,50,330,140)+[[70,85],[180,72],[290,85],[110,155],[245,155]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>`).join('')+b(16,200,330,46,'var(--bg)')+tx(181,230,'Path so far')+[0,1,2,3,4].map(i=>b(366,50+i*40,218,31,'var(--bg)')).join('')],
+['Timeline','Move the slider, then place event cards.','W10',b(16,50,568,96)+tx(300,105,'Picture')+`<path d="M30 172H570" stroke="var(--ink)" stroke-width="4"/><circle cx="210" cy="172" r="12" fill="var(--act)"/>`+[0,1,2,3].map(i=>b(16+i*102,196,90,50,'var(--bg)')).join('')+m(430,208,154)],
+['Hub','Choose a week, then one activity.','W15',[0,1,2].map(i=>b(16,50+i*42,130,34,'var(--bg)')).join('')+tx(81,74,'Week')+[0,1,2].map(i=>b(166,50+i*68,418,58)).join('')+tx(375,86,'Activity')]];
+$('lay').innerHTML=W.map(([n,d,w,s])=>`<div><svg class="wire" viewBox="0 0 600 262" aria-hidden="true"><rect width="600" height="36" fill="light-dark(#0b4454,#08303c)"/><rect x="16" y="12" width="150" height="12" rx="4" fill="#fff"/>${s}</svg><h3>${n}</h3><p>${d}</p><p class="who">${w}</p></div>`).join('');
+const S='fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"',ic=s=>`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="3" y="3" width="114" height="114" rx="16" fill="#fff" stroke="#111" stroke-width="3"/>${s}</svg>`,dots=a=>a.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#111"/>`).join('');
+$('proc').innerHTML=[['Weathering','breaks or changes',`<path d="M22 92L18 60L42 28L78 26L102 58L98 92Z" ${S}/><path d="M62 27L52 48L66 62L54 90" ${S} fill="none"/>`],['Erosion','moves',dots([[26,48],[34,72],[52,58]])+`<path d="M22 92H98M66 58H98M84 42L100 58L84 74" ${S} fill="none"/>`],['Deposition','stops and settles',`<path d="M60 18V50M46 38L60 52L74 38M18 100H102" ${S} fill="none"/>`+dots([[36,90],[52,90],[68,90],[84,90],[44,76],[60,76],[76,76],[60,63]])]].map(([n,d,s])=>`<figure>${ic(s)}${n}<small>${d}</small></figure>`).join('');
+let k=0;const c=(f,s)=>{k++;return `<svg viewBox="0 0 120 120" aria-hidden="true"><clipPath id="c${k}"><circle cx="60" cy="60" r="54"/></clipPath><g clip-path="url(#c${k})"><rect width="120" height="120" fill="${f}"/>${s}</g><circle cx="60" cy="60" r="54" fill="none" stroke="#38342f" stroke-width="4"/></svg>`};
+const wav=(cl,w,a)=>N(7).map(i=>`<path d="M0 ${12+i*17}q15 ${-a} 30 0t30 0t30 0t30 0" fill="none" stroke="${cl}" stroke-width="${w}"/>`).join('');
+$('mat').innerHTML=[['Water','thin waves',c('#3b8dab',wav('#d9f1f7',3,9))],['Ice','long cracks',c('#d3edf7','<path d="M20 0L48 44L34 120M48 44L96 66L120 58M96 66L84 120" fill="none" stroke="#4c8099" stroke-width="4"/>')],['Magma','thick glowing swirls',c('#c33a12',wav('#ffd06a',8,22))],['Igneous','mixed crystals',c('#b9a9a4',N(60).map(i=>{const x=R(i)*112,y=R(i+70)*112;return `<rect x="${x}" y="${y}" width="13" height="11" transform="rotate(${R(i+9)*90} ${x} ${y})" fill="${['#4c4744','#f4ece8','#d8938a'][i%3]}"/>`}).join(''))],['Sedimentary','flat layers',c('#d39c5e',N(5).map(i=>`<rect y="${10+i*24}" width="120" height="10" fill="#8f5a29"/>`).join(''))],['Metamorphic','bent bands',c('#d5d2d6',wav('#54505e',7,26))]].map(([n,d,s])=>`<figure>${s}${n}<small>${d}</small></figure>`).join('');
+$('sed').innerHTML=[['Pebbles',13],['Sand',5],['Silt',2.4],['Clay',1.1]].map(([n,r])=>`<figure><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" rx="8" fill="#f3e6c8"/>${N(n==='Pebbles'?6:n==='Sand'?26:90).map(i=>n==='Pebbles'?`<circle cx="${22+(i%3)*38}" cy="${19+(i>2?32:0)}" r="${r}" fill="#8a7c68" stroke="#38342f" stroke-width="2"/>`:`<circle cx="${8+R(i+3)*104}" cy="${8+R(i+200)*54}" r="${r}" fill="#6b4a1c"/>`).join('')}</svg>${n}</figure>`).join('');
+}</script></body></html>
