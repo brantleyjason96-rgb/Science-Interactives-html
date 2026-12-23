@@ -34,7 +34,7 @@ Say: “Read `website-builder-html/unit-5/PLAN.md` and continue with Next steps.
 - **W9:** built in English. The scenes are approved and the rusting note is in. It passed 50 of 50 automated checks. The paper sheets and key are made and waiting for review. It still needs the school checks.
 - **W4:** the spec, rules and English draft are approved. It passed 96 of 96 automated checks. The paper sheet and answer key are made and waiting for review. Checkpoint 4 still needs the school checks.
 - **W2:** the spec, rules and English draft are approved (sand only for now). It passed 95 of 95 page checks, plus 6 speed checks. The paper sheets are approved. It still needs the school checks.
-- **W7:** the spec and rules are approved. The English draft passed 136 of 136 page checks, plus 6 speed checks, and is approved. The paper sheets and key are made and waiting for review. It still needs the school checks.
+- **W7:** the spec and rules are approved. The English draft passed 136 of 136 page checks, plus 6 speed checks, and is approved. The paper sheets are approved. It still needs the school checks.
 - **All other sites:** not started.
 - **Biggest open question:** W9 is about 350 KB. Test it in a Google Sites embed on a student Chromebook before converting other sites to realistic scenes.
 
@@ -47,8 +47,8 @@ The first five sites include all four must-finish sites, plus W7, which reuses t
 | 1 | W9 Break, Move or Drop? | Jan 11 | Nothing | 3. Draft (tests in progress) |
 | 2 | W4 Weathering Chamber | Jan 11 | W9 look, embed test | 3. Draft (tests in progress) |
 | 3 | W2 Stream Table Lab | Jan 18 | Tray lab settings (found) | 3. Draft (tests in progress) |
-| 4 | W7 Sediment Drop | Jan 25 | W9 river and lake pictures | 3. Draft (paper sheets in review) |
-| 5 | W1 Rock Cycle Lab | Feb 8 | Board game rules, sample photos | Not started |
+| 4 | W7 Sediment Drop | Jan 25 | W9 river and lake pictures | 4. Tests (paper sheets approved) |
+| 5 | W1 Rock Cycle Lab | Feb 8 | Sample photos | 1. Spec (in review) |
 | 6 | W15 Unit 5 Hub | When four sites are ready | Four class-ready sites | Not started |
 | 7 | W3 Ice Over Michigan | Jan 25 | Checked map sources | Not started |
 | 8 | W5 Crystal Cooler | Feb 1 | Sample photos | Not started |
@@ -109,7 +109,7 @@ One clear photo of each sample, in daylight on a plain background. If a sample i
 
 | Site | Samples |
 | --- | --- |
-| W1 and W14 | One igneous, one sedimentary, one metamorphic, and loose sediment |
+| W1 and W14 | Granite, sandstone, gneiss and quartzite, plus loose sand |
 | W5 | Granite, rhyolite, obsidian |
 | W6 | Shale, slate, schist, gneiss, limestone, marble, sandstone, quartzite |
 | W8 | Every numbered sample students will classify |
@@ -546,7 +546,7 @@ Students do all four steps **twice**, with a different variable each time. A thi
 
 ### W7 Sediment Drop
 
-**Status:** spec approved Dec 22, rules and English draft approved Dec 23. Paper sheets waiting for review.
+**Status:** spec approved Dec 22, rules, English draft and paper sheets approved Dec 23. It still needs the school checks.
 
 **Goal:** predict where different sediments settle, and use layers as evidence of how fast a river was moving.
 
@@ -672,30 +672,96 @@ Students do all four steps **twice**, with a different variable each time. A thi
 
 ### W1 Rock Cycle Lab
 
+**Status:** spec written Dec 23, waiting for approval.
+
 **Goal:** model how any rock can become another, and name the energy behind each change.
 
+- **Standard:** MS-ESS2-1.
 - **Layout:** Path.
-- **Pictures:** classroom sample photos for the rocks; realistic magma and sediment.
-- **Students control:** the starting material and one of five processes at a time.
-- **Flow:** explore freely, predict the next material, reach a target in the fewest steps, then draw the path on paper.
-- **Left out:** a fixed circle with one direction.
+- **When to use it:** the week of Feb 8, before the board game. The game uses the same names and rules, so students arrive knowing the moves.
+- **Pictures:** labeled sample photos for the rocks; realistic magma and sediment. Each process plays as a scene of about 5 seconds.
+- **Students control:** the starting material and one process at a time.
+- **Left out:** a fixed circle, dice and luck, exact temperatures and depths, crystal size (W5), layers in metamorphic rock (W6), timers and points.
 
-| Start | Melt | Cool | Weather and erode | Compact and cement | Heat and pressure |
-| --- | --- | --- | --- | --- | --- |
-| Magma | Hint | Igneous | Hint | Hint | Hint |
-| Igneous | Magma | Hint | Sediment | Hint | Metamorphic |
-| Sedimentary | Magma | Hint | Sediment | Hint | Metamorphic |
-| Metamorphic | Magma | Hint | Sediment | Hint | Metamorphic |
-| Sediment | Hint | Hint | Hint | Sedimentary | Hint |
+**Proposed changes from the first plan**
+
+| First plan | Now | Why |
+| --- | --- | --- |
+| Melt, Cool, Weather and erode, Compact and cement, Heat and pressure | The board game’s five process names | Students see the same words on the site, the board and the cards |
+| Sediment with weathering and erosion gives a hint | Sediment **stays sediment** and is carried farther | The board game allows this move |
+| Free exploring, then one target | Explore, Predict, Missions, Two paths | Two paths gives direct evidence that the rock cycle is not a circle |
+
+The rules follow the board game’s Rules Table: 10 changes, 2 stays and 13 hints. The full table and the mission answers are in the teacher’s private build spec.
+
+**Flow**
+
+| Step | Students do | They move on when |
+| --- | --- | --- |
+| 1. Explore | Choose a starting material, then a process. Watch what happens. The path is recorded on a map. | They have made a change with each of the five processes |
+| 2. Predict | For four new pairs, predict the result, run it, then choose what powers it. | They have run all four and named each energy source |
+| 3. Missions | Reach a target in the fewest steps: igneous rock to sedimentary rock, then sediment to igneous rock. | They have finished both in the fewest steps |
+| 4. Two paths | Go from sedimentary rock to metamorphic rock in two different ways, then compare the paths. | They have made two different paths and chosen what the paths show |
+
+**The map:** the five materials sit in the same places as on the game board. Arrows appear only after a student makes that change, so the map never shows a finished circle.
+
+**Energy, in the board game’s words**
+
+| Energy | Processes |
+| --- | --- |
+| Sun and gravity | Weathering and erosion; deposition, compaction, cementation |
+| Earth’s inside heat | Melting; heat and pressure |
+| Heat leaves | Cooling and crystallization |
+
+**Feedback**
+
+- A process that does not fit is never called wrong. The rock stays the same, and a hint says why, such as “This rock is already solid. Only magma can cool into igneous rock.”
+- A prediction is never marked wrong. The page says whether it matches the result.
+- A mission that takes extra steps still counts as reaching the target. The page asks students to try again with fewer steps and gives the number to aim for, but not the path.
+- A wrong energy choice gets a hint about where the process happens: at the surface or deep inside Earth.
+
+**Key words, explained where they first appear**
+
+- **Magma:** melted rock under the ground.
+- **Igneous rock:** forms when melted rock cools and hardens.
+- **Sedimentary rock:** forms when sediment is pressed and stuck together.
+- **Metamorphic rock:** forms when heat and pressure change a rock, but the rock stays solid.
+- **Crystallization:** crystals form as magma cools.
+
+**Notes that stay on screen:** “This is one example. Not all igneous rocks look like this.” and “Real changes can take thousands to millions of years.”
+
+**Paper sheet:** a map to complete with arrows and process names, the four predictions with their energy, both missions, and a claim with evidence and reasoning: “Can a rock take more than one path? I know because ___.” The board game’s exit check asks whether the rock cycle is a circle, so this sheet prepares students without asking the same question.
+
+**Science ideas the rules table must follow**
+
+- Only melting makes magma. Heat and pressure change a rock while it stays solid.
+- Only magma can cool into igneous rock.
+- Sediment must become rock before it can melt or become metamorphic in this model.
+- Weathering and erosion can break down any rock at Earth’s surface.
+- Rocks can skip, repeat or go back. No order is fixed.
+
+**Check closely**
+
+- **Which metamorphic rock:** the game board names granite, sandstone and gneiss. Granite can become gneiss, but sandstone usually becomes **quartzite**. The site should show gneiss after granite and quartzite after sandstone. This also matches W6.
+- **Simple steps:** real sediment can be buried and changed without a clear stop as sedimentary rock. The model treats each change as a separate step.
+- **Getting to the surface:** rock that formed deep underground must be lifted up before it can weather. The weathering scene says so in one sentence.
+
+**Decisions**
+
+1. Use the board game’s process names and its “stays sediment” rule? Default: yes.
+2. Use quartzite after sandstone? Default: yes, which needs a fourth rock photo.
+3. Photos of the classroom samples, or labeled public domain photos? Default: classroom samples.
 
 **Site tests**
 
-- [ ] All 25 combinations match this table: 11 changes and 14 hints.
-- [ ] Each hint explains why the process does not apply yet.
+- [ ] All 25 combinations match the rules table: 10 changes, 2 stays and 13 hints.
+- [ ] Each hint explains why the process does not fit yet.
 - [ ] Rock photos are labeled samples, and the page does not suggest that every rock of a type looks the same.
+- [ ] Sandstone never turns into gneiss.
 - [ ] Heat and pressure keeps the rock solid; only melting makes magma.
-- [ ] Sunlight and gravity are linked to weathering and erosion; Earth’s inner heat to melting and metamorphism.
+- [ ] Each process shows the energy source in the table above.
 - [ ] Every target can be reached, and “fewest steps” is correct.
+- [ ] Two paths accepts any two different paths and rejects the same path twice.
+- [ ] The map shows only the changes the student has made.
 - [ ] Names and paths match the board game.
 
 ### W5 Crystal Cooler
@@ -838,10 +904,11 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 
 - [x] **W9 review:** scenes approved, with the rusting note.
 - [x] **W2 English draft:** approved, with sand only.
-- [ ] **Paper sheets:** review W9, W4 and W7, both versions. W2 is approved.
+- [ ] **Paper sheets:** review W9 and W4, both versions. W2 and W7 are approved.
 - [x] **W7 spec:** approved, with the three changes.
 - [x] **W7 rules table:** approved.
 - [x] **W7 English draft:** approved.
+- [ ] **W1 spec:** approve or change it, including its three decisions.
 - [ ] **Embed test:** does W9 paste into Google Sites and run smoothly on a student Chromebook?
 
 **Needed later**
@@ -854,7 +921,7 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 
 ## Next steps
 
-1. The teacher reviews the W9, W4 and W7 paper sheets and keys.
-2. The teacher tests W9, W4 and W2 in Google Sites on a student Chromebook. If W9 is slow, Claude speeds up its slowest scenes.
+1. The teacher reviews the W9 and W4 paper sheets and keys.
+2. The teacher tests W9, W4, W2 and W7 in Google Sites on a student Chromebook. If W9 is slow, Claude speeds up its slowest scenes.
 3. A fluent speaker checks the ML key words, especially Arabic and Haitian Creole.
-4. Claude writes the W1 spec, after the W7 sheets are approved.
+4. The teacher reviews the W1 spec and takes the four rock photos. Claude then writes the W1 rules table.
