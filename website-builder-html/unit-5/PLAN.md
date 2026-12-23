@@ -50,7 +50,7 @@ The first five sites include all four must-finish sites, plus W7, which reuses t
 | 4 | W7 Sediment Drop | Jan 25 | W9 river and lake pictures | 3. Draft (tests in progress) |
 | 5 | W1 Rock Cycle Lab | Feb 8 | Sample photos | 3. Draft (tests in progress) |
 | 6 | W15 Unit 5 Hub | When four sites are ready | Four class-ready sites | Not started |
-| 7 | W3 Ice Over Michigan | Jan 25 | Checked map sources | Not started |
+| 7 | W3 Ice Over Michigan | Jan 25 | Checked map sources | English draft and paper sheets approved |
 | 8 | W5 Crystal Cooler | Feb 1 | Sample photos | Not started |
 | 9 | W8 Rock Detective | Feb 1 | Rock sample list and photos | Not started |
 | 10 | W6 Squeeze and Heat | Feb 8 | W1 look, sample photos | Not started |

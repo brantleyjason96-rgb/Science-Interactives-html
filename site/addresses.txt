@@ -9,6 +9,7 @@ flashcards-unit-7
 fronts-and-forecast
 fronts-on-the-move
 highs-and-lows
+ice-over-michigan
 lake-effect-snow
 land-and-sea-breeze
 mapping-earthquakes
