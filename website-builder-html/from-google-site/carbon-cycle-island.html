@@ -1,0 +1,1917 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carbon Cycle Island</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Arabic:wght@400;600&display=swap">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --paper:#EEF4F1; --surface:#FFFFFF; --surface-2:#F5F9F7; --ink:#12231E; --muted:#4D625B; --line:#C5D5CF;
+  --accent:#0A6680; --accent-ink:#FFFFFF; --accent-soft:#DCEEF3;
+  --l2:#7B3F8F;
+  --ok:#17703E; --ok-soft:#E3F3E8; --bad:#AE2A20; --bad-soft:#FBE7E4; --try:#8A5A00; --try-soft:#FFF3D6;
+  --hl:#FFE7A0; --hl-ink:#3C2A00;
+  --ribbon:#1F4FD1; --ribbon-2:#6E93F2;
+  --atm:#E3EEF9; --bio:#E3F0DC; --ocean:#D5ECF2; --deep:#B6DAE7; --rock:#ECE3D6; --sea:#DDEFF4; --sea-top:#C4E3EC; --sun:#F2B632; --leaf:#3F8A4F;
+  --shadow:0 1px 2px rgba(18,35,30,.06), 0 6px 18px rgba(18,35,30,.07);
+  --display:"Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --arabic:"Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ color-scheme:dark;
+    --paper:#0E1916; --surface:#15231F; --surface-2:#1A2B26; --ink:#E3EEEA; --muted:#9FB4AD; --line:#2E423C;
+    --accent:#56C2DD; --accent-ink:#052731; --accent-soft:#163A44;
+    --l2:#D7A8EA;
+    --ok:#6BD497; --ok-soft:#173826; --bad:#FF8F85; --bad-soft:#3E1C19; --try:#F2C35B; --try-soft:#3A2E10;
+    --hl:#5B4A12; --hl-ink:#FFF0C2;
+    --ribbon:#86A8FF; --ribbon-2:#3A5DC4;
+    --atm:#1B2D40; --bio:#1C3122; --ocean:#143640; --deep:#0F4A5B; --rock:#352E23; --sea:#0F2A33; --sea-top:#133A46; --sun:#E0A826; --leaf:#6FBF7E;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{ color-scheme:dark;
+  --paper:#0E1916; --surface:#15231F; --surface-2:#1A2B26; --ink:#E3EEEA; --muted:#9FB4AD; --line:#2E423C;
+  --accent:#56C2DD; --accent-ink:#052731; --accent-soft:#163A44;
+  --l2:#D7A8EA;
+  --ok:#6BD497; --ok-soft:#173826; --bad:#FF8F85; --bad-soft:#3E1C19; --try:#F2C35B; --try-soft:#3A2E10;
+  --hl:#5B4A12; --hl-ink:#FFF0C2;
+  --ribbon:#86A8FF; --ribbon-2:#3A5DC4;
+  --atm:#1B2D40; --bio:#1C3122; --ocean:#143640; --deep:#0F4A5B; --rock:#352E23; --sea:#0F2A33; --sea-top:#133A46; --sun:#E0A826; --leaf:#6FBF7E;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.3);
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 var(--body); -webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px; margin:0 auto; padding-inline:16px; padding-block:0 32px}
+h1,h2,h3{font-family:var(--display); line-height:1.15; text-wrap:balance; margin:0 0 .4em}
+h1{font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800}
+h2{font-size:1.45rem; font-weight:800}
+h3{font-size:1.05rem; font-weight:600; margin-top:1em}
+p{margin:0 0 .6em}
+.en{display:inline}
+.l2{display:block; color:var(--l2); font-size:.86em; line-height:1.45; margin-top:.1em}
+.l2[lang="ar"]{font-family:var(--arabic); font-size:.9em; text-align:right}
+button .l2, .chip .l2, .tag .l2{font-size:.82em}
+.nw{white-space:nowrap; unicode-bidi:isolate}
+.small{font-size:.9rem} .muted{color:var(--muted)} .tnum{font-variant-numeric:tabular-nums}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+
+/* ---------- top bar ---------- */
+#top{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; justify-content:space-between; padding:8px max(16px, calc((100% - 1148px)/2))}
+.brand{display:flex; gap:10px; align-items:center; min-width:0}
+.logo svg{width:46px; height:32px; display:block}
+.bt{font-family:var(--display); font-weight:800; font-size:1.15rem; margin:0; letter-spacing:-.01em}
+.bs{margin:0; font-size:.82rem; color:var(--muted)}
+.bs .l2{display:none}
+.tools{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.tool{display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:4px 10px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); font:600 .85rem var(--body); cursor:pointer}
+.tool select{border:0; background:transparent; color:inherit; font:inherit; padding:2px 0; cursor:pointer}
+.tbtn.on{border-color:var(--accent); background:var(--accent-soft); color:var(--ink)}
+.tbtn.on::after{content:"ON"; font-size:.68rem; letter-spacing:.06em; background:var(--accent); color:var(--accent-ink); border-radius:999px; padding:1px 6px}
+.hlmark{background:var(--hl); color:var(--hl-ink); border-radius:4px; padding:0 3px; font-weight:700}
+
+/* ---------- steps ---------- */
+.steps{list-style:none; display:flex; flex-wrap:wrap; gap:6px 18px; margin:14px 0 12px; padding:0; font-size:.88rem; color:var(--muted)}
+.steps li{display:flex; align-items:center; gap:7px}
+.steps .l2{display:inline; margin-left:4px; font-size:.84em}
+.sn{width:24px; height:24px; border-radius:50%; display:grid; place-items:center; border:1.5px solid var(--line); font-weight:700; font-size:.78rem; background:var(--surface)}
+.steps .done .sn{background:var(--ok-soft); border-color:var(--ok); color:var(--ok)}
+.steps .cur{color:var(--ink); font-weight:700}
+.steps .cur .sn{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+
+/* ---------- panels + controls ---------- */
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:16px; box-shadow:var(--shadow)}
+.btn{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; min-height:44px; padding:8px 18px; border-radius:10px; border:1.5px solid var(--accent); background:var(--surface); color:var(--accent); font:700 1rem var(--body); cursor:pointer; text-align:center}
+.btn .l2{color:inherit; opacity:.85; margin:0}
+.btn.primary{background:var(--accent); color:var(--accent-ink)}
+.btn.ghost{border-color:var(--line); color:var(--ink)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn:not(:disabled):hover{filter:brightness(1.06)}
+.btn.danger-ghost{border-color:var(--line); color:var(--muted); font-weight:600}
+.btn.danger-ghost.armed{border-color:var(--bad); color:var(--bad); background:var(--bad-soft)}
+.actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:flex-end; margin-top:14px}
+.actions .msg{margin:0 auto 0 0}
+.msg{color:var(--try); font-weight:700}
+.spk{display:inline-grid; place-items:center; width:32px; height:32px; vertical-align:middle; margin-inline-start:4px; border-radius:50%; border:1.5px solid var(--accent); background:var(--surface); color:var(--accent); cursor:pointer; padding:0}
+.spk:hover{background:var(--accent-soft)}
+.voice-note{background:var(--try-soft); color:var(--ink); border-radius:10px; padding:8px 12px; font-size:.9rem}
+.kw{font:inherit; color:var(--hl-ink); background:var(--hl); border:0; border-bottom:2px solid var(--try); border-radius:4px; padding:0 3px; cursor:pointer}
+input:not([type=checkbox]), select, textarea{font:inherit; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--line); border-radius:10px; padding:9px 12px; min-height:44px; width:100%}
+textarea{resize:vertical; line-height:1.5}
+input[type=checkbox]{width:22px; height:22px; accent-color:var(--accent); flex:none; margin-top:2px}
+.chip{display:inline-flex; flex-direction:column; align-items:flex-start; gap:0; min-height:38px; padding:6px 12px; border-radius:10px; border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink); font:600 .92rem var(--body); cursor:pointer; text-align:left}
+.chip.on{border-color:var(--accent); background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent)}
+.chip .tick{color:var(--ok); font-weight:700; margin-right:4px}
+.chip.seen{border-style:solid}
+
+/* ---------- start ---------- */
+.start-hero{display:flex; gap:20px; align-items:center}
+.start-hero .island{width:150px; flex:none}
+.lead{font-size:1.08rem; max-width:62ch}
+.start-form{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:20px; margin-top:12px}
+.fields{display:grid; gap:6px; align-content:start}
+.fields label{font-weight:700; margin-top:6px}
+.helpers{border:1.5px dashed var(--line); border-radius:12px; padding:10px 14px 12px; margin:0; display:grid; gap:10px}
+.helpers legend{font-family:var(--display); font-weight:600; padding:0 6px}
+.hrow{display:grid; gap:4px; font-weight:600}
+.hrow.chk{display:flex; gap:10px; align-items:flex-start; cursor:pointer}
+.start-form .actions{grid-column:1/-1}
+
+/* ---------- figures ---------- */
+.fig{background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:6px; overflow-x:auto}
+.fig-svg{display:block; width:100%; height:auto; min-width:320px}
+.box{stroke:var(--line); stroke-width:1.5}
+.box-atm{fill:var(--atm)} .box-bio{fill:var(--bio)} .box-ocean{fill:var(--ocean)} .box-deep{fill:var(--deep)} .box-rock{fill:var(--rock)}
+.sea{fill:var(--sea)} .sea-top{fill:var(--sea-top)} .sun{fill:var(--sun)} .leaf{fill:none; stroke:var(--leaf); stroke-width:5; stroke-linecap:round}
+.ln{fill:none; stroke:var(--muted); stroke-width:2.2}
+.mk{fill:var(--muted)} .mkA{fill:var(--accent)}
+.f-box{fill:var(--ink); font-family:var(--display); font-weight:600}
+.f-lbl{fill:var(--ink); font-family:var(--body)}
+.f-arr{fill:var(--ink); font-family:var(--body); font-weight:700; paint-order:stroke; stroke:var(--surface-2); stroke-width:4px; stroke-linejoin:round}
+.f-l2{fill:var(--l2); font-family:var(--body); paint-order:stroke; stroke:var(--surface-2); stroke-width:3px; stroke-linejoin:round}
+.f-l2[direction="rtl"]{font-family:var(--arabic)}
+.f-num{fill:var(--ink); font:800 17px var(--display); font-variant-numeric:tabular-nums}
+.f-flux{fill:var(--ink); font:700 13px var(--body); paint-order:stroke; stroke:var(--sea); stroke-width:4px}
+.f-key{fill:var(--muted); font-family:var(--body)}
+.figcap{padding:6px 8px 2px; color:var(--muted)} .figcap p{margin:0 0 4px} .figcap .credit{font-style:italic; font-size:.8rem}
+.f-credit{fill:var(--muted); font:italic 11px var(--body)}
+.arr .hit{fill:none; stroke:transparent; stroke-width:18}
+.arr.tap{cursor:pointer}
+.arr.tap:hover .ln{stroke:var(--accent)}
+.arr.on .ln{stroke:var(--accent); stroke-width:4}
+.arr.on .f-arr{fill:var(--accent)}
+.dot{fill:var(--ink); stroke:var(--surface); stroke-width:3}
+
+/* ---------- warm-up ---------- */
+.learn-grid{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:18px; align-items:start}
+.procs{display:flex; flex-wrap:wrap; gap:8px}
+.info{margin-top:10px; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:12px 14px; min-height:96px}
+.info-move{font-size:1.05rem; font-weight:700}
+.role{margin:0; padding:8px 10px; border-radius:8px; background:var(--accent-soft)}
+.sort-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+.card{border:1.5px solid var(--line); border-radius:12px; padding:12px; background:var(--surface-2)}
+.sort-card.is-ok{border-color:var(--ok); background:var(--ok-soft)}
+.sort-card.is-bad{border-color:var(--bad); background:var(--bad-soft)}
+.sc-top{display:flex; gap:10px; align-items:center; margin-bottom:10px; font-weight:700}
+.sc-ic{font-size:1.8rem; line-height:1}
+.seg{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.segb{min-height:42px; border-radius:9px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); font:700 .95rem var(--body); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center}
+.segb.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.segb.on .l2{color:inherit; opacity:.85}
+.fb{margin:8px 0 0; font-size:.92rem}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+.fb.bad .l2, .fb.ok .l2{color:var(--l2)}
+
+/* ---------- practice ---------- */
+.p-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 16px}
+.qnum{font-family:var(--display); font-weight:800; font-size:1.3rem; margin:0}
+.qnum .l2{display:inline; margin-left:8px; font-family:var(--body); font-weight:400}
+.scorep{margin:0; display:flex; gap:8px; align-items:baseline}
+.scorep .l2{display:inline; margin-left:4px}
+.scorep b{font-size:1.2rem}
+.note-review{margin:0; color:var(--try); font-weight:700}
+.dots{list-style:none; display:flex; flex-wrap:wrap; gap:4px; padding:0; margin:10px 0 14px}
+.dots li{width:26px; height:26px; border-radius:6px; display:grid; place-items:center; font-size:.72rem; font-weight:700; background:var(--surface-2); border:1px solid var(--line); color:var(--muted)}
+.dots li.ok{background:var(--ok-soft); border-color:var(--ok); color:var(--ok)}
+.dots li.no{background:var(--bad-soft); border-color:var(--bad); color:var(--bad)}
+.dots li.cur{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.q-grid{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px; align-items:start}
+.q-grid.nofig{grid-template-columns:minmax(0,760px)}
+.stem{font-size:1.08rem}
+.sel-all{color:var(--try)}
+.choices{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px}
+.choice{width:100%; display:flex; gap:12px; align-items:flex-start; text-align:left; padding:10px 12px; min-height:48px; border-radius:11px; border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink); font:1rem/1.45 var(--body); cursor:pointer}
+.choice:not(:disabled):hover{border-color:var(--accent)}
+.choice.on{border-color:var(--accent); background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent)}
+.choice:disabled{cursor:default}
+.choice.is-ok{border-color:var(--ok); background:var(--ok-soft); box-shadow:none}
+.choice.is-bad{border-color:var(--bad); background:var(--bad-soft); box-shadow:none}
+.choice:disabled:not(.is-ok):not(.is-bad){opacity:.55}
+.let{flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-weight:700; border:1.5px solid var(--muted); font-size:.9rem}
+.let.sq{border-radius:6px}
+.choice.on .let{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.ct{display:block}
+.tag{display:inline-flex; gap:4px; margin-left:8px; font-size:.78rem; font-weight:700; padding:1px 8px; border-radius:999px; background:var(--surface); border:1px solid var(--line); vertical-align:middle}
+.tag .l2{display:inline; margin:0}
+.tag.ok{color:var(--ok); border-color:var(--ok)} .tag.bad{color:var(--bad); border-color:var(--bad)}
+.fb-wrap{margin-top:12px}
+.fb-box{border-radius:12px; padding:12px 14px; border:1.5px solid}
+.fb-box.ok{background:var(--ok-soft); border-color:var(--ok)}
+.fb-box.bad{background:var(--bad-soft); border-color:var(--bad)}
+.fb-box.try{background:var(--try-soft); border-color:var(--try)}
+.fb-head{font-weight:700; font-size:1.05rem}
+.fb-box.ok .fb-head{color:var(--ok)} .fb-box.bad .fb-head{color:var(--bad)} .fb-box.try .fb-head{color:var(--try)}
+.fb-box p:last-child{margin:0}
+.bar{position:sticky; bottom:0; z-index:3; display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; align-items:center;
+  margin:16px -20px -18px; padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px)); background:var(--surface); border-top:1px solid var(--line); border-radius:0 0 14px 14px}
+.bar .msg{margin:0 auto 0 0}
+
+/* ---------- results / write / turn-in ---------- */
+.res-top{display:flex; flex-wrap:wrap; gap:18px; align-items:center}
+.big{font:800 3.4rem/1 var(--display); display:flex; align-items:baseline; gap:8px}
+.big span{font-size:1.4rem; color:var(--muted)}
+.big em{font-style:normal; font-size:1.2rem; color:var(--muted); font-family:var(--body)}
+.ribbon-box{flex:1 1 320px; display:flex; gap:14px; align-items:center; border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--surface-2)}
+.ribbon-box.won{border-color:var(--ribbon)}
+.rb-h{font:800 1.3rem var(--display); margin:0 0 4px}
+.ribbon-box.won .rb-h{color:var(--ribbon)}
+.ribbon{width:58px; flex:none}
+.rib{fill:var(--ribbon)} .rib-in{fill:var(--ribbon-2)} .rib-tail{fill:var(--ribbon)} .rib-ck{fill:none; stroke:#fff; stroke-width:4; stroke-linecap:round; stroke-linejoin:round}
+.res-list{list-style:none; padding:0; margin:16px 0 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:6px}
+.res-list li{display:flex; gap:8px; align-items:baseline; padding:6px 10px; border-radius:8px; background:var(--surface-2); border:1px solid var(--line); font-size:.92rem}
+.res-list li.ok .rs{color:var(--ok)} .res-list li.no .rs{color:var(--bad)}
+.res-list .l2{display:inline; margin-left:4px}
+.rn{font-weight:700; min-width:30px}
+.prompt{font-size:1.1rem; font-weight:700}
+.write-grid{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:18px}
+.scaf h3:first-child{margin-top:0}
+.frames{display:grid; gap:6px}
+.frame{text-align:left; padding:8px 12px; min-height:40px; border-radius:10px; border:1.5px dashed var(--accent); background:var(--surface-2); color:var(--ink); font:1rem var(--body); cursor:pointer; display:flex; flex-direction:column}
+.bank{display:flex; flex-wrap:wrap; gap:6px}
+.record{font:14px/1.5 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; white-space:pre; overflow:auto}
+.restart{margin-top:18px; border-top:1px solid var(--line); padding-top:12px}
+
+/* ---------- dialog ---------- */
+dialog{border:1px solid var(--line); border-radius:16px; padding:0; width:min(640px, calc(100% - 32px)); max-height:min(80vh, 720px); background:var(--surface); color:var(--ink); box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(10,20,17,.45)}
+.ghead{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:14px 18px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--surface)}
+.ghead h2{margin:0; font-size:1.2rem}
+.gbody{padding:12px 18px 18px; display:grid; gap:10px}
+.gcard{display:flex; gap:12px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2)}
+.gic{font-size:2rem; line-height:1}
+.gcard > div{flex:1}
+.gw{font-weight:700; font-size:1.05rem; margin:0}
+.gd{margin:2px 0 0}
+
+.print-only{display:none}
+@media print{ #top,.wrap{display:none!important} .print-only{display:block!important; font:12px/1.5 ui-monospace,monospace; white-space:pre-wrap; color:#000} body{background:#fff} }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px){
+  .learn-grid, .q-grid, .write-grid, .start-form{grid-template-columns:minmax(0,1fr)}
+  .sort-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 560px){
+  .sort-grid{grid-template-columns:minmax(0,1fr)}
+  .q-fig .fig-svg{min-width:540px}
+  .start-hero{flex-direction:column; align-items:flex-start}
+  .start-hero .island{width:110px}
+  .tool span:not(.tl):not(.hlmark){display:none}
+  .tbtn.on::after{display:none}
+  .panel{padding:14px}
+  .bar{margin:14px -14px -14px; padding-inline:14px}
+  .big{font-size:2.6rem}
+}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important; transition:none!important; animation:none!important} }
+</style>
+</head>
+<body>
+
+
+<header id="top"></header>
+<main class="wrap" id="app" aria-live="off"></main>
+<dialog id="gloss" aria-labelledby="glossTitle">
+  <div class="ghead"><h2 id="glossTitle" class="gtitle">Word cards</h2><button type="button" class="btn ghost gclose" data-act="gclose">Close</button></div>
+  <div class="gbody"></div>
+</dialog>
+<script>
+/* ============================================================
+   CARBON CYCLE ISLAND — content + the one carbon-flow model
+   Every string: {en, es, ar}. English is what gets graded.
+   ============================================================ */
+
+/* ---------- THE ONE MODEL ----------
+   Reservoirs (the 4 main carbon reservoirs from Q5) and processes.
+   Warm-up animation, source/sink sort, Q4/Q7/Q16 grading, and their
+   hints/explanations are ALL computed from this table. */
+const RES = {
+  atm:   { box:{en:"Atmosphere (air)", es:"Atmósfera (aire)", ar:"الغلاف الجوي (الهواء)"},
+           s:{en:"the atmosphere", es:"la atmósfera", ar:"الغلاف الجوي"} },
+  bio:   { box:{en:"Living things on land", es:"Seres vivos en la tierra", ar:"الكائنات الحية على اليابسة"},
+           s:{en:"living things", es:"los seres vivos", ar:"الكائنات الحية"} },
+  ocean: { box:{en:"Ocean", es:"Océano", ar:"المحيط"},
+           s:{en:"the ocean", es:"el océano", ar:"المحيط"} },
+  rock:  { box:{en:"Rocks, sediments & fossil fuels", es:"Rocas, sedimentos y combustibles fósiles", ar:"الصخور والرواسب والوقود الأحفوري"},
+           s:{en:"rocks and fossil fuels", es:"las rocas y los combustibles fósiles", ar:"الصخور والوقود الأحفوري"} }
+};
+
+const PROC = {
+  photosynthesis:{from:"atm",  to:"bio",  name:{en:"photosynthesis", es:"fotosíntesis", ar:"البناء الضوئي"}},
+  respiration:   {from:"bio",  to:"atm",  name:{en:"respiration", es:"respiración", ar:"التنفّس"}},
+  decomposition: {from:"bio",  to:"atm",  name:{en:"decomposition", es:"descomposición", ar:"التحلّل"}},
+  combustion:    {from:"rock", to:"atm",  name:{en:"burning fossil fuels", es:"quema de combustibles fósiles", ar:"حرق الوقود الأحفوري"}},
+  volcano:       {from:"rock", to:"atm",  name:{en:"volcanoes", es:"volcanes", ar:"البراكين"}},
+  dissolving:    {from:"atm",  to:"ocean",name:{en:"dissolving into water", es:"disolución en el agua", ar:"الذوبان في الماء"}},
+  degassing:     {from:"ocean",to:"atm",  name:{en:"release from water", es:"liberación desde el agua", ar:"الانطلاق من الماء"}},
+  sedimentation: {from:"ocean",to:"rock", name:{en:"sediment burial", es:"entierro en sedimentos", ar:"الدفن في الرواسب"}},
+  burial:        {from:"bio",  to:"rock", name:{en:"fossil fuel formation", es:"formación de combustibles fósiles", ar:"تكوّن الوقود الأحفوري"}}
+};
+
+/* role of a process for the atmosphere: the definition of source vs sink */
+function role(p){ const P = PROC[p]; return P.to==="atm" ? "source" : P.from==="atm" ? "sink" : "store"; }
+
+/* rules a question can use instead of a hand-typed key */
+const RULES = {
+  toAtm:    p => PROC[p].to==="atm",
+  fromAtm:  p => PROC[p].from==="atm",
+  atmToBio: p => PROC[p].from==="atm" && PROC[p].to==="bio"
+};
+
+/* ---------- WARM-UP SORT (answers come from role()) ---------- */
+const SORT = [
+  {id:"forest",  proc:"photosynthesis", icon:"🌲", thing:{en:"A growing forest", es:"Un bosque que crece", ar:"غابة تنمو"}},
+  {id:"volcano", proc:"volcano",        icon:"🌋", thing:{en:"An erupting volcano", es:"Un volcán en erupción", ar:"بركان ثائر"}},
+  {id:"oceanw",  proc:"dissolving",     icon:"🌊", thing:{en:"Ocean water taking in CO₂", es:"El agua del océano absorbiendo CO₂", ar:"مياه المحيط تمتصّ CO₂"}},
+  {id:"car",     proc:"combustion",     icon:"🚗", thing:{en:"A car burning gasoline", es:"Un carro quemando gasolina", ar:"سيارة تحرق البنزين"}},
+  {id:"deer",    proc:"respiration",    icon:"🦌", thing:{en:"A deer breathing out", es:"Un venado exhalando", ar:"غزال يزفر"}},
+  {id:"log",     proc:"decomposition",  icon:"🍂", thing:{en:"A rotting log", es:"Un tronco pudriéndose", ar:"جذع شجرة يتحلّل"}}
+];
+
+/* ---------- PICTURE VOCABULARY ---------- */
+const GLOSS = [
+  {id:"atmosphere", icon:"☁️", re:/\batmosphere\b/gi,
+   w:{en:"atmosphere", es:"atmósfera", ar:"الغلاف الجوي"},
+   d:{en:"The layer of air around Earth.", es:"La capa de aire que rodea la Tierra.", ar:"طبقة الهواء التي تحيط بالأرض."}},
+  {id:"co2", icon:"💨", re:/\bcarbon dioxide\b/gi,
+   w:{en:"carbon dioxide (CO₂)", es:"dióxido de carbono (CO₂)", ar:"ثاني أكسيد الكربون (CO₂)"},
+   d:{en:"A gas made of carbon and oxygen. Plants take it in. Animals breathe it out.", es:"Un gas hecho de carbono y oxígeno. Las plantas lo absorben. Los animales lo exhalan.", ar:"غاز مكوّن من الكربون والأكسجين. تمتصّه النباتات وتزفره الحيوانات."}},
+  {id:"reservoir", icon:"🫙", re:/\breservoirs?\b/gi,
+   w:{en:"reservoir", es:"reservorio", ar:"خزّان"},
+   d:{en:"A place where carbon is stored for a while.", es:"Un lugar donde se guarda carbono por un tiempo.", ar:"مكان يُخزَّن فيه الكربون لفترة من الزمن."}},
+  {id:"source", icon:"⬆️", re:/\bsources?\b/gi,
+   w:{en:"carbon source", es:"fuente de carbono", ar:"مصدر الكربون"},
+   d:{en:"Something that ADDS carbon to the air.", es:"Algo que AGREGA carbono al aire.", ar:"شيء يُضيف الكربون إلى الهواء."}},
+  {id:"sink", icon:"⬇️", re:/\bsinks?\b/gi,
+   w:{en:"carbon sink", es:"sumidero de carbono", ar:"مصرف الكربون"},
+   d:{en:"Something that TAKES carbon out of the air and stores it.", es:"Algo que SACA carbono del aire y lo guarda.", ar:"شيء يأخذ الكربون من الهواء ويخزّنه."}},
+  {id:"photosynthesis", icon:"🌱", re:/\bphotosynthe(sis|tic)\b/gi,
+   w:{en:"photosynthesis", es:"fotosíntesis", ar:"البناء الضوئي"},
+   d:{en:"Plants use sunlight, water, and CO₂ to make food (sugar). They give off oxygen.", es:"Las plantas usan luz solar, agua y CO₂ para hacer alimento (azúcar). Liberan oxígeno.", ar:"تستخدم النباتات ضوء الشمس والماء وCO₂ لصنع الغذاء (السكر)، وتُطلق الأكسجين."}},
+  {id:"respiration", icon:"🫁", re:/\brespiration\b|\bbreath(e|es|ing)\b/gi,
+   w:{en:"respiration", es:"respiración", ar:"التنفّس"},
+   d:{en:"Living things use food for energy. This gives off CO₂.", es:"Los seres vivos usan el alimento para tener energía. Esto libera CO₂.", ar:"تستخدم الكائنات الحية الغذاء للحصول على الطاقة، وهذا يُطلق CO₂."}},
+  {id:"decomposition", icon:"🍂", re:/\bdecompos(ition|ers?)\b|\bbreak(s)? down\b/gi,
+   w:{en:"decomposition", es:"descomposición", ar:"التحلّل"},
+   d:{en:"Bacteria and fungi break down dead things. This releases carbon.", es:"Las bacterias y los hongos descomponen seres muertos. Esto libera carbono.", ar:"تُحلّل البكتيريا والفطريات الكائنات الميتة، وهذا يُطلق الكربون."}},
+  {id:"combustion", icon:"🔥", re:/\bcombustion\b|\bburn(s|ed|ing)?\b/gi,
+   w:{en:"combustion (burning)", es:"combustión (quemar)", ar:"الاحتراق"},
+   d:{en:"Burning something. It sends stored carbon into the air as CO₂.", es:"Quemar algo. Envía el carbono guardado al aire como CO₂.", ar:"حرق شيء ما. يُرسل الكربون المخزَّن إلى الهواء على شكل CO₂."}},
+  {id:"fossil", icon:"🛢️", re:/\bfossil fuels?\b|\bcoal\b/gi,
+   w:{en:"fossil fuel", es:"combustible fósil", ar:"الوقود الأحفوري"},
+   d:{en:"Coal, oil, or gas made from living things that died millions of years ago.", es:"Carbón, petróleo o gas hecho de seres vivos que murieron hace millones de años.", ar:"الفحم أو النفط أو الغاز المتكوّن من كائنات حية ماتت قبل ملايين السنين."}},
+  {id:"sediment", icon:"🪨", re:/\bsediments?\b/gi,
+   w:{en:"sediment", es:"sedimento", ar:"الرواسب"},
+   d:{en:"Bits of rock, sand, and dead matter that settle on the bottom of water.", es:"Pedacitos de roca, arena y materia muerta que se asientan en el fondo del agua.", ar:"قطع صغيرة من الصخور والرمل والمواد الميتة تستقرّ في قاع الماء."}},
+  {id:"dissolve", icon:"💧", re:/\bdissolve(s|d)?\b/gi,
+   w:{en:"dissolve", es:"disolver", ar:"يذوب"},
+   d:{en:"To mix into a liquid and seem to disappear, like sugar in water.", es:"Mezclarse en un líquido y parecer desaparecer, como el azúcar en el agua.", ar:"أن يختلط بسائل ويبدو أنه اختفى، مثل السكر في الماء."}},
+  {id:"organism", icon:"🐛", re:/\b(micro)?organisms?\b/gi,
+   w:{en:"organism", es:"organismo", ar:"كائن حي"},
+   d:{en:"Any living thing: a plant, animal, fungus, or bacterium.", es:"Cualquier ser vivo: una planta, un animal, un hongo o una bacteria.", ar:"أيّ كائن حي: نبات أو حيوان أو فطر أو بكتيريا."}},
+  {id:"deforestation", icon:"🪓", re:/\bdeforestation\b/gi,
+   w:{en:"deforestation", es:"deforestación", ar:"إزالة الغابات"},
+   d:{en:"Cutting down the trees and plants in an area.", es:"Cortar los árboles y las plantas de una zona.", ar:"قطع الأشجار والنباتات في منطقة ما."}},
+  {id:"phyto", icon:"🦠", re:/\bphytoplankton\b/gi,
+   w:{en:"phytoplankton", es:"fitoplancton", ar:"العوالق النباتية"},
+   d:{en:"Tiny living things near the top of the ocean that do photosynthesis.", es:"Seres vivos diminutos cerca de la superficie del océano que hacen fotosíntesis.", ar:"كائنات حية صغيرة جدًا قرب سطح المحيط تقوم بالبناء الضوئي."}},
+  {id:"biosphere", icon:"🌍", re:/\bbiosphere\b/gi,
+   w:{en:"biosphere", es:"biosfera", ar:"المحيط الحيوي"},
+   d:{en:"All the living things on Earth.", es:"Todos los seres vivos de la Tierra.", ar:"جميع الكائنات الحية على الأرض."}}
+];
+
+/* ---------- 20 QUESTIONS (adapted from the class worksheet) ----------
+   c: choices. For hand-keyed items, `ok` marks the answer and `h` is the
+   diagnostic hint for that wrong choice. For rule items, choices are
+   process ids and the key + hints come from the model. */
+const Q = [
+{ fig:"triangle",
+  s:{en:"Carbon sources add carbon to the air. Carbon sinks take carbon out of the air and store it. Look at the diagram. Which change would make LESS carbon in the atmosphere?",
+     es:"Las fuentes de carbono agregan carbono al aire. Los sumideros de carbono sacan carbono del aire y lo guardan. Mira el diagrama. ¿Qué cambio haría que hubiera MENOS carbono en la atmósfera?",
+     ar:"مصادر الكربون تضيف الكربون إلى الهواء. مصارف الكربون تأخذ الكربون من الهواء وتخزّنه. انظر إلى الرسم. أيّ تغيير يجعل كمية الكربون في الغلاف الجوي أقلّ؟"},
+  c:[
+   {t:{en:"Volcanoes become more active.", es:"Los volcanes se vuelven más activos.", ar:"تصبح البراكين أكثر نشاطًا."},
+    h:{en:"Volcanoes are on the Sources side. Sources ADD carbon to the air.", es:"Los volcanes están en el lado de las fuentes. Las fuentes AGREGAN carbono al aire.", ar:"البراكين في جهة المصادر. المصادر تُضيف الكربون إلى الهواء."}},
+   {t:{en:"Fires and farming clear away more forests.", es:"Los incendios y la agricultura eliminan más bosques.", ar:"الحرائق والزراعة تقضي على مزيد من الغابات."},
+    h:{en:"Forests are a sink. Fewer forests means less carbon gets stored.", es:"Los bosques son un sumidero. Menos bosques significa que se guarda menos carbono.", ar:"الغابات مصرف للكربون. غابات أقلّ تعني تخزين كربون أقلّ."}},
+   {t:{en:"People dig up and burn more fossil fuels.", es:"La gente extrae y quema más combustibles fósiles.", ar:"يستخرج الناس المزيد من الوقود الأحفوري ويحرقونه."},
+    h:{en:"Burning fossil fuels is on the Sources side. It moves stored carbon INTO the air.", es:"Quemar combustibles fósiles está en el lado de las fuentes. Mueve carbono guardado HACIA el aire.", ar:"حرق الوقود الأحفوري في جهة المصادر. إنه ينقل الكربون المخزَّن إلى الهواء."}},
+   {ok:true, t:{en:"More sediment settles on the ocean floor.", es:"Más sedimento se deposita en el fondo del océano.", ar:"تترسّب رواسب أكثر في قاع المحيط."}}
+  ],
+  x:{en:"Sediments are a carbon sink. When more sediment settles, more carbon is stored. So less carbon stays in the atmosphere.",
+     es:"Los sedimentos son un sumidero de carbono. Cuando se deposita más sedimento, se guarda más carbono. Así queda menos carbono en la atmósfera.",
+     ar:"الرواسب مصرف للكربون. عندما تترسّب رواسب أكثر، يُخزَّن كربون أكثر. لذلك يبقى كربون أقلّ في الغلاف الجوي."}},
+
+{ fig:"ocean",
+  s:{en:"The diagram shows how carbon moves in the ocean. Numbers in boxes are stored carbon. Numbers on arrows are how much carbon moves each year. Which statement does the diagram support?",
+     es:"El diagrama muestra cómo se mueve el carbono en el océano. Los números en las cajas son carbono guardado. Los números en las flechas son cuánto carbono se mueve cada año. ¿Qué afirmación apoya el diagrama?",
+     ar:"يوضّح الرسم كيف يتحرّك الكربون في المحيط. الأرقام داخل المربّعات هي الكربون المخزَّن. الأرقام على الأسهم هي كمية الكربون التي تتحرّك كل سنة. أيّ عبارة يدعمها الرسم؟"},
+  c:[
+   {ok:true, t:{en:"The deep ocean takes in more carbon than it gives off each year.", es:"El océano profundo absorbe más carbono del que libera cada año.", ar:"يأخذ المحيط العميق كربونًا أكثر ممّا يُطلق كل سنة."}},
+   {t:{en:"The deep ocean takes in less carbon than it gives off each year.", es:"El océano profundo absorbe menos carbono del que libera cada año.", ar:"يأخذ المحيط العميق كربونًا أقلّ ممّا يُطلق كل سنة."},
+    h:{en:"Add up every arrow pointing INTO the deep ocean. Then add up every arrow pointing OUT. Compare the two totals.", es:"Suma todas las flechas que ENTRAN al océano profundo. Luego suma las que SALEN. Compara los dos totales.", ar:"اجمع كل الأسهم الداخلة إلى المحيط العميق. ثم اجمع كل الأسهم الخارجة منه. قارن المجموعين."}},
+   {t:{en:"The ocean surface takes in carbon but never gives it off.", es:"La superficie del océano absorbe carbono pero nunca lo libera.", ar:"سطح المحيط يأخذ الكربون لكنه لا يُطلقه أبدًا."},
+    h:{en:"Look at the arrows between the air and the ocean surface. Do they go one way or both ways?", es:"Mira las flechas entre el aire y la superficie del océano. ¿Van en una dirección o en las dos?", ar:"انظر إلى الأسهم بين الهواء وسطح المحيط. هل تتجه في اتجاه واحد أم في الاتجاهين؟"}},
+   {t:{en:"The ocean surface gives off carbon but never takes it in.", es:"La superficie del océano libera carbono pero nunca lo absorbe.", ar:"سطح المحيط يُطلق الكربون لكنه لا يأخذه أبدًا."},
+    h:{en:"Look at the arrows between the air and the ocean surface. Do they go one way or both ways?", es:"Mira las flechas entre el aire y la superficie del océano. ¿Van en una dirección o en las dos?", ar:"انظر إلى الأسهم بين الهواء وسطح المحيط. هل تتجه في اتجاه واحد أم في الاتجاهين؟"}}
+  ],
+  x:{en:"Into the deep ocean: 96.1 + 4 + 6 = 106.1 gigatons per year. Out of the deep ocean: 100 + 0.2 = 100.2 gigatons per year. 106.1 is more than 100.2, so the deep ocean takes in more than it gives off.",
+     es:"Hacia el océano profundo: 96.1 + 4 + 6 = 106.1 gigatoneladas por año. Desde el océano profundo: 100 + 0.2 = 100.2 gigatoneladas por año. 106.1 es mayor que 100.2, así que el océano profundo absorbe más de lo que libera.",
+     ar:"الداخل إلى المحيط العميق: 96.1 + 4 + 6 = 106.1 غيغاطن في السنة. الخارج من المحيط العميق: 100 + 0.2 = 100.2 غيغاطن في السنة. العدد 106.1 أكبر من 100.2، لذلك يأخذ المحيط العميق أكثر ممّا يُطلق."}},
+
+{ fig:null,
+  s:{en:"Phytoplankton are tiny living things near the top of the ocean. They do photosynthesis. How does this change the air?",
+     es:"El fitoplancton son seres vivos diminutos cerca de la superficie del océano. Hacen fotosíntesis. ¿Cómo cambia esto el aire?",
+     ar:"العوالق النباتية كائنات حيّة صغيرة جدًا تعيش قرب سطح المحيط. إنها تقوم بالبناء الضوئي. كيف يغيّر ذلك الهواء؟"},
+  c:[
+   {ok:true, t:{en:"They add oxygen and remove carbon dioxide.", es:"Agregan oxígeno y quitan dióxido de carbono.", ar:"تضيف الأكسجين وتزيل ثاني أكسيد الكربون."}},
+   {t:{en:"They remove both carbon dioxide and oxygen.", es:"Quitan dióxido de carbono y oxígeno.", ar:"تزيل ثاني أكسيد الكربون والأكسجين معًا."},
+    h:{en:"Photosynthesis makes a gas that the organism gives off. What gas do plants give off?", es:"La fotosíntesis produce un gas que el organismo libera. ¿Qué gas liberan las plantas?", ar:"البناء الضوئي يُنتج غازًا يُطلقه الكائن الحي. ما الغاز الذي تُطلقه النباتات؟"}},
+   {t:{en:"They add carbon dioxide and remove oxygen.", es:"Agregan dióxido de carbono y quitan oxígeno.", ar:"تضيف ثاني أكسيد الكربون وتزيل الأكسجين."},
+    h:{en:"That is backwards. It describes respiration, not photosynthesis.", es:"Eso está al revés. Describe la respiración, no la fotosíntesis.", ar:"هذا معكوس. هذا يصف التنفّس، وليس البناء الضوئي."}},
+   {t:{en:"They add both carbon dioxide and oxygen.", es:"Agregan dióxido de carbono y oxígeno.", ar:"تضيف ثاني أكسيد الكربون والأكسجين معًا."},
+    h:{en:"Photosynthesis needs carbon dioxide as an ingredient. Does it add CO₂ or use it up?", es:"La fotosíntesis necesita dióxido de carbono como ingrediente. ¿Agrega CO₂ o lo usa?", ar:"البناء الضوئي يحتاج إلى ثاني أكسيد الكربون كمكوّن. هل يضيف CO₂ أم يستهلكه؟"}}
+  ],
+  x:{en:"In photosynthesis, phytoplankton take in carbon dioxide and water. They use sunlight to make sugar (food) and give off oxygen. So they remove CO₂ from the air and add O₂.",
+     es:"En la fotosíntesis, el fitoplancton absorbe dióxido de carbono y agua. Usa la luz solar para hacer azúcar (alimento) y libera oxígeno. Así quita CO₂ del aire y agrega O₂.",
+     ar:"في البناء الضوئي، تمتصّ العوالق النباتية ثاني أكسيد الكربون والماء. تستخدم ضوء الشمس لصنع السكر (الغذاء) وتُطلق الأكسجين. لذلك تزيل CO₂ من الهواء وتضيف O₂."}},
+
+{ fig:"land", multi:true, rule:"toAtm", c:["photosynthesis","combustion","respiration","decomposition"],
+  s:{en:"Look at the diagram. Which processes put carbon BACK INTO the atmosphere?",
+     es:"Mira el diagrama. ¿Qué procesos devuelven carbono A la atmósfera?",
+     ar:"انظر إلى الرسم. ما العمليات التي تُعيد الكربون إلى الغلاف الجوي؟"},
+  x:{en:"Trace each arrow. The processes whose arrows point TO the air return carbon to the atmosphere.",
+     es:"Sigue cada flecha. Los procesos cuyas flechas apuntan HACIA el aire devuelven carbono a la atmósfera.",
+     ar:"تتبّع كل سهم. العمليات التي تشير أسهمها إلى الهواء تُعيد الكربون إلى الغلاف الجوي."}},
+
+{ fig:null,
+  s:{en:"What are the four main places (reservoirs) where carbon is stored?",
+     es:"¿Cuáles son los cuatro lugares principales (reservorios) donde se guarda el carbono?",
+     ar:"ما الأماكن الأربعة الرئيسية (الخزّانات) التي يُخزَّن فيها الكربون؟"},
+  c:[
+   {t:{en:"oceans, soil, ice caps, and plants", es:"océanos, suelo, casquetes polares y plantas", ar:"المحيطات، والتربة، والقمم الجليدية، والنباتات"},
+    h:{en:"Ice caps are mostly frozen water, not carbon. Soil and plants belong to one bigger group.", es:"Los casquetes polares son sobre todo agua congelada, no carbono. El suelo y las plantas son parte de un grupo más grande.", ar:"القمم الجليدية معظمها ماء متجمّد وليست كربونًا. التربة والنباتات جزء من مجموعة واحدة أكبر."}},
+   {t:{en:"air, soil, plants, and fresh water", es:"aire, suelo, plantas y agua dulce", ar:"الهواء، والتربة، والنباتات، والمياه العذبة"},
+    h:{en:"Soil, plants, and fresh water are all part of life on land. Where is most of Earth's water, and what settles at the bottom of it?", es:"El suelo, las plantas y el agua dulce son parte de la vida en la tierra. ¿Dónde está la mayor parte del agua de la Tierra y qué se asienta en su fondo?", ar:"التربة والنباتات والمياه العذبة كلها جزء من الحياة على اليابسة. أين معظم مياه الأرض، وماذا يستقرّ في قاعها؟"}},
+   {ok:true, t:{en:"atmosphere, land biosphere (living things on land), oceans, and sediments", es:"atmósfera, biosfera terrestre (seres vivos en la tierra), océanos y sedimentos", ar:"الغلاف الجوي، والمحيط الحيوي على اليابسة (الكائنات الحية على اليابسة)، والمحيطات، والرواسب"}},
+   {t:{en:"glaciers, trees, living animals, and atmosphere", es:"glaciares, árboles, animales vivos y atmósfera", ar:"الأنهار الجليدية، والأشجار، والحيوانات الحية، والغلاف الجوي"},
+    h:{en:"Glaciers are frozen water. Trees and animals are both living things, so they are one group.", es:"Los glaciares son agua congelada. Los árboles y los animales son seres vivos, así que son un solo grupo.", ar:"الأنهار الجليدية ماء متجمّد. الأشجار والحيوانات كائنات حية، فهي مجموعة واحدة."}}
+  ],
+  x:{en:"The four main carbon reservoirs are the atmosphere, the land biosphere (including soil and fresh water), the oceans, and sediments (including rocks and fossil fuels). They match the four boxes on the warm-up map.",
+     es:"Los cuatro reservorios principales de carbono son la atmósfera, la biosfera terrestre (incluye el suelo y el agua dulce), los océanos y los sedimentos (incluye rocas y combustibles fósiles). Son las cuatro cajas del mapa del calentamiento.",
+     ar:"خزّانات الكربون الأربعة الرئيسية هي الغلاف الجوي، والمحيط الحيوي على اليابسة (ويشمل التربة والمياه العذبة)، والمحيطات، والرواسب (وتشمل الصخور والوقود الأحفوري). وهي المربّعات الأربعة في خريطة التمهيد."}},
+
+{ fig:null,
+  s:{en:"Forest plants take in carbon dioxide during photosynthesis. They turn it into plant material. When plants die, decomposers mix their matter into the soil. Some carbon stays in the soil and on the forest floor. What role do forests play in the carbon cycle?",
+     es:"Las plantas del bosque absorben dióxido de carbono durante la fotosíntesis. Lo convierten en material de la planta. Cuando las plantas mueren, los descomponedores mezclan su materia con el suelo. Parte del carbono se queda en el suelo y en el piso del bosque. ¿Qué papel tienen los bosques en el ciclo del carbono?",
+     ar:"تمتصّ نباتات الغابة ثاني أكسيد الكربون أثناء البناء الضوئي، وتحوّله إلى مادة نباتية. عندما تموت النباتات، تخلط المحلِّلات مادتها بالتربة. يبقى بعض الكربون في التربة وعلى أرض الغابة. ما دور الغابات في دورة الكربون؟"},
+  c:[
+   {t:{en:"Forests are sinks because they do not take in CO₂ when plants die.", es:"Los bosques son sumideros porque no absorben CO₂ cuando las plantas mueren.", ar:"الغابات مصارف لأنها لا تمتصّ CO₂ عندما تموت النباتات."},
+    h:{en:"A sink is named for what it stores, not for what dead plants do. Reread what a sink means.", es:"Un sumidero se nombra por lo que guarda, no por lo que hacen las plantas muertas. Vuelve a leer qué es un sumidero.", ar:"يُسمّى المصرف بسبب ما يخزّنه، وليس بسبب ما تفعله النباتات الميتة. أعد قراءة معنى المصرف."}},
+   {t:{en:"Forests are sources because they give off carbon.", es:"Los bosques son fuentes porque liberan carbono.", ar:"الغابات مصادر لأنها تُطلق الكربون."},
+    h:{en:"Forests give off some carbon. Reread the passage: where does most of the carbon end up?", es:"Los bosques liberan algo de carbono. Vuelve a leer: ¿dónde termina la mayor parte del carbono?", ar:"الغابات تُطلق بعض الكربون. أعد قراءة النص: أين ينتهي معظم الكربون؟"}},
+   {t:{en:"Forests are sources because they can be burned.", es:"Los bosques son fuentes porque se pueden quemar.", ar:"الغابات مصادر لأنه يمكن حرقها."},
+    h:{en:"A fire is one event. The passage describes what forests do normally, every day.", es:"Un incendio es un solo evento. El texto describe lo que hacen los bosques normalmente, todos los días.", ar:"الحريق حدث واحد. النص يصف ما تفعله الغابات عادةً كل يوم."}},
+   {ok:true, t:{en:"Forests are sinks because they store carbon.", es:"Los bosques son sumideros porque guardan carbono.", ar:"الغابات مصارف لأنها تخزّن الكربون."}}
+  ],
+  x:{en:"Forests take in carbon from the air by photosynthesis. They keep it in wood, leaves, and soil. Something that stores carbon is a carbon sink.",
+     es:"Los bosques absorben carbono del aire por fotosíntesis. Lo guardan en la madera, las hojas y el suelo. Algo que guarda carbono es un sumidero de carbono.",
+     ar:"تأخذ الغابات الكربون من الهواء بالبناء الضوئي، وتحفظه في الخشب والأوراق والتربة. الشيء الذي يخزّن الكربون هو مصرف للكربون."}},
+
+{ fig:"land", multi:true, rule:"fromAtm", c:["photosynthesis","respiration","decomposition","combustion"],
+  s:{en:"Look at the diagram. Which processes take carbon OUT OF the atmosphere?",
+     es:"Mira el diagrama. ¿Qué procesos SACAN carbono de la atmósfera?",
+     ar:"انظر إلى الرسم. ما العمليات التي تأخذ الكربون من الغلاف الجوي؟"},
+  x:{en:"Trace each arrow. Only processes whose arrows start at the air take carbon out of the atmosphere.",
+     es:"Sigue cada flecha. Solo los procesos cuyas flechas empiezan en el aire sacan carbono de la atmósfera.",
+     ar:"تتبّع كل سهم. العمليات التي تبدأ أسهمها من الهواء فقط هي التي تأخذ الكربون من الغلاف الجوي."}},
+
+{ fig:null,
+  s:{en:"Why is the carbon cycle important to life?",
+     es:"¿Por qué es importante el ciclo del carbono para la vida?",
+     ar:"لماذا تُعدّ دورة الكربون مهمة للحياة؟"},
+  c:[
+   {t:{en:"Without it, plants and animals would have to live on food with no carbon.", es:"Sin él, las plantas y los animales tendrían que vivir de alimentos sin carbono.", ar:"بدونها، ستضطر النباتات والحيوانات للعيش على غذاء بلا كربون."},
+    h:{en:"The cycle does not make new carbon. It moves carbon around. What would run out, and where?", es:"El ciclo no crea carbono nuevo. Mueve el carbono. ¿Qué se acabaría y dónde?", ar:"الدورة لا تصنع كربونًا جديدًا، بل تنقله. ما الذي سينفد، وأين؟"}},
+   {t:{en:"Without it, too much CO₂ would build up in the air and harm plants.", es:"Sin él, se acumularía demasiado CO₂ en el aire y dañaría a las plantas.", ar:"بدونها، سيتراكم الكثير من CO₂ في الهواء ويضرّ النباتات."},
+    h:{en:"Think about the other direction. What would plants run out of if carbon never went back into the air?", es:"Piensa en la dirección contraria. ¿Qué se les acabaría a las plantas si el carbono nunca volviera al aire?", ar:"فكّر في الاتجاه الآخر. ما الذي سينفد من النباتات إذا لم يعد الكربون إلى الهواء أبدًا؟"}},
+   {ok:true, t:{en:"Without carbon going back into the air, plants would run out of the CO₂ they need.", es:"Si el carbono no regresara al aire, a las plantas se les acabaría el CO₂ que necesitan.", ar:"إذا لم يعد الكربون إلى الهواء، سينفد من النباتات ثاني أكسيد الكربون الذي تحتاجه."}},
+   {t:{en:"Without it, all the carbon on Earth would disappear.", es:"Sin él, todo el carbono de la Tierra desaparecería.", ar:"بدونها، سيختفي كل الكربون على الأرض."},
+    h:{en:"Carbon is never destroyed. It only moves from place to place.", es:"El carbono nunca se destruye. Solo se mueve de un lugar a otro.", ar:"الكربون لا يَفنى أبدًا، بل ينتقل من مكان إلى آخر فقط."}}
+  ],
+  x:{en:"Plants take CO₂ out of the air. If nothing put carbon back (respiration, decomposition, burning), the air would slowly run out of CO₂. Plants could not make food, and the animals that eat plants could not survive either.",
+     es:"Las plantas sacan CO₂ del aire. Si nada devolviera el carbono (respiración, descomposición, quema), el aire se quedaría sin CO₂ poco a poco. Las plantas no podrían hacer alimento, y los animales que comen plantas tampoco sobrevivirían.",
+     ar:"تأخذ النباتات CO₂ من الهواء. لو لم يُعِد شيءٌ الكربون (التنفّس، التحلّل، الحرق)، لنفد CO₂ من الهواء ببطء. لن تستطيع النباتات صنع الغذاء، ولن تعيش الحيوانات التي تأكل النباتات أيضًا."}},
+
+{ fig:"land",
+  s:{en:"Humans burn fossil fuels and add large amounts of carbon to the air. Why are many scientists worried about this?",
+     es:"Los humanos queman combustibles fósiles y agregan mucho carbono al aire. ¿Por qué les preocupa esto a muchos científicos?",
+     ar:"يحرق البشر الوقود الأحفوري ويضيفون كميات كبيرة من الكربون إلى الهواء. لماذا يقلق كثير من العلماء بشأن ذلك؟"},
+  c:[
+   {t:{en:"The carbon floats into outer space and is lost forever.", es:"El carbono flota hacia el espacio y se pierde para siempre.", ar:"يطفو الكربون إلى الفضاء الخارجي ويضيع إلى الأبد."},
+    h:{en:"Gravity holds the atmosphere to Earth. The carbon stays in Earth's system.", es:"La gravedad mantiene la atmósfera pegada a la Tierra. El carbono se queda en el sistema de la Tierra.", ar:"الجاذبية تُبقي الغلاف الجوي حول الأرض. يبقى الكربون داخل نظام الأرض."}},
+   {ok:true, t:{en:"The atmosphere can only take in and recycle carbon at a limited rate.", es:"La atmósfera solo puede absorber y reciclar carbono a un ritmo limitado.", ar:"لا يستطيع الغلاف الجوي امتصاص الكربون وإعادة تدويره إلا بمعدّل محدود."}},
+   {t:{en:"Too much carbon in the air would stop birds from flying.", es:"Demasiado carbono en el aire impediría que las aves volaran.", ar:"الكثير من الكربون في الهواء سيمنع الطيور من الطيران."},
+    h:{en:"That is not a real effect. Think about how fast sinks can remove carbon.", es:"Ese no es un efecto real. Piensa en qué tan rápido los sumideros pueden quitar carbono.", ar:"هذا ليس تأثيرًا حقيقيًا. فكّر في سرعة إزالة المصارف للكربون."}},
+   {t:{en:"Carbon is a poison that kills plants.", es:"El carbono es un veneno que mata a las plantas.", ar:"الكربون سُمّ يقتل النباتات."},
+    h:{en:"Plants need carbon dioxide to make food. Think about the speed of the cycle instead.", es:"Las plantas necesitan dióxido de carbono para hacer alimento. Mejor piensa en la velocidad del ciclo.", ar:"تحتاج النباتات إلى ثاني أكسيد الكربون لصنع الغذاء. فكّر بدلًا من ذلك في سرعة الدورة."}}
+  ],
+  x:{en:"Natural sinks remove carbon at a certain rate. When we add carbon faster than sinks can remove it, extra carbon builds up in the atmosphere. This can make global temperatures rise.",
+     es:"Los sumideros naturales quitan carbono a cierto ritmo. Cuando agregamos carbono más rápido de lo que los sumideros pueden quitarlo, el carbono extra se acumula en la atmósfera. Esto puede hacer que suban las temperaturas del planeta.",
+     ar:"تزيل المصارف الطبيعية الكربون بمعدّل معيّن. عندما نضيف الكربون أسرع ممّا تستطيع المصارف إزالته، يتراكم الكربون الزائد في الغلاف الجوي. وهذا قد يرفع درجات حرارة الأرض."}},
+
+{ fig:"land",
+  s:{en:"Deforestation means cutting down the trees and plants in an area. What does deforestation do to the carbon cycle over a long time?",
+     es:"La deforestación significa cortar los árboles y las plantas de una zona. ¿Qué le hace la deforestación al ciclo del carbono a largo plazo?",
+     ar:"إزالة الغابات تعني قطع الأشجار والنباتات في منطقة ما. ماذا تفعل إزالة الغابات بدورة الكربون على المدى الطويل؟"},
+  c:[
+   {t:{en:"Sources release less carbon, so carbon in the air may increase.", es:"Las fuentes liberan menos carbono, así que el carbono en el aire puede aumentar.", ar:"تُطلق المصادر كربونًا أقلّ، لذلك قد يزداد الكربون في الهواء."},
+    h:{en:"Trees are mostly sinks, not sources. Also check: would less carbon released make the air have more?", es:"Los árboles son sobre todo sumideros, no fuentes. Revisa también: ¿liberar menos carbono haría que el aire tenga más?", ar:"الأشجار في الغالب مصارف وليست مصادر. وتحقّق أيضًا: هل إطلاق كربون أقلّ يجعل الهواء يحتوي على المزيد؟"}},
+   {ok:true, t:{en:"Sinks store less carbon, so carbon in the air may increase.", es:"Los sumideros guardan menos carbono, así que el carbono en el aire puede aumentar.", ar:"تخزّن المصارف كربونًا أقلّ، لذلك قد يزداد الكربون في الهواء."}},
+   {t:{en:"Sources release more carbon, so carbon in the air may decrease.", es:"Las fuentes liberan más carbono, así que el carbono en el aire puede disminuir.", ar:"تُطلق المصادر كربونًا أكثر، لذلك قد يقلّ الكربون في الهواء."},
+    h:{en:"If more carbon went into the air, would the air have less? Check the ending.", es:"Si entrara más carbono al aire, ¿el aire tendría menos? Revisa el final.", ar:"إذا دخل كربون أكثر إلى الهواء، هل سيحتوي الهواء على أقلّ؟ تحقّق من نهاية الجملة."}},
+   {t:{en:"Sinks store more carbon, so carbon in the air may decrease.", es:"Los sumideros guardan más carbono, así que el carbono en el aire puede disminuir.", ar:"تخزّن المصارف كربونًا أكثر، لذلك قد يقلّ الكربون في الهواء."},
+    h:{en:"When trees are removed, is there more or less plant material to store carbon?", es:"Cuando se quitan los árboles, ¿hay más o menos material de planta para guardar carbono?", ar:"عندما تُزال الأشجار، هل تبقى مادة نباتية أكثر أم أقلّ لتخزين الكربون؟"}}
+  ],
+  x:{en:"Trees are carbon sinks. With fewer trees, less carbon is taken out of the air and stored. So carbon in the atmosphere may increase.",
+     es:"Los árboles son sumideros de carbono. Con menos árboles, se saca y se guarda menos carbono del aire. Por eso el carbono en la atmósfera puede aumentar.",
+     ar:"الأشجار مصارف للكربون. مع أشجار أقلّ، يُؤخذ من الهواء ويُخزَّن كربون أقلّ. لذلك قد يزداد الكربون في الغلاف الجوي."}},
+
+{ fig:"ocean",
+  s:{en:"Look at the ocean carbon diagram again. Which statement does it support?",
+     es:"Mira otra vez el diagrama del carbono en el océano. ¿Qué afirmación apoya?",
+     ar:"انظر مرة أخرى إلى رسم الكربون في المحيط. أيّ عبارة يدعمها؟"},
+  c:[
+   {t:{en:"Carbon near the surface is increasing, so the surface will soon be too toxic for sea life.", es:"El carbono cerca de la superficie está aumentando, así que pronto la superficie será demasiado tóxica para la vida marina.", ar:"الكربون قرب السطح يزداد، لذلك سيصبح السطح قريبًا سامًّا جدًا للحياة البحرية."},
+    h:{en:"The diagram shows amounts and flows. Does it tell you anything about toxic levels?", es:"El diagrama muestra cantidades y flujos. ¿Te dice algo sobre niveles tóxicos?", ar:"يُظهر الرسم الكميات والتدفّقات. هل يخبرك بأيّ شيء عن مستويات السُّمّية؟"}},
+   {t:{en:"Rivers add more carbon to the ocean than the air does.", es:"Los ríos agregan más carbono al océano que el aire.", ar:"تضيف الأنهار كربونًا إلى المحيط أكثر ممّا يضيفه الهواء."},
+    h:{en:"Compare the number on the river arrow with the number on the arrow from the air.", es:"Compara el número de la flecha del río con el número de la flecha que viene del aire.", ar:"قارن الرقم على سهم النهر بالرقم على السهم القادم من الهواء."}},
+   {t:{en:"The deep ocean is full and cannot take in any more carbon.", es:"El océano profundo está lleno y no puede absorber más carbono.", ar:"المحيط العميق ممتلئ ولا يستطيع أخذ المزيد من الكربون."},
+    h:{en:"Look at the arrows pointing into the deep ocean. Is carbon still going in?", es:"Mira las flechas que entran al océano profundo. ¿Sigue entrando carbono?", ar:"انظر إلى الأسهم الداخلة إلى المحيط العميق. هل ما زال الكربون يدخل؟"}},
+   {ok:true, t:{en:"More carbon goes from the air into the ocean than comes back out, partly because living things use carbon.", es:"Entra más carbono del aire al océano del que sale, en parte porque los seres vivos usan carbono.", ar:"يدخل من الهواء إلى المحيط كربون أكثر ممّا يخرج منه، ويعود ذلك جزئيًا إلى أن الكائنات الحية تستخدم الكربون."}}
+  ],
+  x:{en:"92 gigatons per year go from the air into the ocean surface. Only 90 gigatons come back out. So the ocean keeps about 2 gigatons each year. Living things like algae use some of that carbon in photosynthesis.",
+     es:"92 gigatoneladas por año pasan del aire a la superficie del océano. Solo 90 gigatoneladas regresan. Así el océano se queda con unas 2 gigatoneladas cada año. Seres vivos como las algas usan parte de ese carbono en la fotosíntesis.",
+     ar:"ينتقل 92 غيغاطن في السنة من الهواء إلى سطح المحيط، ولا يعود منها إلا 90 غيغاطن. لذلك يحتفظ المحيط بنحو 2 غيغاطن كل سنة. تستخدم كائنات حية مثل الطحالب جزءًا من هذا الكربون في البناء الضوئي."}},
+
+{ fig:null,
+  s:{en:"Carbon dioxide dissolves easily in water. How does this affect the carbon cycle?",
+     es:"El dióxido de carbono se disuelve fácilmente en el agua. ¿Cómo afecta esto al ciclo del carbono?",
+     ar:"يذوب ثاني أكسيد الكربون بسهولة في الماء. كيف يؤثّر ذلك في دورة الكربون؟"},
+  c:[
+   {ok:true, t:{en:"It lets the oceans take in carbon from the air.", es:"Permite que los océanos absorban carbono del aire.", ar:"يسمح للمحيطات بأخذ الكربون من الهواء."}},
+   {t:{en:"It lets carbon travel straight from the ocean to plants on land.", es:"Permite que el carbono viaje directo del océano a las plantas en la tierra.", ar:"يسمح للكربون بالانتقال مباشرة من المحيط إلى النباتات على اليابسة."},
+    h:{en:"Land plants get their CO₂ from the air, not from ocean water.", es:"Las plantas terrestres toman su CO₂ del aire, no del agua del océano.", ar:"تحصل النباتات على اليابسة على CO₂ من الهواء، وليس من مياه المحيط."}},
+   {t:{en:"It makes the carbon cycle follow the same steps as the water cycle.", es:"Hace que el ciclo del carbono siga los mismos pasos que el ciclo del agua.", ar:"يجعل دورة الكربون تتبع نفس خطوات دورة الماء."},
+    h:{en:"The two cycles are connected, but their steps are different. Where does the dissolved CO₂ go?", es:"Los dos ciclos están conectados, pero sus pasos son diferentes. ¿A dónde va el CO₂ disuelto?", ar:"الدورتان مترابطتان، لكن خطواتهما مختلفة. إلى أين يذهب CO₂ الذائب؟"}},
+   {t:{en:"It lets animals get their carbon by drinking water.", es:"Permite que los animales obtengan su carbono tomando agua.", ar:"يسمح للحيوانات بالحصول على الكربون عن طريق شرب الماء."},
+    h:{en:"Animals get their carbon from the food they eat.", es:"Los animales obtienen su carbono de los alimentos que comen.", ar:"تحصل الحيوانات على الكربون من الطعام الذي تأكله."}}
+  ],
+  x:{en:"Because CO₂ dissolves in water, the oceans absorb a lot of carbon from the air. This makes the oceans a huge carbon sink.",
+     es:"Como el CO₂ se disuelve en el agua, los océanos absorben mucho carbono del aire. Esto hace que los océanos sean un sumidero de carbono enorme.",
+     ar:"لأن CO₂ يذوب في الماء، تمتصّ المحيطات كمية كبيرة من الكربون من الهواء. وهذا يجعل المحيطات مصرفًا ضخمًا للكربون."}},
+
+{ fig:"land",
+  s:{en:"Think of Earth and its atmosphere as one system. What happens to the total amount of carbon in this system?",
+     es:"Piensa en la Tierra y su atmósfera como un solo sistema. ¿Qué pasa con la cantidad total de carbono en este sistema?",
+     ar:"فكّر في الأرض وغلافها الجوي كنظام واحد. ماذا يحدث لكمية الكربون الكلية في هذا النظام؟"},
+  c:[
+   {t:{en:"It stays the same because oxygen turns into carbon in rocks and water.", es:"Se mantiene igual porque el oxígeno se convierte en carbono en las rocas y el agua.", ar:"تبقى كما هي لأن الأكسجين يتحوّل إلى كربون في الصخور والماء."},
+    h:{en:"Oxygen cannot turn into carbon. They are different elements.", es:"El oxígeno no puede convertirse en carbono. Son elementos diferentes.", ar:"لا يمكن للأكسجين أن يتحوّل إلى كربون، فهما عنصران مختلفان."}},
+   {t:{en:"It keeps going down because photosynthesis uses carbon up.", es:"Sigue bajando porque la fotosíntesis gasta el carbono.", ar:"تستمر في النقصان لأن البناء الضوئي يستهلك الكربون."},
+    h:{en:"Photosynthesis moves carbon into plants. The carbon is stored, not destroyed.", es:"La fotosíntesis mueve el carbono hacia las plantas. El carbono se guarda, no se destruye.", ar:"البناء الضوئي ينقل الكربون إلى النباتات. يُخزَّن الكربون ولا يَفنى."}},
+   {t:{en:"It keeps going up because respiration makes new carbon.", es:"Sigue subiendo porque la respiración crea carbono nuevo.", ar:"تستمر في الزيادة لأن التنفّس يصنع كربونًا جديدًا."},
+    h:{en:"Respiration moves carbon into the air. It does not create new carbon.", es:"La respiración mueve carbono hacia el aire. No crea carbono nuevo.", ar:"التنفّس ينقل الكربون إلى الهواء، ولا يصنع كربونًا جديدًا."}},
+   {ok:true, t:{en:"It stays the same because carbon moves through the air, water, living things, and rocks.", es:"Se mantiene igual porque el carbono se mueve por el aire, el agua, los seres vivos y las rocas.", ar:"تبقى كما هي لأن الكربون ينتقل عبر الهواء والماء والكائنات الحية والصخور."}}
+  ],
+  x:{en:"Carbon moves between the atmosphere, hydrosphere, biosphere, and geosphere. It changes places, but no carbon is made or destroyed. So the total amount stays the same.",
+     es:"El carbono se mueve entre la atmósfera, la hidrosfera, la biosfera y la geosfera. Cambia de lugar, pero no se crea ni se destruye carbono. Por eso la cantidad total se mantiene igual.",
+     ar:"ينتقل الكربون بين الغلاف الجوي والغلاف المائي والمحيط الحيوي والغلاف الصخري. يغيّر مكانه، لكن لا يُصنع كربون ولا يَفنى. لذلك تبقى الكمية الكلية كما هي."}},
+
+{ fig:"land",
+  s:{en:"Scientists use models to explain ideas. Look at this carbon cycle model. What can you tell from the model?",
+     es:"Los científicos usan modelos para explicar ideas. Mira este modelo del ciclo del carbono. ¿Qué puedes saber a partir del modelo?",
+     ar:"يستخدم العلماء النماذج لشرح الأفكار. انظر إلى نموذج دورة الكربون هذا. ماذا يمكنك أن تعرف من النموذج؟"},
+  c:[
+   {t:{en:"Factories do not add any carbon dioxide to the air.", es:"Las fábricas no agregan nada de dióxido de carbono al aire.", ar:"المصانع لا تضيف أيّ ثاني أكسيد الكربون إلى الهواء."},
+    h:{en:"Find \"burning fossil fuels\" on the model. Which way does its arrow point?", es:"Busca \"quema de combustibles fósiles\" en el modelo. ¿Hacia dónde apunta su flecha?", ar:"ابحث عن «حرق الوقود الأحفوري» في النموذج. إلى أين يشير سهمه؟"}},
+   {ok:true, t:{en:"Both plants and animals release carbon dioxide during respiration.", es:"Tanto las plantas como los animales liberan dióxido de carbono durante la respiración.", ar:"تُطلق النباتات والحيوانات كلاهما ثاني أكسيد الكربون أثناء التنفّس."}},
+   {t:{en:"The atmosphere is the only place that can store carbon.", es:"La atmósfera es el único lugar que puede guardar carbono.", ar:"الغلاف الجوي هو المكان الوحيد الذي يمكنه تخزين الكربون."},
+    h:{en:"Count the boxes on the model. How many places store carbon?", es:"Cuenta las cajas del modelo. ¿Cuántos lugares guardan carbono?", ar:"عُدّ المربّعات في النموذج. كم مكانًا يخزّن الكربون؟"}},
+   {t:{en:"Dead organisms and waste play no part in the carbon cycle.", es:"Los organismos muertos y los desechos no tienen ningún papel en el ciclo del carbono.", ar:"الكائنات الميتة والفضلات لا دور لها في دورة الكربون."},
+    h:{en:"Find decomposition on the model. What does it do with dead things?", es:"Busca la descomposición en el modelo. ¿Qué hace con los seres muertos?", ar:"ابحث عن التحلّل في النموذج. ماذا يفعل بالكائنات الميتة؟"}}
+  ],
+  x:{en:"The respiration arrow comes from living things, which means plants AND animals. Plants make food by photosynthesis, but they also use that food through respiration, which gives off CO₂.",
+     es:"La flecha de respiración sale de los seres vivos, es decir, de las plantas Y los animales. Las plantas hacen alimento por fotosíntesis, pero también usan ese alimento en la respiración, que libera CO₂.",
+     ar:"يخرج سهم التنفّس من الكائنات الحية، أي النباتات والحيوانات معًا. تصنع النباتات الغذاء بالبناء الضوئي، لكنها تستخدم هذا الغذاء أيضًا في التنفّس الذي يُطلق CO₂."}},
+
+{ fig:null,
+  s:{en:"Part of the carbon cycle happens in soil. Which statement best describes carbon in soil?",
+     es:"Una parte del ciclo del carbono ocurre en el suelo. ¿Qué afirmación describe mejor el carbono en el suelo?",
+     ar:"جزء من دورة الكربون يحدث في التربة. أيّ عبارة تصف الكربون في التربة بشكل أفضل؟"},
+  c:[
+   {t:{en:"It comes from the air, and it leaves when plant roots take it in.", es:"Viene del aire y sale cuando las raíces de las plantas lo absorben.", ar:"يأتي من الهواء، ويخرج عندما تمتصّه جذور النباتات."},
+    h:{en:"Roots take in water and minerals. Plants get their carbon from the air through their leaves.", es:"Las raíces absorben agua y minerales. Las plantas obtienen su carbono del aire por las hojas.", ar:"تمتصّ الجذور الماء والمعادن. تحصل النباتات على الكربون من الهواء عبر أوراقها."}},
+   {t:{en:"Plant roots put it into the soil, and it leaves when animals eat it.", es:"Las raíces de las plantas lo ponen en el suelo y sale cuando los animales lo comen.", ar:"تضعه جذور النباتات في التربة، ويخرج عندما تأكله الحيوانات."},
+    h:{en:"Where does most soil carbon come from? Think about fallen leaves and dead organisms.", es:"¿De dónde viene la mayor parte del carbono del suelo? Piensa en las hojas caídas y los organismos muertos.", ar:"من أين يأتي معظم الكربون في التربة؟ فكّر في الأوراق المتساقطة والكائنات الميتة."}},
+   {t:{en:"Tiny organisms make it, and water washes it into the ocean.", es:"Organismos diminutos lo crean y el agua lo arrastra al océano.", ar:"تصنعه كائنات صغيرة جدًا، ويجرفه الماء إلى المحيط."},
+    h:{en:"Microorganisms do not make carbon. They break things down. What do they break down?", es:"Los microorganismos no crean carbono. Descomponen cosas. ¿Qué descomponen?", ar:"الكائنات الدقيقة لا تصنع الكربون، بل تُحلّل الأشياء. ماذا تُحلّل؟"}},
+   {ok:true, t:{en:"It comes from dead plants and animals, and it leaves when microorganisms turn it into CO₂.", es:"Viene de plantas y animales muertos, y sale cuando los microorganismos lo convierten en CO₂.", ar:"يأتي من النباتات والحيوانات الميتة، ويخرج عندما تحوّله الكائنات الدقيقة إلى CO₂."}}
+  ],
+  x:{en:"Dead leaves, plants, and animals become part of the soil. Microorganisms in the soil break this matter down (decomposition). They release the carbon as CO₂ gas into the air.",
+     es:"Las hojas, plantas y animales muertos se vuelven parte del suelo. Los microorganismos del suelo descomponen esta materia (descomposición). Liberan el carbono al aire como gas CO₂.",
+     ar:"تصبح الأوراق والنباتات والحيوانات الميتة جزءًا من التربة. تُحلّل الكائنات الدقيقة في التربة هذه المادة (التحلّل)، وتُطلق الكربون إلى الهواء على شكل غاز CO₂."}},
+
+{ fig:null, rule:"atmToBio", c:["photosynthesis","respiration","combustion","decomposition"],
+  s:{en:"Which process moves carbon from the atmosphere into living things (the biosphere)?",
+     es:"¿Qué proceso mueve carbono de la atmósfera a los seres vivos (la biosfera)?",
+     ar:"ما العملية التي تنقل الكربون من الغلاف الجوي إلى الكائنات الحية (المحيط الحيوي)؟"},
+  rt:{en:"The question asks about carbon going FROM the atmosphere INTO living things.",
+      es:"La pregunta es sobre el carbono que va DESDE la atmósfera HACIA los seres vivos.",
+      ar:"السؤال عن الكربون الذي ينتقل من الغلاف الجوي إلى الكائنات الحية."},
+  x:{en:"Plants take CO₂ from the air and build it into sugar and plant tissue. Respiration, burning, and decomposition all move carbon the other way, back to the air.",
+     es:"Las plantas toman CO₂ del aire y lo convierten en azúcar y tejido de la planta. La respiración, la quema y la descomposición mueven el carbono en la dirección contraria, de vuelta al aire.",
+     ar:"تأخذ النباتات CO₂ من الهواء وتبني منه السكر وأنسجة النبات. أما التنفّس والحرق والتحلّل فتنقل الكربون في الاتجاه المعاكس، عائدًا إلى الهواء."}},
+
+{ fig:null,
+  s:{en:"Gases move in and out of the atmosphere all the time. Right now, gases enter the air at about the same rate they leave. This keeps the air's makeup nearly the same over time. What would happen if the rate of gases moving in or out changed?",
+     es:"Los gases entran y salen de la atmósfera todo el tiempo. Ahora, los gases entran al aire a casi el mismo ritmo con que salen. Esto mantiene casi igual la composición del aire con el tiempo. ¿Qué pasaría si cambiara el ritmo con que los gases entran o salen?",
+     ar:"تدخل الغازات إلى الغلاف الجوي وتخرج منه طوال الوقت. حاليًا تدخل الغازات إلى الهواء بنفس معدّل خروجها تقريبًا، وهذا يُبقي تركيب الهواء شبه ثابت مع الزمن. ماذا سيحدث لو تغيّر معدّل دخول الغازات أو خروجها؟"},
+  c:[
+   {ok:true, t:{en:"The makeup of the atmosphere would change.", es:"La composición de la atmósfera cambiaría.", ar:"سيتغيّر تركيب الغلاف الجوي."}},
+   {t:{en:"The atmosphere would give off more light.", es:"La atmósfera emitiría más luz.", ar:"سيُطلق الغلاف الجوي ضوءًا أكثر."},
+    h:{en:"The question is about what the air is made of, not about light.", es:"La pregunta es sobre de qué está hecho el aire, no sobre la luz.", ar:"السؤال عن مكوّنات الهواء، وليس عن الضوء."}},
+   {t:{en:"The atmosphere would not change at all.", es:"La atmósfera no cambiaría para nada.", ar:"لن يتغيّر الغلاف الجوي على الإطلاق."},
+    h:{en:"If more comes in than goes out, what happens to the amount?", es:"Si entra más de lo que sale, ¿qué pasa con la cantidad?", ar:"إذا دخل أكثر ممّا يخرج، ماذا يحدث للكمية؟"}},
+   {t:{en:"Gravity would pull the atmosphere into Earth's core.", es:"La gravedad jalaría la atmósfera hacia el núcleo de la Tierra.", ar:"ستسحب الجاذبية الغلاف الجوي إلى لبّ الأرض."},
+    h:{en:"Changing gas rates does not change gravity. Think about amounts in and out.", es:"Cambiar el ritmo de los gases no cambia la gravedad. Piensa en las cantidades que entran y salen.", ar:"تغيّر معدّلات الغازات لا يغيّر الجاذبية. فكّر في الكميات الداخلة والخارجة."}}
+  ],
+  x:{en:"The atmosphere stays balanced only when gases go in and out at the same rate. If one rate changes, the amounts of the gases change. So the makeup of the atmosphere changes.",
+     es:"La atmósfera se mantiene en equilibrio solo cuando los gases entran y salen al mismo ritmo. Si un ritmo cambia, cambian las cantidades de los gases. Así cambia la composición de la atmósfera.",
+     ar:"يبقى الغلاف الجوي متوازنًا فقط عندما تدخل الغازات وتخرج بالمعدّل نفسه. إذا تغيّر أحد المعدّلين، تتغيّر كميات الغازات، فيتغيّر تركيب الغلاف الجوي."}},
+
+{ fig:null,
+  s:{en:"When coal burns, carbon from the coal goes into the air. Where did that carbon come from in the first place?",
+     es:"Cuando se quema carbón mineral, el carbono del carbón va al aire. ¿De dónde vino ese carbono al principio?",
+     ar:"عندما يحترق الفحم، يذهب الكربون الموجود فيه إلى الهواء. من أين جاء هذا الكربون في الأصل؟"},
+  c:[
+   {t:{en:"Nuclear reactions deep inside Earth made it.", es:"Lo crearon reacciones nucleares en lo profundo de la Tierra.", ar:"صنعته تفاعلات نووية في أعماق الأرض."},
+    h:{en:"Coal forms from something that was once alive.", es:"El carbón se forma a partir de algo que alguna vez estuvo vivo.", ar:"يتكوّن الفحم من شيء كان حيًا في الماضي."}},
+   {t:{en:"Other elements in rocks and soil turned into it.", es:"Otros elementos de las rocas y el suelo se convirtieron en él.", ar:"تحوّلت إليه عناصر أخرى في الصخور والتربة."},
+    h:{en:"Elements do not change into carbon. Think about what coal is made from.", es:"Los elementos no se convierten en carbono. Piensa de qué está hecho el carbón.", ar:"العناصر لا تتحوّل إلى كربون. فكّر في المادة التي يتكوّن منها الفحم."}},
+   {ok:true, t:{en:"It was in the air. Plants took it in, and over time the plants became coal.", es:"Estaba en el aire. Las plantas lo absorbieron y, con el tiempo, las plantas se convirtieron en carbón.", ar:"كان في الهواء. أخذته النباتات، ومع الزمن تحوّلت النباتات إلى فحم."}},
+   {t:{en:"It was in trees that people cut down and made into coal.", es:"Estaba en árboles que la gente cortó y convirtió en carbón.", ar:"كان في أشجار قطعها الناس وحوّلوها إلى فحم."},
+    h:{en:"People do not make coal. It forms naturally over millions of years. Where did the plants get their carbon?", es:"La gente no hace el carbón. Se forma de manera natural durante millones de años. ¿De dónde sacaron las plantas su carbono?", ar:"الناس لا يصنعون الفحم، بل يتكوّن طبيعيًا خلال ملايين السنين. من أين حصلت النباتات على الكربون؟"}}
+  ],
+  x:{en:"Long ago, plants took in CO₂ from the air by photosynthesis. When those plants died and were buried, over millions of years they turned into coal. Burning coal sends that same old carbon back into the air.",
+     es:"Hace mucho tiempo, las plantas absorbieron CO₂ del aire por fotosíntesis. Cuando esas plantas murieron y quedaron enterradas, durante millones de años se convirtieron en carbón. Quemar carbón envía ese mismo carbono antiguo de vuelta al aire.",
+     ar:"قبل زمن طويل، أخذت النباتات CO₂ من الهواء بالبناء الضوئي. عندما ماتت ودُفنت، تحوّلت خلال ملايين السنين إلى فحم. حرق الفحم يُعيد ذلك الكربون القديم نفسه إلى الهواء."}},
+
+{ fig:null,
+  s:{en:"When an animal breathes out, it puts carbon into the air. What is another way an animal is part of the carbon cycle?",
+     es:"Cuando un animal exhala, pone carbono en el aire. ¿De qué otra manera un animal es parte del ciclo del carbono?",
+     ar:"عندما يزفر الحيوان، يضع الكربون في الهواء. ما الطريقة الأخرى التي يكون بها الحيوان جزءًا من دورة الكربون؟"},
+  c:[
+   {t:{en:"When it digs in the ground, it absorbs carbon from the soil.", es:"Cuando excava en la tierra, absorbe carbono del suelo.", ar:"عندما يحفر في الأرض، يمتصّ الكربون من التربة."},
+    h:{en:"Animals get carbon from food, not from digging.", es:"Los animales obtienen carbono de los alimentos, no de excavar.", ar:"تحصل الحيوانات على الكربون من الطعام، وليس من الحفر."}},
+   {ok:true, t:{en:"When it dies, bacteria break down its body and release the carbon.", es:"Cuando muere, las bacterias descomponen su cuerpo y liberan el carbono.", ar:"عندما يموت، تُحلّل البكتيريا جسمه وتُطلق الكربون."}},
+   {t:{en:"When it sweats, it releases carbon through transpiration.", es:"Cuando suda, libera carbono por transpiración.", ar:"عندما يعرق، يُطلق الكربون عن طريق النَّتح."},
+    h:{en:"Transpiration is how plants lose water. Sweat is mostly water.", es:"La transpiración es cómo las plantas pierden agua. El sudor es casi todo agua.", ar:"النَّتح هو طريقة فقدان النباتات للماء. والعرق معظمه ماء."}},
+   {t:{en:"When it urinates, it adds carbon monoxide to the water cycle.", es:"Cuando orina, agrega monóxido de carbono al ciclo del agua.", ar:"عندما يتبوّل، يضيف أول أكسيد الكربون إلى دورة الماء."},
+    h:{en:"Think about what happens to an animal's body after it dies.", es:"Piensa en lo que le pasa al cuerpo de un animal después de morir.", ar:"فكّر فيما يحدث لجسم الحيوان بعد موته."}}
+  ],
+  x:{en:"When an animal dies, bacteria and fungi break down its body (decomposition). This releases carbon into the soil and the air, where plants can use it again.",
+     es:"Cuando un animal muere, las bacterias y los hongos descomponen su cuerpo (descomposición). Esto libera carbono al suelo y al aire, donde las plantas pueden usarlo otra vez.",
+     ar:"عندما يموت الحيوان، تُحلّل البكتيريا والفطريات جسمه (التحلّل). وهذا يُطلق الكربون إلى التربة والهواء، حيث يمكن للنباتات أن تستخدمه من جديد."}},
+
+{ fig:null,
+  s:{en:"In the ocean, plants and other photosynthetic organisms take in carbon. The carbon moves through the food web into the deep ocean. Lots of CO₂ from the air also dissolves into the ocean, and currents carry it down deep. Which statement does this information support?",
+     es:"En el océano, las plantas y otros organismos fotosintéticos absorben carbono. El carbono pasa por la red alimentaria hasta el océano profundo. Además, mucho CO₂ del aire se disuelve en el océano y las corrientes lo llevan a lo profundo. ¿Qué afirmación apoya esta información?",
+     ar:"في المحيط، تمتصّ النباتات والكائنات الأخرى التي تقوم بالبناء الضوئي الكربون. ينتقل الكربون عبر الشبكة الغذائية إلى أعماق المحيط. كما يذوب كثير من CO₂ القادم من الهواء في المحيط، وتحمله التيارات إلى الأعماق. أيّ عبارة تدعمها هذه المعلومات؟"},
+  c:[
+   {ok:true, t:{en:"Oceans are carbon sinks because they store more carbon than they give off.", es:"Los océanos son sumideros de carbono porque guardan más carbono del que liberan.", ar:"المحيطات مصارف للكربون لأنها تخزّن كربونًا أكثر ممّا تُطلق."}},
+   {t:{en:"Oceans are carbon sources because they give off more carbon than they take in.", es:"Los océanos son fuentes de carbono porque liberan más carbono del que absorben.", ar:"المحيطات مصادر للكربون لأنها تُطلق كربونًا أكثر ممّا تأخذ."},
+    h:{en:"Reread the passage. Does it describe carbon going into the ocean or out of it?", es:"Vuelve a leer el texto. ¿Describe carbono que entra al océano o que sale?", ar:"أعد قراءة النص. هل يصف كربونًا يدخل إلى المحيط أم يخرج منه؟"}},
+   {t:{en:"Oceans are carbon sinks because they give off carbon into the air.", es:"Los océanos son sumideros de carbono porque liberan carbono al aire.", ar:"المحيطات مصارف للكربون لأنها تُطلق الكربون إلى الهواء."},
+    h:{en:"A sink stores carbon. Does giving off carbon fit what a sink does?", es:"Un sumidero guarda carbono. ¿Liberar carbono es lo que hace un sumidero?", ar:"المصرف يخزّن الكربون. هل إطلاق الكربون يناسب ما يفعله المصرف؟"}},
+   {t:{en:"Oceans are carbon sources because they take in carbon from the air.", es:"Los océanos son fuentes de carbono porque absorben carbono del aire.", ar:"المحيطات مصادر للكربون لأنها تأخذ الكربون من الهواء."},
+    h:{en:"Taking in carbon is what a sink does, not a source.", es:"Absorber carbono es lo que hace un sumidero, no una fuente.", ar:"أخذ الكربون هو ما يفعله المصرف، وليس المصدر."}}
+  ],
+  x:{en:"The passage describes carbon entering the ocean in two ways: through living things and by dissolving. The ocean stores that carbon, so it is a carbon sink.",
+     es:"El texto describe dos maneras en que el carbono entra al océano: por los seres vivos y al disolverse. El océano guarda ese carbono, así que es un sumidero de carbono.",
+     ar:"يصف النص طريقتين يدخل بهما الكربون إلى المحيط: عبر الكائنات الحية وبالذوبان. يخزّن المحيط هذا الكربون، لذلك فهو مصرف للكربون."}}
+];
+
+/* ---------- WRITTEN RESPONSE ---------- */
+const WRITE = {
+  prompt:{en:"Is a forest a carbon source or a carbon sink? Use evidence from the carbon cycle to explain.",
+          es:"¿Un bosque es una fuente o un sumidero de carbono? Usa evidencia del ciclo del carbono para explicar.",
+          ar:"هل الغابة مصدر للكربون أم مصرف له؟ استخدم أدلة من دورة الكربون للشرح."},
+  frames:[
+    {en:"A forest is a carbon ____ because ____.", es:"Un bosque es un/una ____ de carbono porque ____.", ar:"الغابة ____ للكربون لأن ____."},
+    {en:"During photosynthesis, trees take in ____ from the ____.", es:"Durante la fotosíntesis, los árboles absorben ____ del/de la ____.", ar:"أثناء البناء الضوئي، تأخذ الأشجار ____ من ____."},
+    {en:"The carbon is stored in the ____.", es:"El carbono se guarda en ____.", ar:"يُخزَّن الكربون في ____."},
+    {en:"This means there is ____ carbon in the atmosphere.", es:"Esto significa que hay ____ carbono en la atmósfera.", ar:"هذا يعني أن هناك ____ كربون في الغلاف الجوي."}
+  ],
+  bank:[
+    {en:"sink", es:"sumidero", ar:"مصرف"}, {en:"source", es:"fuente", ar:"مصدر"},
+    {en:"carbon dioxide", es:"dióxido de carbono", ar:"ثاني أكسيد الكربون"}, {en:"atmosphere", es:"atmósfera", ar:"الغلاف الجوي"},
+    {en:"photosynthesis", es:"fotosíntesis", ar:"البناء الضوئي"}, {en:"stores", es:"guarda", ar:"يخزّن"},
+    {en:"wood and leaves", es:"madera y hojas", ar:"الخشب والأوراق"}, {en:"soil", es:"suelo", ar:"التربة"},
+    {en:"less", es:"menos", ar:"أقلّ"}, {en:"more", es:"más", ar:"أكثر"}
+  ]
+};
+;
+/* ---------- UI STRINGS (every on-screen string, all 3 languages) ---------- */
+const UI = {
+  tagline:{en:"The Carbon Cycle · Warm-up + 20 practice questions", es:"El ciclo del carbono · Calentamiento + 20 preguntas de práctica", ar:"دورة الكربون · تمهيد + 20 سؤالًا للتدريب"},
+  s_start:{en:"Start", es:"Inicio", ar:"البداية"},
+  s_learn:{en:"Warm-up", es:"Calentamiento", ar:"التمهيد"},
+  s_practice:{en:"Practice", es:"Práctica", ar:"التدريب"},
+  s_finish:{en:"Finish", es:"Final", ar:"النهاية"},
+  lang_lbl:{en:"My language", es:"Mi idioma", ar:"لغتي"},
+  lang_none:{en:"English only", es:"Solo inglés", ar:"الإنجليزية فقط"},
+  words_btn:{en:"Word cards", es:"Tarjetas de palabras", ar:"بطاقات الكلمات"},
+  sup_audio:{en:"Read-aloud", es:"Lectura en voz alta", ar:"القراءة بصوت عالٍ"},
+  sup_hl:{en:"Highlight key words", es:"Resaltar palabras clave", ar:"تمييز الكلمات المهمة"},
+  start_h:{en:"Welcome to Carbon Cycle Island", es:"Bienvenido a la Isla del Ciclo del Carbono", ar:"مرحبًا بك في جزيرة دورة الكربون"},
+  start_p:{en:"First, a short warm-up. Then you answer 20 questions. Press Check after each one. Get 14 or more right on the first try to earn a Blue Ribbon.",
+           es:"Primero, un calentamiento corto. Luego respondes 20 preguntas. Presiona Revisar después de cada una. Acierta 14 o más en el primer intento para ganar un Listón Azul.",
+           ar:"أولًا، تمهيد قصير. ثم تجيب عن 20 سؤالًا. اضغط «تحقّق» بعد كل سؤال. أجب إجابة صحيحة عن 14 سؤالًا أو أكثر من المحاولة الأولى لتربح الشريط الأزرق."},
+  name:{en:"Your name", es:"Tu nombre", ar:"اسمك"},
+  hour:{en:"Class hour", es:"Hora de clase", ar:"الحصة"},
+  helpers_h:{en:"Helpers", es:"Ayudas", ar:"أدوات المساعدة"},
+  helpers_p:{en:"Turn on any helper you want. You can change them any time from the top bar.",
+             es:"Activa las ayudas que quieras. Puedes cambiarlas cuando quieras desde la barra de arriba.",
+             ar:"شغّل أيّ أداة مساعدة تريدها. يمكنك تغييرها في أيّ وقت من الشريط العلوي."},
+  help_lang:{en:"Show my language under the English", es:"Mostrar mi idioma debajo del inglés", ar:"عرض لغتي تحت الإنجليزية"},
+  help_audio:{en:"Speaker buttons read text out loud", es:"Los botones de bocina leen el texto en voz alta", ar:"أزرار السمّاعة تقرأ النص بصوت عالٍ"},
+  help_hl:{en:"Key words become buttons that open a picture card", es:"Las palabras clave se vuelven botones que abren una tarjeta con dibujo", ar:"تصبح الكلمات المهمة أزرارًا تفتح بطاقة مصوّرة"},
+  start_btn:{en:"Start the warm-up", es:"Empezar el calentamiento", ar:"ابدأ التمهيد"},
+  resume_btn:{en:"Keep going where I stopped", es:"Seguir donde me quedé", ar:"أكمل من حيث توقّفت"},
+  need_name:{en:"Type your name and class hour to start.", es:"Escribe tu nombre y tu hora de clase para empezar.", ar:"اكتب اسمك والحصة لتبدأ."},
+
+  learn_h:{en:"Warm-up: Which way does carbon move?", es:"Calentamiento: ¿Hacia dónde se mueve el carbono?", ar:"التمهيد: في أيّ اتجاه ينتقل الكربون؟"},
+  learn_p:{en:"Carbon moves between four places. Tap a process to watch which way the carbon goes.",
+           es:"El carbono se mueve entre cuatro lugares. Toca un proceso para ver hacia dónde va el carbono.",
+           ar:"ينتقل الكربون بين أربعة أماكن. اضغط على عملية لترى إلى أين يذهب الكربون."},
+  tap_first:{en:"Tap a process button to start.", es:"Toca el botón de un proceso para empezar.", ar:"اضغط على زر عملية لتبدأ."},
+  seen:{en:"explored", es:"explorados", ar:"تمّ استكشافها"},
+  move:{en:"{proc} moves carbon from {from} to {to}.", es:"Proceso: {proc}. Mueve carbono desde {from} hacia {to}.", ar:"{proc}: ينقل الكربون من {from} إلى {to}."},
+  r_source:{en:"It puts carbon INTO the air. That makes it a carbon SOURCE.", es:"Pone carbono EN el aire. Por eso es una FUENTE de carbono.", ar:"إنه يضع الكربون في الهواء، لذلك فهو مصدر للكربون."},
+  r_sink:{en:"It takes carbon OUT of the air and stores it. That makes it a carbon SINK.", es:"Saca carbono DEL aire y lo guarda. Por eso es un SUMIDERO de carbono.", ar:"إنه يأخذ الكربون من الهواء ويخزّنه، لذلك فهو مصرف للكربون."},
+  r_store:{en:"It moves carbon from one store to another. The air does not gain or lose carbon.", es:"Mueve carbono de un depósito a otro. El aire no gana ni pierde carbono.", ar:"إنه ينقل الكربون من مخزن إلى آخر. لا يكسب الهواء كربونًا ولا يفقده."},
+  sort_h:{en:"Source or sink?", es:"¿Fuente o sumidero?", ar:"مصدر أم مصرف؟"},
+  sort_p:{en:"A SOURCE adds carbon to the air. A SINK takes carbon out of the air and stores it. Choose one for each card, then press Check.",
+          es:"Una FUENTE agrega carbono al aire. Un SUMIDERO saca carbono del aire y lo guarda. Elige una opción para cada tarjeta y luego presiona Revisar.",
+          ar:"المصدر يضيف الكربون إلى الهواء. المصرف يأخذ الكربون من الهواء ويخزّنه. اختر لكل بطاقة، ثم اضغط «تحقّق»."},
+  source:{en:"Source", es:"Fuente", ar:"مصدر"},
+  sink:{en:"Sink", es:"Sumidero", ar:"مصرف"},
+  sort_check:{en:"Check my sort", es:"Revisar mi clasificación", ar:"تحقّق من تصنيفي"},
+  sort_fill:{en:"Choose Source or Sink for every card first.", es:"Primero elige Fuente o Sumidero para cada tarjeta.", ar:"اختر «مصدر» أو «مصرف» لكل بطاقة أولًا."},
+  sort_ok:{en:"Correct", es:"Correcto", ar:"صحيح"},
+  sort_no:{en:"Try again. Find this process on the map. Does its arrow point to the air or away from it?", es:"Inténtalo otra vez. Busca este proceso en el mapa. ¿Su flecha apunta hacia el aire o se aleja de él?", ar:"حاول مرة أخرى. ابحث عن هذه العملية في الخريطة. هل يشير سهمها إلى الهواء أم بعيدًا عنه؟"},
+  sort_all:{en:"All 6 correct. You are ready for practice!", es:"Las 6 correctas. ¡Ya estás listo para la práctica!", ar:"الإجابات الست كلها صحيحة. أنت جاهز للتدريب!"},
+  sort_some:{en:"{n} of 6 correct. Fix the cards marked Try again.", es:"{n} de 6 correctas. Corrige las tarjetas marcadas con Inténtalo otra vez.", ar:"{n} من 6 صحيحة. صحّح البطاقات المكتوب عليها «حاول مرة أخرى»."},
+  go_practice:{en:"Start the 20 questions", es:"Empezar las 20 preguntas", ar:"ابدأ الأسئلة العشرين"},
+
+  q_of:{en:"Question {n} of {t}", es:"Pregunta {n} de {t}", ar:"السؤال {n} من {t}"},
+  rq_of:{en:"Practice {n} of {t}", es:"Práctica {n} de {t}", ar:"تدريب {n} من {t}"},
+  score:{en:"First-try score", es:"Puntaje al primer intento", ar:"نتيجة المحاولة الأولى"},
+  select_all:{en:"Select ALL correct answers.", es:"Selecciona TODAS las respuestas correctas.", ar:"اختر كل الإجابات الصحيحة."},
+  check:{en:"Check", es:"Revisar", ar:"تحقّق"},
+  next:{en:"Next question", es:"Siguiente pregunta", ar:"السؤال التالي"},
+  see_results:{en:"See my results", es:"Ver mis resultados", ar:"اعرض نتائجي"},
+  fifty:{en:"Remove one wrong answer", es:"Quitar una respuesta incorrecta", ar:"احذف إجابة خاطئة واحدة"},
+  fifty_used:{en:"One wrong answer was removed.", es:"Se quitó una respuesta incorrecta.", ar:"تمّ حذف إجابة خاطئة واحدة."},
+  pick_first:{en:"Choose an answer first.", es:"Primero elige una respuesta.", ar:"اختر إجابة أولًا."},
+  fb_ok:{en:"Correct!", es:"¡Correcto!", ar:"إجابة صحيحة!"},
+  fb_ok2:{en:"Correct on the second try.", es:"Correcto en el segundo intento.", ar:"إجابة صحيحة في المحاولة الثانية."},
+  fb_try:{en:"Not yet. Read the hint, then try once more.", es:"Todavía no. Lee la pista y vuelve a intentarlo una vez más.", ar:"ليس بعد. اقرأ التلميح، ثم حاول مرة أخرى."},
+  fb_no:{en:"Not quite. The correct answer is marked. Read why.", es:"No exactamente. La respuesta correcta está marcada. Lee por qué.", ar:"ليست صحيحة تمامًا. الإجابة الصحيحة مُعلَّمة. اقرأ السبب."},
+  hint:{en:"Hint", es:"Pista", ar:"تلميح"},
+  why:{en:"Why", es:"Por qué", ar:"السبب"},
+  multi_hint:{en:"Some of your choices are not right, or one is missing. For each process, find its arrow on the diagram. Does it point toward the air or away from it?",
+              es:"Algunas de tus opciones no son correctas, o falta una. Para cada proceso, busca su flecha en el diagrama. ¿Apunta hacia el aire o se aleja de él?",
+              ar:"بعض اختياراتك غير صحيحة، أو هناك اختيار ناقص. لكل عملية، ابحث عن سهمها في الرسم. هل يشير إلى الهواء أم بعيدًا عنه؟"},
+  lbl_correct:{en:"correct answer", es:"respuesta correcta", ar:"الإجابة الصحيحة"},
+  lbl_yours:{en:"your choice", es:"tu elección", ar:"اختيارك"},
+  lbl_removed:{en:"removed", es:"quitada", ar:"محذوفة"},
+  is_yes:{en:"yes", es:"sí", ar:"نعم"},
+  is_no:{en:"no", es:"no", ar:"لا"},
+  read:{en:"Read aloud", es:"Leer en voz alta", ar:"اقرأ بصوت عالٍ"},
+  no_voice:{en:"This device has no {lang} voice, so it read the English only.", es:"Este dispositivo no tiene voz en {lang}, así que solo leyó el inglés.", ar:"لا يوجد صوت {lang} على هذا الجهاز، لذلك قرأ الإنجليزية فقط."},
+  close:{en:"Close", es:"Cerrar", ar:"إغلاق"},
+  all_words:{en:"Show all word cards", es:"Mostrar todas las tarjetas", ar:"اعرض كل البطاقات"},
+
+  res_h:{en:"Your results", es:"Tus resultados", ar:"نتائجك"},
+  ribbon:{en:"Blue Ribbon!", es:"¡Listón Azul!", ar:"الشريط الأزرق!"},
+  ribbon_p:{en:"You got 70% or more right on the first try. Great work.", es:"Acertaste 70% o más en el primer intento. ¡Buen trabajo!", ar:"أجبت إجابة صحيحة عن 70% أو أكثر من المحاولة الأولى. عمل رائع."},
+  noribbon:{en:"Almost there", es:"Casi lo logras", ar:"اقتربت"},
+  noribbon_p:{en:"A Blue Ribbon needs 14 of 20 on the first try. Practice the questions you missed, then tell your teacher.", es:"El Listón Azul necesita 14 de 20 en el primer intento. Practica las preguntas que fallaste y luego avísale a tu maestro.", ar:"يحتاج الشريط الأزرق إلى 14 من 20 من المحاولة الأولى. تدرّب على الأسئلة التي أخطأت فيها، ثم أخبر معلّمك."},
+  first_try:{en:"first try", es:"primer intento", ar:"المحاولة الأولى"},
+  tries2:{en:"2 tries", es:"2 intentos", ar:"محاولتان"},
+  missed:{en:"missed", es:"fallada", ar:"خطأ"},
+  fixed:{en:"fixed in practice", es:"corregida en práctica", ar:"صُحّحت في التدريب"},
+  review_btn:{en:"Practice the ones I missed", es:"Practicar las que fallé", ar:"تدرّب على ما أخطأت فيه"},
+  review_note:{en:"Practice round. This does not change your first-try score.", es:"Ronda de práctica. No cambia tu puntaje del primer intento.", ar:"جولة تدريب. هذا لا يغيّر نتيجة المحاولة الأولى."},
+  to_write:{en:"Next: short answer", es:"Siguiente: respuesta corta", ar:"التالي: إجابة قصيرة"},
+  back_results:{en:"Back to my results", es:"Volver a mis resultados", ar:"العودة إلى نتائجي"},
+
+  write_h:{en:"Short answer", es:"Respuesta corta", ar:"إجابة قصيرة"},
+  frames_h:{en:"Sentence starters (tap to add)", es:"Inicios de oración (toca para agregar)", ar:"بدايات الجمل (اضغط للإضافة)"},
+  bank_h:{en:"Word bank (tap to add)", es:"Banco de palabras (toca para agregar)", ar:"بنك الكلمات (اضغط للإضافة)"},
+  write_note:{en:"Write in English. Tapping a starter or word adds the English words for you.", es:"Escribe en inglés. Al tocar un inicio o una palabra, se agregan las palabras en inglés.", ar:"اكتب بالإنجليزية. عند الضغط على بداية جملة أو كلمة، تُضاف الكلمات الإنجليزية لك."},
+  write_short:{en:"Write at least one full sentence (15 letters or more).", es:"Escribe al menos una oración completa (15 letras o más).", ar:"اكتب جملة كاملة واحدة على الأقل (15 حرفًا أو أكثر)."},
+  make_record:{en:"Make my turn-in record", es:"Crear mi registro para entregar", ar:"أنشئ سجلّ التسليم"},
+
+  turn_h:{en:"Turn it in", es:"Entrégalo", ar:"سلّمه"},
+  turn_p:{en:"Press Copy, then paste your record into the assignment in Google Classroom.", es:"Presiona Copiar y luego pega tu registro en la tarea de Google Classroom.", ar:"اضغط «نسخ»، ثم الصق سجلّك في الواجب على Google Classroom."},
+  copy:{en:"Copy my record", es:"Copiar mi registro", ar:"انسخ سجلّي"},
+  copied:{en:"Copied. Now paste it in Classroom.", es:"Copiado. Ahora pégalo en Classroom.", ar:"تمّ النسخ. الآن الصقه في Classroom."},
+  copy_fail:{en:"The copy button is blocked here. The text is selected: press Ctrl + C to copy it.", es:"El botón de copiar está bloqueado aquí. El texto está seleccionado: presiona Ctrl + C para copiarlo.", ar:"زر النسخ محظور هنا. النص محدَّد: اضغط Ctrl + C لنسخه."},
+  print:{en:"Save as PDF", es:"Guardar como PDF", ar:"احفظ كملف PDF"},
+  edit_answer:{en:"Change my short answer", es:"Cambiar mi respuesta corta", ar:"غيّر إجابتي القصيرة"},
+  restart:{en:"Start over", es:"Empezar de nuevo", ar:"ابدأ من جديد"},
+  restart2:{en:"Tap again to erase everything", es:"Toca otra vez para borrar todo", ar:"اضغط مرة أخرى لمسح كل شيء"}
+};
+
+/* figure labels */
+const FIG = {
+  tri_atm:{en:"Atmospheric carbon (CO₂)", es:"Carbono en la atmósfera (CO₂)", ar:"الكربون في الغلاف الجوي (CO₂)"},
+  tri_sinks:{en:"Carbon sinks", es:"Sumideros de carbono", ar:"مصارف الكربون"},
+  tri_sources:{en:"Carbon sources", es:"Fuentes de carbono", ar:"مصادر الكربون"},
+  sinks:[{en:"soils", es:"suelos", ar:"التربة"},{en:"sediments & rocks", es:"sedimentos y rocas", ar:"الرواسب والصخور"},{en:"oceans", es:"océanos", ar:"المحيطات"},{en:"forests", es:"bosques", ar:"الغابات"},{en:"fossil fuels", es:"combustibles fósiles", ar:"الوقود الأحفوري"}],
+  sources:[{en:"respiration", es:"respiración", ar:"التنفّس"},{en:"volcanoes", es:"volcanes", ar:"البراكين"},{en:"burning fossil fuels", es:"quema de combustibles fósiles", ar:"حرق الوقود الأحفوري"},{en:"wildfires", es:"incendios forestales", ar:"حرائق الغابات"}],
+  o_atm:{en:"atmosphere", es:"atmósfera", ar:"الغلاف الجوي"},
+  o_surf:{en:"ocean surface", es:"superficie del océano", ar:"سطح المحيط"},
+  o_riv:{en:"rivers", es:"ríos", ar:"الأنهار"},
+  o_bio:{en:"marine life", es:"vida marina", ar:"الحياة البحرية"},
+  o_doc:{en:"dissolved organic carbon", es:"carbono orgánico disuelto", ar:"الكربون العضوي الذائب"},
+  o_deep:{en:"deep ocean", es:"océano profundo", ar:"المحيط العميق"},
+  o_sed:{en:"sediments", es:"sedimentos", ar:"الرواسب"},
+  o_key1:{en:"Box = carbon stored (gigatons)", es:"Caja = carbono guardado (gigatoneladas)", ar:"المربّع = الكربون المخزَّن (غيغاطن)"},
+  o_key2:{en:"Arrow = carbon moved each year (gigatons)", es:"Flecha = carbono movido cada año (gigatoneladas)", ar:"السهم = الكربون المنقول كل سنة (غيغاطن)"},
+  o_credit:{en:"Data: UNEP/GRID-Arendal (R. Pravettoni)", es:"Datos: UNEP/GRID-Arendal (R. Pravettoni)", ar:"البيانات: UNEP/GRID-Arendal (R. Pravettoni)"}
+};
+const LANGS = ["en","es","ar","fr","ht"];
+const LANGNAME = {es:"Español", ar:"العربية", fr:"Français", ht:"Kreyòl ayisyen"};
+const LANGEN = {es:"Spanish", ar:"Arabic", fr:"French", ht:"Haitian Creole"};
+/* language name used inside the "no voice" note, per display language */
+const VOICENAME = {
+  es:{en:"Spanish", es:"español", ar:"الإسبانية", fr:"espagnol", ht:"panyòl"},
+  ar:{en:"Arabic", es:"árabe", ar:"العربية", fr:"arabe", ht:"arab"},
+  fr:{en:"French", es:"francés", ar:"الفرنسية", fr:"français", ht:"franse"},
+  ht:{en:"Haitian Creole", es:"criollo haitiano", ar:"الكريولية الهايتية", fr:"créole haïtien", ht:"kreyòl ayisyen"}
+};
+;
+/* ---------- FRENCH (fr) + HAITIAN CREOLE (ht) ----------
+   Keyed by the exact English string. addLangs() copies these onto every
+   {en, es, ar} object at startup. AI first draft: needs native review. */
+const TR = {};
+function T(en, fr, ht){ TR[en] = {fr, ht}; }
+
+T("Atmosphere (air)", "Atmosphère (air)", "Atmosfè (lè)");
+T("the atmosphere", "l'atmosphère", "atmosfè a");
+T("Living things on land", "Êtres vivants sur terre", "Bagay vivan sou tè a");
+T("living things", "les êtres vivants", "bagay vivan yo");
+T("Ocean", "Océan", "Oseyan");
+T("the ocean", "l'océan", "oseyan an");
+T("Rocks, sediments & fossil fuels", "Roches, sédiments et combustibles fossiles", "Wòch, sediman ak konbistib fosil");
+T("rocks and fossil fuels", "les roches et les combustibles fossiles", "wòch yo ak konbistib fosil yo");
+T("photosynthesis", "photosynthèse", "fotosentèz");
+T("respiration", "respiration", "respirasyon");
+T("decomposition", "décomposition", "dekonpozisyon");
+T("burning fossil fuels", "combustion des combustibles fossiles", "boule konbistib fosil");
+T("volcanoes", "volcans", "vòlkan");
+T("dissolving into water", "dissolution dans l'eau", "fonn nan dlo");
+T("release from water", "libération par l'eau", "soti nan dlo");
+T("sediment burial", "enfouissement dans les sédiments", "antere nan sediman");
+T("fossil fuel formation", "formation des combustibles fossiles", "fòmasyon konbistib fosil");
+T("A growing forest", "Une forêt qui pousse", "Yon forè k ap grandi");
+T("An erupting volcano", "Un volcan en éruption", "Yon vòlkan k ap eklate");
+T("Ocean water taking in CO₂", "L'eau de l'océan qui absorbe du CO₂", "Dlo oseyan an k ap absòbe CO₂");
+T("A car burning gasoline", "Une voiture qui brûle de l'essence", "Yon machin k ap boule gazolin");
+T("A deer breathing out", "Un cerf qui expire", "Yon sèf k ap respire soti");
+T("A rotting log", "Un tronc d'arbre qui pourrit", "Yon bout bwa k ap pouri");
+T("atmosphere", "atmosphère", "atmosfè");
+T("The layer of air around Earth.", "La couche d'air autour de la Terre.", "Kouch lè ki antoure Latè.");
+T("carbon dioxide (CO₂)", "dioxyde de carbone (CO₂)", "diyoksid kabòn (CO₂)");
+T("A gas made of carbon and oxygen. Plants take it in. Animals breathe it out.", "Un gaz fait de carbone et d'oxygène. Les plantes l'absorbent. Les animaux le rejettent en respirant.", "Yon gaz ki fèt ak kabòn ak oksijèn. Plant yo absòbe l. Bèt yo respire l soti.");
+T("reservoir", "réservoir", "rezèvwa");
+T("A place where carbon is stored for a while.", "Un endroit où le carbone est stocké pendant un certain temps.", "Yon kote kabòn estoke pou yon ti tan.");
+T("carbon source", "source de carbone", "sous kabòn");
+T("Something that ADDS carbon to the air.", "Quelque chose qui AJOUTE du carbone dans l'air.", "Yon bagay ki AJOUTE kabòn nan lè a.");
+T("carbon sink", "puits de carbone", "pi kabòn");
+T("Something that TAKES carbon out of the air and stores it.", "Quelque chose qui RETIRE du carbone de l'air et le stocke.", "Yon bagay ki RETIRE kabòn nan lè a epi ki estoke l.");
+T("Plants use sunlight, water, and CO₂ to make food (sugar). They give off oxygen.", "Les plantes utilisent la lumière du soleil, l'eau et le CO₂ pour fabriquer de la nourriture (du sucre). Elles rejettent de l'oxygène.", "Plant yo sèvi ak limyè solèy, dlo ak CO₂ pou fè manje (sik). Yo bay oksijèn.");
+T("Living things use food for energy. This gives off CO₂.", "Les êtres vivants utilisent la nourriture pour avoir de l'énergie. Cela rejette du CO₂.", "Bagay vivan yo sèvi ak manje pou yo gen enèji. Sa bay CO₂.");
+T("Bacteria and fungi break down dead things. This releases carbon.", "Les bactéries et les champignons décomposent les êtres morts. Cela libère du carbone.", "Bakteri ak dyondyon kraze bagay ki mouri yo. Sa lage kabòn.");
+T("combustion (burning)", "combustion (brûler)", "konbistyon (boule)");
+T("Burning something. It sends stored carbon into the air as CO₂.", "Brûler quelque chose. Cela envoie le carbone stocké dans l'air sous forme de CO₂.", "Boule yon bagay. Sa voye kabòn ki te estoke a nan lè a sou fòm CO₂.");
+T("fossil fuel", "combustible fossile", "konbistib fosil");
+T("Coal, oil, or gas made from living things that died millions of years ago.", "Du charbon, du pétrole ou du gaz formés à partir d'êtres vivants morts il y a des millions d'années.", "Chabon, petwòl oswa gaz ki fèt ak bagay vivan ki te mouri sa gen plizyè milyon ane.");
+T("sediment", "sédiment", "sediman");
+T("Bits of rock, sand, and dead matter that settle on the bottom of water.", "Des morceaux de roche, du sable et de la matière morte qui se déposent au fond de l'eau.", "Ti moso wòch, sab ak matyè ki mouri ki depoze anba dlo.");
+T("dissolve", "dissoudre", "fonn");
+T("To mix into a liquid and seem to disappear, like sugar in water.", "Se mélanger dans un liquide et sembler disparaître, comme le sucre dans l'eau.", "Melanje nan yon likid epi sanble disparèt, tankou sik nan dlo.");
+T("organism", "organisme", "òganis");
+T("Any living thing: a plant, animal, fungus, or bacterium.", "N'importe quel être vivant : une plante, un animal, un champignon ou une bactérie.", "Nenpòt bagay vivan: yon plant, yon bèt, yon dyondyon oswa yon bakteri.");
+T("deforestation", "déforestation", "debwazman");
+T("Cutting down the trees and plants in an area.", "Couper les arbres et les plantes d'une zone.", "Koupe pye bwa ak plant nan yon zòn.");
+T("phytoplankton", "phytoplancton", "fitoplankton");
+T("Tiny living things near the top of the ocean that do photosynthesis.", "De minuscules êtres vivants près de la surface de l'océan qui font la photosynthèse.", "Ti bagay vivan piti anpil toupre sifas oseyan an ki fè fotosentèz.");
+T("biosphere", "biosphère", "byosfè");
+T("All the living things on Earth.", "Tous les êtres vivants sur la Terre.", "Tout bagay vivan ki sou Latè.");
+
+T("Carbon sources add carbon to the air. Carbon sinks take carbon out of the air and store it. Look at the diagram. Which change would make LESS carbon in the atmosphere?",
+  "Les sources de carbone ajoutent du carbone dans l'air. Les puits de carbone retirent du carbone de l'air et le stockent. Regarde le schéma. Quel changement ferait qu'il y ait MOINS de carbone dans l'atmosphère ?",
+  "Sous kabòn yo ajoute kabòn nan lè a. Pi kabòn yo retire kabòn nan lè a epi yo estoke l. Gade dyagram nan. Ki chanjman ki ta fè gen MWENS kabòn nan atmosfè a?");
+T("Volcanoes become more active.", "Les volcans deviennent plus actifs.", "Vòlkan yo vin pi aktif.");
+T("Volcanoes are on the Sources side. Sources ADD carbon to the air.", "Les volcans sont du côté des sources. Les sources AJOUTENT du carbone dans l'air.", "Vòlkan yo sou bò sous yo. Sous yo AJOUTE kabòn nan lè a.");
+T("Fires and farming clear away more forests.", "Les incendies et l'agriculture font disparaître plus de forêts.", "Dife ak agrikilti fè plis forè disparèt.");
+T("Forests are a sink. Fewer forests means less carbon gets stored.", "Les forêts sont un puits. Moins de forêts veut dire moins de carbone stocké.", "Forè yo se yon pi. Mwens forè vle di mwens kabòn estoke.");
+T("People dig up and burn more fossil fuels.", "Les gens extraient et brûlent plus de combustibles fossiles.", "Moun fouye epi boule plis konbistib fosil.");
+T("Burning fossil fuels is on the Sources side. It moves stored carbon INTO the air.", "Brûler des combustibles fossiles est du côté des sources. Cela envoie le carbone stocké DANS l'air.", "Boule konbistib fosil sou bò sous yo. Li voye kabòn ki estoke a NAN lè a.");
+T("More sediment settles on the ocean floor.", "Plus de sédiments se déposent au fond de l'océan.", "Plis sediman depoze nan fon oseyan an.");
+T("Sediments are a carbon sink. When more sediment settles, more carbon is stored. So less carbon stays in the atmosphere.",
+  "Les sédiments sont un puits de carbone. Quand plus de sédiments se déposent, plus de carbone est stocké. Donc moins de carbone reste dans l'atmosphère.",
+  "Sediman yo se yon pi kabòn. Lè plis sediman depoze, plis kabòn estoke. Donk mwens kabòn rete nan atmosfè a.");
+
+T("The diagram shows how carbon moves in the ocean. Numbers in boxes are stored carbon. Numbers on arrows are how much carbon moves each year. Which statement does the diagram support?",
+  "Le schéma montre comment le carbone se déplace dans l'océan. Les nombres dans les cases sont le carbone stocké. Les nombres sur les flèches indiquent combien de carbone se déplace chaque année. Quelle phrase le schéma confirme-t-il ?",
+  "Dyagram nan montre kijan kabòn deplase nan oseyan an. Chif ki nan bwat yo se kabòn ki estoke. Chif ki sou flèch yo se konbyen kabòn ki deplase chak ane. Ki fraz dyagram nan sipòte?");
+T("The deep ocean takes in more carbon than it gives off each year.", "L'océan profond absorbe plus de carbone qu'il n'en rejette chaque année.", "Oseyan fon an absòbe plis kabòn pase sa li lage chak ane.");
+T("The deep ocean takes in less carbon than it gives off each year.", "L'océan profond absorbe moins de carbone qu'il n'en rejette chaque année.", "Oseyan fon an absòbe mwens kabòn pase sa li lage chak ane.");
+T("Add up every arrow pointing INTO the deep ocean. Then add up every arrow pointing OUT. Compare the two totals.", "Additionne toutes les flèches qui ENTRENT dans l'océan profond. Puis additionne toutes celles qui SORTENT. Compare les deux totaux.", "Adisyone tout flèch ki ANTRE nan oseyan fon an. Apre sa, adisyone tout flèch ki SOTI. Konpare de total yo.");
+T("The ocean surface takes in carbon but never gives it off.", "La surface de l'océan absorbe du carbone mais n'en rejette jamais.", "Sifas oseyan an absòbe kabòn men li pa janm lage l.");
+T("Look at the arrows between the air and the ocean surface. Do they go one way or both ways?", "Regarde les flèches entre l'air et la surface de l'océan. Vont-elles dans un seul sens ou dans les deux ?", "Gade flèch ki ant lè a ak sifas oseyan an. Èske yo ale nan yon sèl direksyon oswa nan de direksyon?");
+T("The ocean surface gives off carbon but never takes it in.", "La surface de l'océan rejette du carbone mais n'en absorbe jamais.", "Sifas oseyan an lage kabòn men li pa janm absòbe l.");
+T("Into the deep ocean: 96.1 + 4 + 6 = 106.1 gigatons per year. Out of the deep ocean: 100 + 0.2 = 100.2 gigatons per year. 106.1 is more than 100.2, so the deep ocean takes in more than it gives off.",
+  "Vers l'océan profond : 96,1 + 4 + 6 = 106,1 gigatonnes par an. Hors de l'océan profond : 100 + 0,2 = 100,2 gigatonnes par an. 106,1 est plus grand que 100,2, donc l'océan profond absorbe plus qu'il ne rejette.",
+  "Ki antre nan oseyan fon an: 96.1 + 4 + 6 = 106.1 gigatòn pa ane. Ki soti nan oseyan fon an: 100 + 0.2 = 100.2 gigatòn pa ane. 106.1 pi plis pase 100.2, donk oseyan fon an absòbe plis pase sa li lage.");
+
+T("Phytoplankton are tiny living things near the top of the ocean. They do photosynthesis. How does this change the air?", "Le phytoplancton est formé de minuscules êtres vivants près de la surface de l'océan. Il fait la photosynthèse. Comment cela change-t-il l'air ?", "Fitoplankton se ti bagay vivan piti anpil toupre sifas oseyan an. Yo fè fotosentèz. Kijan sa chanje lè a?");
+T("They add oxygen and remove carbon dioxide.", "Ils ajoutent de l'oxygène et retirent du dioxyde de carbone.", "Yo ajoute oksijèn epi yo retire diyoksid kabòn.");
+T("They remove both carbon dioxide and oxygen.", "Ils retirent à la fois du dioxyde de carbone et de l'oxygène.", "Yo retire ni diyoksid kabòn ni oksijèn.");
+T("Photosynthesis makes a gas that the organism gives off. What gas do plants give off?", "La photosynthèse produit un gaz que l'organisme rejette. Quel gaz les plantes rejettent-elles ?", "Fotosentèz fè yon gaz òganis la lage. Ki gaz plant yo lage?");
+T("They add carbon dioxide and remove oxygen.", "Ils ajoutent du dioxyde de carbone et retirent de l'oxygène.", "Yo ajoute diyoksid kabòn epi yo retire oksijèn.");
+T("That is backwards. It describes respiration, not photosynthesis.", "C'est à l'envers. Cela décrit la respiration, pas la photosynthèse.", "Sa a se lanvè. Li dekri respirasyon, pa fotosentèz.");
+T("They add both carbon dioxide and oxygen.", "Ils ajoutent à la fois du dioxyde de carbone et de l'oxygène.", "Yo ajoute ni diyoksid kabòn ni oksijèn.");
+T("Photosynthesis needs carbon dioxide as an ingredient. Does it add CO₂ or use it up?", "La photosynthèse a besoin de dioxyde de carbone comme ingrédient. Est-ce qu'elle ajoute du CO₂ ou est-ce qu'elle l'utilise ?", "Fotosentèz bezwen diyoksid kabòn tankou yon engredyan. Èske li ajoute CO₂ oswa li itilize l?");
+T("In photosynthesis, phytoplankton take in carbon dioxide and water. They use sunlight to make sugar (food) and give off oxygen. So they remove CO₂ from the air and add O₂.",
+  "Pendant la photosynthèse, le phytoplancton absorbe du dioxyde de carbone et de l'eau. Il utilise la lumière du soleil pour fabriquer du sucre (de la nourriture) et rejette de l'oxygène. Il retire donc du CO₂ de l'air et ajoute de l'O₂.",
+  "Pandan fotosentèz, fitoplankton absòbe diyoksid kabòn ak dlo. Yo sèvi ak limyè solèy pou fè sik (manje) epi yo lage oksijèn. Donk yo retire CO₂ nan lè a epi yo ajoute O₂.");
+
+T("Look at the diagram. Which processes put carbon BACK INTO the atmosphere?", "Regarde le schéma. Quels processus RENVOIENT du carbone dans l'atmosphère ?", "Gade dyagram nan. Ki pwosesis ki REMÈT kabòn nan atmosfè a?");
+T("Trace each arrow. The processes whose arrows point TO the air return carbon to the atmosphere.", "Suis chaque flèche. Les processus dont les flèches vont VERS l'air renvoient du carbone dans l'atmosphère.", "Swiv chak flèch. Pwosesis ki gen flèch ki pwente SOU lè a remèt kabòn nan atmosfè a.");
+
+T("What are the four main places (reservoirs) where carbon is stored?", "Quels sont les quatre principaux endroits (réservoirs) où le carbone est stocké ?", "Ki kat prensipal kote (rezèvwa) kabòn estoke?");
+T("oceans, soil, ice caps, and plants", "les océans, le sol, les calottes glaciaires et les plantes", "oseyan yo, tè a, kalòt glas yo ak plant yo");
+T("Ice caps are mostly frozen water, not carbon. Soil and plants belong to one bigger group.", "Les calottes glaciaires sont surtout de l'eau gelée, pas du carbone. Le sol et les plantes font partie d'un même grand groupe.", "Kalòt glas yo se sitou dlo ki glase, se pa kabòn. Tè a ak plant yo fè pati yon sèl pi gwo gwoup.");
+T("air, soil, plants, and fresh water", "l'air, le sol, les plantes et l'eau douce", "lè a, tè a, plant yo ak dlo dous");
+T("Soil, plants, and fresh water are all part of life on land. Where is most of Earth's water, and what settles at the bottom of it?", "Le sol, les plantes et l'eau douce font tous partie de la vie sur terre. Où se trouve la plus grande partie de l'eau de la Terre, et qu'est-ce qui se dépose au fond ?", "Tè a, plant yo ak dlo dous fè pati lavi sou tè a. Ki kote pi fò dlo Latè ye, e kisa ki depoze anba li?");
+T("atmosphere, land biosphere (living things on land), oceans, and sediments", "l'atmosphère, la biosphère terrestre (les êtres vivants sur terre), les océans et les sédiments", "atmosfè a, byosfè sou tè a (bagay vivan sou tè a), oseyan yo ak sediman yo");
+T("glaciers, trees, living animals, and atmosphere", "les glaciers, les arbres, les animaux vivants et l'atmosphère", "glasye yo, pye bwa yo, bèt vivan yo ak atmosfè a");
+T("Glaciers are frozen water. Trees and animals are both living things, so they are one group.", "Les glaciers sont de l'eau gelée. Les arbres et les animaux sont des êtres vivants, donc ils forment un seul groupe.", "Glasye yo se dlo ki glase. Pye bwa ak bèt se bagay vivan, donk yo fòme yon sèl gwoup.");
+T("The four main carbon reservoirs are the atmosphere, the land biosphere (including soil and fresh water), the oceans, and sediments (including rocks and fossil fuels). They match the four boxes on the warm-up map.",
+  "Les quatre principaux réservoirs de carbone sont l'atmosphère, la biosphère terrestre (y compris le sol et l'eau douce), les océans et les sédiments (y compris les roches et les combustibles fossiles). Ce sont les quatre cases de la carte d'échauffement.",
+  "Kat prensipal rezèvwa kabòn yo se atmosfè a, byosfè sou tè a (ansanm ak tè a ak dlo dous), oseyan yo ak sediman yo (ansanm ak wòch ak konbistib fosil). Se kat bwat ki sou kat echofman an.");
+
+T("Forest plants take in carbon dioxide during photosynthesis. They turn it into plant material. When plants die, decomposers mix their matter into the soil. Some carbon stays in the soil and on the forest floor. What role do forests play in the carbon cycle?",
+  "Les plantes de la forêt absorbent du dioxyde de carbone pendant la photosynthèse. Elles le transforment en matière végétale. Quand les plantes meurent, les décomposeurs mélangent leur matière au sol. Une partie du carbone reste dans le sol et sur le sol de la forêt. Quel rôle les forêts jouent-elles dans le cycle du carbone ?",
+  "Plant nan forè a absòbe diyoksid kabòn pandan fotosentèz. Yo fè l tounen matyè plant. Lè plant yo mouri, dekonpozè yo melanje matyè yo nan tè a. Kèk kabòn rete nan tè a ak atè nan forè a. Ki wòl forè yo jwe nan sik kabòn nan?");
+T("Forests are sinks because they do not take in CO₂ when plants die.", "Les forêts sont des puits parce qu'elles n'absorbent pas de CO₂ quand les plantes meurent.", "Forè yo se pi paske yo pa absòbe CO₂ lè plant yo mouri.");
+T("A sink is named for what it stores, not for what dead plants do. Reread what a sink means.", "Un puits est nommé pour ce qu'il stocke, pas pour ce que font les plantes mortes. Relis ce que veut dire un puits.", "Yo rele yon bagay pi akoz sa li estoke, pa akoz sa plant ki mouri fè. Reli sa pi vle di.");
+T("Forests are sources because they give off carbon.", "Les forêts sont des sources parce qu'elles rejettent du carbone.", "Forè yo se sous paske yo lage kabòn.");
+T("Forests give off some carbon. Reread the passage: where does most of the carbon end up?", "Les forêts rejettent un peu de carbone. Relis le texte : où va la plus grande partie du carbone ?", "Forè yo lage yon ti kabòn. Reli tèks la: ki kote pi fò kabòn nan fini?");
+T("Forests are sources because they can be burned.", "Les forêts sont des sources parce qu'on peut les brûler.", "Forè yo se sous paske yo ka boule.");
+T("A fire is one event. The passage describes what forests do normally, every day.", "Un incendie est un seul événement. Le texte décrit ce que les forêts font normalement, chaque jour.", "Yon dife se yon sèl evènman. Tèks la dekri sa forè yo fè nòmalman, chak jou.");
+T("Forests are sinks because they store carbon.", "Les forêts sont des puits parce qu'elles stockent du carbone.", "Forè yo se pi paske yo estoke kabòn.");
+T("Forests take in carbon from the air by photosynthesis. They keep it in wood, leaves, and soil. Something that stores carbon is a carbon sink.",
+  "Les forêts absorbent le carbone de l'air par la photosynthèse. Elles le gardent dans le bois, les feuilles et le sol. Quelque chose qui stocke du carbone est un puits de carbone.",
+  "Forè yo absòbe kabòn nan lè a pa fotosentèz. Yo kenbe l nan bwa, fèy ak tè. Yon bagay ki estoke kabòn se yon pi kabòn.");
+
+T("Look at the diagram. Which processes take carbon OUT OF the atmosphere?", "Regarde le schéma. Quels processus RETIRENT du carbone de l'atmosphère ?", "Gade dyagram nan. Ki pwosesis ki RETIRE kabòn nan atmosfè a?");
+T("Trace each arrow. Only processes whose arrows start at the air take carbon out of the atmosphere.", "Suis chaque flèche. Seuls les processus dont les flèches partent de l'air retirent du carbone de l'atmosphère.", "Swiv chak flèch. Se sèlman pwosesis ki gen flèch ki kòmanse nan lè a ki retire kabòn nan atmosfè a.");
+
+T("Why is the carbon cycle important to life?", "Pourquoi le cycle du carbone est-il important pour la vie ?", "Poukisa sik kabòn nan enpòtan pou lavi?");
+T("Without it, plants and animals would have to live on food with no carbon.", "Sans lui, les plantes et les animaux devraient vivre avec une nourriture sans carbone.", "San li, plant ak bèt ta oblije viv ak manje ki pa gen kabòn.");
+T("The cycle does not make new carbon. It moves carbon around. What would run out, and where?", "Le cycle ne crée pas de nouveau carbone. Il déplace le carbone. Qu'est-ce qui viendrait à manquer, et où ?", "Sik la pa fè nouvo kabòn. Li deplase kabòn. Kisa ki ta fini, e ki kote?");
+T("Without it, too much CO₂ would build up in the air and harm plants.", "Sans lui, trop de CO₂ s'accumulerait dans l'air et ferait du mal aux plantes.", "San li, twòp CO₂ ta akimile nan lè a epi fè plant yo mal.");
+T("Think about the other direction. What would plants run out of if carbon never went back into the air?", "Pense à l'autre sens. Qu'est-ce qui manquerait aux plantes si le carbone ne retournait jamais dans l'air ?", "Panse ak lòt direksyon an. Kisa ki ta manke plant yo si kabòn pa janm retounen nan lè a?");
+T("Without carbon going back into the air, plants would run out of the CO₂ they need.", "Si le carbone ne retournait pas dans l'air, les plantes manqueraient du CO₂ dont elles ont besoin.", "Si kabòn pa retounen nan lè a, plant yo ta manke CO₂ yo bezwen an.");
+T("Without it, all the carbon on Earth would disappear.", "Sans lui, tout le carbone de la Terre disparaîtrait.", "San li, tout kabòn ki sou Latè ta disparèt.");
+T("Carbon is never destroyed. It only moves from place to place.", "Le carbone n'est jamais détruit. Il se déplace seulement d'un endroit à un autre.", "Kabòn pa janm detwi. Li sèlman deplase soti yon kote pou ale yon lòt kote.");
+T("Plants take CO₂ out of the air. If nothing put carbon back (respiration, decomposition, burning), the air would slowly run out of CO₂. Plants could not make food, and the animals that eat plants could not survive either.",
+  "Les plantes retirent le CO₂ de l'air. Si rien ne renvoyait le carbone (respiration, décomposition, combustion), l'air manquerait peu à peu de CO₂. Les plantes ne pourraient plus fabriquer de nourriture, et les animaux qui mangent des plantes ne pourraient pas survivre non plus.",
+  "Plant yo retire CO₂ nan lè a. Si pa gen anyen ki remèt kabòn nan (respirasyon, dekonpozisyon, boule), lè a ta pèdi CO₂ tou dousman. Plant yo pa ta ka fè manje, e bèt ki manje plant yo pa ta ka siviv non plis.");
+
+T("Humans burn fossil fuels and add large amounts of carbon to the air. Why are many scientists worried about this?", "Les humains brûlent des combustibles fossiles et ajoutent de grandes quantités de carbone dans l'air. Pourquoi beaucoup de scientifiques s'en inquiètent-ils ?", "Moun boule konbistib fosil epi yo ajoute anpil kabòn nan lè a. Poukisa anpil syantifik enkyete pou sa?");
+T("The carbon floats into outer space and is lost forever.", "Le carbone flotte dans l'espace et est perdu pour toujours.", "Kabòn nan flote ale nan lespas epi li pèdi pou tout tan.");
+T("Gravity holds the atmosphere to Earth. The carbon stays in Earth's system.", "La gravité retient l'atmosphère autour de la Terre. Le carbone reste dans le système de la Terre.", "Gravite kenbe atmosfè a sou Latè. Kabòn nan rete nan sistèm Latè a.");
+T("The atmosphere can only take in and recycle carbon at a limited rate.", "L'atmosphère ne peut absorber et recycler le carbone qu'à un rythme limité.", "Atmosfè a ka absòbe epi resikle kabòn sèlman ak yon vitès ki limite.");
+T("Too much carbon in the air would stop birds from flying.", "Trop de carbone dans l'air empêcherait les oiseaux de voler.", "Twòp kabòn nan lè a ta anpeche zwazo vole.");
+T("That is not a real effect. Think about how fast sinks can remove carbon.", "Ce n'est pas un vrai effet. Pense à la vitesse à laquelle les puits peuvent retirer le carbone.", "Sa a se pa yon vrè efè. Panse ak ki vitès pi yo ka retire kabòn.");
+T("Carbon is a poison that kills plants.", "Le carbone est un poison qui tue les plantes.", "Kabòn se yon pwazon ki touye plant.");
+T("Plants need carbon dioxide to make food. Think about the speed of the cycle instead.", "Les plantes ont besoin de dioxyde de carbone pour fabriquer leur nourriture. Pense plutôt à la vitesse du cycle.", "Plant yo bezwen diyoksid kabòn pou fè manje. Pito ou panse ak vitès sik la.");
+T("Natural sinks remove carbon at a certain rate. When we add carbon faster than sinks can remove it, extra carbon builds up in the atmosphere. This can make global temperatures rise.",
+  "Les puits naturels retirent le carbone à un certain rythme. Quand on ajoute du carbone plus vite que les puits ne peuvent le retirer, le carbone en trop s'accumule dans l'atmosphère. Cela peut faire monter les températures de la planète.",
+  "Pi natirèl yo retire kabòn ak yon sèten vitès. Lè nou ajoute kabòn pi vit pase pi yo ka retire l, kabòn anplis la akimile nan atmosfè a. Sa ka fè tanperati planèt la monte.");
+
+T("Deforestation means cutting down the trees and plants in an area. What does deforestation do to the carbon cycle over a long time?", "La déforestation, c'est couper les arbres et les plantes d'une zone. Quel effet la déforestation a-t-elle sur le cycle du carbone à long terme ?", "Debwazman vle di koupe pye bwa ak plant nan yon zòn. Kisa debwazman fè sik kabòn nan sou yon long tan?");
+T("Sources release less carbon, so carbon in the air may increase.", "Les sources libèrent moins de carbone, donc le carbone dans l'air peut augmenter.", "Sous yo lage mwens kabòn, donk kabòn nan lè a ka ogmante.");
+T("Trees are mostly sinks, not sources. Also check: would less carbon released make the air have more?", "Les arbres sont surtout des puits, pas des sources. Vérifie aussi : libérer moins de carbone donnerait-il plus de carbone dans l'air ?", "Pye bwa yo se sitou pi, se pa sous. Tcheke tou: èske lage mwens kabòn ta fè lè a gen plis?");
+T("Sinks store less carbon, so carbon in the air may increase.", "Les puits stockent moins de carbone, donc le carbone dans l'air peut augmenter.", "Pi yo estoke mwens kabòn, donk kabòn nan lè a ka ogmante.");
+T("Sources release more carbon, so carbon in the air may decrease.", "Les sources libèrent plus de carbone, donc le carbone dans l'air peut diminuer.", "Sous yo lage plis kabòn, donk kabòn nan lè a ka diminye.");
+T("If more carbon went into the air, would the air have less? Check the ending.", "Si plus de carbone allait dans l'air, l'air en aurait-il moins ? Vérifie la fin de la phrase.", "Si plis kabòn ale nan lè a, èske lè a ta gen mwens? Tcheke fen fraz la.");
+T("Sinks store more carbon, so carbon in the air may decrease.", "Les puits stockent plus de carbone, donc le carbone dans l'air peut diminuer.", "Pi yo estoke plis kabòn, donk kabòn nan lè a ka diminye.");
+T("When trees are removed, is there more or less plant material to store carbon?", "Quand on enlève les arbres, y a-t-il plus ou moins de matière végétale pour stocker le carbone ?", "Lè yo retire pye bwa yo, èske gen plis oswa mwens matyè plant pou estoke kabòn?");
+T("Trees are carbon sinks. With fewer trees, less carbon is taken out of the air and stored. So carbon in the atmosphere may increase.",
+  "Les arbres sont des puits de carbone. Avec moins d'arbres, moins de carbone est retiré de l'air et stocké. Donc le carbone dans l'atmosphère peut augmenter.",
+  "Pye bwa yo se pi kabòn. Avèk mwens pye bwa, mwens kabòn retire nan lè a epi estoke. Donk kabòn nan atmosfè a ka ogmante.");
+
+T("Look at the ocean carbon diagram again. Which statement does it support?", "Regarde encore le schéma du carbone dans l'océan. Quelle phrase confirme-t-il ?", "Gade dyagram kabòn oseyan an ankò. Ki fraz li sipòte?");
+T("Carbon near the surface is increasing, so the surface will soon be too toxic for sea life.", "Le carbone près de la surface augmente, donc la surface sera bientôt trop toxique pour la vie marine.", "Kabòn toupre sifas la ap ogmante, donk byento sifas la ap twò toksik pou lavi nan lanmè.");
+T("The diagram shows amounts and flows. Does it tell you anything about toxic levels?", "Le schéma montre des quantités et des flux. Te dit-il quelque chose sur des niveaux toxiques ?", "Dyagram nan montre kantite ak kouran. Èske li di w anyen sou nivo toksik?");
+T("Rivers add more carbon to the ocean than the air does.", "Les rivières ajoutent plus de carbone à l'océan que l'air.", "Rivyè yo ajoute plis kabòn nan oseyan an pase lè a.");
+T("Compare the number on the river arrow with the number on the arrow from the air.", "Compare le nombre sur la flèche de la rivière avec le nombre sur la flèche qui vient de l'air.", "Konpare chif ki sou flèch rivyè a ak chif ki sou flèch ki soti nan lè a.");
+T("The deep ocean is full and cannot take in any more carbon.", "L'océan profond est plein et ne peut plus absorber de carbone.", "Oseyan fon an plen epi li pa ka absòbe plis kabòn.");
+T("Look at the arrows pointing into the deep ocean. Is carbon still going in?", "Regarde les flèches qui entrent dans l'océan profond. Est-ce que du carbone entre encore ?", "Gade flèch ki antre nan oseyan fon an. Èske kabòn toujou ap antre?");
+T("More carbon goes from the air into the ocean than comes back out, partly because living things use carbon.", "Plus de carbone passe de l'air à l'océan qu'il n'en ressort, en partie parce que les êtres vivants utilisent du carbone.", "Plis kabòn soti nan lè a antre nan oseyan an pase sa ki soti, an pati paske bagay vivan yo itilize kabòn.");
+T("92 gigatons per year go from the air into the ocean surface. Only 90 gigatons come back out. So the ocean keeps about 2 gigatons each year. Living things like algae use some of that carbon in photosynthesis.",
+  "92 gigatonnes par an passent de l'air à la surface de l'océan. Seulement 90 gigatonnes en ressortent. L'océan garde donc environ 2 gigatonnes chaque année. Des êtres vivants comme les algues utilisent une partie de ce carbone pour la photosynthèse.",
+  "92 gigatòn pa ane soti nan lè a antre nan sifas oseyan an. Se sèlman 90 gigatòn ki soti. Donk oseyan an kenbe anviwon 2 gigatòn chak ane. Bagay vivan tankou alg sèvi ak yon pati nan kabòn sa a pou fotosentèz.");
+
+T("Carbon dioxide dissolves easily in water. How does this affect the carbon cycle?", "Le dioxyde de carbone se dissout facilement dans l'eau. Quel effet cela a-t-il sur le cycle du carbone ?", "Diyoksid kabòn fonn fasil nan dlo. Kijan sa afekte sik kabòn nan?");
+T("It lets the oceans take in carbon from the air.", "Cela permet aux océans d'absorber le carbone de l'air.", "Sa pèmèt oseyan yo absòbe kabòn nan lè a.");
+T("It lets carbon travel straight from the ocean to plants on land.", "Cela permet au carbone d'aller directement de l'océan aux plantes sur terre.", "Sa pèmèt kabòn ale dirèkteman soti nan oseyan an rive nan plant sou tè a.");
+T("Land plants get their CO₂ from the air, not from ocean water.", "Les plantes terrestres prennent leur CO₂ dans l'air, pas dans l'eau de l'océan.", "Plant sou tè a jwenn CO₂ yo nan lè a, pa nan dlo oseyan an.");
+T("It makes the carbon cycle follow the same steps as the water cycle.", "Cela fait suivre au cycle du carbone les mêmes étapes que le cycle de l'eau.", "Sa fè sik kabòn nan swiv menm etap ak sik dlo a.");
+T("The two cycles are connected, but their steps are different. Where does the dissolved CO₂ go?", "Les deux cycles sont liés, mais leurs étapes sont différentes. Où va le CO₂ dissous ?", "De sik yo konekte, men etap yo diferan. Ki kote CO₂ ki fonn nan ale?");
+T("It lets animals get their carbon by drinking water.", "Cela permet aux animaux d'obtenir leur carbone en buvant de l'eau.", "Sa pèmèt bèt yo jwenn kabòn yo lè yo bwè dlo.");
+T("Animals get their carbon from the food they eat.", "Les animaux obtiennent leur carbone grâce à la nourriture qu'ils mangent.", "Bèt yo jwenn kabòn yo nan manje yo manje.");
+T("Because CO₂ dissolves in water, the oceans absorb a lot of carbon from the air. This makes the oceans a huge carbon sink.", "Comme le CO₂ se dissout dans l'eau, les océans absorbent beaucoup de carbone de l'air. Cela fait des océans un énorme puits de carbone.", "Paske CO₂ fonn nan dlo, oseyan yo absòbe anpil kabòn nan lè a. Sa fè oseyan yo tounen yon gwo pi kabòn.");
+
+T("Think of Earth and its atmosphere as one system. What happens to the total amount of carbon in this system?", "Imagine la Terre et son atmosphère comme un seul système. Qu'arrive-t-il à la quantité totale de carbone dans ce système ?", "Panse ak Latè ak atmosfè li kòm yon sèl sistèm. Kisa ki rive kantite total kabòn nan sistèm sa a?");
+T("It stays the same because oxygen turns into carbon in rocks and water.", "Elle reste la même parce que l'oxygène se transforme en carbone dans les roches et l'eau.", "Li rete menm jan paske oksijèn tounen kabòn nan wòch ak dlo.");
+T("Oxygen cannot turn into carbon. They are different elements.", "L'oxygène ne peut pas se transformer en carbone. Ce sont des éléments différents.", "Oksijèn pa ka tounen kabòn. Se eleman ki diferan.");
+T("It keeps going down because photosynthesis uses carbon up.", "Elle continue de baisser parce que la photosynthèse épuise le carbone.", "Li kontinye desann paske fotosentèz fini ak kabòn nan.");
+T("Photosynthesis moves carbon into plants. The carbon is stored, not destroyed.", "La photosynthèse déplace le carbone dans les plantes. Le carbone est stocké, pas détruit.", "Fotosentèz deplase kabòn nan plant yo. Kabòn nan estoke, li pa detwi.");
+T("It keeps going up because respiration makes new carbon.", "Elle continue d'augmenter parce que la respiration crée du nouveau carbone.", "Li kontinye monte paske respirasyon fè nouvo kabòn.");
+T("Respiration moves carbon into the air. It does not create new carbon.", "La respiration déplace le carbone dans l'air. Elle ne crée pas de nouveau carbone.", "Respirasyon deplase kabòn nan lè a. Li pa kreye nouvo kabòn.");
+T("It stays the same because carbon moves through the air, water, living things, and rocks.", "Elle reste la même parce que le carbone circule dans l'air, l'eau, les êtres vivants et les roches.", "Li rete menm jan paske kabòn deplase nan lè a, dlo a, bagay vivan yo ak wòch yo.");
+T("Carbon moves between the atmosphere, hydrosphere, biosphere, and geosphere. It changes places, but no carbon is made or destroyed. So the total amount stays the same.",
+  "Le carbone circule entre l'atmosphère, l'hydrosphère, la biosphère et la géosphère. Il change de place, mais aucun carbone n'est créé ni détruit. Donc la quantité totale reste la même.",
+  "Kabòn deplase ant atmosfè a, idwosfè a, byosfè a ak jeyosfè a. Li chanje plas, men pa gen kabòn ki fèt oswa ki detwi. Donk kantite total la rete menm jan.");
+
+T("Scientists use models to explain ideas. Look at this carbon cycle model. What can you tell from the model?", "Les scientifiques utilisent des modèles pour expliquer des idées. Regarde ce modèle du cycle du carbone. Qu'est-ce que tu peux savoir grâce au modèle ?", "Syantifik yo sèvi ak modèl pou esplike lide. Gade modèl sik kabòn sa a. Kisa ou ka konnen gras a modèl la?");
+T("Factories do not add any carbon dioxide to the air.", "Les usines n'ajoutent pas du tout de dioxyde de carbone dans l'air.", "Faktori yo pa ajoute okenn diyoksid kabòn nan lè a.");
+T("Find \"burning fossil fuels\" on the model. Which way does its arrow point?", "Trouve « combustion des combustibles fossiles » sur le modèle. Dans quel sens va sa flèche ?", "Chèche «boule konbistib fosil» sou modèl la. Ki bò flèch li a pwente?");
+T("Both plants and animals release carbon dioxide during respiration.", "Les plantes et les animaux rejettent tous du dioxyde de carbone pendant la respiration.", "Ni plant ni bèt lage diyoksid kabòn pandan respirasyon.");
+T("The atmosphere is the only place that can store carbon.", "L'atmosphère est le seul endroit qui peut stocker du carbone.", "Atmosfè a se sèl kote ki ka estoke kabòn.");
+T("Count the boxes on the model. How many places store carbon?", "Compte les cases sur le modèle. Combien d'endroits stockent du carbone ?", "Konte bwat ki sou modèl la. Konbyen kote ki estoke kabòn?");
+T("Dead organisms and waste play no part in the carbon cycle.", "Les organismes morts et les déchets ne jouent aucun rôle dans le cycle du carbone.", "Òganis ki mouri ak fatra pa jwe okenn wòl nan sik kabòn nan.");
+T("Find decomposition on the model. What does it do with dead things?", "Trouve la décomposition sur le modèle. Que fait-elle avec les êtres morts ?", "Chèche dekonpozisyon sou modèl la. Kisa li fè ak bagay ki mouri yo?");
+T("The respiration arrow comes from living things, which means plants AND animals. Plants make food by photosynthesis, but they also use that food through respiration, which gives off CO₂.",
+  "La flèche de la respiration part des êtres vivants, c'est-à-dire des plantes ET des animaux. Les plantes fabriquent leur nourriture par photosynthèse, mais elles utilisent aussi cette nourriture par la respiration, qui rejette du CO₂.",
+  "Flèch respirasyon an soti nan bagay vivan yo, sa vle di plant AK bèt. Plant yo fè manje pa fotosentèz, men yo itilize manje sa a tou pa respirasyon, ki lage CO₂.");
+
+T("Part of the carbon cycle happens in soil. Which statement best describes carbon in soil?", "Une partie du cycle du carbone se passe dans le sol. Quelle phrase décrit le mieux le carbone dans le sol ?", "Yon pati nan sik kabòn nan fèt nan tè a. Ki fraz ki pi byen dekri kabòn nan tè a?");
+T("It comes from the air, and it leaves when plant roots take it in.", "Il vient de l'air, et il part quand les racines des plantes l'absorbent.", "Li soti nan lè a, epi li ale lè rasin plant yo absòbe l.");
+T("Roots take in water and minerals. Plants get their carbon from the air through their leaves.", "Les racines absorbent l'eau et les minéraux. Les plantes prennent leur carbone dans l'air par leurs feuilles.", "Rasin yo absòbe dlo ak mineral. Plant yo jwenn kabòn yo nan lè a atravè fèy yo.");
+T("Plant roots put it into the soil, and it leaves when animals eat it.", "Les racines des plantes le mettent dans le sol, et il part quand les animaux le mangent.", "Rasin plant yo mete l nan tè a, epi li ale lè bèt yo manje l.");
+T("Where does most soil carbon come from? Think about fallen leaves and dead organisms.", "D'où vient la plus grande partie du carbone du sol ? Pense aux feuilles tombées et aux organismes morts.", "Ki kote pi fò kabòn nan tè a soti? Panse ak fèy ki tonbe ak òganis ki mouri.");
+T("Tiny organisms make it, and water washes it into the ocean.", "De minuscules organismes le fabriquent, et l'eau l'emporte vers l'océan.", "Ti òganis piti anpil fè l, epi dlo pote l ale nan oseyan an.");
+T("Microorganisms do not make carbon. They break things down. What do they break down?", "Les micro-organismes ne fabriquent pas de carbone. Ils décomposent des choses. Que décomposent-ils ?", "Mikwo-òganis yo pa fè kabòn. Yo kraze bagay. Kisa yo kraze?");
+T("It comes from dead plants and animals, and it leaves when microorganisms turn it into CO₂.", "Il vient des plantes et des animaux morts, et il part quand les micro-organismes le transforment en CO₂.", "Li soti nan plant ak bèt ki mouri, epi li ale lè mikwo-òganis yo fè l tounen CO₂.");
+T("Dead leaves, plants, and animals become part of the soil. Microorganisms in the soil break this matter down (decomposition). They release the carbon as CO₂ gas into the air.",
+  "Les feuilles, les plantes et les animaux morts deviennent une partie du sol. Les micro-organismes du sol décomposent cette matière (décomposition). Ils libèrent le carbone dans l'air sous forme de gaz CO₂.",
+  "Fèy, plant ak bèt ki mouri vin fè pati tè a. Mikwo-òganis ki nan tè a kraze matyè sa a (dekonpozisyon). Yo lage kabòn nan nan lè a sou fòm gaz CO₂.");
+
+T("Which process moves carbon from the atmosphere into living things (the biosphere)?", "Quel processus déplace le carbone de l'atmosphère vers les êtres vivants (la biosphère) ?", "Ki pwosesis ki deplase kabòn soti nan atmosfè a pou ale nan bagay vivan yo (byosfè a)?");
+T("The question asks about carbon going FROM the atmosphere INTO living things.", "La question porte sur le carbone qui va DE l'atmosphère VERS les êtres vivants.", "Kesyon an ap poze sou kabòn ki soti NAN atmosfè a pou ale NAN bagay vivan yo.");
+T("Plants take CO₂ from the air and build it into sugar and plant tissue. Respiration, burning, and decomposition all move carbon the other way, back to the air.",
+  "Les plantes prennent le CO₂ de l'air et en font du sucre et des tissus végétaux. La respiration, la combustion et la décomposition déplacent toutes le carbone dans l'autre sens, vers l'air.",
+  "Plant yo pran CO₂ nan lè a epi yo fè l tounen sik ak tisi plant. Respirasyon, boule ak dekonpozisyon tout deplase kabòn nan lòt direksyon an, retounen nan lè a.");
+
+T("Gases move in and out of the atmosphere all the time. Right now, gases enter the air at about the same rate they leave. This keeps the air's makeup nearly the same over time. What would happen if the rate of gases moving in or out changed?",
+  "Les gaz entrent et sortent de l'atmosphère tout le temps. En ce moment, les gaz entrent dans l'air à peu près au même rythme qu'ils en sortent. Cela garde la composition de l'air presque la même au fil du temps. Que se passerait-il si le rythme d'entrée ou de sortie des gaz changeait ?",
+  "Gaz yo antre epi soti nan atmosfè a tout tan. Kounye a, gaz yo antre nan lè a apeprè ak menm vitès yo soti. Sa kenbe konpozisyon lè a prèske menm jan avèk tan. Kisa ki ta rive si vitès gaz yo antre oswa soti a ta chanje?");
+T("The makeup of the atmosphere would change.", "La composition de l'atmosphère changerait.", "Konpozisyon atmosfè a ta chanje.");
+T("The atmosphere would give off more light.", "L'atmosphère produirait plus de lumière.", "Atmosfè a ta bay plis limyè.");
+T("The question is about what the air is made of, not about light.", "La question porte sur ce qui compose l'air, pas sur la lumière.", "Kesyon an se sou sa lè a fèt avè l, pa sou limyè.");
+T("The atmosphere would not change at all.", "L'atmosphère ne changerait pas du tout.", "Atmosfè a pa ta chanje ditou.");
+T("If more comes in than goes out, what happens to the amount?", "S'il en entre plus qu'il n'en sort, qu'arrive-t-il à la quantité ?", "Si plis antre pase sa ki soti, kisa ki rive kantite a?");
+T("Gravity would pull the atmosphere into Earth's core.", "La gravité attirerait l'atmosphère jusqu'au noyau de la Terre.", "Gravite ta rale atmosfè a desann nan nwayo Latè.");
+T("Changing gas rates does not change gravity. Think about amounts in and out.", "Changer le rythme des gaz ne change pas la gravité. Pense aux quantités qui entrent et qui sortent.", "Chanje vitès gaz yo pa chanje gravite. Panse ak kantite ki antre ak kantite ki soti.");
+T("The atmosphere stays balanced only when gases go in and out at the same rate. If one rate changes, the amounts of the gases change. So the makeup of the atmosphere changes.",
+  "L'atmosphère reste équilibrée seulement quand les gaz entrent et sortent au même rythme. Si un rythme change, les quantités de gaz changent. Donc la composition de l'atmosphère change.",
+  "Atmosfè a rete ann ekilib sèlman lè gaz yo antre epi soti ak menm vitès. Si youn nan vitès yo chanje, kantite gaz yo chanje. Donk konpozisyon atmosfè a chanje.");
+
+T("When coal burns, carbon from the coal goes into the air. Where did that carbon come from in the first place?", "Quand le charbon brûle, le carbone du charbon va dans l'air. D'où venait ce carbone au départ ?", "Lè chabon boule, kabòn ki nan chabon an ale nan lè a. Ki kote kabòn sa a te soti okòmansman?");
+T("Nuclear reactions deep inside Earth made it.", "Des réactions nucléaires au fond de la Terre l'ont créé.", "Reyaksyon nikleyè byen fon anndan Latè te fè l.");
+T("Coal forms from something that was once alive.", "Le charbon se forme à partir de quelque chose qui a été vivant.", "Chabon fòme ak yon bagay ki te vivan yon lè.");
+T("Other elements in rocks and soil turned into it.", "D'autres éléments dans les roches et le sol se sont transformés en lui.", "Lòt eleman nan wòch ak tè te tounen li.");
+T("Elements do not change into carbon. Think about what coal is made from.", "Les éléments ne se transforment pas en carbone. Pense à ce qui compose le charbon.", "Eleman yo pa tounen kabòn. Panse ak sa chabon fèt avè l.");
+T("It was in the air. Plants took it in, and over time the plants became coal.", "Il était dans l'air. Les plantes l'ont absorbé, et avec le temps les plantes sont devenues du charbon.", "Li te nan lè a. Plant yo te absòbe l, epi avèk tan plant yo te tounen chabon.");
+T("It was in trees that people cut down and made into coal.", "Il était dans des arbres que les gens ont coupés et transformés en charbon.", "Li te nan pye bwa moun te koupe epi fè tounen chabon.");
+T("People do not make coal. It forms naturally over millions of years. Where did the plants get their carbon?", "Les gens ne fabriquent pas le charbon. Il se forme naturellement pendant des millions d'années. Où les plantes ont-elles pris leur carbone ?", "Moun pa fè chabon. Li fòme natirèlman pandan plizyè milyon ane. Ki kote plant yo te jwenn kabòn yo?");
+T("Long ago, plants took in CO₂ from the air by photosynthesis. When those plants died and were buried, over millions of years they turned into coal. Burning coal sends that same old carbon back into the air.",
+  "Il y a très longtemps, des plantes ont absorbé du CO₂ de l'air par photosynthèse. Quand ces plantes sont mortes et ont été enterrées, elles se sont transformées en charbon pendant des millions d'années. Brûler du charbon renvoie ce même carbone ancien dans l'air.",
+  "Sa gen lontan, plant yo te absòbe CO₂ nan lè a pa fotosentèz. Lè plant sa yo te mouri epi yo te antere, pandan plizyè milyon ane yo te tounen chabon. Boule chabon voye menm ansyen kabòn sa a tounen nan lè a.");
+
+T("When an animal breathes out, it puts carbon into the air. What is another way an animal is part of the carbon cycle?", "Quand un animal expire, il met du carbone dans l'air. De quelle autre façon un animal fait-il partie du cycle du carbone ?", "Lè yon bèt respire soti, li mete kabòn nan lè a. Ki lòt fason yon bèt fè pati sik kabòn nan?");
+T("When it digs in the ground, it absorbs carbon from the soil.", "Quand il creuse le sol, il absorbe du carbone du sol.", "Lè li fouye tè a, li absòbe kabòn nan tè a.");
+T("Animals get carbon from food, not from digging.", "Les animaux obtiennent le carbone par la nourriture, pas en creusant.", "Bèt yo jwenn kabòn nan manje, pa lè yo fouye.");
+T("When it dies, bacteria break down its body and release the carbon.", "Quand il meurt, des bactéries décomposent son corps et libèrent le carbone.", "Lè li mouri, bakteri kraze kò li epi lage kabòn nan.");
+T("When it sweats, it releases carbon through transpiration.", "Quand il transpire, il libère du carbone par la transpiration.", "Lè li swe, li lage kabòn pa transpirasyon.");
+T("Transpiration is how plants lose water. Sweat is mostly water.", "La transpiration, c'est la façon dont les plantes perdent de l'eau. La sueur est surtout de l'eau.", "Transpirasyon se fason plant yo pèdi dlo. Swè se sitou dlo.");
+T("When it urinates, it adds carbon monoxide to the water cycle.", "Quand il urine, il ajoute du monoxyde de carbone au cycle de l'eau.", "Lè li pipi, li ajoute monoksid kabòn nan sik dlo a.");
+T("Think about what happens to an animal's body after it dies.", "Pense à ce qui arrive au corps d'un animal après sa mort.", "Panse ak sa ki rive kò yon bèt apre li mouri.");
+T("When an animal dies, bacteria and fungi break down its body (decomposition). This releases carbon into the soil and the air, where plants can use it again.",
+  "Quand un animal meurt, les bactéries et les champignons décomposent son corps (décomposition). Cela libère du carbone dans le sol et dans l'air, où les plantes peuvent le réutiliser.",
+  "Lè yon bèt mouri, bakteri ak dyondyon kraze kò li (dekonpozisyon). Sa lage kabòn nan tè a ak nan lè a, kote plant yo ka itilize l ankò.");
+
+T("In the ocean, plants and other photosynthetic organisms take in carbon. The carbon moves through the food web into the deep ocean. Lots of CO₂ from the air also dissolves into the ocean, and currents carry it down deep. Which statement does this information support?",
+  "Dans l'océan, les plantes et d'autres organismes photosynthétiques absorbent du carbone. Le carbone passe par le réseau alimentaire jusqu'à l'océan profond. Beaucoup de CO₂ de l'air se dissout aussi dans l'océan, et les courants l'emportent en profondeur. Quelle phrase cette information confirme-t-elle ?",
+  "Nan oseyan an, plant ak lòt òganis ki fè fotosentèz absòbe kabòn. Kabòn nan pase nan rezo alimantè a pou rive nan oseyan fon an. Anpil CO₂ ki soti nan lè a fonn nan oseyan an tou, epi kouran yo pote l desann byen fon. Ki fraz enfòmasyon sa a sipòte?");
+T("Oceans are carbon sinks because they store more carbon than they give off.", "Les océans sont des puits de carbone parce qu'ils stockent plus de carbone qu'ils n'en rejettent.", "Oseyan yo se pi kabòn paske yo estoke plis kabòn pase sa yo lage.");
+T("Oceans are carbon sources because they give off more carbon than they take in.", "Les océans sont des sources de carbone parce qu'ils rejettent plus de carbone qu'ils n'en absorbent.", "Oseyan yo se sous kabòn paske yo lage plis kabòn pase sa yo absòbe.");
+T("Reread the passage. Does it describe carbon going into the ocean or out of it?", "Relis le texte. Décrit-il du carbone qui entre dans l'océan ou qui en sort ?", "Reli tèks la. Èske li dekri kabòn k ap antre nan oseyan an oswa k ap soti?");
+T("Oceans are carbon sinks because they give off carbon into the air.", "Les océans sont des puits de carbone parce qu'ils rejettent du carbone dans l'air.", "Oseyan yo se pi kabòn paske yo lage kabòn nan lè a.");
+T("A sink stores carbon. Does giving off carbon fit what a sink does?", "Un puits stocke le carbone. Est-ce que rejeter du carbone correspond à ce que fait un puits ?", "Yon pi estoke kabòn. Èske lage kabòn koresponn ak sa yon pi fè?");
+T("Oceans are carbon sources because they take in carbon from the air.", "Les océans sont des sources de carbone parce qu'ils absorbent du carbone de l'air.", "Oseyan yo se sous kabòn paske yo absòbe kabòn nan lè a.");
+T("Taking in carbon is what a sink does, not a source.", "Absorber du carbone, c'est ce que fait un puits, pas une source.", "Absòbe kabòn se sa yon pi fè, pa yon sous.");
+T("The passage describes carbon entering the ocean in two ways: through living things and by dissolving. The ocean stores that carbon, so it is a carbon sink.",
+  "Le texte décrit deux façons dont le carbone entre dans l'océan : par les êtres vivants et par dissolution. L'océan stocke ce carbone, donc c'est un puits de carbone.",
+  "Tèks la dekri de fason kabòn antre nan oseyan an: atravè bagay vivan ak lè li fonn. Oseyan an estoke kabòn sa a, donk se yon pi kabòn.");
+
+T("Is a forest a carbon source or a carbon sink? Use evidence from the carbon cycle to explain.", "Une forêt est-elle une source ou un puits de carbone ? Utilise des preuves du cycle du carbone pour expliquer.", "Èske yon forè se yon sous kabòn oswa yon pi kabòn? Sèvi ak prèv ki soti nan sik kabòn nan pou esplike.");
+T("A forest is a carbon ____ because ____.", "Une forêt est un(e) ____ de carbone parce que ____.", "Yon forè se yon ____ kabòn paske ____.");
+T("During photosynthesis, trees take in ____ from the ____.", "Pendant la photosynthèse, les arbres absorbent ____ de/du ____.", "Pandan fotosentèz, pye bwa yo absòbe ____ nan ____.");
+T("The carbon is stored in the ____.", "Le carbone est stocké dans ____.", "Kabòn nan estoke nan ____.");
+T("This means there is ____ carbon in the atmosphere.", "Cela veut dire qu'il y a ____ de carbone dans l'atmosphère.", "Sa vle di gen ____ kabòn nan atmosfè a.");
+T("sink", "puits", "pi");
+T("source", "source", "sous");
+T("carbon dioxide", "dioxyde de carbone", "diyoksid kabòn");
+T("stores", "stocke", "estoke");
+T("wood and leaves", "bois et feuilles", "bwa ak fèy");
+T("soil", "sol", "tè");
+T("less", "moins", "mwens");
+T("more", "plus", "plis");
+
+/* UI */
+T("The Carbon Cycle · Warm-up + 20 practice questions", "Le cycle du carbone · Échauffement + 20 questions d'entraînement", "Sik kabòn · Echofman + 20 kesyon pratik");
+T("Start", "Début", "Kòmansman");
+T("Warm-up", "Échauffement", "Echofman");
+T("Practice", "Entraînement", "Pratik");
+T("Finish", "Fin", "Fen");
+T("My language", "Ma langue", "Lang mwen");
+T("English only", "Anglais seulement", "Angle sèlman");
+T("Word cards", "Cartes de mots", "Kat mo");
+T("Read-aloud", "Lecture à voix haute", "Li awotvwa");
+T("Highlight key words", "Surligner les mots clés", "Make mo enpòtan yo");
+T("Welcome to Carbon Cycle Island", "Bienvenue sur l'île du cycle du carbone", "Byenvini nan Zile Sik Kabòn");
+T("First, a short warm-up. Then you answer 20 questions. Press Check after each one. Get 14 or more right on the first try to earn a Blue Ribbon.",
+  "D'abord, un court échauffement. Ensuite, tu réponds à 20 questions. Appuie sur Vérifier après chacune. Réussis 14 questions ou plus du premier coup pour gagner un Ruban bleu.",
+  "Anvan, yon ti echofman. Apre sa, ou reponn 20 kesyon. Peze Tcheke apre chak kesyon. Jwenn 14 bon repons oswa plis nan premye eseye a pou w genyen yon Riban Ble.");
+T("Your name", "Ton nom", "Non ou");
+T("Class hour", "Heure de cours", "Lè klas la");
+T("Helpers", "Aides", "Èd");
+T("Turn on any helper you want. You can change them any time from the top bar.", "Active les aides que tu veux. Tu peux les changer quand tu veux dans la barre du haut.", "Limen nenpòt èd ou vle. Ou ka chanje yo nenpòt lè nan ba anlè a.");
+T("Show my language under the English", "Afficher ma langue sous l'anglais", "Montre lang mwen anba angle a");
+T("Speaker buttons read text out loud", "Les boutons haut-parleur lisent le texte à voix haute", "Bouton opalè yo li tèks la awotvwa");
+T("Key words become buttons that open a picture card", "Les mots clés deviennent des boutons qui ouvrent une carte illustrée", "Mo enpòtan yo tounen bouton ki louvri yon kat ak foto");
+T("Start the warm-up", "Commencer l'échauffement", "Kòmanse echofman an");
+T("Keep going where I stopped", "Continuer là où je me suis arrêté", "Kontinye kote m te rete a");
+T("Type your name and class hour to start.", "Écris ton nom et ton heure de cours pour commencer.", "Ekri non ou ak lè klas ou pou kòmanse.");
+T("Warm-up: Which way does carbon move?", "Échauffement : dans quel sens le carbone se déplace-t-il ?", "Echofman: Ki bò kabòn deplase?");
+T("Carbon moves between four places. Tap a process to watch which way the carbon goes.", "Le carbone se déplace entre quatre endroits. Touche un processus pour voir dans quel sens va le carbone.", "Kabòn deplase ant kat kote. Touche yon pwosesis pou w gade ki bò kabòn nan ale.");
+T("Tap a process button to start.", "Touche le bouton d'un processus pour commencer.", "Touche bouton yon pwosesis pou kòmanse.");
+T("explored", "explorés", "eksplore");
+T("{proc} moves carbon from {from} to {to}.", "{proc} : déplace le carbone depuis {from} vers {to}.", "{proc}: deplase kabòn soti nan {from} pou ale nan {to}.");
+T("It puts carbon INTO the air. That makes it a carbon SOURCE.", "Il met du carbone DANS l'air. C'est donc une SOURCE de carbone.", "Li mete kabòn NAN lè a. Se sa ki fè l se yon SOUS kabòn.");
+T("It takes carbon OUT of the air and stores it. That makes it a carbon SINK.", "Il RETIRE du carbone de l'air et le stocke. C'est donc un PUITS de carbone.", "Li RETIRE kabòn nan lè a epi li estoke l. Se sa ki fè l se yon PI kabòn.");
+T("It moves carbon from one store to another. The air does not gain or lose carbon.", "Il déplace le carbone d'une réserve à une autre. L'air ne gagne ni ne perd de carbone.", "Li deplase kabòn soti nan yon depo pou ale nan yon lòt. Lè a pa genyen ni pèdi kabòn.");
+T("Source or sink?", "Source ou puits ?", "Sous oswa pi?");
+T("A SOURCE adds carbon to the air. A SINK takes carbon out of the air and stores it. Choose one for each card, then press Check.", "Une SOURCE ajoute du carbone dans l'air. Un PUITS retire du carbone de l'air et le stocke. Choisis pour chaque carte, puis appuie sur Vérifier.", "Yon SOUS ajoute kabòn nan lè a. Yon PI retire kabòn nan lè a epi li estoke l. Chwazi pou chak kat, apre sa peze Tcheke.");
+T("Source", "Source", "Sous");
+T("Sink", "Puits", "Pi");
+T("Check my sort", "Vérifier mon tri", "Tcheke klasman mwen");
+T("Choose Source or Sink for every card first.", "Choisis d'abord Source ou Puits pour chaque carte.", "Chwazi Sous oswa Pi pou chak kat anvan.");
+T("Correct", "Correct", "Kòrèk");
+T("Try again. Find this process on the map. Does its arrow point to the air or away from it?", "Essaie encore. Trouve ce processus sur la carte. Sa flèche va-t-elle vers l'air ou s'en éloigne-t-elle ?", "Eseye ankò. Chèche pwosesis sa a sou kat la. Èske flèch li pwente sou lè a oswa li ale lwen li?");
+T("All 6 correct. You are ready for practice!", "Les 6 sont correctes. Tu es prêt pour l'entraînement !", "Tout 6 yo kòrèk. Ou pare pou pratik la!");
+T("{n} of 6 correct. Fix the cards marked Try again.", "{n} sur 6 correctes. Corrige les cartes marquées Essaie encore.", "{n} sou 6 kòrèk. Korije kat ki make Eseye ankò yo.");
+T("Start the 20 questions", "Commencer les 20 questions", "Kòmanse 20 kesyon yo");
+T("Question {n} of {t}", "Question {n} sur {t}", "Kesyon {n} sou {t}");
+T("Practice {n} of {t}", "Entraînement {n} sur {t}", "Pratik {n} sou {t}");
+T("First-try score", "Score du premier essai", "Nòt premye eseye");
+T("Select ALL correct answers.", "Choisis TOUTES les bonnes réponses.", "Chwazi TOUT bon repons yo.");
+T("Check", "Vérifier", "Tcheke");
+T("Next question", "Question suivante", "Pwochen kesyon");
+T("See my results", "Voir mes résultats", "Gade rezilta mwen");
+T("Remove one wrong answer", "Enlever une mauvaise réponse", "Retire yon move repons");
+T("One wrong answer was removed.", "Une mauvaise réponse a été enlevée.", "Yo retire yon move repons.");
+T("Choose an answer first.", "Choisis d'abord une réponse.", "Chwazi yon repons anvan.");
+T("Correct!", "Correct !", "Kòrèk!");
+T("Correct on the second try.", "Correct au deuxième essai.", "Kòrèk nan dezyèm eseye a.");
+T("Not yet. Read the hint, then try once more.", "Pas encore. Lis l'indice, puis essaie encore une fois.", "Poko. Li endikasyon an, apre sa eseye yon lòt fwa.");
+T("Not quite. The correct answer is marked. Read why.", "Pas tout à fait. La bonne réponse est marquée. Lis pourquoi.", "Pa tout afè. Bon repons lan make. Li poukisa.");
+T("Hint", "Indice", "Endikasyon");
+T("Why", "Pourquoi", "Poukisa");
+T("Some of your choices are not right, or one is missing. For each process, find its arrow on the diagram. Does it point toward the air or away from it?", "Certains de tes choix ne sont pas bons, ou il en manque un. Pour chaque processus, trouve sa flèche sur le schéma. Va-t-elle vers l'air ou s'en éloigne-t-elle ?", "Kèk nan chwa ou yo pa bon, oswa gen youn ki manke. Pou chak pwosesis, chèche flèch li sou dyagram nan. Èske li pwente sou lè a oswa li ale lwen li?");
+T("correct answer", "bonne réponse", "bon repons");
+T("your choice", "ton choix", "chwa ou");
+T("removed", "enlevée", "retire");
+T("yes", "oui", "wi");
+T("no", "non", "non");
+T("Read aloud", "Lire à voix haute", "Li awotvwa");
+T("This device has no {lang} voice, so it read the English only.", "Cet appareil n'a pas de voix en {lang}, il a donc lu seulement l'anglais.", "Aparèy sa a pa gen vwa an {lang}, donk li li angle a sèlman.");
+T("Close", "Fermer", "Fèmen");
+T("Show all word cards", "Afficher toutes les cartes", "Montre tout kat mo yo");
+T("Your results", "Tes résultats", "Rezilta ou");
+T("Blue Ribbon!", "Ruban bleu !", "Riban Ble!");
+T("You got 70% or more right on the first try. Great work.", "Tu as eu 70 % ou plus de bonnes réponses du premier coup. Excellent travail.", "Ou jwenn 70% oswa plis bon repons nan premye eseye a. Bèl travay.");
+T("Almost there", "Presque", "Ou prèske rive");
+T("A Blue Ribbon needs 14 of 20 on the first try. Practice the questions you missed, then tell your teacher.", "Pour un Ruban bleu, il faut 14 sur 20 du premier coup. Entraîne-toi sur les questions ratées, puis parles-en à ton professeur.", "Pou yon Riban Ble, ou bezwen 14 sou 20 nan premye eseye a. Pratike kesyon ou rate yo, apre sa di pwofesè w.");
+T("first try", "premier essai", "premye eseye");
+T("2 tries", "2 essais", "2 eseye");
+T("missed", "ratée", "rate");
+T("fixed in practice", "corrigée à l'entraînement", "korije nan pratik");
+T("Practice the ones I missed", "M'entraîner sur celles que j'ai ratées", "Pratike sa m rate yo");
+T("Practice round. This does not change your first-try score.", "Tour d'entraînement. Cela ne change pas ton score du premier essai.", "Tou pratik. Sa pa chanje nòt premye eseye ou.");
+T("Next: short answer", "Suivant : réponse courte", "Pwochen: repons kout");
+T("Back to my results", "Retour à mes résultats", "Retounen nan rezilta mwen");
+T("Short answer", "Réponse courte", "Repons kout");
+T("Sentence starters (tap to add)", "Débuts de phrase (touche pour ajouter)", "Kòmansman fraz (touche pou ajoute)");
+T("Word bank (tap to add)", "Banque de mots (touche pour ajouter)", "Bank mo (touche pou ajoute)");
+T("Write in English. Tapping a starter or word adds the English words for you.", "Écris en anglais. Quand tu touches un début de phrase ou un mot, les mots en anglais sont ajoutés pour toi.", "Ekri an angle. Lè w touche yon kòmansman fraz oswa yon mo, mo angle yo ajoute pou ou.");
+T("Write at least one full sentence (15 letters or more).", "Écris au moins une phrase complète (15 lettres ou plus).", "Ekri omwen yon fraz konplè (15 lèt oswa plis).");
+T("Make my turn-in record", "Créer ma fiche à remettre", "Fè fich pou m remèt la");
+T("Turn it in", "Remets-le", "Remèt li");
+T("Press Copy, then paste your record into the assignment in Google Classroom.", "Appuie sur Copier, puis colle ta fiche dans le devoir sur Google Classroom.", "Peze Kopye, apre sa kole fich ou nan devwa a sou Google Classroom.");
+T("Copy my record", "Copier ma fiche", "Kopye fich mwen");
+T("Copied. Now paste it in Classroom.", "Copié. Maintenant, colle-le dans Classroom.", "Kopye. Kounye a kole l nan Classroom.");
+T("The copy button is blocked here. The text is selected: press Ctrl + C to copy it.", "Le bouton Copier est bloqué ici. Le texte est sélectionné : appuie sur Ctrl + C pour le copier.", "Bouton kopye a bloke isit la. Tèks la chwazi: peze Ctrl + C pou kopye l.");
+T("Save as PDF", "Enregistrer en PDF", "Anrejistre an PDF");
+T("Change my short answer", "Changer ma réponse courte", "Chanje repons kout mwen");
+T("Start over", "Recommencer", "Rekòmanse");
+T("Tap again to erase everything", "Touche encore pour tout effacer", "Touche ankò pou efase tout bagay");
+
+/* figure labels */
+T("Atmospheric carbon (CO₂)", "Carbone de l'atmosphère (CO₂)", "Kabòn nan atmosfè a (CO₂)");
+T("Carbon sinks", "Puits de carbone", "Pi kabòn");
+T("Carbon sources", "Sources de carbone", "Sous kabòn");
+T("soils", "sols", "tè");
+T("sediments & rocks", "sédiments et roches", "sediman ak wòch");
+T("oceans", "océans", "oseyan");
+T("forests", "forêts", "forè");
+T("fossil fuels", "combustibles fossiles", "konbistib fosil");
+T("wildfires", "feux de forêt", "dife forè");
+T("ocean surface", "surface de l'océan", "sifas oseyan");
+T("rivers", "rivières", "rivyè");
+T("marine life", "vie marine", "lavi nan lanmè");
+T("dissolved organic carbon", "carbone organique dissous", "kabòn òganik ki fonn");
+T("deep ocean", "océan profond", "oseyan fon");
+T("sediments", "sédiments", "sediman");
+T("Box = carbon stored (gigatons)", "Case = carbone stocké (gigatonnes)", "Bwat = kabòn ki estoke (gigatòn)");
+T("Arrow = carbon moved each year (gigatons)", "Flèche = carbone déplacé chaque année (gigatonnes)", "Flèch = kabòn ki deplase chak ane (gigatòn)");
+T("Data: UNEP/GRID-Arendal (R. Pravettoni)", "Données : UNEP/GRID-Arendal (R. Pravettoni)", "Done: UNEP/GRID-Arendal (R. Pravettoni)");
+
+/* copy fr/ht onto every {en,...} object in the content tables */
+const MISSING_TR = [];
+function addLangs(o){
+  if(o && typeof o==="object" && !Array.isArray(o) && !(o instanceof RegExp)){
+    if(typeof o.en==="string" && ("es" in o)){ const t = TR[o.en]; if(t){ o.fr = t.fr; o.ht = t.ht; } else MISSING_TR.push(o.en); }
+    for(const k in o) if(k!=="re") addLangs(o[k]);
+  } else if(Array.isArray(o)) o.forEach(addLangs);
+}
+addLangs({RES,PROC,SORT,GLOSS,Q,WRITE,UI,FIG});
+;
+/* ============================================================
+   CARBON CYCLE ISLAND — app
+   ============================================================ */
+const STANDALONE = true;
+const KEY = "carbon-cycle-island-v1";
+const LETTERS = ["A","B","C","D"];
+
+/* ---------- state ---------- */
+function freshState(){
+  return { name:"", hour:"", lang:"en", audio:false, hl:false,
+    screen:"start", seen:{}, active:null,
+    sort:{}, sortChecked:false, sortFirst:null,
+    qi:0, ans:Q.map(()=>({picks:[], tries:0, done:false, first:false, fifty:null})),
+    mode:"main", rq:[], ri:0, rev:{},
+    written:"", recorded:false };
+}
+let S = freshState();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ const r = localStorage.getItem(KEY); if(r){ const o = JSON.parse(r); if(o && o.ans && o.ans.length===Q.length) S = Object.assign(freshState(), o); } }catch(e){} }
+
+/* ---------- text helpers ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fill(obj, vars){ // obj {en,es,ar}; vars values: string or {en,es,ar}
+  const out = {};
+  for(const l of LANGS){
+    let s = obj[l] || obj.en;
+    for(const k in (vars||{})){ const v = vars[k]; const val = typeof v==="object" ? (v[l]||v.en) : v;
+      s = s.split("{"+k+"}").join(val); }
+    out[l] = s;
+  }
+  return out;
+}
+const u = (k, vars) => fill(UI[k], vars);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const mapObj = (o,f) => { const r={}; for(const l of LANGS) r[l] = f(o[l]||o.en, l); return r; };
+const colon = o => mapObj(o, s => s+":");
+const capObj = o => mapObj(o, (s,l) => l==="ar" ? s : cap(s));
+function chem(s){ return s.replace(/(CO₂|O₂)/g, '<span dir="ltr" class="nw">$1</span>'); }
+function hlText(s){ // s already escaped English
+  if(!S.hl) return s;
+  // mark matches with placeholders so later terms can't match inside earlier buttons
+  const marks = [];
+  GLOSS.forEach(g => { s = s.replace(g.re, m => { marks.push(`<button type="button" class="kw" data-act="gloss" data-id="${g.id}">${m}</button>`); return "\u0000"+(marks.length-1)+"\u0001"; }); });
+  return s.replace(/\u0000(\d+)\u0001/g, (_,i)=>marks[+i]);
+}
+/* bilingual block: English always, chosen language underneath */
+function bi(obj, opt={}){
+  const en = opt.hl ? hlText(esc(obj.en)) : esc(obj.en);
+  let h = `<span class="en">${chem(en)}</span>`;
+  if(S.lang!=="en" && obj[S.lang]) h += `<span class="l2" lang="${S.lang}" dir="${S.lang==="ar"?"rtl":"ltr"}">${chem(esc(obj[S.lang]))}</span>`;
+  return h;
+}
+function l2only(obj){ return S.lang!=="en" && obj[S.lang] ? `<span class="l2" lang="${S.lang}" dir="${S.lang==="ar"?"rtl":"ltr"}">${chem(esc(obj[S.lang]))}</span>` : ""; }
+
+/* ---------- read-aloud ---------- */
+let SAY = [];
+const SPK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function spk(obj){
+  if(!S.audio || !("speechSynthesis" in window)) return "";
+  const i = SAY.push(obj) - 1;
+  const lbl = UI.read.en + (S.lang!=="en" ? " / "+UI.read[S.lang] : "");
+  return `<button type="button" class="spk" data-act="say" data-i="${i}" aria-label="${esc(lbl)}" title="${esc(lbl)}">${SPK_SVG}</button>`;
+}
+const plain = s => s.replace(/_{2,}/g," blank ").replace(/\s+/g," ").trim();
+function pickVoice(lang){
+  const vs = speechSynthesis.getVoices();
+  return vs.find(v => v.lang && v.lang.toLowerCase().startsWith(lang) && /google|natural|online/i.test(v.name)) ||
+         vs.find(v => v.lang && v.lang.toLowerCase().startsWith(lang)) || null;
+}
+function say(obj){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const note = document.getElementById("voiceNote");
+  if(note) note.hidden = true;
+  const mk = (text, lang) => { const ut = new SpeechSynthesisUtterance(plain(text)); const v = pickVoice(lang);
+    if(v) ut.voice = v; ut.lang = v ? v.lang : lang; ut.rate = 0.92; return ut; };
+  const first = mk(obj.en, "en");
+  if(S.lang!=="en" && obj[S.lang]){
+    if(pickVoice(S.lang)){ first.onend = () => speechSynthesis.speak(mk(obj[S.lang], S.lang)); }
+    else if(note){ const m = u("no_voice",{lang:VOICENAME[S.lang]}); note.innerHTML = bi(m); note.hidden = false; }
+  }
+  speechSynthesis.speak(first);
+}
+if("speechSynthesis" in window){ try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = ()=>{}; }catch(e){} }
+
+/* ---------- model-driven helpers ---------- */
+function correctSet(q){
+  if(q.rule) return q.c.map((p,i)=>RULES[q.rule](p)?i:-1).filter(i=>i>=0);
+  return q.c.map((c,i)=>c.ok?i:-1).filter(i=>i>=0);
+}
+function choiceText(q,i){ return q.rule ? capObj(PROC[q.c[i]].name) : q.c[i].t; }
+function moveText(p){ const P = PROC[p]; return fill(UI.move, {proc: capObj(P.name), from: RES[P.from].s, to: RES[P.to].s}); }
+function roleText(p){ return UI["r_"+role(p)]; }
+function joinObj(parts){ const o={}; for(const l of LANGS) o[l] = parts.map(p=>p[l]||p.en).join(" "); return o; }
+function hintFor(q, picks){
+  if(q.multi) return UI.multi_hint;
+  const i = picks[0];
+  if(q.rule) return joinObj([moveText(q.c[i]), q.rt]);
+  return q.c[i].h;
+}
+function explainFor(q){
+  if(!q.rule) return q.x;
+  if(!q.multi) return q.x;
+  // multi: explanation lists what the model says about every choice
+  const lines = q.c.map(p => moveText(p));
+  return joinObj([q.x, ...lines]);
+}
+function sameSet(a,b){ return a.length===b.length && a.every(x=>b.includes(x)); }
+
+/* ---------- figures (inline SVG, labels from the same text tables) ---------- */
+function svgLabel(x, y, obj, opt={}){
+  const size = opt.size || 13, anchor = opt.anchor || "middle", cls = opt.cls || "f-lbl";
+  let s = `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}" style="font-size:${size}px">${esc(obj.en)}</text>`;
+  if(S.lang!=="en" && obj[S.lang]) s += `<text x="${x}" y="${y+size*1.05}" text-anchor="${anchor}" class="f-l2" ${S.lang==="ar"?'direction="rtl" unicode-bidi="plaintext"':""} style="font-size:${Math.round(size*0.85)}px">${esc(obj[S.lang])}</text>`;
+  return s;
+}
+const L2ON = () => S.lang!=="en";
+
+/* cycle map geometry: one table used by the warm-up AND question figures */
+const BOX = { atm:{x:220,y:22,w:220,h:62}, bio:{x:16,y:190,w:200,h:62}, ocean:{x:444,y:190,w:200,h:62}, rock:{x:190,y:352,w:280,h:62} };
+const ARROW = {
+  photosynthesis:{d:"M232 62 Q 92 80 76 186", lx:92,  ly:104},
+  respiration:   {d:"M136 186 Q 162 128 244 88", lx:162, ly:148},
+  decomposition: {d:"M196 186 Q 236 146 282 88", lx:272, ly:206},
+  dissolving:    {d:"M404 88 Q 470 118 520 186", lx:506, ly:132},
+  degassing:     {d:"M598 186 Q 596 78 444 52", lx:596, ly:104},
+  combustion:    {d:"M300 350 Q 286 220 312 88", lx:236, ly:300},
+  volcano:       {d:"M362 350 Q 382 220 356 88", lx:410, ly:292},
+  sedimentation: {d:"M548 256 Q 546 332 474 378", lx:560, ly:322},
+  burial:        {d:"M112 256 Q 116 332 186 378", lx:100, ly:322}
+};
+function drawCycle(active, interactive){
+  let s = `<svg viewBox="0 0 660 430" class="fig-svg" role="img" aria-label="Carbon cycle map: four carbon reservoirs connected by process arrows">
+  <defs>
+   <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="mk"/></marker>
+   <marker id="ahA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="mkA"/></marker>
+  </defs>`;
+  for(const k in BOX){ const b = BOX[k];
+    s += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="10" class="box box-${k}"/>`;
+    s += svgLabel(b.x+b.w/2, b.y + (L2ON()? 26 : 36), RES[k].box, {size:14, cls:"f-box"});
+  }
+  for(const p in ARROW){ const a = ARROW[p], on = active===p;
+    s += `<g class="arr${on?" on":""}${interactive?" tap":""}" ${interactive?`data-act="proc" data-p="${p}"`:""}>
+      <path d="${a.d}" class="hit"/>
+      <path id="path-${p}" d="${a.d}" class="ln" marker-end="url(#${on?"ahA":"ah"})"/>
+      ${svgLabel(a.lx, a.ly, PROC[p].name, {size:12, cls:"f-arr"})}</g>`;
+  }
+  if(interactive) s += `<circle id="dot" r="8" class="dot" cx="-20" cy="-20"/>`;
+  return s + `</svg>`;
+}
+function drawTriangle(){
+  let s = `<svg viewBox="0 0 660 440" class="fig-svg" role="img" aria-label="Diagram: atmospheric carbon goes to carbon sinks, sinks connect to sources, and sources send carbon back to the atmosphere">
+  <defs><marker id="ahT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="mk"/></marker></defs>
+  <circle cx="330" cy="82" r="72" class="box box-atm"/>
+  <circle cx="150" cy="310" r="118" class="box box-bio"/>
+  <circle cx="510" cy="310" r="118" class="box box-rock"/>
+  <path d="M276 132 L 206 204" class="ln" marker-end="url(#ahT)"/>
+  <path d="M272 310 L 386 310" class="ln" marker-end="url(#ahT)"/>
+  <path d="M454 204 L 384 132" class="ln" marker-end="url(#ahT)"/>`;
+  s += svgLabel(330, L2ON()? 72 : 86, FIG.tri_atm, {size:14, cls:"f-box"});
+  s += svgLabel(150, 232, FIG.tri_sinks, {size:15, cls:"f-box"});
+  s += svgLabel(510, 232, FIG.tri_sources, {size:15, cls:"f-box"});
+  const step = L2ON()? 26 : 20;
+  FIG.sinks.forEach((o,i)=> s += svgLabel(150, 262+i*step, o, {size:12}));
+  FIG.sources.forEach((o,i)=> s += svgLabel(510, 264+i*(step+2), o, {size:12}));
+  return s + `</svg>`;
+}
+function drawOcean(){
+  const bx = (x,y,w,h,lbl,num,cls) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="box ${cls}"/>` +
+     svgLabel(x+w/2, y+17, lbl, {size:12, cls:"f-box"}) +
+     `<text x="${x+w/2}" y="${y+h-9}" text-anchor="middle" class="f-num">${num}</text>`;
+  const ar = (x1,y1,x2,y2,n,lx,ly) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ln" marker-end="url(#ahO)"/><text x="${lx}" y="${ly}" text-anchor="middle" class="f-flux">${n}</text>`;
+  const h = L2ON()? 58 : 50;
+  let s = `<svg viewBox="0 0 660 450" class="fig-svg" role="img" aria-label="Ocean carbon cycle diagram with stored carbon amounts and yearly flows in gigatons">
+  <defs><marker id="ahO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="mk"/></marker></defs>
+  <rect x="0" y="92" width="660" height="300" class="sea"/>
+  <rect x="0" y="92" width="660" height="80" class="sea-top"/>`;
+  s += bx(470,14,150,h, FIG.o_atm, "750", "box-atm");
+  s += bx(250,112,160,h, FIG.o_surf, "1,020", "box-ocean");
+  s += bx(14,116,120,h, FIG.o_riv, "", "box-bio");
+  s += bx(40,214,150,h, FIG.o_bio, "3", "box-bio");
+  s += bx(470,214,176,h, FIG.o_doc, "700", "box-ocean");
+  s += bx(236,300,190,h+6, FIG.o_deep, "38,100", "box-deep");
+  s += bx(490,322,140,h, FIG.o_sed, "150", "box-rock");
+  s += ar(492,14+h+2, 400,112, "92", 432, 88);
+  s += ar(410,120, 500,14+h+4, "90", 478, 108);
+  s += ar(134,141, 248,141, "0.8", 190, 134);
+  s += ar(262,112+h+2, 170,214, "50", 200, 188);
+  s += ar(150,214, 250,112+h+10, "40", 232, 212);
+  s += ar(312,112+h+2, 312,298, "96.1", 290, 250);
+  s += ar(354,298, 354,112+h+2, "100", 380, 250);
+  s += ar(150,214+h+2, 236,318, "4", 180, 300);
+  s += ar(190,240, 468,240, "6", 440, 232);
+  s += ar(540,214+h+2, 428,322, "6", 500, 306);
+  s += ar(426,350, 488,350, "0.2", 458, 342);
+  s = s.replace('viewBox="0 0 660 450"', 'viewBox="0 0 660 396"');
+  return s + `</svg>`;
+}
+function figure(name){
+  if(name==="land") return drawCycle(null,false);
+  if(name==="triangle") return drawTriangle();
+  if(name==="ocean") return drawOcean() + `<div class="figcap small"><p>${bi(FIG.o_key1)}</p><p>${bi(FIG.o_key2)}</p><p class="credit">${esc(FIG.o_credit.en)}</p></div>`;
+  return "";
+}
+
+/* ---------- screens ---------- */
+const root = () => document.getElementById("app");
+function steps(){
+  const order = ["start","learn","practice","finish"];
+  const cur = S.screen==="results"||S.screen==="write"||S.screen==="turnin" ? "finish" : S.screen;
+  const ci = order.indexOf(cur);
+  return `<ol class="steps">${order.map((k,i)=>`<li class="${i<ci?"done":""}${i===ci?" cur":""}" ${i===ci?'aria-current="step"':""}><span class="sn">${i+1}</span><span>${bi(UI["s_"+k])}</span></li>`).join("")}</ol>`;
+}
+
+function vStart(){
+  const started = S.ans.some(a=>a.tries>0) || Object.keys(S.seen).length>0;
+  return `<section class="panel start">
+    <div class="start-hero">
+      ${islandArt()}
+      <div>
+        <h1>${bi(UI.start_h)}</h1>
+        <p class="lead">${bi(UI.start_p)} ${spk(UI.start_p)}</p>
+      </div>
+    </div>
+    <form id="startForm" class="start-form" novalidate>
+      <div class="fields">
+        <label for="fName">${bi(UI.name)}</label>
+        <input id="fName" autocomplete="off" value="${esc(S.name)}" maxlength="60">
+        <label for="fHour">${bi(UI.hour)}</label>
+        <select id="fHour">
+          <option value="">—</option>
+          ${[1,2,3,4,5,6,7].map(h=>`<option value="${h}" ${String(S.hour)===String(h)?"selected":""}>${h}</option>`).join("")}
+        </select>
+      </div>
+      <fieldset class="helpers">
+        <legend>${bi(UI.helpers_h)}</legend>
+        <p class="small">${bi(UI.helpers_p)}</p>
+        <label class="hrow" for="fLang"><span>${bi(UI.help_lang)}</span>
+          <select id="fLang" data-act="lang">${langOptions()}</select></label>
+        <label class="hrow chk"><input type="checkbox" id="fAudio" data-act="audio" ${S.audio?"checked":""}><span>${bi(UI.help_audio)}</span></label>
+        <label class="hrow chk"><input type="checkbox" id="fHl" data-act="hl" ${S.hl?"checked":""}><span>${bi(UI.help_hl)}</span></label>
+      </fieldset>
+      <div class="actions">
+        <p id="startMsg" class="msg" aria-live="polite"></p>
+        <button type="submit" class="btn primary">${bi(started?UI.resume_btn:UI.start_btn)}</button>
+      </div>
+    </form>
+  </section>`;
+}
+function islandArt(){
+  return `<svg viewBox="0 0 160 110" class="island" aria-hidden="true">
+    <ellipse cx="80" cy="92" rx="76" ry="14" class="sea-top"/>
+    <path d="M22 92 Q 50 60 80 62 Q 112 60 138 92 z" class="box-bio"/>
+    <path d="M86 64 q 4-30 -2-44" class="ln" style="stroke-width:4"/>
+    <path d="M84 22 q -22 -6 -34 8 M84 22 q 20 -10 34 2 M84 22 q -10 14 -24 16 M84 22 q 14 10 24 20" class="leaf"/>
+    <circle cx="132" cy="22" r="10" class="sun"/>
+  </svg>`;
+}
+function langOptions(){
+  return `<option value="en" ${S.lang==="en"?"selected":""}>${UI.lang_none.en}</option>` +
+    Object.keys(LANGNAME).map(l=>`<option value="${l}" ${S.lang===l?"selected":""}>${LANGNAME[l]}</option>`).join("");
+}
+
+function vLearn(){
+  const n = Object.keys(S.seen).length, tot = Object.keys(PROC).length;
+  const a = S.active;
+  const info = a ? `<p class="info-move">${bi(moveText(a))} ${spk(joinObj([moveText(a), roleText(a)]))}</p>
+      <p class="role role-${role(a)}">${bi(roleText(a))}</p>` : `<p class="muted">${bi(UI.tap_first)}</p>`;
+  const sortDone = S.sortChecked && SORT.every(c=>S.sort[c.id]===role(c.proc));
+  return `<section class="panel">
+    <h2>${bi(UI.learn_h)}</h2>
+    <p>${bi(UI.learn_p)} ${spk(UI.learn_p)}</p>
+    <div class="learn-grid">
+      <div class="fig">${drawCycle(a,true)}</div>
+      <div class="learn-side">
+        <div class="procs" role="group" aria-label="Processes">
+          ${Object.keys(PROC).map(p=>`<button type="button" class="chip${a===p?" on":""}${S.seen[p]?" seen":""}" data-act="proc" data-p="${p}" aria-pressed="${a===p}">${S.seen[p]?'<span class="tick" aria-hidden="true">✓</span>':""}${bi(capObj(PROC[p].name))}</button>`).join("")}
+        </div>
+        <p class="small muted">${n} / ${tot} ${bi(UI.seen)}</p>
+        <div class="info" aria-live="polite">${info}</div>
+      </div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>${bi(UI.sort_h)}</h2>
+    <p>${bi(UI.sort_p,{hl:true})} ${spk(UI.sort_p)}</p>
+    <div class="sort-grid">
+      ${SORT.map(c=>{ const v = S.sort[c.id], ok = S.sortChecked && v===role(c.proc), bad = S.sortChecked && v && v!==role(c.proc);
+        return `<div class="card sort-card${ok?" is-ok":""}${bad?" is-bad":""}">
+          <div class="sc-top"><span class="sc-ic" aria-hidden="true">${c.icon}</span><span class="sc-t">${bi(c.thing)}</span></div>
+          <div class="seg" role="group" aria-label="${esc(c.thing.en)}">
+            <button type="button" class="segb${v==="source"?" on":""}" aria-pressed="${v==="source"}" data-act="sort" data-id="${c.id}" data-v="source">${bi(UI.source)}</button>
+            <button type="button" class="segb${v==="sink"?" on":""}" aria-pressed="${v==="sink"}" data-act="sort" data-id="${c.id}" data-v="sink">${bi(UI.sink)}</button>
+          </div>
+          ${ok?`<p class="fb ok"><b>✓ ${bi(UI.sort_ok)}</b></p>`:""}
+          ${bad?`<p class="fb bad"><b>✗</b> ${bi(UI.sort_no)}</p>`:""}
+        </div>`; }).join("")}
+    </div>
+    <div class="actions">
+      <p id="sortMsg" class="msg" aria-live="polite">${S.sortChecked ? bi(sortDone?UI.sort_all:u("sort_some",{n:String(SORT.filter(c=>S.sort[c.id]===role(c.proc)).length)})) : ""}</p>
+      <button type="button" class="btn" data-act="sortcheck">${bi(UI.sort_check)}</button>
+      <button type="button" class="btn primary" data-act="topractice" ${S.sortChecked?"":"disabled"}>${bi(UI.go_practice)}</button>
+    </div>
+  </section>`;
+}
+
+/* practice: works for main round and the missed-question round */
+function curIndex(){ return S.mode==="main" ? S.qi : S.rq[S.ri]; }
+function curAns(i){ if(S.mode==="main") return S.ans[i]; if(!S.rev[i]) S.rev[i]={picks:[],tries:0,done:false,first:false,fifty:null}; return S.rev[i]; }
+function scoreNow(){ return S.ans.filter(a=>a.first).length; }
+
+function vPractice(){
+  const i = curIndex(), q = Q[i], A = curAns(i);
+  const total = S.mode==="main" ? Q.length : S.rq.length, pos = S.mode==="main" ? S.qi+1 : S.ri+1;
+  const cset = correctSet(q);
+  const dots = S.mode==="main" ? `<ol class="dots" aria-hidden="true">${S.ans.map((a,k)=>`<li class="${k===S.qi?"cur":""}${a.done?(a.first?" ok":" no"):""}">${a.done?(a.first?"✓":"✗"):k+1}</li>`).join("")}</ol>` : "";
+  const choices = q.c.map((_,k)=>{
+    const t = choiceText(q,k), picked = A.picks.includes(k), removed = A.fifty===k;
+    const showOk = A.done && cset.includes(k), showNo = A.done && picked && !cset.includes(k);
+    const tags = [showOk?`<span class="tag ok">✓ ${bi(UI.lbl_correct)}</span>`:"", showNo?`<span class="tag bad">✗ ${bi(UI.lbl_yours)}</span>`:"", removed?`<span class="tag">${bi(UI.lbl_removed)}</span>`:""].join("");
+    return `<li><button type="button" class="choice${picked?" on":""}${showOk?" is-ok":""}${showNo?" is-bad":""}" data-act="pick" data-k="${k}"
+      role="${q.multi?"checkbox":"radio"}" aria-checked="${picked}" ${A.done||removed?"disabled":""}>
+      <span class="let${q.multi?" sq":""}" aria-hidden="true">${q.multi?(picked?"✓":""):LETTERS[k]}</span>
+      <span class="ct">${bi(t)}${tags}</span></button></li>`;
+  }).join("");
+  const sayQ = joinObj([q.s, ...q.c.map((_,k)=>{ const t=choiceText(q,k); return mapObj(t, s => LETTERS[k]+". "+s); })]);
+  let fb = "";
+  if(A.done){
+    const ok = sameSet(A.picks, cset);
+    const head = ok ? (A.tries===1?UI.fb_ok:UI.fb_ok2) : UI.fb_no, ex = explainFor(q);
+    fb = `<div class="fb-box ${ok?"ok":"bad"}"><p class="fb-head">${ok?"✓":"✗"} ${bi(head)}</p>
+      <p><b>${bi(colon(UI.why))}</b></p><p>${bi(ex,{hl:true})} ${spk(ex)}</p></div>`;
+  } else if(A.tries===1){
+    const h = hintFor(q, A.lastWrong || A.picks);
+    fb = `<div class="fb-box try"><p class="fb-head">${bi(UI.fb_try)}</p><p><b>${bi(colon(UI.hint))}</b></p><p>${bi(h,{hl:true})} ${spk(joinObj([UI.fb_try,h]))}</p></div>`;
+  }
+  const last = pos===total;
+  const fig = q.fig ? `<div class="fig q-fig">${figure(q.fig)}</div>` : "";
+  return `<section class="panel practice">
+    <div class="p-top">
+      <p class="qnum">${bi(u(S.mode==="main"?"q_of":"rq_of",{n:String(pos),t:String(total)}))}</p>
+      ${S.mode==="main" ? `<p class="scorep"><span>${bi(UI.score)}</span> <b class="tnum">${scoreNow()} / ${Q.length}</b></p>` : `<p class="small note-review">${bi(UI.review_note)}</p>`}
+    </div>
+    ${dots}
+    <div class="q-grid${q.fig?"":" nofig"}">
+      ${fig}
+      <div class="q-main">
+        <div class="stem">${q.multi?`<p class="sel-all"><b>${bi(UI.select_all)}</b></p>`:""}<p>${bi(q.s,{hl:true})} ${spk(q.multi?joinObj([UI.select_all,sayQ]):sayQ)}</p></div>
+        <ol class="choices" role="${q.multi?"group":"radiogroup"}" aria-label="Answer choices">${choices}</ol>
+        <div class="fb-wrap" aria-live="polite">${fb}</div>
+      </div>
+    </div>
+    <div class="bar">
+      <p id="pMsg" class="msg" aria-live="polite">${A.fifty!=null && !A.done ? bi(UI.fifty_used) : ""}</p>
+      ${!A.done && A.fifty==null ? `<button type="button" class="btn ghost" data-act="fifty">${bi(UI.fifty)}</button>`:""}
+      ${!A.done ? `<button type="button" class="btn primary" data-act="check">${bi(UI.check)}</button>`
+               : `<button type="button" class="btn primary" data-act="next">${bi(last?UI.see_results:UI.next)}</button>`}
+    </div>
+  </section>`;
+}
+
+function vResults(){
+  const sc = scoreNow(), pct = Math.round(sc/Q.length*100), rib = pct>=70;
+  const missed = S.ans.map((a,i)=>!a.first?i:-1).filter(i=>i>=0);
+  return `<section class="panel results">
+    <h2>${bi(UI.res_h)}</h2>
+    <div class="res-top">
+      <div class="big tnum">${sc}<span>/ ${Q.length}</span><em>${pct}%</em></div>
+      <div class="ribbon-box ${rib?"won":""}">
+        ${rib?ribbonArt():""}
+        <div><p class="rb-h">${bi(rib?UI.ribbon:UI.noribbon)}</p><p>${bi(rib?UI.ribbon_p:UI.noribbon_p)} ${spk(rib?UI.ribbon_p:UI.noribbon_p)}</p></div>
+      </div>
+    </div>
+    <ol class="res-list">${S.ans.map((a,i)=>{ const r = S.rev[i];
+      const st = a.first ? UI.first_try : (sameSet(a.picks,correctSet(Q[i]))?UI.tries2:UI.missed);
+      const fx = !a.first && r && r.done && sameSet(r.picks,correctSet(Q[i]));
+      return `<li class="${a.first?"ok":"no"}"><span class="rn tnum">Q${i+1}</span><span class="rs">${a.first?"✓":"✗"} ${bi(st)}${fx?bi(mapObj(UI.fixed, s => " · "+s)):""}</span></li>`; }).join("")}</ol>
+    <div class="actions">
+      ${missed.length?`<button type="button" class="btn" data-act="review">${bi(mapObj(UI.review_btn, s => s+" ("+missed.length+")"))}</button>`:""}
+      <button type="button" class="btn primary" data-act="towrite">${bi(UI.to_write)}</button>
+    </div>
+  </section>`;
+}
+function ribbonArt(){
+  return `<svg viewBox="0 0 64 80" class="ribbon" aria-hidden="true"><path d="M20 44 L10 78 L22 70 L28 80 L32 48z M44 44 L54 78 L42 70 L36 80 L32 48z" class="rib-tail"/><circle cx="32" cy="30" r="26" class="rib"/><circle cx="32" cy="30" r="17" class="rib-in"/><path d="M24 30 l6 6 l11-12" class="rib-ck"/></svg>`;
+}
+
+function vWrite(){
+  return `<section class="panel">
+    <h2>${bi(UI.write_h)}</h2>
+    <p class="prompt">${bi(WRITE.prompt,{hl:true})} ${spk(WRITE.prompt)}</p>
+    <div class="write-grid">
+      <div>
+        <label for="fWrite" class="sr">Your answer</label>
+        <textarea id="fWrite" rows="7" spellcheck="true">${esc(S.written)}</textarea>
+        <p class="small muted">${bi(UI.write_note)}</p>
+      </div>
+      <div class="scaf">
+        <h3>${bi(UI.frames_h)}</h3>
+        <div class="frames">${WRITE.frames.map((f,i)=>`<button type="button" class="frame" data-act="frame" data-i="${i}">${bi(f)}</button>`).join("")}</div>
+        <h3>${bi(UI.bank_h)}</h3>
+        <div class="bank">${WRITE.bank.map((w,i)=>`<button type="button" class="chip" data-act="word" data-i="${i}">${bi(w)}</button>`).join("")}</div>
+      </div>
+    </div>
+    <div class="actions">
+      <p id="wMsg" class="msg" aria-live="polite"></p>
+      <button type="button" class="btn ghost" data-act="toresults">${bi(UI.back_results)}</button>
+      <button type="button" class="btn primary" data-act="record">${bi(UI.make_record)}</button>
+    </div>
+  </section>`;
+}
+
+function recordText(){
+  const sc = scoreNow(), pct = Math.round(sc/Q.length*100);
+  const sortScore = S.sortFirst==null ? "not checked" : `${S.sortFirst}/6 on first check`;
+  const helpers = [S.lang!=="en"?"language support: "+LANGEN[S.lang]:"", S.audio?"read-aloud":"", S.hl?"key-word cards":""].filter(Boolean).join(", ") || "none";
+  const rows = S.ans.map((a,i)=>{ const q = Q[i], cs = correctSet(q), r = S.rev[i];
+    const got = a.picks.map(k=>LETTERS[k]).join("+") || "-";
+    let st = a.first ? "correct, 1st try" : (sameSet(a.picks,cs) ? "correct, 2nd try" : `missed (answer ${cs.map(k=>LETTERS[k]).join("+")})`);
+    if(!a.first && r && r.done) st += sameSet(r.picks,cs) ? "; fixed in practice" : "; still missed in practice";
+    if(a.fifty!=null) st += "; used remove-one";
+    return `Q${String(i+1).padStart(2," ")}  ${a.first?"✓":"✗"}  chose ${got.padEnd(5," ")} ${st}`; }).join("\n");
+  const d = new Date();
+  return `CARBON CYCLE ISLAND: TURN-IN RECORD
+Name: ${S.name}    Hour: ${S.hour}    Date: ${d.toLocaleDateString("en-US")} ${d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}
+First-try score: ${sc}/${Q.length} (${pct}%)    Blue Ribbon: ${pct>=70?"YES":"not yet"}
+Warm-up sort: ${sortScore}
+Helpers used: ${helpers}
+
+QUESTIONS
+${rows}
+
+SHORT ANSWER
+Prompt: ${WRITE.prompt.en}
+${S.written.trim()}
+`;
+}
+function vTurnin(){
+  return `<section class="panel">
+    <h2>${bi(UI.turn_h)}</h2>
+    <p>${bi(UI.turn_p)} ${spk(UI.turn_p)}</p>
+    <label for="fRecord" class="sr">Turn-in record</label>
+    <textarea id="fRecord" class="record tnum" rows="16" readonly>${esc(recordText())}</textarea>
+    <div class="actions">
+      <p id="tMsg" class="msg" aria-live="polite"></p>
+      <button type="button" class="btn ghost" data-act="towrite">${bi(UI.edit_answer)}</button>
+      ${STANDALONE?`<button type="button" class="btn" data-act="print">${bi(UI.print)}</button>`:""}
+      <button type="button" class="btn primary" data-act="copy">${bi(UI.copy)}</button>
+    </div>
+    <div class="restart"><button type="button" class="btn danger-ghost" data-act="restart" id="restartBtn">${bi(UI.restart)}</button></div>
+  </section>
+  <pre id="printRec" class="print-only"></pre>`;
+}
+
+/* ---------- top bar ---------- */
+function vTop(){
+  return `<div class="brand"><span class="logo" aria-hidden="true">${islandArt()}</span><div><p class="bt">Carbon Cycle Island</p><p class="bs">${bi(UI.tagline)}</p></div></div>
+  <div class="tools">
+    <label class="tool"><span class="sr">${UI.lang_lbl.en}</span><span aria-hidden="true" class="tl">🌐</span>
+      <select id="tLang" data-act="lang" aria-label="My language">${langOptions()}</select></label>
+    <button type="button" class="tool tbtn${S.audio?" on":""}" data-act="audio" aria-pressed="${S.audio}" aria-label="${esc(UI.sup_audio.en)}">${SPK_SVG}<span>${esc(UI.sup_audio.en)}</span></button>
+    <button type="button" class="tool tbtn${S.hl?" on":""}" data-act="hl" aria-pressed="${S.hl}" aria-label="${esc(UI.sup_hl.en)}"><span class="hlmark" aria-hidden="true">Aa</span><span>${esc(UI.sup_hl.en)}</span></button>
+    <button type="button" class="tool tbtn" data-act="gloss" aria-label="${esc(UI.words_btn.en)}"><span aria-hidden="true" class="tl">🖼️</span><span>${esc(UI.words_btn.en)}</span></button>
+  </div>`;
+}
+
+/* ---------- glossary dialog ---------- */
+function glossCard(g){
+  return `<div class="gcard" id="g-${g.id}"><span class="gic" aria-hidden="true">${g.icon}</span>
+    <div><p class="gw">${bi(g.w)}</p><p class="gd">${bi(g.d)}</p></div>${spk(joinObj([g.w,g.d]))}</div>`;
+}
+function openGloss(id){
+  const dlg = document.getElementById("gloss");
+  const list = id ? GLOSS.filter(g=>g.id===id) : GLOSS;
+  dlg.querySelector(".gbody").innerHTML = list.map(glossCard).join("") +
+    (id ? `<button type="button" class="btn ghost" data-act="gloss">${bi(UI.all_words)}</button>` : "");
+  dlg.querySelector(".gtitle").innerHTML = bi(UI.words_btn);
+  dlg.querySelector(".gclose").innerHTML = bi(UI.close);
+  if(!dlg.open){ try{ dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); } }
+}
+
+/* ---------- render ---------- */
+function render(focusSel){
+  SAY = [];
+  document.getElementById("top").innerHTML = vTop();
+  const v = {start:vStart, learn:vLearn, practice:vPractice, results:vResults, write:vWrite, turnin:vTurnin}[S.screen]();
+  root().innerHTML = steps() + `<p id="voiceNote" class="voice-note" hidden aria-live="polite"></p>` + v;
+  document.documentElement.lang = "en";
+  save();
+  if(focusSel){ const el = document.querySelector(focusSel); if(el) el.focus({preventScroll:false}); }
+}
+function go(screen){ S.screen = screen; render(); window.scrollTo({top:0, behavior: reduce()?"auto":"smooth"}); const h = root().querySelector("h1,h2,.qnum"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
+const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* warm-up dot animation along the SAME path the map draws */
+let anim = null;
+function animateDot(p){
+  const path = document.getElementById("path-"+p), dot = document.getElementById("dot");
+  if(!path || !dot) return;
+  const L = path.getTotalLength();
+  if(anim) cancelAnimationFrame(anim);
+  if(reduce()){ const e = path.getPointAtLength(L); dot.setAttribute("cx",e.x); dot.setAttribute("cy",e.y); return; }
+  const t0 = performance.now(), dur = 1400;
+  const step = t => { let k = Math.min(1,(t-t0)/dur); k = k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
+    const pt = path.getPointAtLength(k*L); dot.setAttribute("cx",pt.x); dot.setAttribute("cy",pt.y);
+    if(k<1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+
+/* ---------- events ---------- */
+let restartArmed = false;
+function insertAtCursor(ta, text){
+  const s = ta.selectionStart ?? ta.value.length, e = ta.selectionEnd ?? ta.value.length;
+  let pre = ta.value.slice(0,s), post = ta.value.slice(e);
+  const needSpace = pre && !/\s$/.test(pre);
+  text = (needSpace?" ":"") + text;
+  ta.value = pre + text + post; S.written = ta.value; save();
+  const pos = (pre+text).length; ta.focus(); ta.setSelectionRange(pos,pos);
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-act]"); if(!b) return;
+  const act = b.dataset.act;
+  if(b.tagName==="SELECT" || (b.tagName==="INPUT")) return; // handled in change
+  switch(act){
+    case "say": say(SAY[+b.dataset.i]); break;
+    case "audio": S.audio = !S.audio; if(!S.audio && "speechSynthesis" in window) speechSynthesis.cancel(); render("[data-act=audio].tbtn"); break;
+    case "hl": S.hl = !S.hl; render("[data-act=hl].tbtn"); break;
+    case "gloss": openGloss(b.dataset.id||null); break;
+    case "gclose": document.getElementById("gloss").close(); break;
+    case "proc": { const p = b.dataset.p; S.active = p; S.seen[p] = true; render(`.chip[data-p=${p}]`); animateDot(p); break; }
+    case "sort": S.sort[b.dataset.id] = b.dataset.v; render(`[data-act=sort][data-id=${b.dataset.id}][data-v=${b.dataset.v}]`); break;
+    case "sortcheck": {
+      if(!SORT.every(c=>S.sort[c.id])){ document.getElementById("sortMsg").innerHTML = bi(UI.sort_fill); break; }
+      S.sortChecked = true;
+      if(S.sortFirst==null) S.sortFirst = SORT.filter(c=>S.sort[c.id]===role(c.proc)).length;
+      render("#sortMsg"); break; }
+    case "topractice": S.mode = "main"; go("practice"); break;
+    case "pick": {
+      const i = curIndex(), q = Q[i], A = curAns(i), k = +b.dataset.k;
+      if(A.done) break;
+      if(q.multi){ A.picks = A.picks.includes(k) ? A.picks.filter(x=>x!==k) : [...A.picks,k].sort(); }
+      else A.picks = [k];
+      render(`.choice[data-k="${k}"]`); break; }
+    case "fifty": {
+      const i = curIndex(), q = Q[i], A = curAns(i);
+      const wrong = q.c.map((_,k)=>k).filter(k=>!correctSet(q).includes(k) && !A.picks.includes(k));
+      const pool = wrong.length ? wrong : q.c.map((_,k)=>k).filter(k=>!correctSet(q).includes(k));
+      A.fifty = pool[Math.floor(Math.random()*pool.length)];
+      A.picks = A.picks.filter(x=>x!==A.fifty);
+      render("[data-act=check]"); break; }
+    case "check": {
+      const i = curIndex(), q = Q[i], A = curAns(i);
+      if(!A.picks.length){ document.getElementById("pMsg").innerHTML = bi(UI.pick_first); break; }
+      A.tries++;
+      const ok = sameSet(A.picks, correctSet(q));
+      if(ok){ A.done = true; if(A.tries===1) A.first = true; }
+      else if(A.tries>=2){ A.done = true; }
+      else { A.lastWrong = A.picks.slice(); }
+      render(A.done ? "[data-act=next]" : null); const fbx = document.querySelector(".fb-box"); if(fbx) fbx.scrollIntoView({block:"nearest", behavior: reduce()?"auto":"smooth"}); break; }
+    case "next": {
+      if(S.mode==="main"){ if(S.qi < Q.length-1){ S.qi++; go("practice"); } else go("results"); }
+      else { if(S.ri < S.rq.length-1){ S.ri++; go("practice"); } else { S.mode="main"; go("results"); } }
+      break; }
+    case "review": {
+      S.rq = S.ans.map((a,i)=>!a.first?i:-1).filter(i=>i>=0);
+      S.rq.forEach(i=>{ S.rev[i] = {picks:[],tries:0,done:false,first:false,fifty:null}; });
+      S.ri = 0; S.mode = "review"; go("practice"); break; }
+    case "toresults": go("results"); break;
+    case "towrite": go("write"); break;
+    case "frame": insertAtCursor(document.getElementById("fWrite"), WRITE.frames[+b.dataset.i].en); break;
+    case "word": insertAtCursor(document.getElementById("fWrite"), WRITE.bank[+b.dataset.i].en); break;
+    case "record": {
+      const t = (document.getElementById("fWrite").value||"").trim(); S.written = t;
+      if(t.replace(/_+/g,"").length < 15){ document.getElementById("wMsg").innerHTML = bi(UI.write_short); save(); break; }
+      S.recorded = true; go("turnin"); break; }
+    case "copy": {
+      const ta = document.getElementById("fRecord"), msg = document.getElementById("tMsg");
+      const fallback = () => { ta.focus(); ta.select(); msg.innerHTML = bi(UI.copy_fail); };
+      try{ navigator.clipboard.writeText(ta.value).then(()=>{ msg.innerHTML = bi(UI.copied); }, fallback); }catch(e){ fallback(); }
+      break; }
+    case "print": { document.getElementById("printRec").textContent = recordText(); window.print(); break; }
+    case "restart": {
+      if(!restartArmed){ restartArmed = true; b.innerHTML = bi(UI.restart2); b.classList.add("armed"); setTimeout(()=>{ restartArmed=false; if(b.isConnected){ b.innerHTML = bi(UI.restart); b.classList.remove("armed"); } }, 4000); break; }
+      restartArmed = false; const keep = {lang:S.lang, audio:S.audio, hl:S.hl}; S = Object.assign(freshState(), keep); go("start"); break; }
+  }
+});
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if(t.dataset.act==="lang"){ S.lang = t.value; render("#"+t.id); }
+  else if(t.dataset.act==="audio" && t.type==="checkbox"){ S.audio = t.checked; render("#fAudio"); }
+  else if(t.dataset.act==="hl" && t.type==="checkbox"){ S.hl = t.checked; render("#fHl"); }
+  else if(t.id==="fName"){ S.name = t.value.trim(); save(); }
+  else if(t.id==="fHour"){ S.hour = t.value; save(); }
+});
+document.addEventListener("input", ev => {
+  if(ev.target.id==="fWrite"){ S.written = ev.target.value; save(); }
+  if(ev.target.id==="fName"){ S.name = ev.target.value.trim(); save(); }
+});
+document.addEventListener("submit", ev => {
+  if(ev.target.id!=="startForm") return;
+  ev.preventDefault();
+  S.name = document.getElementById("fName").value.trim(); S.hour = document.getElementById("fHour").value;
+  if(!S.name || !S.hour){ document.getElementById("startMsg").innerHTML = bi(UI.need_name); save(); return; }
+  const inPractice = S.ans.some(a=>a.tries>0);
+  if(inPractice){ go(S.ans.every(a=>a.done) ? "results" : "practice"); }
+  else go("learn");
+});
+document.getElementById("gloss").addEventListener("click", ev => { if(ev.target.id==="gloss") ev.target.close(); });
+
+load();
+if(S.screen!=="start"){ /* returning student: land on the start screen to confirm name */ S.screen = "start"; }
+render();
+
+</script>
+
+</body>
+</html>

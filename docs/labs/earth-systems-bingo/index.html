@@ -1,5 +1,985 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Earth Systems Bingo</title><link rel="stylesheet" href="../../assets/site.css"></head><body class="lab">
-<header class="labbar"><a href="../../unit-2/index.html">Back to Unit 2</a><h1>Earth Systems Bingo</h1><a href="lab.html" target="_blank" rel="noopener">Full screen</a></header>
-<iframe src="lab.html" title="Earth Systems Bingo" allow="fullscreen; autoplay; clipboard-write"></iframe></body></html>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Earth Systems Bingo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #eef1f4;
+  --border: #cfd6dd;
+  --text: #1c2530;
+  --text-muted: #56626f;
+  --l2: #7a3e9d;            /* second-language companion line */
+  --accent: #1f5fbf;        /* "you can press this" */
+  --accent-hover: #174a96;
+  --accent-text: #ffffff;
+  --focus: #f0a400;
+  --ok: #1d7a3a;
+  --ok-bg: #e3f4e8;
+  --bad: #b3261e;
+  --bad-bg: #fbe9e7;
+  --free-bg: #fff4d6;
+  --banner-bg: #fff4d6;
+  --banner-text: #6b4a00;
+  --shadow: 0 2px 8px rgba(20, 30, 40, .10);
+  --sp-atmo: #4a90d9;
+  --sp-bio: #3f9c4a;
+  --sp-hydro: #1b78a8;
+  --sp-geo: #9a6b3f;
+  --sp-cryo: #5fb6c9;
+  --sp-anthro: #c0612b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121820; --surface: #1b232d; --surface-2: #242e3a; --border: #3a4654;
+    --text: #e8edf2; --text-muted: #a9b4c0; --l2: #d4a8ef;
+    --accent: #5b9bff; --accent-hover: #7fb1ff; --accent-text: #0c1420; --focus: #ffc23d;
+    --ok: #6fd48e; --ok-bg: #173323; --bad: #ff8a80; --bad-bg: #3a1c1a;
+    --free-bg: #3a3218; --banner-bg: #3a3218; --banner-text: #ffe29a;
+    --shadow: 0 2px 8px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121820; --surface: #1b232d; --surface-2: #242e3a; --border: #3a4654;
+  --text: #e8edf2; --text-muted: #a9b4c0; --l2: #d4a8ef;
+  --accent: #5b9bff; --accent-hover: #7fb1ff; --accent-text: #0c1420; --focus: #ffc23d;
+  --ok: #6fd48e; --ok-bg: #173323; --bad: #ff8a80; --bad-bg: #3a1c1a;
+  --free-bg: #3a3218; --banner-bg: #3a3218; --banner-text: #ffe29a;
+  --shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: "Lexend", system-ui, sans-serif; font-size: 16px; line-height: 1.4;
+}
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 12px 16px 24px; }
+h1 { font-size: 1.35rem; margin: 0; }
+h2 { font-size: 1.15rem; margin: 0 0 8px; }
+.l2 { display: block; color: var(--l2); font-size: .8em; margin-top: 2px; unicode-bidi: plaintext; }
+.l2[dir="rtl"] { text-align: right; }
+.l2[lang="ar"] { font-family: "Noto Sans Arabic", "Lexend", sans-serif; font-size: .85em; }
+.muted { color: var(--text-muted); }
+
+.btn {
+  min-height: 40px; padding: 8px 16px; border-radius: 8px; border: 2px solid var(--accent);
+  background: var(--accent); color: var(--accent-text); font-weight: 600; cursor: pointer;
+}
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.secondary { background: transparent; color: var(--accent); }
+.btn.secondary:hover { background: var(--surface-2); }
+.btn .l2 { color: inherit; opacity: .85; }
+.speak {
+  width: 34px; height: 34px; min-width: 34px; border-radius: 50%; border: 2px solid var(--accent);
+  background: var(--surface); color: var(--accent); cursor: pointer; font-size: 16px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+}
+.speak:hover { background: var(--surface-2); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; box-shadow: var(--shadow);
+}
+
+/* Start screen */
+#start { max-width: 760px; margin: 24px auto; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.field label { font-weight: 600; }
+.field input, .field select, textarea {
+  min-height: 42px; padding: 8px 10px; border-radius: 8px; border: 2px solid var(--border);
+  background: var(--surface); width: 100%;
+}
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.row > .field { flex: 1 1 200px; }
+.intro { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 16px; }
+.steps { margin: 0; padding-left: 22px; }
+.steps li { margin-bottom: 6px; }
+.sphere-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin: 8px 0 16px; }
+.sphere-chip { display: flex; gap: 8px; align-items: flex-start; padding: 8px; border-radius: 8px; background: var(--surface-2); border-left: 6px solid var(--c); }
+.sphere-chip .ico { font-size: 22px; line-height: 1; }
+.err { color: var(--bad); font-weight: 600; min-height: 1.4em; }
+
+/* Top bar */
+.topbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.who { font-size: .95rem; color: var(--text-muted); }
+.top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.top-actions select { min-height: 40px; border-radius: 8px; border: 2px solid var(--border); background: var(--surface); padding: 4px 8px; }
+.progress { font-weight: 600; }
+
+#banner {
+  background: var(--banner-bg); color: var(--banner-text); border: 2px solid var(--banner-text);
+  border-radius: 10px; padding: 10px 14px; font-weight: 700; font-size: 1.2rem; margin-bottom: 10px; text-align: center;
+}
+
+/* Board */
+.board-scroll { overflow-x: auto; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 6px; min-width: 780px; }
+.board .head {
+  text-align: center; font-weight: 700; font-size: 1.6rem; color: var(--accent);
+  padding: 2px 0; letter-spacing: .05em;
+}
+.cell {
+  position: relative; min-height: 118px; padding: 8px 8px 30px; border-radius: 10px;
+  border: 2px solid var(--border); background: var(--surface); text-align: left; cursor: pointer;
+  font-size: .82rem; line-height: 1.3; display: flex; flex-direction: column; justify-content: flex-start;
+  box-shadow: var(--shadow);
+}
+.cell:hover { border-color: var(--accent); }
+.cell .pos { position: absolute; top: 4px; right: 6px; font-size: .68rem; color: var(--text-muted); }
+.cell .txt { padding-right: 18px; }
+.cell .l2 { font-size: .74rem; }
+.cell .status { position: absolute; left: 8px; right: 8px; bottom: 6px; font-size: .74rem; font-weight: 600; }
+.cell.ok { border-color: var(--ok); background: var(--ok-bg); }
+.cell.ok .status { color: var(--ok); }
+.cell.retry { border-style: dashed; border-color: var(--bad); }
+.cell.retry .status { color: var(--bad); }
+.cell.free { background: var(--free-bg); cursor: default; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; padding: 8px; }
+.cell.free:hover { border-color: var(--border); }
+.cell.line { box-shadow: 0 0 0 3px var(--focus); }
+.dots { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 4px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: inline-block; }
+
+.bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+#status { min-height: 1.4em; }
+
+/* Square panel */
+.overlay {
+  position: fixed; inset: 0; background: rgba(10, 16, 24, .55); display: flex;
+  align-items: flex-start; justify-content: center; padding: 16px; overflow-y: auto; z-index: 10;
+}
+.panel { width: 100%; max-width: 720px; margin-top: 8px; }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.scenario { font-size: 1.1rem; font-weight: 500; margin: 6px 0 12px; display: flex; gap: 10px; align-items: flex-start; }
+.pick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+.sphere-btn {
+  min-height: 70px; border-radius: 10px; border: 2px solid var(--border); border-left: 8px solid var(--c);
+  background: var(--surface); padding: 8px; text-align: left; cursor: pointer; display: flex; gap: 8px; align-items: flex-start;
+}
+.sphere-btn:hover { border-color: var(--accent); border-left-color: var(--c); }
+.sphere-btn[aria-pressed="true"] { background: var(--surface-2); border-color: var(--accent); border-left-color: var(--c); box-shadow: inset 0 0 0 2px var(--accent); }
+.sphere-btn .ico { font-size: 24px; line-height: 1; }
+.sphere-btn .nm { font-weight: 600; }
+.sphere-btn .df { font-size: .78rem; color: var(--text-muted); display: block; }
+.sphere-btn .check { margin-left: auto; font-weight: 700; color: var(--accent); }
+.panel-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+#feedback { border-radius: 8px; padding: 10px 12px; margin-top: 10px; display: flex; gap: 10px; align-items: flex-start; }
+#feedback.ok { background: var(--ok-bg); color: var(--ok); border: 2px solid var(--ok); }
+#feedback.bad { background: var(--bad-bg); color: var(--bad); border: 2px solid var(--bad); }
+#feedback .fb-body { color: var(--text); }
+#feedback .fb-title { font-weight: 700; }
+#feedback.ok .fb-title { color: var(--ok); }
+#feedback.bad .fb-title { color: var(--bad); }
+.note { font-size: .8rem; color: var(--text-muted); }
+
+/* Turn-in */
+#turnin { max-width: 900px; margin: 16px auto; }
+#record { min-height: 260px; font-family: ui-monospace, Menlo, monospace; font-size: .8rem; }
+.frame-box { background: var(--surface-2); border-radius: 8px; padding: 10px; margin: 8px 0; }
+
+@media (max-width: 640px) {
+  .pick-grid { grid-template-columns: repeat(2, 1fr); }
+  h1 { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cell, .sphere-btn, .btn { transition: background-color .15s, border-color .15s; }
+}
+</style>
+<div class="wrap">
+
+  <!-- START SCREEN -->
+  <section id="start" class="card" aria-labelledby="startTitle">
+    <h1 id="startTitle" data-t="title"></h1>
+    <div class="intro">
+      <button class="speak" type="button" data-speak="intro" aria-label="Read aloud">🔊</button>
+      <ol class="steps" id="introSteps"></ol>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="nameIn" data-t="nameLabel"></label>
+        <input id="nameIn" autocomplete="off" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="hourIn" data-t="hourLabel"></label>
+        <select id="hourIn">
+          <option value="">—</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="langIn" data-t="langLabel"></label>
+        <select id="langIn"></select>
+      </div>
+    </div>
+    <h2 data-t="spheresTitle"></h2>
+    <div class="sphere-list" id="sphereList"></div>
+    <div id="startErr" class="err" role="alert" aria-live="polite"></div>
+    <button id="startBtn" class="btn" type="button" data-t="startBtn"></button>
+  </section>
+
+  <!-- BOARD SCREEN -->
+  <section id="game" hidden>
+    <div class="topbar">
+      <div>
+        <h1 data-t="title"></h1>
+        <div class="who" id="who"></div>
+      </div>
+      <div class="top-actions">
+        <span class="progress" id="progress" aria-live="polite"></span>
+        <label for="langGame" class="muted" data-t-plain="langShort"></label>
+        <select id="langGame"></select>
+      </div>
+    </div>
+    <div id="banner" role="status" aria-live="polite" hidden></div>
+    <div class="board-scroll">
+      <div class="board" id="board" role="grid" aria-label="Bingo board"></div>
+    </div>
+    <div class="bottom">
+      <div id="status" class="muted" aria-live="polite"></div>
+      <div class="top-actions">
+        <button id="newBoardBtn" class="btn secondary" type="button"></button>
+        <button id="finishBtn" class="btn" type="button" data-t="finishBtn"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TURN-IN SCREEN -->
+  <section id="turnin" class="card" hidden aria-labelledby="turninTitle">
+    <h2 id="turninTitle" data-t="turnInTitle"></h2>
+    <div class="scenario">
+      <button class="speak" type="button" data-speak="reflect" aria-label="Read aloud">🔊</button>
+      <div id="reflectPrompt"></div>
+    </div>
+    <div class="frame-box" id="frameBox"></div>
+    <button id="useFrameBtn" class="btn secondary" type="button" data-t="useFrame"></button>
+    <div class="field" style="margin-top:10px">
+      <label for="reflectIn" data-t="yourAnswer"></label>
+      <textarea id="reflectIn" rows="3"></textarea>
+    </div>
+    <div class="field">
+      <label for="record" data-t="recordLabel"></label>
+      <textarea id="record" readonly></textarea>
+    </div>
+    <div class="top-actions">
+      <button id="pdfBtn" class="btn" type="button" data-t="downloadPdf"></button>
+      <button id="copyBtn" class="btn" type="button" data-t="copyText"></button>
+      <button id="backBtn" class="btn secondary" type="button" data-t="backBoard"></button>
+    </div>
+    <div id="turninMsg" aria-live="polite" style="margin-top:8px"></div>
+  </section>
+</div>
+
+<!-- SQUARE PANEL -->
+<div id="overlay" class="overlay" hidden>
+  <div class="panel card" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+    <div class="panel-head">
+      <div>
+        <div class="muted" id="panelPos"></div>
+        <h2 id="panelTitle" data-t="pickTwo"></h2>
+      </div>
+      <button id="closeBtn" class="btn secondary" type="button" data-t="closeBtn"></button>
+    </div>
+    <div class="scenario">
+      <button class="speak" type="button" data-speak="scenario" aria-label="Read aloud">🔊</button>
+      <div id="panelText"></div>
+    </div>
+    <div class="pick-grid" id="pickGrid"></div>
+    <div class="panel-foot">
+      <span id="pickCount" class="muted" aria-live="polite"></span>
+      <button id="checkBtn" class="btn" type="button" data-t="checkBtn"></button>
+    </div>
+    <div id="feedback" aria-live="polite" hidden></div>
+    <div id="voiceNote" class="note" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   DATA — edit scenarios, answer keys, and alternates here.
+   key  = the pair on the paper answer key
+   alt  = other pairs that are also accepted as correct
+   ========================================================= */
+const LANGS = {
+  es: { label: "Español", tts: "es" },
+  fr: { label: "Français", tts: "fr" },
+  ht: { label: "Kreyòl ayisyen", tts: "ht" },
+  ar: { label: "العربية", tts: "ar", rtl: true }
+};
+
+const SPHERES = {
+  atmo:   { icon: "☁️", color: "var(--sp-atmo)",   short: "Atmos",
+    name: { en: "Atmosphere", es: "Atmósfera", fr: "Atmosphère", ht: "Atmosfè", ar: "الغلاف الجوي" },
+    def:  { en: "Air, wind, and weather", es: "El aire, el viento y el clima", fr: "L'air, le vent et la météo", ht: "Lè a, van, ak tan an", ar: "الهواء والرياح والطقس" } },
+  bio:    { icon: "🌱", color: "var(--sp-bio)",    short: "Bio",
+    name: { en: "Biosphere", es: "Biosfera", fr: "Biosphère", ht: "Byosfè", ar: "الغلاف الحيوي" },
+    def:  { en: "Plants and animals (all living things)", es: "Plantas y animales (todos los seres vivos)", fr: "Les plantes et les animaux (tous les êtres vivants)", ht: "Plant ak bèt (tout sa ki vivan)", ar: "النباتات والحيوانات (كل الكائنات الحية)" } },
+  hydro:  { icon: "💧", color: "var(--sp-hydro)",  short: "Hydro",
+    name: { en: "Hydrosphere", es: "Hidrosfera", fr: "Hydrosphère", ht: "Idwosfè", ar: "الغلاف المائي" },
+    def:  { en: "Water: oceans, lakes, rivers, rain, groundwater", es: "El agua: océanos, lagos, ríos, lluvia, aguas subterráneas", fr: "L'eau : océans, lacs, rivières, pluie, nappes souterraines", ht: "Dlo: lanmè, lak, rivyè, lapli, dlo anba tè", ar: "الماء: المحيطات والبحيرات والأنهار والمطر والمياه الجوفية" } },
+  geo:    { icon: "🪨", color: "var(--sp-geo)",    short: "Geo-Litho",
+    name: { en: "Geosphere / Lithosphere", es: "Geosfera / Litosfera", fr: "Géosphère / Lithosphère", ht: "Jeyosfè / Litosfè", ar: "الغلاف الأرضي / الصخري" } ,
+    def:  { en: "Rocks, soil, land, and volcanoes", es: "Rocas, suelo, tierra y volcanes", fr: "Les roches, le sol, la terre et les volcans", ht: "Wòch, tè, teren, ak vòlkan", ar: "الصخور والتربة واليابسة والبراكين" } },
+  cryo:   { icon: "🧊", color: "var(--sp-cryo)",   short: "Cryo",
+    name: { en: "Cryosphere", es: "Criosfera", fr: "Cryosphère", ht: "Kriyosfè", ar: "الغلاف الجليدي" },
+    def:  { en: "Frozen water: ice, snow, glaciers", es: "Agua congelada: hielo, nieve, glaciares", fr: "L'eau gelée : glace, neige, glaciers", ht: "Dlo ki glase: glas, nèj, glasye", ar: "الماء المتجمد: الجليد والثلج والأنهار الجليدية" } },
+  anthro: { icon: "🏙️", color: "var(--sp-anthro)", short: "Anthro",
+    name: { en: "Anthroposphere", es: "Antroposfera", fr: "Anthroposphère", ht: "Antwoposfè", ar: "الغلاف البشري" },
+    def:  { en: "People and the things people build and do", es: "Las personas y lo que construyen y hacen", fr: "Les humains et ce qu'ils construisent et font", ht: "Moun ak sa moun bati epi fè", ar: "البشر وما يبنونه ويفعلونه" } }
+};
+const SPHERE_ORDER = ["atmo", "bio", "hydro", "geo", "cryo", "anthro"];
+
+const CARDS = [
+  { id: 1, key: ["atmo","geo"], alt: [],
+    t: { en: "Carbon dioxide is emitted into the air from a volcanic eruption.",
+         es: "Una erupción volcánica emite dióxido de carbono al aire.",
+         fr: "Une éruption volcanique rejette du dioxyde de carbone dans l'air.",
+         ht: "Yon eripsyon vòlkan lage diyoksid kabòn nan lè a.",
+         ar: "ينبعث ثاني أكسيد الكربون في الهواء من ثوران بركاني." } },
+  { id: 2, key: ["atmo","bio"], alt: [],
+    t: { en: "Plants take in CO2 from the air and produce O2 during the process of photosynthesis.",
+         es: "Las plantas absorben CO2 del aire y producen O2 durante la fotosíntesis.",
+         fr: "Les plantes absorbent le CO2 de l'air et produisent de l'O2 pendant la photosynthèse.",
+         ht: "Plant yo pran CO2 nan lè a epi yo pwodui O2 pandan fotosentèz.",
+         ar: "تمتص النباتات CO2 من الهواء وتنتج O2 أثناء عملية البناء الضوئي." } },
+  { id: 3, key: ["bio","geo"], alt: [],
+    t: { en: "An animal decomposes in a field, adding nutrients to the soil.",
+         es: "Un animal se descompone en un campo y agrega nutrientes al suelo.",
+         fr: "Un animal se décompose dans un champ et ajoute des nutriments au sol.",
+         ht: "Yon bèt pouri nan yon jaden epi li ajoute eleman nitritif nan tè a.",
+         ar: "يتحلل حيوان في حقل ويضيف مواد مغذية إلى التربة." } },
+  { id: 4, key: ["hydro","atmo"], alt: [],
+    t: { en: "Water evaporates from a lake on a hot summer day.",
+         es: "El agua se evapora de un lago en un día caluroso de verano.",
+         fr: "L'eau s'évapore d'un lac pendant une chaude journée d'été.",
+         ht: "Dlo evapore soti nan yon lak pandan yon jou cho nan ete.",
+         ar: "يتبخر الماء من بحيرة في يوم صيفي حار." } },
+  { id: 5, key: ["hydro","geo"], alt: [["atmo","geo"]],
+    t: { en: "A sudden heavy rainstorm causes flooding and erodes soil away.",
+         es: "Una tormenta fuerte y repentina causa inundaciones y erosiona el suelo.",
+         fr: "Un orage soudain et violent provoque une inondation et érode le sol.",
+         ht: "Yon gwo lapli sibit lakòz inondasyon epi li manje tè a (ewozyon).",
+         ar: "تتسبب عاصفة مطرية غزيرة ومفاجئة في فيضان وتجرف التربة." } },
+  { id: 6, key: ["hydro","bio"], alt: [["bio","geo"]],
+    t: { en: "Plants in a garden remove water from the ground with their roots.",
+         es: "Las plantas de un jardín sacan agua del suelo con sus raíces.",
+         fr: "Les plantes d'un jardin retirent l'eau du sol avec leurs racines.",
+         ht: "Plant nan yon jaden rale dlo nan tè a ak rasin yo.",
+         ar: "تسحب النباتات في حديقة الماء من الأرض بجذورها." } },
+  { id: 7, key: ["cryo","atmo"], alt: [],
+    t: { en: "Glacier ice sublimates (goes from a solid to a gas) on a warm day.",
+         es: "El hielo de un glaciar se sublima (pasa de sólido a gas) en un día cálido.",
+         fr: "La glace d'un glacier se sublime (passe de solide à gaz) par une journée chaude.",
+         ht: "Glas yon glasye sublime (li pase de solid a gaz) nan yon jou cho.",
+         ar: "يتسامى جليد نهر جليدي (يتحول من صلب إلى غاز) في يوم دافئ." } },
+  { id: 8, key: ["anthro","atmo"], alt: [["anthro","geo"]],
+    t: { en: "Humans burn coal (a fossil fuel) to generate electricity, which gives off CO2 into the air.",
+         es: "Los humanos queman carbón (un combustible fósil) para generar electricidad, lo que libera CO2 al aire.",
+         fr: "Les humains brûlent du charbon (un combustible fossile) pour produire de l'électricité, ce qui rejette du CO2 dans l'air.",
+         ht: "Moun boule chabon (yon konbistib fosil) pou fè kouran, sa ki lage CO2 nan lè a.",
+         ar: "يحرق البشر الفحم (وقود أحفوري) لتوليد الكهرباء، مما يطلق CO2 في الهواء." } },
+  { id: 9, key: ["hydro","geo"], alt: [],
+    t: { en: "A volcano on the bottom of the Pacific Ocean erupts lava onto the ocean floor.",
+         es: "Un volcán en el fondo del océano Pacífico hace erupción y echa lava sobre el fondo del océano.",
+         fr: "Un volcan au fond de l'océan Pacifique entre en éruption et répand de la lave sur le plancher océanique.",
+         ht: "Yon vòlkan nan fon Oseyan Pasifik la fè eripsyon epi li voye lav sou fon lanmè a.",
+         ar: "يثور بركان في قاع المحيط الهادئ ويقذف الحمم على قاع المحيط." } },
+  { id: 10, key: ["anthro","bio"], alt: [],
+    t: { en: "Mr. Brantley and his brother charter a fishing boat and catch 28 walleye for a fish fry.",
+         es: "El Sr. Brantley y su hermano alquilan un barco de pesca y pescan 28 lucioperca (walleye) para una fritura de pescado.",
+         fr: "M. Brantley et son frère louent un bateau de pêche et attrapent 28 dorés (walleye) pour une friture de poisson.",
+         ht: "Mesye Brantley ak frè li lwe yon bato lapèch epi yo kenbe 28 pwason walleye pou yon fritay pwason.",
+         ar: "يستأجر السيد برانتلي وأخوه قارب صيد ويصطادان 28 سمكة (والآي) لحفلة سمك مقلي." } },
+  { id: 11, key: ["geo","cryo"], alt: [],
+    t: { en: "Glacial striations (gouges) in rocks from an ancient ice age.",
+         es: "Estrías glaciares (rayones profundos) en las rocas de una antigua edad de hielo.",
+         fr: "Des stries glaciaires (entailles) dans les roches, datant d'une ancienne ère glaciaire.",
+         ht: "Mak glasye (grafyen) nan wòch ki soti nan yon ansyen epòk glas.",
+         ar: "خدوش جليدية (أخاديد) في الصخور من عصر جليدي قديم." } },
+  { id: 12, key: ["bio","hydro"], alt: [],
+    t: { en: "A thirsty squirrel drinks water from a puddle after a rainstorm.",
+         es: "Una ardilla sedienta bebe agua de un charco después de una tormenta.",
+         fr: "Un écureuil assoiffé boit l'eau d'une flaque après un orage.",
+         ht: "Yon ekirèy ki swaf bwè dlo nan yon ma dlo apre yon lapli.",
+         ar: "يشرب سنجاب عطشان الماء من بركة صغيرة بعد عاصفة مطرية." } },
+  { id: 13, key: ["cryo","bio"], alt: [],
+    t: { en: "Melting polar and sea ice limits habitat space for animals like polar bears.",
+         es: "El derretimiento del hielo polar y marino reduce el hábitat de animales como los osos polares.",
+         fr: "La fonte de la glace polaire et de la banquise réduit l'habitat d'animaux comme les ours polaires.",
+         ht: "Glas polè ak glas lanmè k ap fonn diminye espas abita pou bèt tankou lous polè.",
+         ar: "ذوبان الجليد القطبي والبحري يقلل مساحة موطن حيوانات مثل الدببة القطبية." } },
+  { id: 14, key: ["anthro","cryo"], alt: [["atmo","cryo"], ["anthro","atmo"]],
+    t: { en: "Increased production of greenhouse gases adds to global warming, which is melting polar ice caps.",
+         es: "El aumento de los gases de efecto invernadero contribuye al calentamiento global, que está derritiendo los casquetes polares.",
+         fr: "L'augmentation des gaz à effet de serre contribue au réchauffement climatique, qui fait fondre les calottes polaires.",
+         ht: "Plis gaz efè sè ogmante rechofman planèt la, sa k ap fè glas nan pòl yo fonn.",
+         ar: "زيادة إنتاج غازات الاحتباس الحراري تزيد الاحترار العالمي الذي يذيب القمم الجليدية القطبية." } },
+  { id: 15, key: ["anthro","hydro"], alt: [],
+    t: { en: "Dumping waste coolant water from a nuclear power plant into the ocean.",
+         es: "Verter en el océano el agua de enfriamiento usada de una planta nuclear.",
+         fr: "Rejeter dans l'océan l'eau de refroidissement usée d'une centrale nucléaire.",
+         ht: "Jete dlo refwadisman sal yon santral nikleyè nan lanmè a.",
+         ar: "إلقاء مياه التبريد المستعملة من محطة طاقة نووية في المحيط." } },
+  { id: 16, key: ["hydro","atmo"], alt: [],
+    t: { en: "A hurricane forms over the Atlantic Ocean and has wind speeds of 142 mph.",
+         es: "Un huracán se forma sobre el océano Atlántico y tiene vientos de 142 mph.",
+         fr: "Un ouragan se forme au-dessus de l'océan Atlantique avec des vents de 142 mph.",
+         ht: "Yon siklòn fòme sou Oseyan Atlantik la epi li gen van 142 mph.",
+         ar: "يتكوّن إعصار فوق المحيط الأطلسي وتبلغ سرعة رياحه 142 ميلاً في الساعة." } },
+  { id: 17, key: ["anthro","geo"], alt: [],
+    t: { en: "The main items mined from the ground in Michigan are iron and copper.",
+         es: "Lo principal que se extrae del suelo en Michigan es hierro y cobre.",
+         fr: "Les principaux métaux extraits du sol au Michigan sont le fer et le cuivre.",
+         ht: "Prensipal bagay yo fouye nan tè a nan Michigan se fè ak kwiv.",
+         ar: "أهم ما يُستخرج من الأرض في ميشيغان هو الحديد والنحاس." } },
+  { id: 18, key: ["anthro","geo"], alt: [["anthro","hydro"]],
+    t: { en: "People clear land to build a major dam on a river. Example: Hoover Dam.",
+         es: "Las personas despejan terreno para construir una gran presa en un río. Ejemplo: la presa Hoover.",
+         fr: "Des gens défrichent un terrain pour construire un grand barrage sur une rivière. Exemple : le barrage Hoover.",
+         ht: "Moun netwaye tè pou yo bati yon gwo baraj sou yon rivyè. Egzanp: Baraj Hoover.",
+         ar: "يزيل الناس الأرض لبناء سد كبير على نهر. مثال: سد هوفر." } },
+  { id: 19, key: ["cryo","hydro"], alt: [],
+    t: { en: "Seasonal melting of snow and ice provides water to lakes, rivers, and groundwater.",
+         es: "El derretimiento de la nieve y el hielo en cada estación da agua a lagos, ríos y aguas subterráneas.",
+         fr: "La fonte saisonnière de la neige et de la glace alimente les lacs, les rivières et les nappes souterraines.",
+         ht: "Lè nèj ak glas fonn chak sezon, sa bay dlo pou lak, rivyè, ak dlo anba tè.",
+         ar: "الذوبان الموسمي للثلج والجليد يمد البحيرات والأنهار والمياه الجوفية بالماء." } },
+  { id: 20, key: ["bio","geo"], alt: [],
+    t: { en: "A plant uses its roots to get nutrients out of the soil.",
+         es: "Una planta usa sus raíces para sacar nutrientes del suelo.",
+         fr: "Une plante utilise ses racines pour puiser les nutriments du sol.",
+         ht: "Yon plant sèvi ak rasin li pou li pran eleman nitritif nan tè a.",
+         ar: "يستخدم نبات جذوره للحصول على المواد المغذية من التربة." } },
+  { id: 21, key: ["anthro","bio"], alt: [],
+    t: { en: "A campfire becomes a wildfire, destroying part of a forest and the habitats of many animals.",
+         es: "Una fogata se convierte en un incendio forestal que destruye parte de un bosque y el hábitat de muchos animales.",
+         fr: "Un feu de camp devient un feu de forêt qui détruit une partie de la forêt et l'habitat de nombreux animaux.",
+         ht: "Yon dife kan tounen yon gwo dife forè ki detwi yon pati nan forè a ak abita anpil bèt.",
+         ar: "تتحول نار مخيم إلى حريق غابات يدمر جزءاً من الغابة وموائل كثير من الحيوانات." } },
+  { id: 22, key: ["atmo","hydro"], alt: [],
+    t: { en: "On a cool morning, water vapor in the air cools and condenses to water and forms fog.",
+         es: "En una mañana fresca, el vapor de agua del aire se enfría, se condensa en agua y forma niebla.",
+         fr: "Par un matin frais, la vapeur d'eau dans l'air se refroidit, se condense en eau et forme du brouillard.",
+         ht: "Yon maten fre, vapè dlo nan lè a refwadi, li kondanse tounen dlo epi li fòme bwouya.",
+         ar: "في صباح بارد، يبرد بخار الماء في الهواء ويتكثف إلى ماء ويكوّن الضباب." } },
+  { id: 23, key: ["atmo","geo"], alt: [],
+    t: { en: "Over time, wind weathers and erodes rocks in a desert.",
+         es: "Con el tiempo, el viento desgasta y erosiona las rocas en un desierto.",
+         fr: "Avec le temps, le vent altère et érode les roches dans un désert.",
+         ht: "Avèk tan, van an kraze epi manje wòch yo nan yon dezè.",
+         ar: "مع مرور الوقت، تعمل الرياح على تجوية الصخور وتعريتها في الصحراء." } },
+  { id: 24, key: ["bio","hydro"], alt: [["bio","geo"]],
+    t: { en: "Wolves in Yellowstone National Park changed the rivers—they meandered less.",
+         es: "Los lobos del Parque Nacional Yellowstone cambiaron los ríos: ahora serpentean menos.",
+         fr: "Les loups du parc national de Yellowstone ont changé les rivières : elles serpentent moins.",
+         ht: "Lou nan Pak Nasyonal Yellowstone chanje rivyè yo—yo pa fè otan detou.",
+         ar: "غيّرت الذئاب في حديقة يلوستون الوطنية الأنهار، فأصبحت أقل تعرجاً." } }
+];
+
+/* UI text. {n} is replaced with a number. */
+const UI = {
+  title: { en: "Earth Systems Interactions Bingo", es: "Bingo de interacciones de los sistemas de la Tierra", fr: "Bingo des interactions des systèmes terrestres", ht: "Bingo entèraksyon sistèm Latè yo", ar: "بينغو تفاعلات أنظمة الأرض" },
+  step1: { en: "Your teacher reads a scenario out loud.", es: "Tu maestro lee una situación en voz alta.", fr: "Ton enseignant lit une situation à voix haute.", ht: "Pwofesè w li yon sitiyasyon awotvwa.", ar: "يقرأ معلمك موقفاً بصوت عالٍ." },
+  step2: { en: "Find that scenario on your board. Click it.", es: "Busca esa situación en tu tablero. Haz clic en ella.", fr: "Trouve cette situation sur ta grille. Clique dessus.", ht: "Chèche sitiyasyon sa a sou tablo w. Klike sou li.", ar: "ابحث عن هذا الموقف في لوحتك. انقر عليه." },
+  step3: { en: "Choose the TWO spheres that interact. Press Check.", es: "Elige las DOS esferas que interactúan. Presiona Revisar.", fr: "Choisis les DEUX sphères qui interagissent. Appuie sur Vérifier.", ht: "Chwazi DE esfè ki fè entèraksyon. Peze Verifye.", ar: "اختر الغلافين اللذين يتفاعلان. اضغط تحقّق." },
+  step4: { en: "Get 5 correct in a row, column, or diagonal for BINGO!", es: "¡Consigue 5 correctas en una fila, columna o diagonal para hacer BINGO!", fr: "Obtiens 5 bonnes réponses en ligne, en colonne ou en diagonale pour faire BINGO !", ht: "Jwenn 5 bon repons sou yon liy, yon kolòn, oswa yon dyagonal pou fè BINGO!", ar: "احصل على 5 إجابات صحيحة في صف أو عمود أو قطر لتفوز بـ BINGO!" },
+  nameLabel: { en: "Your name", es: "Tu nombre", fr: "Ton nom", ht: "Non w", ar: "اسمك" },
+  hourLabel: { en: "Hour", es: "Hora de clase", fr: "Période", ht: "Lè kou a", ar: "الحصة" },
+  langLabel: { en: "Second language (optional)", es: "Segundo idioma (opcional)", fr: "Deuxième langue (facultatif)", ht: "Dezyèm lang (si ou vle)", ar: "لغة ثانية (اختياري)" },
+  langShort: { en: "Language" },
+  noneLang: { en: "English only" },
+  spheresTitle: { en: "The six spheres", es: "Las seis esferas", fr: "Les six sphères", ht: "Sis esfè yo", ar: "الأغلفة الستة" },
+  startBtn: { en: "Start my board", es: "Empezar mi tablero", fr: "Commencer ma grille", ht: "Kòmanse tablo mwen", ar: "ابدأ لوحتي" },
+  needName: { en: "Type your name and choose your hour.", es: "Escribe tu nombre y elige tu hora de clase.", fr: "Écris ton nom et choisis ta période.", ht: "Ekri non w epi chwazi lè kou w.", ar: "اكتب اسمك واختر حصتك." },
+  pickTwo: { en: "Choose the two spheres that interact.", es: "Elige las dos esferas que interactúan.", fr: "Choisis les deux sphères qui interagissent.", ht: "Chwazi de esfè ki fè entèraksyon.", ar: "اختر الغلافين اللذين يتفاعلان." },
+  chosen: { en: "Chosen: {n} of 2", es: "Elegidas: {n} de 2", fr: "Choisies : {n} sur 2", ht: "Chwazi: {n} sou 2", ar: "تم اختيار {n} من 2" },
+  checkBtn: { en: "Check my answer", es: "Revisar mi respuesta", fr: "Vérifier ma réponse", ht: "Verifye repons mwen", ar: "تحقّق من إجابتي" },
+  closeBtn: { en: "Close", es: "Cerrar", fr: "Fermer", ht: "Fèmen", ar: "إغلاق" },
+  fbCorrectTitle: { en: "✓ Correct!", es: "✓ ¡Correcto!", fr: "✓ Correct !", ht: "✓ Se sa!", ar: "✓ صحيح!" },
+  fbCorrect: { en: "These two spheres interact in this scenario. Close this box and wait for the next scenario.", es: "Estas dos esferas interactúan en esta situación. Cierra esta ventana y espera la siguiente situación.", fr: "Ces deux sphères interagissent dans cette situation. Ferme cette fenêtre et attends la prochaine situation.", ht: "De esfè sa yo fè entèraksyon nan sitiyasyon sa a. Fèmen bwat la epi tann pwochen sitiyasyon an.", ar: "هذان الغلافان يتفاعلان في هذا الموقف. أغلق هذه النافذة وانتظر الموقف التالي." },
+  fbWrongTitle: { en: "✗ Not yet. Try again.", es: "✗ Todavía no. Inténtalo otra vez.", fr: "✗ Pas encore. Essaie encore.", ht: "✗ Poko. Eseye ankò.", ar: "✗ ليس بعد. حاول مرة أخرى." },
+  fbOne: { en: "One of your spheres is correct. Reread the scenario. What other part of Earth is involved?", es: "Una de tus esferas es correcta. Vuelve a leer la situación. ¿Qué otra parte de la Tierra participa?", fr: "Une de tes sphères est correcte. Relis la situation. Quelle autre partie de la Terre est concernée ?", ht: "Youn nan esfè ou yo kòrèk. Li sitiyasyon an ankò. Ki lòt pati Latè ki ladan l?", ar: "أحد الغلافين صحيح. أعد قراءة الموقف. ما الجزء الآخر من الأرض المشارك؟" },
+  fbNone: { en: "Neither sphere matches. Reread the scenario. What is causing the change, and what is being changed?", es: "Ninguna esfera coincide. Vuelve a leer la situación. ¿Qué causa el cambio y qué cosa cambia?", fr: "Aucune sphère ne correspond. Relis la situation. Qu'est-ce qui cause le changement, et qu'est-ce qui change ?", ht: "Okenn esfè pa kòrèk. Li sitiyasyon an ankò. Kisa ki lakòz chanjman an, e kisa k ap chanje?", ar: "لا يوجد غلاف صحيح. أعد قراءة الموقف. ما الذي يسبب التغيير، وما الذي يتغير؟" },
+  tipHuman: { en: "Tip: People and the things people do belong to the Anthroposphere.", es: "Pista: Las personas y lo que hacen pertenecen a la Antroposfera.", fr: "Astuce : Les humains et ce qu'ils font font partie de l'Anthroposphère.", ht: "Konsèy: Moun ak sa moun fè se nan Antwoposfè a.", ar: "تلميح: البشر وما يفعلونه ينتمون إلى الغلاف البشري." },
+  tipAnimal: { en: "Tip: Plants and animals (not people) belong to the Biosphere.", es: "Pista: Las plantas y los animales (no las personas) pertenecen a la Biosfera.", fr: "Astuce : Les plantes et les animaux (pas les humains) font partie de la Biosphère.", ht: "Konsèy: Plant ak bèt (pa moun) se nan Byosfè a.", ar: "تلميح: النباتات والحيوانات (وليس البشر) تنتمي إلى الغلاف الحيوي." },
+  tipIce: { en: "Tip: Frozen water (ice, snow, glaciers) belongs to the Cryosphere.", es: "Pista: El agua congelada (hielo, nieve, glaciares) pertenece a la Criosfera.", fr: "Astuce : L'eau gelée (glace, neige, glaciers) fait partie de la Cryosphère.", ht: "Konsèy: Dlo ki glase (glas, nèj, glasye) se nan Kriyosfè a.", ar: "تلميح: الماء المتجمد (الجليد والثلج والأنهار الجليدية) ينتمي إلى الغلاف الجليدي." },
+  tries: { en: "Tries: {n}", es: "Intentos: {n}", fr: "Essais : {n}", ht: "Esè: {n}", ar: "المحاولات: {n}" },
+  cellRetry: { en: "↻ Try again", es: "↻ Inténtalo otra vez", fr: "↻ Essaie encore", ht: "↻ Eseye ankò", ar: "↻ حاول مرة أخرى" },
+  doneHere: { en: "You already got this square correct.", es: "Ya respondiste bien esta casilla.", fr: "Tu as déjà réussi cette case.", ht: "Ou deja jwenn bon repons pou kare sa a.", ar: "لقد أجبت عن هذا المربع بشكل صحيح." },
+  bingo: { en: "🎉 BINGO! Raise your hand and tell your teacher.", es: "🎉 ¡BINGO! Levanta la mano y avísale a tu maestro.", fr: "🎉 BINGO ! Lève la main et préviens ton enseignant.", ht: "🎉 BINGO! Leve men w epi di pwofesè w.", ar: "🎉 بينغو! ارفع يدك وأخبر معلمك." },
+  progress: { en: "{n} of 24 correct", es: "{n} de 24 correctas", fr: "{n} sur 24 correctes", ht: "{n} sou 24 kòrèk", ar: "{n} من 24 صحيحة" },
+  finishBtn: { en: "Finish and turn in", es: "Terminar y entregar", fr: "Terminer et remettre", ht: "Fini epi remèt", ar: "إنهاء وتسليم" },
+  newBoard: { en: "New board", es: "Tablero nuevo", fr: "Nouvelle grille", ht: "Nouvo tablo", ar: "لوحة جديدة" },
+  newBoardConfirm: { en: "Click again to erase my work", es: "Haz clic otra vez para borrar mi trabajo", fr: "Clique encore pour effacer mon travail", ht: "Klike ankò pou efase travay mwen", ar: "انقر مرة أخرى لمسح عملي" },
+  turnInTitle: { en: "Turn in your work", es: "Entrega tu trabajo", fr: "Remets ton travail", ht: "Remèt travay ou", ar: "سلّم عملك" },
+  reflect: { en: "Pick one square you got correct. Explain how the two spheres interact.", es: "Elige una casilla que respondiste bien. Explica cómo interactúan las dos esferas.", fr: "Choisis une case que tu as réussie. Explique comment les deux sphères interagissent.", ht: "Chwazi yon kare ou te jwenn bon repons. Eksplike kijan de esfè yo fè entèraksyon.", ar: "اختر مربعاً أجبت عنه بشكل صحيح. اشرح كيف يتفاعل الغلافان." },
+  frame: { en: "The ___ interacts with the ___ because ___.", es: "La ___ interactúa con la ___ porque ___.", fr: "La ___ interagit avec la ___ parce que ___.", ht: "___ a fè entèraksyon ak ___ a paske ___.", ar: "يتفاعل ___ مع ___ لأن ___." },
+  useFrame: { en: "Use sentence starter", es: "Usar inicio de oración", fr: "Utiliser le début de phrase", ht: "Sèvi ak kòmansman fraz la", ar: "استخدم بداية الجملة" },
+  frameNote: { en: "Write your answer in English.", es: "Escribe tu respuesta en inglés.", fr: "Écris ta réponse en anglais.", ht: "Ekri repons ou an anglè.", ar: "اكتب إجابتك باللغة الإنجليزية." },
+  yourAnswer: { en: "Your answer", es: "Tu respuesta", fr: "Ta réponse", ht: "Repons ou", ar: "إجابتك" },
+  recordLabel: { en: "Your turn-in record (this is what your teacher sees)", es: "Tu registro de entrega (esto es lo que ve tu maestro)", fr: "Ton relevé à remettre (c'est ce que voit ton enseignant)", ht: "Dosye w ap remèt la (se sa pwofesè w ap wè)", ar: "سجل التسليم (هذا ما يراه معلمك)" },
+  downloadPdf: { en: "Download PDF", es: "Descargar PDF", fr: "Télécharger le PDF", ht: "Telechaje PDF", ar: "تنزيل PDF" },
+  copyText: { en: "Copy as text", es: "Copiar como texto", fr: "Copier le texte", ht: "Kopye tèks la", ar: "نسخ كنص" },
+  copied: { en: "Copied! Paste it into Google Classroom.", es: "¡Copiado! Pégalo en Google Classroom.", fr: "Copié ! Colle-le dans Google Classroom.", ht: "Kopye! Kole l nan Google Classroom.", ar: "تم النسخ! الصقه في Google Classroom." },
+  copyFail: { en: "Could not copy. Click in the record box, select all, and copy.", es: "No se pudo copiar. Haz clic en el cuadro, selecciona todo y copia.", fr: "Impossible de copier. Clique dans la zone, sélectionne tout et copie.", ht: "Pa t ka kopye. Klike nan bwat la, chwazi tout, epi kopye.", ar: "تعذّر النسخ. انقر في المربع، حدد الكل، ثم انسخ." },
+  pdfFail: { en: "PDF is not available here. Use Copy as text instead.", es: "El PDF no está disponible aquí. Usa Copiar como texto.", fr: "Le PDF n'est pas disponible ici. Utilise Copier le texte.", ht: "PDF pa disponib isit la. Sèvi ak Kopye tèks la.", ar: "ملف PDF غير متاح هنا. استخدم نسخ كنص." },
+  pdfDone: { en: "PDF downloaded. Upload it to Google Classroom.", es: "PDF descargado. Súbelo a Google Classroom.", fr: "PDF téléchargé. Dépose-le dans Google Classroom.", ht: "PDF la telechaje. Mete l nan Google Classroom.", ar: "تم تنزيل PDF. ارفعه إلى Google Classroom." },
+  backBoard: { en: "Back to my board", es: "Volver a mi tablero", fr: "Retour à ma grille", ht: "Retounen nan tablo mwen", ar: "العودة إلى لوحتي" },
+  noVoice: { en: "This device has no voice for this language, so only English was read.", es: "Este dispositivo no tiene voz para este idioma; solo se leyó el inglés.", fr: "Cet appareil n'a pas de voix pour cette langue ; seul l'anglais a été lu.", ht: "Aparèy sa a pa gen vwa pou lang sa a, se sèlman anglè yo li.", ar: "لا يوجد صوت لهذه اللغة على هذا الجهاز، لذلك تمت قراءة الإنجليزية فقط." }
+};
+
+/* =========================================================
+   ONE MODEL — the only place an answer is judged.
+   ========================================================= */
+function acceptedPairs(card) { return [card.key].concat(card.alt || []); }
+function grade(card, picks) {
+  let best = card.key, bestN = -1;
+  for (const pair of acceptedPairs(card)) {
+    const n = picks.filter(p => pair.includes(p)).length;
+    if (n > bestN) { bestN = n; best = pair; }
+  }
+  const correct = bestN === 2 && picks.length === 2;
+  let tip = null;
+  if (!correct) {
+    // Misconception tips, based on the closest accepted pair. They name a rule, not the answer.
+    if (best.includes("anthro") && !best.includes("bio") && picks.includes("bio")) tip = "tipHuman";
+    else if (best.includes("bio") && !best.includes("anthro") && picks.includes("anthro")) tip = "tipAnimal";
+    else if (best.includes("cryo") && !best.includes("hydro") && picks.includes("hydro")) tip = "tipIce";
+  }
+  return { correct, overlap: Math.max(bestN, 0), tip };
+}
+const LINES = (() => {
+  const L = [];
+  for (let r = 0; r < 5; r++) L.push([0,1,2,3,4].map(c => r * 5 + c));
+  for (let c = 0; c < 5; c++) L.push([0,1,2,3,4].map(r => r * 5 + c));
+  L.push([0,6,12,18,24], [4,8,12,16,20]);
+  return L;
+})();
+function completedLines(order, answers) {
+  const done = i => i === 12 || (answers[order[i]] && answers[order[i]].correct);
+  return LINES.filter(line => line.every(done));
+}
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const STORE = "esBingo.v1";
+let state = null;
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+function load() { try { return JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { return null; } }
+function clearSave() { try { localStorage.removeItem(STORE); } catch (e) {} }
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function newState(name, hour, lang) {
+  const ids = shuffle(CARDS.map(c => c.id));
+  const order = ids.slice(0, 12).concat(["FREE"], ids.slice(12));
+  return { name, hour, lang, order, answers: {}, lines: 0, reflection: "", started: new Date().toISOString(),
+           code: Math.random().toString(36).slice(2, 7).toUpperCase() };
+}
+const cardById = id => CARDS.find(c => c.id === id);
+const COLS = ["B", "I", "N", "G", "O"];
+const posName = i => COLS[i % 5] + (Math.floor(i / 5) + 1);
+
+/* =========================================================
+   TEXT HELPERS
+   ========================================================= */
+let lang = "";   // second language, "" = English only
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fill = (s, n) => s.replace("{n}", n);
+function en(key, n) { return fill(UI[key].en, n); }
+function l2(key, n) { return lang && UI[key][lang] ? fill(UI[key][lang], n) : ""; }
+function l2span(text) {
+  if (!lang || !text) return "";
+  return `<span class="l2" lang="${lang}" dir="${LANGS[lang].rtl ? "rtl" : "ltr"}">${esc(text)}</span>`;
+}
+function bi(key, n) { return esc(en(key, n)) + l2span(l2(key, n)); }
+function biRaw(enText, obj) { return esc(enText) + l2span(obj && lang ? obj[lang] : ""); }
+
+function applyStatic() {
+  document.querySelectorAll("[data-t]").forEach(el => { el.innerHTML = bi(el.dataset.t); });
+  document.querySelectorAll("[data-t-plain]").forEach(el => { el.textContent = en(el.dataset.tPlain); });
+  document.getElementById("introSteps").innerHTML = ["step1","step2","step3","step4"].map(k => `<li>${bi(k)}</li>`).join("");
+  document.getElementById("sphereList").innerHTML = SPHERE_ORDER.map(k => {
+    const s = SPHERES[k];
+    return `<div class="sphere-chip" style="--c:${s.color}"><span class="ico" aria-hidden="true">${s.icon}</span>
+      <div><strong>${biRaw(s.name.en, s.name)}</strong><span class="muted" style="display:block;font-size:.85rem">${biRaw(s.def.en, s.def)}</span></div></div>`;
+  }).join("");
+  document.documentElement.lang = "en";
+}
+function fillLangSelect(sel) {
+  sel.innerHTML = `<option value="">${esc(en("noneLang"))}</option>` +
+    Object.entries(LANGS).map(([k, v]) => `<option value="${k}" lang="${k}">${esc(v.label)}</option>`).join("");
+  sel.value = lang;
+}
+function setLang(v) {
+  lang = v || "";
+  if (state) { state.lang = lang; save(); }
+  document.getElementById("langIn").value = lang;
+  document.getElementById("langGame").value = lang;
+  applyStatic();
+  if (state) { renderBoard(); updateNewBoardBtn(); }
+  if (openIdx !== null) renderPanel();
+  if (!document.getElementById("turnin").hidden) renderTurnin();
+}
+
+/* =========================================================
+   READ-ALOUD
+   ========================================================= */
+function hasVoice(code) {
+  try { return speechSynthesis.getVoices().some(v => v.lang.toLowerCase().startsWith(code)); } catch (e) { return false; }
+}
+function speak(enText, l2Text, noteEl) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  if (noteEl) noteEl.textContent = "";
+  const say = (text, code) => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = code;
+    const v = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith(code.slice(0, 2)));
+    if (v) u.voice = v;
+    u.rate = 0.92;
+    speechSynthesis.speak(u);
+  };
+  say(enText, "en-US");
+  if (lang && l2Text) {
+    if (hasVoice(LANGS[lang].tts)) say(l2Text, LANGS[lang].tts);
+    else if (noteEl) noteEl.innerHTML = bi("noVoice");
+  }
+}
+try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-speak]");
+  if (!b) return;
+  const what = b.dataset.speak;
+  if (what === "intro") {
+    const ks = ["step1","step2","step3","step4"];
+    speak(ks.map(k => en(k)).join(" "), ks.map(k => l2(k)).join(" "), document.getElementById("startErr"));
+  } else if (what === "scenario" && openIdx !== null) {
+    const c = cardById(state.order[openIdx]);
+    speak(c.t.en + " " + en("pickTwo"), lang ? c.t[lang] + " " + l2("pickTwo") : "", document.getElementById("voiceNote"));
+  } else if (what === "feedback") {
+    speak(lastFeedback.en, lastFeedback.l2, document.getElementById("voiceNote"));
+  } else if (what === "reflect") {
+    speak(en("reflect") + " " + en("frame").replace(/___/g, "blank"), lang ? l2("reflect") : "", document.getElementById("turninMsg"));
+  }
+});
+
+/* =========================================================
+   START
+   ========================================================= */
+function startGame() {
+  const name = document.getElementById("nameIn").value.trim();
+  const hour = document.getElementById("hourIn").value;
+  const err = document.getElementById("startErr");
+  if (!name || !hour) { err.innerHTML = bi("needName"); return; }
+  state = newState(name, hour, lang);
+  save();
+  showGame();
+}
+function showGame() {
+  document.getElementById("start").hidden = true;
+  document.getElementById("turnin").hidden = true;
+  document.getElementById("game").hidden = false;
+  document.getElementById("who").textContent = `${state.name} · Hour ${state.hour} · Board ${state.code}`;
+  renderBoard();
+  updateNewBoardBtn();
+}
+
+/* =========================================================
+   BOARD
+   ========================================================= */
+function pairLabel(picks) {
+  return picks.map(p => SPHERES[p].short).join(" + ");
+}
+function dotsFor(picks) {
+  return `<span class="dots" aria-hidden="true">${picks.map(p => `<span class="dot" style="--c:${SPHERES[p].color}"></span>`).join("")}</span>`;
+}
+function renderBoard() {
+  const board = document.getElementById("board");
+  const lines = completedLines(state.order, state.answers);
+  const inLine = new Set(lines.flat());
+  let html = COLS.map(c => `<div class="head" role="columnheader">${c}</div>`).join("");
+  state.order.forEach((id, i) => {
+    if (id === "FREE") {
+      html += `<div class="cell free${inLine.has(i) ? " line" : ""}" role="gridcell" aria-label="${posName(i)} FREE">FREE</div>`;
+      return;
+    }
+    const c = cardById(id), a = state.answers[id];
+    let cls = "cell", status = "";
+    if (a && a.correct) { cls += " ok"; status = `${dotsFor(a.picks)}✓ ${esc(pairLabel(a.picks))}`; }
+    else if (a && a.tries > 0) { cls += " retry"; status = esc(en("cellRetry")); }
+    if (inLine.has(i)) cls += " line";
+    const aria = `${posName(i)}. ${c.t.en}${a && a.correct ? ". Correct: " + pairLabel(a.picks) : a && a.tries ? ". Try again." : ""}`;
+    html += `<button type="button" class="${cls}" data-idx="${i}" role="gridcell" aria-label="${esc(aria)}">
+      <span class="pos" aria-hidden="true">${posName(i)}</span>
+      <span class="txt">${biRaw(c.t.en, c.t)}</span>
+      <span class="status">${status}</span></button>`;
+  });
+  board.innerHTML = html;
+  const nCorrect = Object.values(state.answers).filter(a => a.correct).length;
+  document.getElementById("progress").innerHTML = bi("progress", nCorrect);
+  // BINGO banner whenever a new line completes
+  const banner = document.getElementById("banner");
+  if (lines.length > 0) { banner.hidden = false; banner.innerHTML = bi("bingo") + (lines.length > 1 ? ` (×${lines.length})` : ""); }
+  else banner.hidden = true;
+}
+document.getElementById("board").addEventListener("click", e => {
+  const b = e.target.closest(".cell[data-idx]");
+  if (b) openPanel(+b.dataset.idx, b);
+});
+
+/* =========================================================
+   SQUARE PANEL
+   ========================================================= */
+let openIdx = null, picks = [], returnFocus = null, lastFeedback = { en: "", l2: "" };
+function openPanel(i, from) {
+  openIdx = i; returnFocus = from;
+  const a = state.answers[state.order[i]];
+  picks = a ? a.picks.slice() : [];
+  document.getElementById("overlay").hidden = false;
+  document.getElementById("feedback").hidden = true;
+  document.getElementById("voiceNote").textContent = "";
+  renderPanel();
+  if (a && a.correct) showFeedbackFor(a);
+  document.getElementById("closeBtn").focus();
+}
+function closePanel() {
+  try { speechSynthesis.cancel(); } catch (e) {}
+  document.getElementById("overlay").hidden = true;
+  openIdx = null;
+  if (returnFocus && document.body.contains(returnFocus)) returnFocus.focus();
+  else { const b = document.querySelector(`.cell[data-idx="${lastIdx}"]`); if (b) b.focus(); }
+}
+let lastIdx = 0;
+function renderPanel() {
+  const id = state.order[openIdx], c = cardById(id), a = state.answers[id];
+  const locked = !!(a && a.correct);
+  document.getElementById("panelPos").textContent = posName(openIdx) + (a && a.tries ? " · " + en("tries", a.tries) : "");
+  document.getElementById("panelText").innerHTML = biRaw(c.t.en, c.t);
+  document.getElementById("pickGrid").innerHTML = SPHERE_ORDER.map(k => {
+    const s = SPHERES[k], on = picks.includes(k);
+    return `<button type="button" class="sphere-btn" data-sphere="${k}" aria-pressed="${on}" style="--c:${s.color}" ${locked ? "disabled" : ""}>
+      <span class="ico" aria-hidden="true">${s.icon}</span>
+      <span><span class="nm">${biRaw(s.name.en, s.name)}</span><span class="df">${esc(s.def.en)}</span></span>
+      <span class="check" aria-hidden="true">${on ? "✓" : ""}</span></button>`;
+  }).join("");
+  document.getElementById("pickCount").innerHTML = bi("chosen", picks.length);
+  const check = document.getElementById("checkBtn");
+  check.disabled = locked || picks.length !== 2;
+  check.hidden = locked;
+  if (!document.getElementById("feedback").hidden && lastFeedback.render) lastFeedback.render();
+}
+document.getElementById("pickGrid").addEventListener("click", e => {
+  const b = e.target.closest(".sphere-btn");
+  if (!b || b.disabled) return;
+  const k = b.dataset.sphere;
+  if (picks.includes(k)) picks = picks.filter(p => p !== k);
+  else if (picks.length < 2) picks.push(k);
+  else picks = [picks[1], k];      // a third click swaps out the oldest choice
+  document.getElementById("feedback").hidden = true;
+  renderPanel();
+  const again = document.querySelector(`.sphere-btn[data-sphere="${k}"]`);
+  if (again) again.focus();
+});
+document.getElementById("checkBtn").addEventListener("click", () => {
+  if (picks.length !== 2) return;
+  const id = state.order[openIdx], c = cardById(id);
+  const a = state.answers[id] || { picks: [], tries: 0, correct: false, history: [] };
+  const g = grade(c, picks);
+  a.tries += 1;
+  a.picks = picks.slice();
+  a.correct = g.correct;
+  a.history.push(pairLabel(picks));
+  if (g.correct && a.tries === 1) a.firstTry = true;
+  state.answers[id] = a;
+  lastIdx = openIdx;
+  save();
+  showFeedbackFor(a, g);
+  renderPanel();
+  renderBoard();
+  document.getElementById("status").textContent = `${posName(openIdx)}: ${g.correct ? "correct" : "try again"}`;
+});
+function showFeedbackFor(a, g) {
+  g = g || grade(cardById(state.order[openIdx]), a.picks);
+  const keys = g.correct ? ["fbCorrectTitle", "fbCorrect"] : ["fbWrongTitle", g.overlap === 1 ? "fbOne" : "fbNone"];
+  if (g.tip) keys.push(g.tip);
+  const fb = document.getElementById("feedback");
+  lastFeedback = {
+    en: keys.map(k => en(k)).join(" "),
+    l2: lang ? keys.map(k => l2(k)).join(" ") : "",
+    render() {
+      fb.className = g.correct ? "ok" : "bad";
+      fb.innerHTML = `<button class="speak" type="button" data-speak="feedback" aria-label="Read aloud">🔊</button>
+        <div><div class="fb-title">${bi(keys[0])}</div>${keys.slice(1).map(k => `<div class="fb-body">${bi(k)}</div>`).join("")}</div>`;
+    }
+  };
+  fb.hidden = false;
+  lastFeedback.render();
+}
+document.getElementById("closeBtn").addEventListener("click", closePanel);
+document.getElementById("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closePanel(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && openIdx !== null) closePanel();
+  if (e.key === "Tab" && openIdx !== null) {   // keep focus inside the panel
+    const f = [...document.querySelectorAll("#overlay button:not([disabled]):not([hidden])")];
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+});
+
+/* =========================================================
+   NEW BOARD (two-click confirm, no pop-ups)
+   ========================================================= */
+let confirmNew = false, confirmTimer = null;
+function updateNewBoardBtn() {
+  document.getElementById("newBoardBtn").innerHTML = bi(confirmNew ? "newBoardConfirm" : "newBoard");
+}
+document.getElementById("newBoardBtn").addEventListener("click", () => {
+  if (!confirmNew) {
+    confirmNew = true; updateNewBoardBtn();
+    clearTimeout(confirmTimer);
+    confirmTimer = setTimeout(() => { confirmNew = false; updateNewBoardBtn(); }, 5000);
+    return;
+  }
+  confirmNew = false;
+  const { name, hour } = state;
+  state = newState(name, hour, lang);
+  save(); showGame();
+});
+
+/* =========================================================
+   TURN-IN
+   ========================================================= */
+function buildRecord() {
+  const answered = state.order.filter(id => id !== "FREE" && state.answers[id]);
+  const nCorrect = answered.filter(id => state.answers[id].correct).length;
+  const nFirst = answered.filter(id => state.answers[id].firstTry).length;
+  const lines = completedLines(state.order, state.answers).length;
+  const out = [];
+  out.push("EARTH SYSTEMS INTERACTIONS BINGO - TURN-IN");
+  out.push(`Name: ${state.name}`);
+  out.push(`Hour: ${state.hour}`);
+  out.push(`Date: ${new Date().toLocaleString()}`);
+  out.push(`Board: ${state.code}`);
+  out.push("");
+  out.push(`Squares correct: ${nCorrect} of 24`);
+  out.push(`Correct on first try: ${nFirst}`);
+  out.push(`Squares attempted: ${answered.length}`);
+  out.push(`Bingo lines: ${lines}`);
+  out.push("");
+  out.push("SQUARES (in board order)");
+  state.order.forEach((id, i) => {
+    if (id === "FREE") return;
+    const c = cardById(id), a = state.answers[id];
+    if (!a) { out.push(`${posName(i)}  [not attempted]  ${c.t.en}`); return; }
+    const mark = a.correct ? "CORRECT" : "NOT YET";
+    out.push(`${posName(i)}  [${mark}, ${a.tries} ${a.tries === 1 ? "try" : "tries"}]  ${c.t.en}`);
+    out.push(`      Answer: ${pairLabel(a.picks)}${a.history.length > 1 ? "   (tries: " + a.history.join(" -> ") + ")" : ""}`);
+  });
+  out.push("");
+  out.push("EXPLANATION");
+  out.push(state.reflection.trim() || "(none written)");
+  return out.join("\n");
+}
+function renderTurnin() {
+  document.getElementById("reflectPrompt").innerHTML = bi("reflect");
+  document.getElementById("frameBox").innerHTML = `<strong>${bi("frame")}</strong><div class="note">${bi("frameNote")}</div>`;
+  document.getElementById("record").value = buildRecord();
+}
+document.getElementById("finishBtn").addEventListener("click", () => {
+  document.getElementById("game").hidden = true;
+  document.getElementById("turnin").hidden = false;
+  document.getElementById("reflectIn").value = state.reflection || "";
+  document.getElementById("turninMsg").textContent = "";
+  applyStatic();
+  renderTurnin();
+  document.getElementById("turninTitle").focus();
+});
+document.getElementById("turninTitle").tabIndex = -1;
+document.getElementById("reflectIn").addEventListener("input", e => {
+  state.reflection = e.target.value; save();
+  document.getElementById("record").value = buildRecord();
+});
+document.getElementById("useFrameBtn").addEventListener("click", () => {
+  const ta = document.getElementById("reflectIn");
+  if (!ta.value.includes(UI.frame.en)) ta.value = (ta.value ? ta.value + "\n" : "") + UI.frame.en;
+  ta.dispatchEvent(new Event("input"));
+  ta.focus();
+});
+document.getElementById("backBtn").addEventListener("click", showGame);
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const msg = document.getElementById("turninMsg"), text = buildRecord();
+  try { await navigator.clipboard.writeText(text); msg.innerHTML = bi("copied"); }
+  catch (e) {
+    const ta = document.getElementById("record");
+    ta.focus(); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {}
+    msg.innerHTML = bi(ok ? "copied" : "copyFail");
+  }
+});
+document.getElementById("pdfBtn").addEventListener("click", () => {
+  const msg = document.getElementById("turninMsg");
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: "pt", format: "letter" });
+    const margin = 48, width = doc.internal.pageSize.getWidth() - margin * 2, bottom = doc.internal.pageSize.getHeight() - margin;
+    let y = margin;
+    doc.setFont("helvetica", "normal");
+    buildRecord().split("\n").forEach((line, idx) => {
+      const heading = idx === 0 || line === "SQUARES (in board order)" || line === "EXPLANATION";
+      doc.setFont("helvetica", heading ? "bold" : "normal");
+      doc.setFontSize(idx === 0 ? 14 : 10);
+      // jsPDF's built-in font is Latin-only; strip anything it can't draw
+      const safe = line.replace(/[\u2013\u2014]/g, "-").replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[^\x20-\x7E\u00A0-\u00FF]/g, "?");
+      const wrapped = doc.splitTextToSize(safe || " ", width);
+      wrapped.forEach(w => {
+        if (y > bottom) { doc.addPage(); y = margin; }
+        doc.text(w, margin, y); y += idx === 0 ? 20 : 13;
+      });
+    });
+    const file = `ES-Bingo_${state.name.replace(/[^\w-]+/g, "_")}_Hour${state.hour}.pdf`;
+    doc.save(file);
+    msg.innerHTML = bi("pdfDone");
+  } catch (e) {
+    msg.innerHTML = bi("pdfFail");
+  }
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+fillLangSelect(document.getElementById("langIn"));
+fillLangSelect(document.getElementById("langGame"));
+document.getElementById("langIn").addEventListener("change", e => setLang(e.target.value));
+document.getElementById("langGame").addEventListener("change", e => setLang(e.target.value));
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.getElementById("nameIn").addEventListener("keydown", e => { if (e.key === "Enter") startGame(); });
+(function init() {
+  const saved = load();
+  if (saved && Array.isArray(saved.order) && saved.order.length === 25) {
+    state = saved; lang = saved.lang || "";
+    fillLangSelect(document.getElementById("langIn"));
+    fillLangSelect(document.getElementById("langGame"));
+    applyStatic();
+    showGame();
+  } else {
+    applyStatic();
+  }
+})();
+</script>
+
+<script>/* added by site/build.py: the way back to the unit room */
+(function(){var d=document,a=d.createElement('a');a.href="../../unit-2/index.html";a.textContent="Back to Unit 2";a.id='site-back';
+a.style.cssText='display:block;box-sizing:border-box;margin:0;background:#111;color:#fff;font:600 17px/1.3 Verdana,sans-serif;padding:8px 18px;text-decoration:underline;position:static;text-align:left';
+d.documentElement.insertBefore(a,d.body);var s=d.createElement('style');s.textContent='@media print{#site-back{display:none!important}}';d.head.appendChild(s)})();</script></body></html>

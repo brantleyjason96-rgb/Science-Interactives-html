@@ -8,10 +8,14 @@ SRC = ROOT / 'website-builder-html'
 DOCS = ROOT / 'docs'
 URL = 'https://brantleyjason96-rgb.github.io/Science-Interactives-html/'
 GOOGLE = 'https://sites.google.com/ccscards.org/mrbrantleysscienceclassroom/'
-KINDS = {'Lab': 'Labs', 'Game': 'Games', 'Project': 'Projects', 'Review': 'Review'}  # page order
+KINDS = {'Lab': 'Labs', 'Game': 'Games and projects', 'Project': 'Games and projects', 'Review': 'Study'}
+SECTIONS = ['Labs', 'Games and projects', 'Study']
+LANGS = [('en', 'English only'), ('es', 'Español'), ('ar', 'العربية'), ('ht', 'Kreyòl ayisyen'), ('fr', 'Français')]
 SITE = json.loads((HERE / 'labs.json').read_text(encoding='utf-8'))
 UNITS = {u['number']: u for u in SITE['units']}
 ACTS = SITE['activities']
+NOW = SITE['current_unit']
+NAME = "Mr. Brantley's Science Classroom"
 e = html.escape
 
 
@@ -24,6 +28,7 @@ def check():
     bad, seen = [], set()
     for a in ACTS:
         n = a.get('title', '(no title)')
+
         def rule(ok, msg):
             if not ok:
                 bad.append(f'{n}: {msg}')
@@ -38,11 +43,16 @@ def check():
         seen.add(a['address'])
         rule(len(n) <= 30, 'title is over 30 characters')
         rule(len(a['students_do'].split()) <= 12, '"students_do" is over 12 words')
-        rule(('file' in a) != ('google_page' in a), 'needs a "file" or a "google_page", not both')
+        rule(sum(k in a for k in ('file', 'google_page', 'link')) == 1, 'needs exactly one of "file", "google_page" or "link"')
         rule('work' in a or 'worksheet' in a, 'say how students turn it in ("work" or "worksheet")')
-        rule((HERE / 'assets' / f'{picture(a)}.png').exists(), f'picture {picture(a)}.png is not in site/assets')
+        rule((HERE / 'assets/pics' / f'{picture(a)}.jpg').exists(), f'picture {picture(a)}.jpg is not in site/assets/pics')
         for f in ([a['file']] if 'file' in a else []) + a.get('extra_files', []):
             rule((SRC / f).exists(), f'cannot find {f}')
+        if 'file' in a and (SRC / a['file']).exists():
+            text = (SRC / a['file']).read_text(encoding='utf-8')
+            rule(not re.search(r'notranslate|<(html|body)[^>]*translate="no"', text), 'this file turns off Chrome translation')
+            rule('script.google.com' not in text, 'this file sends student work to a private sheet. Keep it on the Google Site')
+            rule('studyisland.com' not in text, 'this file uses Study Island content. Keep it on the Google Site')
         for v in ('Gen_Ed', 'ML') if 'worksheet' in a else ():
             rule((SRC / f'unit-5/worksheets/{a["worksheet"]}_{v}.pdf').exists(), f'cannot find the {v} worksheet')
     # Addresses are permanent, because they are in Google Classroom posts and emails.
@@ -57,99 +67,221 @@ def check():
 
 def page(path, title, body, here='', js=''):
     up = '../' * (len(pathlib.PurePosixPath(path).parts) - 1)
-    nav = ''.join(f'<a href="{up}{h}"{" aria-current=page" if k == here else ""}>{t}</a>' for k, h, t in
-                  [('home', 'index.html', 'Home'), ('teachers', 'teachers.html', 'For teachers')])
+    nav = ''.join(f'<a href="{up}{h}"{" aria-current=page" if t == here else ""}>{t}</a>' for h, t in
+                  [('index.html', 'Home'), ('labs/index.html', 'Labs'), ('resources.html', 'Resources'), ('scores.html', 'Team Scores'), ('teachers.html', 'For teachers')])
     out = DOCS / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><link rel="stylesheet" href="{up}assets/site.css"></head><body>
-<header class="site"><a class="brand" href="{up}index.html">Mr. Brantley's Science Classroom</a><nav aria-label="Main">{nav}</nav></header>
+<title>{e(title)}</title><link rel="icon" href="{up}assets/icons/unit-2.png"><link rel="stylesheet" href="{up}assets/site.css"></head><body>
+<header class="top"><a class="brand" href="{up}index.html"><span translate="no">Mr. Brantley's</span> Science Classroom</a><nav aria-label="Main">{nav}</nav></header>
 <main>{body}</main>{js}</body></html>
 ''', encoding='utf-8')
 
 
 def clean():
     # Only removes what this script makes.
-    for d in ['labs', 'assets', 'worksheets'] + [u['folder'] for u in UNITS.values()]:
+    for d in ['labs', 'assets', 'worksheets', 'unit-9'] + [u['folder'] for u in UNITS.values()]:
         shutil.rmtree(DOCS / d, ignore_errors=True)
     DOCS.mkdir(exist_ok=True)
     (DOCS / '.nojekyll').write_text('')
     shutil.copytree(HERE / 'assets', DOCS / 'assets')
 
 
-def filled():
-    """Units with at least one activity. Empty units stay hidden, so no button leads nowhere."""
-    return [u for n, u in UNITS.items() if any(a['unit'] == n for a in ACTS)]
+def color(n):
+    return f'style="--c:{UNITS[n]["color"]};--t:{UNITS[n]["text"]}"'
+
+
+def icon(n, up=''):
+    return f'<img class="icon" src="{up}assets/icons/unit-{n}.png" alt="" width="256" height="256">'
+
+
+PIN = '<span class="pin"><svg width="18" height="23" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 25Q0 14 0 10a10 10 0 0 1 20 0q0 4-10 15Z" fill="#ff5a4a"/><circle cx="10" cy="10" r="4" fill="#fff"/></svg><span>We are here</span></span>'
+
+
+def acts(n, section=None):
+    return [a for k in KINDS for a in ACTS if a['kind'] == k and a['unit'] == n and not a.get('hidden') and not a.get('ml_of') and section in (None, KINDS[k])]
+
+
+def count(n):
+    out = []
+    for s, one, many in (('Labs', 'lab', 'labs'), ('Games and projects', 'game or project', 'games and projects'), ('Study', 'study tool', 'study tools')):
+        c = len(acts(n, s))
+        if c:
+            out.append(f'{c} {one if c == 1 else many}')
+    return ', '.join(out) or 'Opens later this year'
+
+
+def tabs(cur, up, buttons=False):
+    out = ''
+    for n, u in UNITS.items():
+        inside = f'<b>{n}</b><span>{e(u["name"])}</span>'
+        if buttons:
+            out += f'<button type="button" class="tab" data-unit="{n}" aria-pressed="{"true" if n == cur else "false"}" {color(n)}>{inside}</button>'
+        else:
+            out += f'<a class="tab" href="{up}{u["folder"]}/index.html"{" aria-current=true" if n == cur else ""} {color(n)}>{inside}</a>'
+    return f'<nav class="tabs" aria-label="Units">{out}</nav>'
+
+
+def card(a, up, small=False):
+    away = 'google_page' in a
+    more = '' if small else f'<span>{e(a["students_do"])}</span>' + ('<small>Use your school account.</small>' if away else '')
+    return f'<a class="card" href="{up}labs/{a["address"]}/"{" target=_blank rel=noopener" if away else ""}><img src="{up}assets/pics/{picture(a)}.jpg" alt="" width="640" height="360" loading="lazy"><strong>{e(a["title"])}</strong>{more}</a>'
 
 
 def home():
-    cur = UNITS[SITE['current_unit']]
-    tiles = ''.join(f'<a class="tile" href="{u["folder"]}/index.html"><img src="assets/{u["picture"]}.png" alt=""><span>Unit {u["number"]}</span><strong>{e(u["name"])}</strong></a>' for u in filled())
-    page('index.html', "Mr. Brantley's Science Classroom", f'''
-<section class="hero"><div><h1>Find your lab</h1><p>We are in Unit {cur["number"]}: {e(cur["name"])}.</p><a class="btn big" href="{cur["folder"]}/index.html">Go to Unit {cur["number"]}</a></div></section>
-<section class="wrap"><h2>Or pick a unit</h2><div class="tiles">{tiles}</div></section>''', 'home')
+    rows = ''.join(f'<a class="row" href="{u["folder"]}/index.html" {color(n)}><b>{n}</b><span><strong>{e(u["name"])}</strong><span>{e(u["learn"])}</span>{PIN if n == NOW else ""}</span>{icon(n)}</a>' for n, u in UNITS.items())
+    daily = ''.join(f'<a class="btn" href="{GOOGLE}{d["google_page"]}" target="_blank" rel="noopener">{e(d["title"])}</a>' for d in SITE['every_day'])
+    page('index.html', NAME, f'''<div class="frame welcome"><section {color(NOW)}><h1><span class="keep" translate="no">Mr. Brantley's</span> Science Classroom</h1><p>8th grade Earth Science</p><a class="btn big" href="labs/index.html">Go to the labs</a></section>
+<div class="view" {color(NOW)}><img src="assets/pics/hero.jpg" alt="A tall, striped rock cliff in a green field."></div>
+<section><h2>Every day</h2><p>Start class and finish class here.</p>{daily}</section><section><h2>Resources</h2><p>Word wall, notes and worksheets.</p><a class="btn" href="resources.html">Open Resources</a></section><section><h2>Team Scores</h2><p>See which team is leading.</p><a class="btn" href="scores.html">See the scores</a></section></div>
+<h2 class="big">What we will learn this year</h2><div class="frame year">{rows}</div>''', 'Home')
 
 
-def units():
-    for u in filled():
-        n, body = u['number'], ''
-        for kind, plural in KINDS.items():
-            acts = [a for a in ACTS if a['unit'] == n and a['kind'] == kind]
-            cards = ''
-            for a in acts:
-                out = 'google_page' in a
-                note = '<small>Opens in a new tab. Use your school account.</small>' if out else ''
-                cards += f'<article><img src="../assets/{picture(a)}.png" alt=""><h3>{e(a["title"])}</h3><p>{e(a["students_do"])}</p><a class="btn" href="../labs/{a["address"]}/index.html"{" target=_blank rel=noopener" if out else ""} aria-label="Open {e(a["title"])}">Open</a>{note}</article>'
-            if acts:
-                body += f'<h2>{plural}</h2><div class="cards">{cards}</div>'
-        page(f'{u["folder"]}/index.html', f'Unit {n}: {u["name"]}', f'<section class="band"><div><h1>Unit {n}: {e(u["name"])}</h1><p>Pick the one your teacher tells you.</p></div></section><section class="wrap">{body}</section>')
+def labs_map():
+    rooms = ''.join(f'<a class="room" href="../{u["folder"]}/index.html" {color(n)}><span class="head"><b>{n}</b>{icon(n, "../")}</span><span><strong>{e(u["name"])}</strong><span>{count(n)}</span></span></a>' for n, u in UNITS.items() if n != NOW)
+    u = UNITS[NOW]
+    now = f'<section class="now" {color(NOW)}><div class="title"><b>{NOW}</b><h2>{e(u["name"])}</h2>{PIN}</div><div class="cards two">{"".join(card(a, "../", True) for a in acts(NOW)[-4:])}</div><a class="btn" href="../{u["folder"]}/index.html">See everything in Unit {NOW}</a></section>'
+    page('labs/index.html', 'Labs', f'<h1>Walk into a room</h1><p class="lead">Each room is a unit. Pick a room, then pick a lab.</p><div class="split"><div class="frame plan">{now}{rooms}</div>{tabs(NOW, "../")}</div>', 'Labs')
+
+
+def papers(n, up):
+    out = ''
+    for a in acts(n):
+        if 'worksheet' in a:
+            f = f'{up}worksheets/{a["worksheet"]}'
+            out += f'<div class="paper"><strong>{e(a["title"])}</strong><a href="{f}_Gen_Ed.pdf" target="_blank" rel="noopener">Worksheet</a><a href="{f}_ML.pdf" target="_blank" rel="noopener">Worksheet with word help</a></div>'
+    return out
+
+
+def rooms():
+    for n, u in UNITS.items():
+        body = ''
+        for s in SECTIONS:
+            found = acts(n, s)
+            if found:
+                body += f'<section><h2>{s}</h2><div class="cards">{"".join(card(a, "../") for a in found)}</div></section>'
+        paper = papers(n, '../')
+        if body:
+            body += f'<section class="sheet"><h2>Notes and worksheets</h2>{paper}<p><a href="../resources.html#unit-{n}">{"See the word wall for this unit" if n in WORDS else "Go to Resources"}</a></p></section>'
+        else:
+            body = f'<section class="later"><h2>This room opens later this year.</h2><p>Labs show up here when the unit starts.</p><a class="btn light" href="../{UNITS[NOW]["folder"]}/index.html">Go to Unit {NOW}</a></section>'
+        page(f'{u["folder"]}/index.html', f'Unit {n}: {u["name"]}', f'<div class="split"><div class="unit" {color(n)}><div class="title"><b>{n}</b><div><h1>{e(u["name"])}</h1><p>{e(u["learn"])}</p>{PIN if n == NOW else ""}</div>{icon(n, "../")}</div>{body}</div>{tabs(n, "../")}</div>', 'Labs')
+
+
+def lab_page(src, title, back, back_text):
+    """The lab is the page itself, never inside a frame, because Chrome cannot translate a frame."""
+    t = src.read_text(encoding='utf-8')
+    if not re.match(r'\s*<!doctype', t, re.I):
+        t = '<!DOCTYPE html>\n' + t
+    if not re.search(r'<html', t, re.I):
+        t = re.sub(r'(<!doctype[^>]*>)', r'\1\n<html lang="en">', t, count=1, flags=re.I)
+    elif not re.search(r'<html[^>]*\slang=', t, re.I):
+        t = re.sub(r'<html', '<html lang="en"', t, count=1, flags=re.I)
+    if 'charset' not in t[:3000].lower():
+        t = re.sub(r'(<html[^>]*>)', r'\1<meta charset="utf-8">', t, count=1, flags=re.I)
+    bar = f'''<script>/* added by site/build.py: the way back to the unit room */
+(function(){{var d=document,a=d.createElement('a');a.href={json.dumps(back)};a.textContent={json.dumps(back_text)};a.id='site-back';
+a.style.cssText='display:block;box-sizing:border-box;margin:0;background:#111;color:#fff;font:600 17px/1.3 Verdana,sans-serif;padding:8px 18px;text-decoration:underline;position:static;text-align:left';
+d.documentElement.insertBefore(a,d.body);var s=d.createElement('style');s.textContent='@media print{{#site-back{{display:none!important}}}}';d.head.appendChild(s)}})();</script>'''
+    i = t.lower().rfind('</body>')
+    return t[:i] + bar + t[i:] if i > 0 else t + bar
+
+
+def go_page(title, link):
+    return f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta http-equiv="refresh" content="0;url={link}"><link rel="stylesheet" href="../../assets/site.css"></head><body>
+<main><h1>{title}</h1><p><a class="btn" href="{link}">Open {title}</a></p></main></body></html>
+'''
 
 
 def labs():
     for a in ACTS:
         out, t, u = DOCS / 'labs' / a['address'], e(a['title']), UNITS[a['unit']]
         out.mkdir(parents=True)
-        if 'google_page' in a:  # still on the Google Site: this address passes students along to it
-            link = GOOGLE + a['google_page']
-            (out / 'index.html').write_text(f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{t}</title><meta http-equiv="refresh" content="0;url={link}"><link rel="stylesheet" href="../../assets/site.css"></head><body>
-<main class="wrap"><h1>{t}</h1><p><a class="btn" href="{link}">Open {t}</a></p></main></body></html>
-''', encoding='utf-8')
+        if 'file' not in a:
+            (out / 'index.html').write_text(go_page(t, a.get('link') or GOOGLE + a['google_page']), encoding='utf-8')
             continue
-        shutil.copyfile(SRC / a['file'], out / 'lab.html')
+        (out / 'index.html').write_text(lab_page(SRC / a['file'], a['title'], f'../../{u["folder"]}/index.html', f'Back to Unit {a["unit"]}'), encoding='utf-8')
+        (out / 'lab.html').write_text(go_page(t, './'), encoding='utf-8')  # an older address
         for f in a.get('extra_files', []):
             shutil.copy(SRC / f, out)
-        (out / 'index.html').write_text(f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{t}</title><link rel="stylesheet" href="../../assets/site.css"></head><body class="lab">
-<header class="labbar"><a href="../../{u["folder"]}/index.html">Back to Unit {a["unit"]}</a><h1>{t}</h1><a href="lab.html" target="_blank" rel="noopener">Full screen</a></header>
-<iframe src="lab.html" title="{t}" allow="fullscreen; autoplay; clipboard-write"></iframe></body></html>
-''', encoding='utf-8')
         if 'worksheet' in a:
             (DOCS / 'worksheets').mkdir(exist_ok=True)
             for v in ('Gen_Ed', 'ML'):
                 shutil.copyfile(SRC / f'unit-5/worksheets/{a["worksheet"]}_{v}.pdf', DOCS / f'worksheets/{a["worksheet"]}_{v}.pdf')
 
 
+def read_words():
+    """The word wall comes from each unit's flashcard set, so words are only typed once."""
+    words = {int(n): [dict(w, picture=f'assets/pics/{w["picture"]}.jpg') for w in ws] for n, ws in SITE['words'].items()}
+    folder = DOCS / 'assets' / 'words'
+    folder.mkdir(parents=True, exist_ok=True)
+    for n, f in SITE['word_sets'].items():
+        t = (SRC / f).read_text(encoding='utf-8')
+        cards, _ = json.JSONDecoder().raw_decode(t, t.index('"cards":[') + 8)
+        for c in cards:
+            name = f'{n}-' + re.sub('[^a-z0-9]+', '-', c['term'].lower()).strip('-')
+            # Hold the picture still: motion paths jump to their end, every other animation is removed.
+            svg = re.sub(r'(<animateMotion\b[^>]*?)\s(?:dur|begin)="[^"]*"', r'\1', c['svg'])
+            svg = re.sub(r'<animateMotion\b([^>]*?)\s(?:dur|begin)="[^"]*"', r'<animateMotion\1', svg)
+            svg = svg.replace('repeatCount="indefinite"', 'fill="freeze"').replace('<animateMotion', '<animateMotion dur="0.01s"')
+            svg = re.sub(r'<animate(Transform|Color)?\b(?!Motion)[^>]*?(/>|>[\s\S]*?</animate\1>)', '', svg)
+            (folder / f'{name}.svg').write_text(svg if 'xmlns=' in svg[:300] else svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"', 1), encoding='utf-8')
+            words.setdefault(int(n), []).append({'word': c['term'][0].upper() + c['term'][1:], 'means': c['plain'], 'picture': f'assets/words/{name}.svg', **{l: c['t'][l]['term'] for l in c['t']}})
+    for ws in words.values():
+        for w in ws:
+            w.update(SITE.get('word_fixes', {}).get(w['word'], {}))
+    return words
+
+
+def resources():
+    lang = ''.join(f'<button type="button" lang="{c}" translate="no" data-lang="{c}" aria-pressed="{"true" if c == "en" else "false"}">{t}</button>' for c, t in LANGS)
+    out = ''
+    for n, u in UNITS.items():
+        cards = ''.join(f'<li><img src="{w["picture"]}" alt="" loading="lazy"{" class=fit" if w["picture"].endswith("svg") else ""}><div><strong translate="no" lang="en">{e(w["word"])}</strong>' + ''.join(f'<i lang="{c}" translate="no"{" dir=rtl" if c == "ar" else ""}>{e(w[c])}</i>' for c, _ in LANGS[1:] if w.get(c)) + f'<span>{e(w["means"])}</span></div></li>' for w in WORDS.get(n, []))
+        paper = papers(n, '')
+        out += f'<section id="unit-{n}" data-room="{n}"{"" if n == NOW else " hidden"}><div class="bar" {color(n)}><b>{n}</b><h2>{e(u["name"])}</h2>{icon(n)}</div><div class="in"><h3>Word wall</h3>{f"<ul class=words>{cards}</ul>" if cards else "<p>Words show up here when this unit has a flashcard set.</p>"}<h3>Notes and worksheets</h3>{paper or "<p>Nothing here yet.</p>"}</div></section>'
+    page('resources.html', 'Resources', f'<h1>Resources</h1><p class="lead">Pick a unit. Find its words, notes and worksheets.</p><div class="langs" role="group" aria-label="Show words in">{lang}</div><div class="split"><div class="shelf" id="shelf" data-lang="en">{out}</div>{tabs(NOW, "", True)}</div>', 'Resources', '''
+<script>
+(function(){
+  var shelf=document.getElementById('shelf');
+  function unit(n){if(!document.getElementById('unit-'+n))return;
+    document.querySelectorAll('[data-room]').forEach(function(s){s.hidden=s.dataset.room!==n});
+    document.querySelectorAll('[data-unit]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.unit===n)})}
+  function lang(l){shelf.dataset.lang=l;document.querySelectorAll('[data-lang][type]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});try{localStorage.setItem('words-lang',l)}catch(e){}}
+  document.querySelectorAll('[data-unit]').forEach(function(b){b.onclick=function(){unit(b.dataset.unit);history.replaceState(null,'','#unit-'+b.dataset.unit)}});
+  document.querySelectorAll('[data-lang][type]').forEach(function(b){b.onclick=function(){lang(b.dataset.lang)}});
+  var h=/unit-(\\d+)/.exec(location.hash);if(h){unit(h[1]);scrollTo(0,0)}
+  try{var l=localStorage.getItem('words-lang');if(document.querySelector('[data-lang="'+l+'"][type]'))lang(l)}catch(e){}
+})();
+</script>''')
+
+
+def scores():
+    js = (HERE / 'scores.js').read_text(encoding='utf-8').replace('SHEET_LINK', SITE['scores_csv'])
+    page('scores.html', 'Team Scores', '<h1>Team Scores</h1><p class="lead" id="when" role="status">Loading the scores.</p><div class="langs" id="range" role="group" aria-label="Days"></div><div class="langs" id="hours" role="group" aria-label="Class hour"></div><ol class="frame scores" id="board"></ol>', 'Team Scores', f'\n<script>\n{js}</script>')
+
+
 def teachers():
-    out, cur = '', SITE['current_unit']
-    for u in sorted(filled(), key=lambda u: (u['number'] != cur, u['number'])):
-        rows = ''
-        for a in [a for k in KINDS for a in ACTS if a['kind'] == k and a['unit'] == u['number']]:
+    rows = ''
+    for n in [NOW] + [n for n in UNITS if n != NOW]:
+        found = acts(n)
+        if not found:
+            continue
+        rows += f'<tr><th colspan="4" {color(n)}>Unit {n}: {e(UNITS[n]["name"])}</th></tr>'
+        for a in found:
             t, w = e(a['title']), a.get('worksheet')
-            work = (f'<a href="worksheets/{w}_Gen_Ed.pdf" target="_blank" rel="noopener">Paper sheet</a><br><a href="worksheets/{w}_ML.pdf" target="_blank" rel="noopener">ML sheet</a> (draft translations)'
-                    if w else e(a['work']))
-            rows += f'<tr><td><a href="labs/{a["address"]}/index.html"{" target=_blank rel=noopener" if "google_page" in a else ""}>{t}</a></td><td>{e(a["students_learn"])}</td><td>{work}</td><td><button type="button" data-link="{URL}labs/{a["address"]}/" aria-label="Copy link to {t}">Copy link</button></td></tr>'
-        out += f'<h2>Unit {u["number"]}: {e(u["name"])}</h2><div class="scroll"><table><thead><tr><th>Activity</th><th>Students learn to</th><th>Student work</th><th>Share</th></tr></thead><tbody>{rows}</tbody></table></div>'
-    tools = ''.join(f'<li><a href="{GOOGLE}{p["google_page"]}" target="_blank" rel="noopener">{e(p["title"])}</a></li>' for p in SITE['teacher_pages'])
-    page('teachers.html', 'For teachers', f'''
-<section class="band"><div><h1>Run a lab in three steps</h1><p>Students open one link. There is nothing to install.</p></div></section>
-<section class="wrap narrow"><ol class="steps"><li><h2>Copy the link</h2><p>Find the activity below. Press Copy link and paste it into Google Classroom.</p></li><li><h2>Print the sheet</h2><p>If there is a paper sheet, print one for each student, on both sides.</p></li><li><h2>Collect the work</h2><p>The Student work column says what students turn in.</p></li></ol>
-<p id="said" role="status"></p>{out}
-<h2>Teacher tools</h2><ul>{tools}</ul>
-<h2>If something goes wrong</h2><p><strong>One student is stuck:</strong> reload the page.</p><p><strong>It asks students to sign in:</strong> they need their school Google account for that activity.</p><p><strong>The whole class sees a blocked page:</strong> the school filter may be stopping it. Show the lab from your computer and work through it together.</p><p><strong>You need an answer key:</strong> ask Mr. Brantley. Keys are not posted here because students can see this site.</p></section>''', 'teachers', '''
+            work = (f'<a href="worksheets/{w}_Gen_Ed.pdf" target="_blank" rel="noopener">Paper sheet</a>, <a href="worksheets/{w}_ML.pdf" target="_blank" rel="noopener">ML sheet</a>' if w else e(a['work']))
+            ml = ''.join(f'<br><a href="labs/{m["address"]}/">ML version</a>' for m in ACTS if m.get('ml_of') == a['address'])
+            rows += f'<tr><td><a href="labs/{a["address"]}/"><strong>{t}</strong></a>{ml}</td><td>{e(a["students_learn"])}</td><td>{work}</td><td><button type="button" class="btn" data-link="{URL}labs/{a["address"]}/" aria-label="Copy link to {t}">Copy link</button></td></tr>'
+    tools = ''.join(f'<p><a href="{GOOGLE}{f["google_page"]}" target="_blank" rel="noopener"><strong>{e(f["title"])}</strong></a>: {e(f["about"])}</p>' for f in SITE['teacher_files'])
+    page('teachers.html', 'For teachers', f'''<h1>Run a lab in three steps</h1><div class="frame steps"><div><b>1</b><div><h2>Copy the link</h2><p>Find the activity below. Paste its link into Google Classroom.</p></div></div><div><b>2</b><div><h2>Print the sheet</h2><p>If there is a paper sheet, print one for each student.</p></div></div><div><b>3</b><div><h2>Collect the work</h2><p>The Student work column says what students turn in.</p></div></div></div>
+<h2>Help for multilingual students</h2><p>Students can use Google Translate in Chrome on this site and in its labs: right-click the page and choose Translate. Words inside pictures and diagrams stay in English. If a lab has its own language menu, try that first.</p>
+<h2>Teacher tools</h2>{tools}
+<h2>Every activity</h2><p id="said" role="status"></p><div class="scroll"><table><thead><tr><th>Activity</th><th>Students learn to</th><th>Student work</th><th>Share</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h2>If something goes wrong</h2><p><strong>One student is stuck:</strong> reload the page.</p><p><strong>It asks students to sign in:</strong> they need their school Google account for that activity.</p><p><strong>The whole class sees a blocked page:</strong> the school filter may be stopping it. Show the lab from your computer.</p><p><strong>You need an answer key:</strong> ask Mr. Brantley. Students can see this site, so keys are not posted here.</p>''', 'For teachers', '''
 <script>
 document.querySelectorAll('[data-link]').forEach(b=>b.onclick=async()=>{
   const link=b.dataset.link;let ok=false;
@@ -161,5 +293,8 @@ document.querySelectorAll('[data-link]').forEach(b=>b.onclick=async()=>{
 </script>''')
 
 
-check(); clean(); home(); units(); labs(); teachers()
-print('Built', len(ACTS), 'activities in', len(filled()), 'units')
+check()
+clean()
+WORDS = read_words()
+home(); labs(); labs_map(); rooms(); resources(); scores(); teachers()
+print('Built', len(ACTS), 'activities in', len(UNITS), 'units')

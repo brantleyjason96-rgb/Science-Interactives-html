@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 Interactive Review — Earth's Systems</title>
+<style>
+  :root{
+    --bg: #f4f7f6;
+    --card-bg: #ffffff;
+    --text: #1c2b2e;
+    --muted: #5b6b6e;
+    --accent: #1f7a8c;
+    --accent-dark: #14535e;
+    --accent-light: #eaf3f5;
+    --companion: #b5651d;
+    --correct: #2e7d32;
+    --incorrect: #b3261e;
+    --border: #d8e2e2;
+    --atmosphere: #9cc9e8;
+    --geosphere: #8c6a3f;
+    --hydrosphere: #2f79a3;
+    --biosphere: #4f8a43;
+    --lithosphere: #a3652e;
+    --cryosphere: #d6eef5;
+    --anthrosphere: #6e5a92;
+    --focus: #ff9800;
+    --radius: 10px;
+  }
+  [data-theme="dark"]{
+    --bg: #12191a;
+    --card-bg: #1c2628;
+    --text: #eaf1f1;
+    --muted: #a7b6b8;
+    --accent: #4fb3c9;
+    --accent-dark: #7fd0e0;
+    --accent-light: #223338;
+    --companion: #e0a458;
+    --correct: #7fd88f;
+    --incorrect: #ff8a80;
+    --border: #33454a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #12191a;
+      --card-bg: #1c2628;
+      --text: #eaf1f1;
+      --muted: #a7b6b8;
+      --accent: #4fb3c9;
+      --accent-dark: #7fd0e0;
+      --accent-light: #223338;
+      --companion: #e0a458;
+      --correct: #7fd88f;
+      --incorrect: #ff8a80;
+      --border: #33454a;
+    }
+  }
+  *{ box-sizing: border-box; }
+  html, body{
+    margin:0; padding:0; height:100%;
+    background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", Verdana, Arial, sans-serif;
+    font-size: 16px;
+  }
+  body{ padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px); }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+  .rtl{ direction: rtl; font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif; }
+  .app{ max-width: 900px; margin: 0 auto; padding: 12px 14px 40px; }
+  header.top{
+    position: sticky; top: env(safe-area-inset-top,0px); z-index: 20;
+    background: var(--accent-dark); color: white;
+    padding: 10px 14px; padding-top: calc(10px + env(safe-area-inset-top,0px));
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    flex-wrap: wrap;
+  }
+  header.top h1{ font-size: 1.1rem; margin:0; }
+  .lang-bar{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .lang-bar label{ font-size:0.75rem; opacity:0.9; }
+  .lang-btn{
+    background: rgba(255,255,255,0.15); color:white; border:1px solid rgba(255,255,255,0.4);
+    border-radius: 6px; padding: 5px 9px; font-size:0.8rem; cursor:pointer; min-height:30px;
+  }
+  .lang-btn.active{ background:white; color: var(--accent-dark); font-weight:bold; }
+  .lang-btn:focus-visible, button:focus-visible, .chip:focus-visible, input:focus-visible{
+    outline: 3px solid var(--focus); outline-offset: 2px;
+  }
+  nav.tabs{
+    display:flex; gap:6px; overflow-x:auto; padding: 10px 0; margin-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+  nav.tabs button{
+    flex: 0 0 auto; background: var(--card-bg); border:1px solid var(--border); color: var(--text);
+    padding: 8px 12px; border-radius: 8px 8px 0 0; cursor:pointer; font-size:0.85rem; min-height:38px;
+  }
+  nav.tabs button.active{ background: var(--accent); color:white; border-color: var(--accent); font-weight:bold; }
+  section.panel{ display:none; }
+  section.panel.active{ display:block; }
+  .card{
+    background: var(--card-bg); border:1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  h2.section-title{ color: var(--accent-dark); margin-top:0; }
+  p.instructions{ color: var(--muted); }
+  .companion{
+    color: var(--companion); font-style: italic; font-size: 0.92em; margin-top: 4px; display:block;
+  }
+  .speaker-btn{
+    background: var(--accent-light); border:1px solid var(--accent); color: var(--accent-dark);
+    border-radius: 50%; width:34px; height:34px; min-width:30px; min-height:30px; cursor:pointer;
+    font-size: 1rem; display:inline-flex; align-items:center; justify-content:center; margin-inline-start:6px;
+  }
+  .sphere-diagram{
+    display:flex; flex-wrap:wrap; gap:14px; justify-content:center; padding: 14px 0;
+  }
+  .sphere-bubble{
+    width: 108px; height:108px; border-radius:50%; border:3px solid transparent; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    color:white; font-weight:bold; text-align:center; font-size:0.8rem; padding:6px;
+    transition: transform 0.15s ease;
+  }
+  .sphere-bubble:hover, .sphere-bubble:focus-visible{ transform: scale(1.06); }
+  .sphere-bubble .emoji{ font-size:1.5rem; }
+  .sphere-bubble.selected{ border-color: var(--focus); }
+  .detail-card{ margin-top: 14px; }
+  .chip{
+    display:inline-block; background: var(--accent-light); border:1px solid var(--accent);
+    color: var(--accent-dark); border-radius: 18px; padding: 8px 14px; margin: 4px; cursor:pointer;
+    font-size:0.9rem; min-height:38px;
+  }
+  .chip.selected{ background: var(--accent); color:white; }
+  .chip.correct{ background: var(--correct); color:white; border-color: var(--correct); }
+  .chip.incorrect{ background: var(--incorrect); color:white; border-color: var(--incorrect); }
+  .match-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 6px; align-items:center; }
+  .item-list{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 14px; }
+  .target-list{ display:flex; flex-wrap:wrap; gap:8px; }
+  button.primary{
+    background: var(--accent); color:white; border:none; border-radius:8px; padding:10px 18px;
+    font-size:0.95rem; cursor:pointer; min-height:40px; margin-top:8px;
+  }
+  button.primary:disabled{ opacity:0.5; cursor:not-allowed; }
+  button.secondary{
+    background: transparent; color: var(--accent-dark); border:2px solid var(--accent); border-radius:8px;
+    padding:8px 16px; font-size:0.9rem; cursor:pointer; min-height:38px; margin-top:8px; margin-inline-end:8px;
+  }
+  .feedback{
+    margin-top:10px; padding:10px 12px; border-radius:8px; font-weight:500;
+  }
+  .feedback.correct{ background: rgba(46,125,50,0.12); color: var(--correct); border:1px solid var(--correct); }
+  .feedback.incorrect{ background: rgba(179,38,30,0.10); color: var(--incorrect); border:1px solid var(--incorrect); }
+  .progress-dot{
+    width:10px; height:10px; border-radius:50%; background: var(--border); display:inline-block; margin-inline-end:4px;
+  }
+  .progress-dot.done{ background: var(--accent); }
+  .scoreboard{ font-size:0.85rem; color: var(--muted); margin-bottom: 8px; }
+  .option-btn{
+    display:block; width:100%; text-align:start; background: var(--card-bg); border:2px solid var(--border);
+    border-radius:8px; padding:10px 12px; margin-bottom:8px; cursor:pointer; font-size:0.95rem; color: var(--text);
+    min-height: 44px;
+  }
+  .option-btn.selected{ border-color: var(--accent); background: var(--accent-light); }
+  .option-btn.correct{ border-color: var(--correct); background: rgba(46,125,50,0.12); }
+  .option-btn.incorrect{ border-color: var(--incorrect); background: rgba(179,38,30,0.10); }
+  .step-visual{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin: 10px 0; }
+  .step-card{
+    flex: 1 1 200px; max-width: 220px; background: var(--accent-light); border:1px solid var(--accent);
+    border-radius:8px; padding:10px; text-align:center; font-size:0.85rem;
+  }
+  .step-card .num{ font-weight:bold; color: var(--accent-dark); }
+  .wide-table-wrap{ overflow-x:auto; }
+  input[type=text]{
+    padding:10px; border-radius:6px; border:1px solid var(--border); font-size:1rem; width:100%;
+    max-width:320px; background: var(--card-bg); color: var(--text); min-height:40px;
+  }
+  label.field-label{ display:block; margin: 10px 0 4px; font-weight:bold; }
+  .turnin-summary{ white-space: pre-wrap; background: var(--accent-light); border:1px solid var(--accent);
+    border-radius:8px; padding:12px; font-family: monospace; font-size:0.85rem; }
+  footer.note{ color: var(--muted); font-size:0.75rem; text-align:center; margin-top: 20px; }
+  [aria-live]{}
+  .hub-wrap{ max-width: 420px; margin: 6px auto; }
+  .hub-svg, .path-svg{ width: 100%; height: auto; display: block; }
+  .sphere-node.clickable{ cursor: pointer; }
+  .sphere-node.clickable:focus{ outline: none; }
+  .sphere-node.clickable:focus-visible circle.main{ stroke: #ff9800; stroke-width: 9; }
+  .sub-label{ text-align: center; color: var(--muted); margin: 10px 0 6px; }
+  .sub-row{ display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .sub-btn{ border: 3px solid transparent; border-radius: 20px; padding: 8px 14px; font-weight: 700; cursor: pointer; min-height: 40px; font-size: 0.9rem; }
+  .sub-btn.selected{ border-color: #ff9800; }
+  .detail-title{ margin-top: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .chip .companion, .sub-btn .companion, .option-btn .companion, nav.tabs button .companion{ display: block; font-size: 0.8em; }
+  .chip.selected .companion, .chip.target .companion, .sub-btn .companion, nav.tabs button.active .companion{ color: inherit; opacity: 0.9; }
+  .chip.target{ font-weight: 700; }
+  .chip:disabled{ cursor: default; opacity: 0.6; }
+  .centered{ justify-content: center; }
+  .scenario{ font-weight: 600; font-size: 1.02rem; }
+  .scenario-icon{ font-size: 2rem; text-align: center; letter-spacing: 6px; margin-bottom: 4px; }
+  .legend{ text-align: center; font-size: 0.85rem; color: var(--muted); white-space: pre-wrap; }
+  .feedback{ display: flex; align-items: flex-start; gap: 8px; }
+  .feedback .fb-text{ flex: 1; }
+  .option-btn:disabled{ cursor: default; color: var(--text); }
+  .walk-box{ border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+  .walk-box h3{ margin-top: 0; color: var(--accent-dark); }
+  .step-count{ text-align: center; color: var(--muted); margin: 4px 0; font-size: 0.85rem; }
+  .step-text{ font-weight: 600; text-align: center; }
+  .conclusion{ background: var(--accent-light); border-inline-start: 6px solid var(--accent); padding: 10px 12px; border-radius: 6px; font-weight: 600; }
+  .dots{ margin-inline-start: 10px; white-space: nowrap; }
+  .progress-dot.current{ background: var(--focus); }
+  textarea.turnin-summary{ width: 100%; font-family: monospace; font-size: 0.85rem; background: var(--accent-light); color: var(--text); border: 1px solid var(--accent); border-radius: 8px; padding: 10px; resize: vertical; }
+  .copy-msg{ min-height: 1.2em; }
+  .voice-note{ font-size: 0.8rem; color: var(--companion); text-align: center; }
+  button.secondary.armed{ background: var(--incorrect); color: #fff; border-color: var(--incorrect); }
+  hr.sep{ border: none; border-top: 1px solid var(--border); margin: 22px 0 8px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1 id="appTitle">Unit 2 Interactive Review</h1>
+    <div class="lang-bar">
+      <label id="langLabel">Show a second language:</label>
+      <button type="button" class="lang-btn active" data-lang="">EN only</button>
+      <button type="button" class="lang-btn" data-lang="es">Español</button>
+      <button type="button" class="lang-btn" data-lang="ht">Kreyòl</button>
+      <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+    </div>
+  </header>
+
+  <div class="voice-note" id="voiceNote" aria-live="polite"></div>
+  <nav class="tabs" id="tabs">
+    <button data-panel="learn" class="active">1. Learn</button>
+    <button data-panel="match">2. Match</button>
+    <button data-panel="interact">3. Interactions</button>
+    <button data-panel="impact">4. Greatest Impact</button>
+    <button data-panel="matterenergy">5. Matter &amp; Energy</button>
+    <button data-panel="finish">6. Finish</button>
+  </nav>
+
+  <!-- ============ PANEL: LEARN ============ -->
+  <section class="panel active" id="panel-learn">
+    <div class="card">
+      <h2 class="section-title">The Four Main Spheres — and More</h2>
+      <p class="instructions">Tap a sphere to see its definition and an example. This is the same Event / Hydro / Atmo / Litho / Bio diagram you'll see on your test.</p>
+      <div id="sphereDiagram"></div>
+      <div class="detail-card card" id="sphereDetail" style="display:none;" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ PANEL: MATCH ============ -->
+  <section class="panel" id="panel-match">
+    <div class="card">
+      <h2 class="section-title">Match the Item to Its Sphere</h2>
+      <p class="instructions">Tap an item below, then tap the sphere it belongs to.</p>
+      <div class="scoreboard" id="matchScore"></div>
+      <div class="item-list" id="matchItems"></div>
+      <div class="target-list" id="matchTargets"></div>
+      <div class="feedback" id="matchFeedback" style="display:none;" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ PANEL: INTERACTIONS ============ -->
+  <section class="panel" id="panel-interact">
+    <div class="card">
+      <h2 class="section-title">Which Sphere(s) Are Interacting?</h2>
+      <p class="instructions">Read the scenario, then tap every sphere involved (some scenarios have 2, some have 3). Then press Check.</p>
+      <div class="scoreboard" id="interactScore"></div>
+      <div id="interactCardArea"></div>
+    </div>
+  </section>
+
+  <!-- ============ PANEL: GREATEST IMPACT ============ -->
+  <section class="panel" id="panel-impact">
+    <div class="card">
+      <h2 class="section-title">"Greatest Impact" Reasoning</h2>
+      <p class="instructions">Every choice may be TRUE. Pick the one that is the BIGGEST or MOST SIGNIFICANT impact.</p>
+      <div class="scoreboard" id="impactScore"></div>
+      <div id="impactCardArea"></div>
+    </div>
+  </section>
+
+  <!-- ============ PANEL: MATTER & ENERGY ============ -->
+  <section class="panel" id="panel-matterenergy">
+    <div class="card">
+      <h2 class="section-title">Matter vs. Energy</h2>
+      <p class="instructions">First predict, then press "Show the path" to see if you were right.</p>
+      <div id="meWalkArea"></div>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Classify: Matter, Energy, or Both?</h2>
+      <div class="scoreboard" id="meScore"></div>
+      <div id="meCardArea"></div>
+    </div>
+  </section>
+
+  <!-- ============ PANEL: FINISH ============ -->
+  <section class="panel" id="panel-finish">
+    <div class="card">
+      <h2 class="section-title">Turn In</h2>
+      <label class="field-label" for="studentName">Name</label>
+      <input type="text" id="studentName" placeholder="First and last name">
+      <label class="field-label" for="studentHour">Hour / Section</label>
+      <input type="text" id="studentHour" placeholder="e.g. 3rd hour">
+      <button class="primary" id="generateBtn">Generate my summary</button>
+      <div id="turninArea"></div>
+      <hr class="sep">
+      <button class="secondary" id="startOverBtn" type="button">Start over</button>
+    </div>
+  </section>
+
+  <footer class="note">Unit 2 Interactive Review — built from Coldwater 8th Grade Earth Science Unit 2 materials.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   DATA MODEL — single source of truth for content + grading
+   ========================================================= */
+
+var SPHERES = [
+  { id:"atmosphere", category:"main", color:"var(--atmosphere)", emoji:"☁️",
+    name:{en:"Atmosphere", es:"Atmósfera", ht:"Atmosfè", ar:"الغلاف الجوي"},
+    def:{en:"All the air surrounding Earth — 78% nitrogen, 21% oxygen, 1% trace gases.",
+         es:"Todo el aire que rodea la Tierra — 78% nitrógeno, 21% oxígeno, 1% gases traza.",
+         ht:"Tout lè ki antoure Latè a — 78% nitwojèn, 21% oksijèn, 1% lòt gaz.",
+         ar:"كل الهواء المحيط بالأرض — 78% نيتروجين، 21% أكسجين، 1% غازات أخرى."},
+    example:{en:"clouds, wind, oxygen", es:"nubes, viento, oxígeno", ht:"nyaj, van, oksijèn", ar:"الغيوم، الرياح، الأكسجين"} },
+  { id:"geosphere", category:"main", color:"var(--geosphere)", emoji:"🪨",
+    name:{en:"Geosphere", es:"Geosfera", ht:"Jeosfè", ar:"الغلاف الأرضي"},
+    def:{en:"All the solid layers of Earth: crust, mantle, outer core, inner core.",
+         es:"Todas las capas sólidas de la Tierra: corteza, manto, núcleo externo, núcleo interno.",
+         ht:"Tout kouch solid Latè yo: kwout, mantou, nwayo ekstèn, nwayo entèn.",
+         ar:"كل الطبقات الصلبة للأرض: القشرة، الوشاح، اللب الخارجي، اللب الداخلي."},
+    example:{en:"rocks, minerals, Earth's layers", es:"rocas, minerales, capas de la Tierra", ht:"wòch, mineral, kouch Latè", ar:"الصخور، المعادن، طبقات الأرض"} },
+  { id:"hydrosphere", category:"main", color:"var(--hydrosphere)", emoji:"🌊",
+    name:{en:"Hydrosphere", es:"Hidrosfera", ht:"Idrosfè", ar:"الغلاف المائي"},
+    def:{en:"All water on or under Earth's surface — 97% ocean, 3% freshwater.",
+         es:"Toda el agua sobre o bajo la superficie de la Tierra — 97% océano, 3% agua dulce.",
+         ht:"Tout dlo sou oswa anba sifas Latè — 97% se dlo lanmè, 3% se dlo dous.",
+         ar:"كل الماء فوق أو تحت سطح الأرض — 97% محيطات، 3% مياه عذبة."},
+    example:{en:"oceans, rivers, groundwater", es:"océanos, ríos, agua subterránea", ht:"oseyan, rivyè, dlo anba tè", ar:"المحيطات، الأنهار، المياه الجوفية"} },
+  { id:"biosphere", category:"main", color:"var(--biosphere)", emoji:"🌳",
+    name:{en:"Biosphere", es:"Biosfera", ht:"Byosfè", ar:"الغلاف الحيوي"},
+    def:{en:"All living things on Earth.", es:"Todos los seres vivos de la Tierra.",
+         ht:"Tout bagay vivan sou Latè.", ar:"كل الكائنات الحية على الأرض."},
+    example:{en:"trees, insects, animals, people", es:"árboles, insectos, animales, personas", ht:"pyebwa, ensèk, bèt, moun", ar:"الأشجار، الحشرات، الحيوانات، البشر"} },
+  { id:"lithosphere", category:"sub", color:"var(--lithosphere)", emoji:"🟤",
+    name:{en:"Lithosphere", es:"Litosfera", ht:"Litosfè", ar:"الغلاف الصخري"},
+    def:{en:"The uppermost part of Earth's crust (a sub-part of the geosphere).",
+         es:"La parte más superior de la corteza terrestre (una subparte de la geosfera).",
+         ht:"Pati ki pi wo nan kwout Latè a (yon sou-pati jeosfè a).",
+         ar:"الجزء العلوي من قشرة الأرض (جزء فرعي من الغلاف الأرضي)."},
+    example:{en:"soil, sand, upper rock layer", es:"suelo, arena, capa superior de roca", ht:"tè, sab, kouch wòch ki anwo", ar:"التربة، الرمل، طبقة الصخور العلوية"} },
+  { id:"cryosphere", category:"sub", color:"var(--cryosphere)", emoji:"🧊",
+    name:{en:"Cryosphere", es:"Criosfera", ht:"Kryosfè", ar:"الغلاف الجليدي"},
+    def:{en:"All the frozen water on Earth (a sub-part of the hydrosphere).",
+         es:"Toda el agua congelada de la Tierra (una subparte de la hidrosfera).",
+         ht:"Tout dlo ki jele sou Latè (yon sou-pati idrosfè a).",
+         ar:"كل الماء المتجمد على الأرض (جزء فرعي من الغلاف المائي)."},
+    example:{en:"glaciers, sea ice, polar ice caps", es:"glaciares, hielo marino, casquetes polares", ht:"glasye, glas lanmè, glas pòl yo", ar:"الأنهار الجليدية، جليد البحر، القمم الجليدية القطبية"} },
+  { id:"anthrosphere", category:"added", color:"var(--anthrosphere)", emoji:"🏙️",
+    name:{en:"Anthrosphere", es:"Antroposfera", ht:"Antwosfè", ar:"الغلاف البشري"},
+    def:{en:"Parts of the environment made or modified by humans.",
+         es:"Partes del ambiente creadas o modificadas por los humanos.",
+         ht:"Pati nan anviwònman an moun fè oswa modifye.",
+         ar:"أجزاء البيئة التي صنعها أو غيّرها البشر."},
+    example:{en:"roads, buildings, farmland, pollution", es:"carreteras, edificios, tierras de cultivo, contaminación", ht:"wout, bilding, tè agrikòl, polisyon", ar:"الطرق، المباني، الأراضي الزراعية، التلوث"} }
+];
+
+function sphereById(id){ return SPHERES.filter(function(s){ return s.id===id; })[0]; }
+
+var MATCH_ITEMS = [
+  { id:"m1", sphere:"geosphere", text:{en:"Rocks and minerals", es:"Rocas y minerales", ht:"Wòch ak mineral", ar:"الصخور والمعادن"} },
+  { id:"m2", sphere:"hydrosphere", text:{en:"Groundwater", es:"Agua subterránea", ht:"Dlo anba tè", ar:"المياه الجوفية"} },
+  { id:"m3", sphere:"biosphere", text:{en:"Trees", es:"Árboles", ht:"Pyebwa", ar:"الأشجار"} },
+  { id:"m4", sphere:"cryosphere", text:{en:"Glaciers", es:"Glaciares", ht:"Glasye", ar:"الأنهار الجليدية"} },
+  { id:"m5", sphere:"atmosphere", text:{en:"Oxygen in the air", es:"Oxígeno en el aire", ht:"Oksijèn nan lè a", ar:"الأكسجين في الهواء"} },
+  { id:"m6", sphere:"anthrosphere", text:{en:"A house or skyscraper", es:"Una casa o rascacielos", ht:"Yon kay oswa yon gratsyèl", ar:"منزل أو ناطحة سحاب"} },
+  { id:"m7", sphere:"geosphere", text:{en:"Continents and the ocean floor", es:"Continentes y el fondo del océano", ht:"Kontinan yo ak fon oseyan an", ar:"القارات وقاع المحيط"} },
+  { id:"m8", sphere:"hydrosphere", text:{en:"Ocean water", es:"Agua del océano", ht:"Dlo oseyan", ar:"مياه المحيط"} },
+  { id:"m9", sphere:"biosphere", text:{en:"Insects", es:"Insectos", ht:"Ensèk", ar:"الحشرات"} },
+  { id:"m10", sphere:"geosphere", text:{en:"Earth's core, mantle, and crust", es:"El núcleo, manto y corteza de la Tierra", ht:"Nwayo, mantou, ak kwout Latè", ar:"لب الأرض والوشاح والقشرة"} },
+  { id:"m11", sphere:"atmosphere", text:{en:"Smoke from a forest fire", es:"Humo de un incendio forestal", ht:"Lafimen ki soti nan yon dife forè", ar:"الدخان من حريق غابة"} },
+  { id:"m12", sphere:"atmosphere", text:{en:"Pollution in the air from a factory", es:"Contaminación en el aire de una fábrica", ht:"Polisyon nan lè a ki soti nan yon faktori", ar:"التلوث في الهواء من مصنع"} }
+];
+
+var INTERACTIONS = [
+  { id:"i1", correct:["atmosphere","biosphere"],
+    text:{en:"A green plant absorbs carbon dioxide from the air for photosynthesis.",
+          es:"Una planta verde absorbe dióxido de carbono del aire para la fotosíntesis.",
+          ht:"Yon plant vèt absòbe gaz kabonik nan lè a pou fè fotosentèz.",
+          ar:"يمتص النبات الأخضر ثاني أكسيد الكربون من الهواء لعملية التمثيل الضوئي."} },
+  { id:"i2", correct:["biosphere","geosphere"],
+    text:{en:"A decrease in vegetation leads to more soil erosion because fewer roots hold the soil in place.",
+          es:"Una disminución de la vegetación provoca más erosión del suelo porque hay menos raíces que sostengan la tierra.",
+          ht:"Yon bès nan plant yo lakòz plis ewozyon tè paske gen mwens rasin ki kenbe tè a.",
+          ar:"يؤدي انخفاض الغطاء النباتي إلى زيادة تآكل التربة بسبب قلة الجذور التي تثبت التربة."} },
+  { id:"i3", correct:["geosphere","biosphere"],
+    text:{en:"Ash from a volcanic eruption settles in the water and clogs the gills of fish.",
+          es:"La ceniza de una erupción volcánica se deposita en el agua y obstruye las branquias de los peces.",
+          ht:"Sann yon eripsyon vòlkanik tonbe nan dlo a epi bouche branch pwason yo.",
+          ar:"يستقر الرماد من ثوران بركاني في الماء ويسد خياشيم الأسماك."} },
+  { id:"i4", correct:["atmosphere","hydrosphere"],
+    text:{en:"Dust particles in the air become condensation centers, and more rain falls nearby.",
+          es:"Las partículas de polvo en el aire se convierten en núcleos de condensación, y cae más lluvia cerca.",
+          ht:"Patikil pousyè nan lè a vin sant kondansasyon, epi plis lapli tonbe nan zòn tou pre.",
+          ar:"تصبح جسيمات الغبار في الهواء مراكز تكاثف، فتهطل أمطار أكثر في المناطق القريبة."} },
+  { id:"i5", correct:["biosphere","geosphere","atmosphere"],
+    text:{en:"Dead branches and pine needles on the ground provide fuel for a forest fire.",
+          es:"Las ramas muertas y las agujas de pino en el suelo proporcionan combustible para un incendio forestal.",
+          ht:"Branch mouri ak zegwi pen atè bay gaz pou yon dife forè.",
+          ar:"توفر الأغصان الميتة وإبر الصنوبر على الأرض وقودًا لحريق الغابة."} },
+  { id:"i6", correct:["biosphere","geosphere"],
+    text:{en:"A squirrel dies, decomposes, and its carbon enters the soil.",
+          es:"Una ardilla muere, se descompone, y su carbono entra en el suelo.",
+          ht:"Yon ekirèy mouri, li dekonpoze, epi kabòn li antre nan tè a.",
+          ar:"يموت سنجاب ويتحلل، ويدخل الكربون الموجود فيه إلى التربة."} },
+  { id:"i7", correct:["hydrosphere","atmosphere"],
+    text:{en:"Warm ocean water provides the energy that creates a hurricane.",
+          es:"El agua cálida del océano proporciona la energía que crea un huracán.",
+          ht:"Dlo cho nan oseyan bay enèji ki kreye yon siklòn.",
+          ar:"توفر مياه المحيط الدافئة الطاقة التي تُكوّن إعصارًا."} },
+  { id:"i8", correct:["atmosphere","biosphere"],
+    text:{en:"The strong winds of a tornado uproot many trees.",
+          es:"Los fuertes vientos de un tornado arrancan muchos árboles.",
+          ht:"Van fò yon tònad rache anpil pyebwa.",
+          ar:"تقتلع الرياح القوية للإعصار العديد من الأشجار."} }
+];
+
+var IMPACT = [
+  { id:"g1",
+    text:{en:"Humans (anthrosphere) built a dam out of rock materials (lithosphere). Which of the following would be the GREATEST impact on Earth's systems from the dam?",
+          es:"Los humanos (antroposfera) construyeron una represa con materiales rocosos (litosfera). ¿Cuál de las siguientes sería el MAYOR impacto en los sistemas de la Tierra por la represa?",
+          ht:"Moun (antwosfè) te bati yon baraj ak materyèl wòch (litosfè). Kilès nan sa yo ki ta gen pi GWO enpak sou sistèm Latè yo akoz baraj la?",
+          ar:"بنى البشر (الغلاف البشري) سدًا من مواد صخرية (الغلاف الصخري). أي مما يلي سيكون له التأثير الأكبر على أنظمة الأرض بسبب السد؟"},
+    options:[
+      { letter:"A", correct:true,
+        text:{en:"Humans will use energy from water to produce electricity (bio & hydrosphere)", es:"Los humanos usarán la energía del agua para producir electricidad (bio e hidrosfera)", ht:"Moun ap itilize enèji dlo pou fè elektrisite (byo ak idrosfè)", ar:"سيستخدم البشر طاقة الماء لتوليد الكهرباء (الغلاف الحيوي والمائي)"},
+        feedback:{en:"Correct — the dam's main purpose is to change how the whole water system is used, on a huge scale, to make electricity. The other choices are real but small: notice \"a few,\" \"slightly,\" and \"a quicker rate.\"",
+                  es:"Correcto: el propósito principal de la represa es cambiar a gran escala cómo se usa todo el sistema de agua para producir electricidad. Las otras opciones son reales pero pequeñas: fíjate en \"unos pocos\", \"un poco\" y \"más rápido\".",
+                  ht:"Kòrèk — objektif prensipal baraj la se chanje jan yo itilize tout sistèm dlo a, sou yon gwo echèl, pou fè elektrisite. Lòt chwa yo reyèl men piti: gade \"kèk\", \"yon ti kras\" ak \"pi vit\".",
+                  ar:"صحيح — الهدف الرئيسي من السد هو تغيير طريقة استخدام نظام الماء كله على نطاق واسع لإنتاج الكهرباء. الخيارات الأخرى حقيقية لكنها صغيرة: لاحظ \"قليل\" و\"قليلًا\" و\"أسرع\"."} },
+      { letter:"B", correct:false,
+        text:{en:"Water from the lake becomes groundwater (hydro and lithosphere)", es:"El agua del lago se convierte en agua subterránea (hidro y litosfera)", ht:"Dlo lak la vin dlo anba tè (idro ak litosfè)", ar:"يتحول ماء البحيرة إلى مياه جوفية (الغلاف المائي والصخري)"},
+        feedback:{en:"This happens, but it's a small, natural seep of water — not the biggest impact.", es:"Esto sucede, pero es una filtración de agua pequeña y natural, no el mayor impacto.", ht:"Sa rive, men se yon ti fwit dlo natirèl — se pa pi gwo enpak la.", ar:"هذا يحدث، لكنه تسرّب طبيعي صغير للماء — ليس التأثير الأكبر."} },
+      { letter:"C", correct:false,
+        text:{en:"The dam blocks a few fish from migrating and slightly decreases the fish populations (hydro & biosphere)", es:"La represa impide que unos pocos peces migren y reduce un poco la población de peces (hidro y biosfera)", ht:"Baraj la bloke kèk pwason pou yo pa ka imigre epi li diminye popilasyon pwason yo yon ti kras (idro ak byosfè)", ar:"يمنع السد عددًا قليلًا من الأسماك من الهجرة ويقلل أعدادها قليلًا (الغلاف المائي والحيوي)"},
+        feedback:{en:"Look at the wording: \"a few fish\" and \"slightly decreases.\" The choice itself tells you this impact is small.", es:"Fíjate en las palabras: \"unos pocos peces\" y \"reduce un poco\". La opción misma te dice que el impacto es pequeño.", ht:"Gade mo yo: \"kèk pwason\" ak \"diminye yon ti kras\". Chwa a li menm di w enpak la piti.", ar:"انظر إلى الصياغة: \"عدد قليل من الأسماك\" و\"يقلل قليلًا\". الخيار نفسه يخبرك أن التأثير صغير."} },
+      { letter:"D", correct:false,
+        text:{en:"Water in the lake/reservoir is able to evaporate at a quicker rate into the air (hydro & atmosphere)", es:"El agua del lago o embalse puede evaporarse más rápido hacia el aire (hidro y atmósfera)", ht:"Dlo nan lak la/rezèvwa a ka evapore pi vit nan lè a (idro ak atmosfè)", ar:"يمكن لماء البحيرة/الخزان أن يتبخر بسرعة أكبر في الهواء (الغلاف المائي والجوي)"},
+        feedback:{en:"True, but faster evaporation from one lake is a small effect compared to powering a whole region.", es:"Es cierto, pero la evaporación más rápida de un lago es un efecto pequeño comparado con dar energía a toda una región.", ht:"Se vre, men evaporasyon pi vit nan yon sèl lak se yon ti efè konpare ak bay tout yon rejyon kouran.", ar:"صحيح، لكن التبخر الأسرع من بحيرة واحدة تأثير صغير مقارنة بتزويد منطقة كاملة بالكهرباء."} }
+    ] },
+  { id:"g2",
+    text:{en:"Due to drought in California, there is a shortage of water (hydrosphere). Which of the following would be the GREATEST impact drought has on other Earth systems?",
+          es:"Debido a la sequía en California, hay escasez de agua (hidrosfera). ¿Cuál de las siguientes sería el MAYOR impacto de la sequía en otros sistemas de la Tierra?",
+          ht:"Akoz sechrès nan California, gen mank dlo (idrosfè). Kilès nan sa yo ki ta gen pi GWO enpak sechrès la sou lòt sistèm Latè yo?",
+          ar:"بسبب الجفاف في كاليفورنيا، هناك نقص في المياه (الغلاف المائي). أي مما يلي سيكون له التأثير الأكبر للجفاف على أنظمة الأرض الأخرى؟"},
+    options:[
+      { letter:"A", correct:true,
+        text:{en:"Drinking water shortage for humans and other animals (biosphere)", es:"Escasez de agua potable para humanos y otros animales (biosfera)", ht:"Mank dlo pou bwè pou moun ak lòt bèt (byosfè)", ar:"نقص مياه الشرب للبشر والحيوانات الأخرى (الغلاف الحيوي)"},
+        feedback:{en:"Correct — this is a life-critical impact, bigger than the convenience-level impacts below.", es:"Correcto — este es un impacto crítico para la vida, mayor que los impactos de conveniencia de abajo.", ht:"Kòrèk — sa se yon enpak ki kritik pou lavi, pi gwo pase lòt enpak ki annapre yo.", ar:"صحيح — هذا تأثير حيوي حرج، أكبر من التأثيرات الأقل أهمية أدناه."} },
+      { letter:"B", correct:false,
+        text:{en:"Fewer lakes for humans to go boating and swimming (hydrosphere)", es:"Menos lagos para que las personas naveguen y naden (hidrosfera)", ht:"Mwens lak pou moun fè kannòt ak naje (idrosfè)", ar:"بحيرات أقل لممارسة الإبحار والسباحة (الغلاف المائي)"},
+        feedback:{en:"True, but this is a recreation inconvenience, not a survival-level impact.", es:"Es cierto, pero es un inconveniente recreativo, no un impacto de nivel de supervivencia.", ht:"Se vre, men se yon enkonvenyan rekreyasyon, se pa yon enpak nivo sivi.", ar:"صحيح، لكن هذا إزعاج ترفيهي وليس تأثيرًا حيويًا للبقاء."} },
+      { letter:"C", correct:false,
+        text:{en:"Dryer soil resulting in more wind erosion (geosphere)", es:"Suelo más seco que provoca más erosión por el viento (geosfera)", ht:"Tè pi sèk ki lakòz plis ewozyon van (jeosfè)", ar:"تربة أكثر جفافًا مما يؤدي إلى مزيد من التآكل بفعل الرياح (الغلاف الأرضي)"},
+        feedback:{en:"This is a real effect, but it's smaller in scale than a drinking water shortage.", es:"Es un efecto real, pero es de menor escala que la escasez de agua potable.", ht:"Se yon efè reyèl, men li pi piti pase mank dlo pou bwè.", ar:"هذا تأثير حقيقي، لكنه أصغر حجمًا من نقص مياه الشرب."} },
+      { letter:"D", correct:false,
+        text:{en:"Water use rules keeping people from washing cars (hydrosphere)", es:"Reglas de uso del agua que impiden a la gente lavar autos (hidrosfera)", ht:"Règ itilizasyon dlo ki anpeche moun lave machin (idrosfè)", ar:"قواعد استخدام المياه التي تمنع الناس من غسل السيارات (الغلاف المائي)"},
+        feedback:{en:"This is a minor lifestyle restriction, not a major systems impact.", es:"Esto es una restricción menor de estilo de vida, no un impacto mayor en el sistema.", ht:"Se yon ti restriksyon nan fason moun viv, se pa yon gwo enpak sou sistèm nan.", ar:"هذا قيد بسيط على نمط الحياة، وليس تأثيرًا كبيرًا على النظام."} },
+      { letter:"E", correct:false,
+        text:{en:"Grass on lawns turning brown (biosphere)", es:"El césped de los jardines se pone marrón (biosfera)", ht:"Zèb nan lakou vin mawon (byosfè)", ar:"اصفرار العشب في الحدائق (الغلاف الحيوي)"},
+        feedback:{en:"This is cosmetic and low-stakes compared to a drinking water shortage.", es:"Esto es algo estético y de bajo riesgo comparado con la escasez de agua potable.", ht:"Se yon bagay ki jis parèt mal, ki pa gen gwo konsekans konpare ak mank dlo pou bwè.", ar:"هذا تأثير شكلي بسيط مقارنة بنقص مياه الشرب."} }
+    ] },
+  { id:"g3",
+    text:{en:"A lightning strike (atmosphere) ignites dry vegetation (biosphere) and starts a forest fire. Which of the following would be the GREATEST impact on Earth's systems from the fire?",
+          es:"Un rayo (atmósfera) enciende la vegetación seca (biosfera) y provoca un incendio forestal. ¿Cuál de las siguientes sería el MAYOR impacto en los sistemas de la Tierra por el incendio?",
+          ht:"Yon kout loray (atmosfè) limen vejetasyon sèk (byosfè) epi limen yon dife forè. Kilès nan sa yo ki ta gen pi GWO enpak sou sistèm Latè yo akoz dife a?",
+          ar:"يشعل البرق (الغلاف الجوي) النباتات الجافة (الغلاف الحيوي) ويبدأ حريق غابة. أي مما يلي سيكون له التأثير الأكبر على أنظمة الأرض بسبب الحريق؟"},
+    options:[
+      { letter:"A", correct:false,
+        text:{en:"Burned areas eventually add nutrients to the soil (hydrosphere and biosphere)", es:"Las áreas quemadas eventualmente añaden nutrientes al suelo (hidrosfera y biosfera)", ht:"Zòn ki boule yo evantyèlman ajoute eleman nitritif nan tè a (idrosfè ak byosfè)", ar:"تضيف المناطق المحروقة في النهاية عناصر غذائية إلى التربة (الغلاف المائي والحيوي)"},
+        feedback:{en:"True long-term, but it doesn't capture the immediate large-scale damage.", es:"Es cierto a largo plazo, pero no refleja el daño inmediato a gran escala.", ht:"Se vre alontèm, men li pa montre gwo domaj imedya a.", ar:"صحيح على المدى الطويل، لكنه لا يعكس الضرر الفوري واسع النطاق."} },
+      { letter:"B", correct:false,
+        text:{en:"Intense heat causes some rocks to break apart (lithosphere)", es:"El calor intenso provoca que algunas rocas se rompan (litosfera)", ht:"Chalè entans lakòz kèk wòch kraze (litosfè)", ar:"تتسبب الحرارة الشديدة في تكسر بعض الصخور (الغلاف الصخري)"},
+        feedback:{en:"This happens, but it's a small-scale physical effect.", es:"Esto sucede, pero es un efecto físico de pequeña escala.", ht:"Sa rive, men se yon efè fizik ki piti.", ar:"هذا يحدث، لكنه تأثير فيزيائي صغير الحجم."} },
+      { letter:"C", correct:true,
+        text:{en:"Destroyed habitats mean animals have to relocate (biosphere)", es:"Los hábitats destruidos significan que los animales deben reubicarse (biosfera)", ht:"Abita ki detwi vle di bèt yo dwe deplase (byosfè)", ar:"تدمير الموائل يعني أن الحيوانات يجب أن تنتقل (الغلاف الحيوي)"},
+        feedback:{en:"Correct — losing habitat forces animals out of their ecosystem, a large and lasting impact bigger than the other choices.", es:"Correcto — perder el hábitat obliga a los animales a salir de su ecosistema, un impacto grande y duradero, mayor que las otras opciones.", ht:"Kòrèk — pèdi abita fòse bèt yo kite ekosistèm yo, yon gwo enpak ki dire lontan, pi gwo pase lòt chwa yo.", ar:"صحيح — فقدان الموطن يجبر الحيوانات على مغادرة نظامها البيئي، وهو تأثير كبير ودائم أكبر من الخيارات الأخرى."} },
+      { letter:"D", correct:false,
+        text:{en:"Smoke and air pollution are produced and carried by the wind (atmosphere)", es:"Se produce humo y contaminación del aire que el viento transporta (atmósfera)", ht:"Lafimen ak polisyon nan lè a pwodwi epi van pote yo (atmosfè)", ar:"ينتج الدخان وتلوث الهواء وتحملهما الرياح (الغلاف الجوي)"},
+        feedback:{en:"True, but air pollution clears over time — habitat loss is more lasting.", es:"Es cierto, pero la contaminación del aire se disipa con el tiempo — la pérdida de hábitat es más duradera.", ht:"Se vre, men polisyon nan lè a disparèt avèk tan — pèt abita a dire pi lontan.", ar:"صحيح، لكن تلوث الهواء يزول مع الوقت — فقدان الموطن أكثر ديمومة."} }
+    ] }
+];
+
+var ME_CLASSIFY = [
+  { id:"me1", answer:"matter",
+    text:{en:"Water falls as rain, a deer drinks some, some soaks into the ground, some is taken up by plants, and the rest evaporates back into the atmosphere.",
+          es:"El agua cae como lluvia, un venado bebe un poco, parte se filtra en el suelo, parte es absorbida por las plantas, y el resto se evapora de vuelta a la atmósfera.",
+          ht:"Dlo tonbe kòm lapli, yon sèf bwè yon ti kras, yon pati filtre nan tè a, yon pati plant yo absòbe, epi rès la evapore tounen nan atmosfè a.",
+          ar:"يسقط الماء كمطر، ويشرب غزال بعضه، ويتسرب جزء منه في التربة، وتمتص النباتات جزءًا آخر، ويتبخر الباقي عائدًا إلى الغلاف الجوي."} },
+  { id:"me2", answer:"energy",
+    text:{en:"Sunlight heats soil, the heat moves into a puddle, and as the puddle evaporates the heat moves into the air.",
+          es:"La luz del sol calienta el suelo, el calor se mueve hacia un charco, y a medida que el charco se evapora, el calor se mueve hacia el aire.",
+          ht:"Solèy la chofe tè a, chalè a deplase nan yon flak dlo, epi pandan flak la ap evapore, chalè a deplase nan lè a.",
+          ar:"تُسخّن أشعة الشمس التربة، وتنتقل الحرارة إلى بركة ماء، وبينما تتبخر البركة، تنتقل الحرارة إلى الهواء."} }
+];
+
+var ME_PATHS = {
+  matter: {
+    label:{en:"Matter Path (Closed System)", es:"Camino de la Materia (Sistema Cerrado)", ht:"Chemen Matyè a (Sistèm Fèmen)", ar:"مسار المادة (نظام مغلق)"},
+    steps:[
+      {sphere:"atmosphere", text:{en:"Rain falls from the atmosphere and becomes part of the hydrosphere.", es:"La lluvia cae de la atmósfera y se convierte en parte de la hidrosfera.", ht:"Lapli tonbe soti nan atmosfè a epi vin fè pati idrosfè a.", ar:"يسقط المطر من الغلاف الجوي ويصبح جزءًا من الغلاف المائي."}},
+      {sphere:"biosphere", text:{en:"A deer drinks the water — it becomes part of the biosphere.", es:"Un venado bebe el agua — se convierte en parte de la biosfera.", ht:"Yon sèf bwè dlo a — li vin fè pati byosfè a.", ar:"يشرب الغزال الماء — فيصبح جزءًا من الغلاف الحيوي."}},
+      {sphere:"geosphere", text:{en:"Rainwater soaks into the ground and moves through the geosphere.", es:"El agua de lluvia se filtra en el suelo y se mueve a través de la geosfera.", ht:"Dlo lapli filtre nan tè a epi deplase nan jeosfè a.", ar:"يتسرب ماء المطر إلى الأرض وينتقل عبر الغلاف الأرضي."}},
+      {sphere:"atmosphere", text:{en:"As the puddle dries up, the water becomes part of the atmosphere again.", es:"A medida que el charco se seca, el agua se convierte de nuevo en parte de la atmósfera.", ht:"Pandan flak dlo a ap seche, dlo a vin fè pati atmosfè a ankò.", ar:"بينما تجف البركة، يصبح الماء جزءًا من الغلاف الجوي مرة أخرى."}}
+    ],
+    conclusion:{en:"Matter just moves from sphere to sphere — Earth never gains new matter. This makes Earth a CLOSED system for matter.",
+                es:"La materia solo se mueve de una esfera a otra — la Tierra nunca gana materia nueva. Esto hace que la Tierra sea un sistema CERRADO en cuanto a la materia.",
+                ht:"Matyè jis deplase soti nan yon sfè ale nan yon lòt — Latè pa janm resevwa nouvo matyè. Sa fè Latè yon sistèm FÈMEN pou matyè.",
+                ar:"تنتقل المادة فقط من كرة إلى أخرى — الأرض لا تكتسب مادة جديدة أبدًا. هذا يجعل الأرض نظامًا مغلقًا فيما يتعلق بالمادة."}
+  },
+  energy: {
+    label:{en:"Energy Path (Open System)", es:"Camino de la Energía (Sistema Abierto)", ht:"Chemen Enèji a (Sistèm Ouvè)", ar:"مسار الطاقة (نظام مفتوح)"},
+    steps:[
+      {sphere:"geosphere", text:{en:"Sunlight heats the soil (geosphere) beneath the puddle.", es:"La luz del sol calienta el suelo (geosfera) debajo del charco.", ht:"Solèy la chofe tè a (jeosfè) anba flak dlo a.", ar:"تُسخّن أشعة الشمس التربة (الغلاف الأرضي) تحت البركة."}},
+      {sphere:"hydrosphere", text:{en:"Heat energy moves into the puddle water (hydrosphere).", es:"La energía calorífica se mueve hacia el agua del charco (hidrosfera).", ht:"Enèji chalè deplase nan dlo flak la (idrosfè).", ar:"تنتقل الطاقة الحرارية إلى ماء البركة (الغلاف المائي)."}},
+      {sphere:"atmosphere", text:{en:"As the water evaporates, it carries the heat energy into the atmosphere.", es:"A medida que el agua se evapora, lleva la energía calorífica hacia la atmósfera.", ht:"Pandan dlo a ap evapore, li pote enèji chalè a nan atmosfè a.", ar:"بينما يتبخر الماء، يحمل الطاقة الحرارية إلى الغلاف الجوي."}}
+    ],
+    conclusion:{en:"Energy is replenished to Earth every day by the sun and Earth's interior. This makes Earth an OPEN system for energy.",
+                es:"La energía se repone en la Tierra todos los días gracias al sol y al interior de la Tierra. Esto hace que la Tierra sea un sistema ABIERTO en cuanto a la energía.",
+                ht:"Enèji ranouvle sou Latè chak jou gras a solèy la ak enteryè Latè a. Sa fè Latè yon sistèm OUVÈ pou enèji.",
+                ar:"تتجدد الطاقة على الأرض كل يوم بفضل الشمس وباطن الأرض. هذا يجعل الأرض نظامًا مفتوحًا فيما يتعلق بالطاقة."}
+  }
+};
+
+var UI = {
+  appTitle:{en:"Unit 2 Interactive Review", es:"Repaso Interactivo de la Unidad 2", ht:"Revizyon Entèraktif Inite 2", ar:"المراجعة التفاعلية للوحدة 2"},
+  langLabel:{en:"Show a second language:", es:"Mostrar un segundo idioma:", ht:"Montre yon dezyèm lang:", ar:"إظهار لغة ثانية:"},
+  tabLearn:{en:"1. Learn", es:"1. Aprender", ht:"1. Aprann", ar:"1. تعلّم"},
+  tabMatch:{en:"2. Match", es:"2. Emparejar", ht:"2. Matche", ar:"2. طابق"},
+  tabInteract:{en:"3. Interactions", es:"3. Interacciones", ht:"3. Entèraksyon", ar:"3. التفاعلات"},
+  tabImpact:{en:"4. Greatest Impact", es:"4. Mayor Impacto", ht:"4. Pi Gwo Enpak", ar:"4. التأثير الأكبر"},
+  tabME:{en:"5. Matter & Energy", es:"5. Materia y Energía", ht:"5. Matyè ak Enèji", ar:"5. المادة والطاقة"},
+  tabFinish:{en:"6. Finish", es:"6. Terminar", ht:"6. Fini", ar:"6. إنهاء"},
+  learnTitle:{en:"The Four Main Spheres — and More", es:"Las Cuatro Esferas Principales — y Más", ht:"Kat Prensipal Sfè yo — ak Plis", ar:"الأغلفة الأربعة الرئيسية — والمزيد"},
+  learnInstr:{en:"Tap a sphere in the diagram (or a button below it) to see its definition and an example. This is the same diagram you will see on your test.",
+              es:"Toca una esfera en el diagrama (o un botón debajo) para ver su definición y un ejemplo. Es el mismo diagrama que verás en tu examen.",
+              ht:"Peze yon sfè nan dyagram nan (oswa yon bouton anba l) pou wè definisyon li ak yon egzanp. Se menm dyagram ou pral wè nan tès ou a.",
+              ar:"اضغط على غلاف في المخطط (أو على زر أسفله) لرؤية تعريفه ومثال عليه. هذا هو نفس المخطط الذي ستراه في اختبارك."},
+  subPartsLabel:{en:"Sub-parts and the added part:", es:"Subpartes y la parte añadida:", ht:"Sou-pati yo ak pati ki ajoute a:", ar:"الأجزاء الفرعية والجزء المضاف:"},
+  exampleLabel:{en:"Example:", es:"Ejemplo:", ht:"Egzanp:", ar:"مثال:"},
+  matchTitle:{en:"Match the Item to Its Sphere", es:"Empareja el Elemento con su Esfera", ht:"Matche Bagay la ak Sfè li", ar:"طابق العنصر مع الغلاف الخاص به"},
+  matchInstr:{en:"Tap an item, then tap the sphere it belongs to.", es:"Toca un elemento y luego toca la esfera a la que pertenece.", ht:"Peze yon bagay, epi peze sfè li ye a.", ar:"اضغط على عنصر، ثم اضغط على الغلاف الذي ينتمي إليه."},
+  pickItemFirst:{en:"Tap an item first, then a sphere.", es:"Toca primero un elemento y luego una esfera.", ht:"Peze yon bagay anvan, apre sa yon sfè.", ar:"اضغط على عنصر أولاً، ثم على غلاف."},
+  matchCorrect:{en:"Correct! {item} → {sphere}", es:"¡Correcto! {item} → {sphere}", ht:"Kòrèk! {item} → {sphere}", ar:"صحيح! {item} ← {sphere}"},
+  matchHint:{en:"Not quite. {sphere} means: {def} Does \"{item}\" fit that? Try another sphere.",
+             es:"No es correcto. {sphere} significa: {def} ¿\"{item}\" encaja con eso? Prueba otra esfera.",
+             ht:"Se pa sa. {sphere} vle di: {def} Èske \"{item}\" mache ak sa? Eseye yon lòt sfè.",
+             ar:"ليس تمامًا. {sphere} يعني: {def} هل يناسب \"{item}\" ذلك؟ جرّب غلافًا آخر."},
+  allMatched:{en:"All 12 matched! Nice work.", es:"¡Emparejaste los 12! Buen trabajo.", ht:"Ou matche tout 12 yo! Bon travay.", ar:"طابقت جميع العناصر الـ12! عمل رائع."},
+  interactTitle:{en:"Which Spheres Are Interacting?", es:"¿Qué Esferas Están Interactuando?", ht:"Ki Sfè k ap Entèraji?", ar:"ما هي الأغلفة المتفاعلة؟"},
+  interactInstr:{en:"Read the scenario. Tap every sphere involved — in the diagram or the buttons. Some scenarios have 2 spheres, some have 3. Then press Check.",
+                 es:"Lee el escenario. Toca cada esfera involucrada, en el diagrama o en los botones. Algunos escenarios tienen 2 esferas, otros 3. Luego presiona Comprobar.",
+                 ht:"Li senaryo a. Peze chak sfè ki enplike — nan dyagram nan oswa nan bouton yo. Kèk senaryo gen 2 sfè, kèk gen 3. Apre sa peze Verifye.",
+                 ar:"اقرأ السيناريو. اضغط على كل غلاف مشارك — في المخطط أو الأزرار. بعض السيناريوهات فيها غلافان، وبعضها ثلاثة. ثم اضغط تحقق."},
+  interactTooMany:{en:"Not quite. You picked a sphere that isn't part of this interaction. Reread the scenario — what is actually being affected?",
+                   es:"No es correcto. Elegiste una esfera que no es parte de esta interacción. Vuelve a leer el escenario: ¿qué se está afectando realmente?",
+                   ht:"Se pa sa. Ou chwazi yon sfè ki pa fè pati entèraksyon sa a. Reli senaryo a — kisa ki vrèman afekte?",
+                   ar:"ليس تمامًا. اخترت غلافًا ليس جزءًا من هذا التفاعل. أعد قراءة السيناريو — ما الذي يتأثر فعلًا؟"},
+  interactTooFew:{en:"Not quite. You're missing a sphere. This interaction involves {n} spheres — find the thing causing the change AND the thing being changed.",
+                  es:"No es correcto. Te falta una esfera. Esta interacción involucra {n} esferas: busca lo que causa el cambio Y lo que cambia.",
+                  ht:"Se pa sa. Ou manke yon sfè. Entèraksyon sa a gen {n} sfè — chèche sa ki lakòz chanjman an AK sa ki chanje a.",
+                  ar:"ليس تمامًا. ينقصك غلاف. يتضمن هذا التفاعل {n} أغلفة — ابحث عمّا يسبب التغيير وعمّا يتغيّر."},
+  interactMixed:{en:"Not quite. Some of your spheres are right, but not all. This interaction involves {n} spheres.",
+                 es:"No es correcto. Algunas de tus esferas son correctas, pero no todas. Esta interacción involucra {n} esferas.",
+                 ht:"Se pa sa. Kèk nan sfè ou yo kòrèk, men se pa tout. Entèraksyon sa a gen {n} sfè.",
+                 ar:"ليس تمامًا. بعض الأغلفة التي اخترتها صحيحة، لكن ليس كلها. يتضمن هذا التفاعل {n} أغلفة."},
+  interactCorrect:{en:"Correct! {list} are interacting.", es:"¡Correcto! {list} están interactuando.", ht:"Kòrèk! {list} ap entèraji.", ar:"صحيح! {list} تتفاعل."},
+  interactReveal:{en:"The spheres in this interaction are: {list}. Compare them with the diagram.", es:"Las esferas de esta interacción son: {list}. Compáralas con el diagrama.", ht:"Sfè ki nan entèraksyon sa a se: {list}. Konpare yo ak dyagram nan.", ar:"الأغلفة في هذا التفاعل هي: {list}. قارنها بالمخطط."},
+  legend:{en:"✓ = correct sphere     ! = missed sphere     ✗ = not part of this interaction",
+          es:"✓ = esfera correcta     ! = esfera que faltó     ✗ = no es parte de esta interacción",
+          ht:"✓ = bon sfè     ! = sfè ou te manke     ✗ = pa fè pati entèraksyon an",
+          ar:"✓ = غلاف صحيح     ! = غلاف فاتك     ✗ = ليس جزءًا من هذا التفاعل"},
+  impactTitle:{en:'"Greatest Impact" Reasoning', es:'Razonamiento de "Mayor Impacto"', ht:'Rezònman "Pi Gwo Enpak"', ar:'التفكير في "التأثير الأكبر"'},
+  impactInstr:{en:"Every choice may be TRUE. Pick the BIGGEST or LONGEST-LASTING impact. Watch for small-impact words like \"a few,\" \"slightly,\" and \"some.\"",
+               es:"Cada opción puede ser VERDADERA. Elige el impacto MÁS GRANDE o MÁS DURADERO. Fíjate en palabras de impacto pequeño como \"unos pocos\", \"un poco\" y \"algo\".",
+               ht:"Chak chwa ka VRE. Chwazi enpak ki pi GWO oswa ki dire pi LONTAN. Fè atansyon ak mo enpak piti tankou \"kèk\", \"yon ti kras\" ak \"enpe\".",
+               ar:"قد يكون كل خيار صحيحًا. اختر التأثير الأكبر أو الأطول أمدًا. انتبه لكلمات التأثير الصغير مثل \"قليل\" و\"قليلًا\" و\"بعض\"."},
+  impactRetry:{en:"Try another choice.", es:"Prueba otra opción.", ht:"Eseye yon lòt chwa.", ar:"جرّب خيارًا آخر."},
+  impactReveal:{en:"The best answer is now highlighted in green.", es:"La mejor respuesta ahora está resaltada en verde.", ht:"Pi bon repons lan make an vèt kounye a.", ar:"أفضل إجابة مظللة الآن باللون الأخضر."},
+  meTitle:{en:"Matter vs. Energy", es:"Materia vs. Energía", ht:"Matyè kont Enèji", ar:"المادة مقابل الطاقة"},
+  meInstr:{en:"Answer each prediction, then step through the diagram to check it.", es:"Responde cada predicción y luego avanza por el diagrama para comprobarla.", ht:"Reponn chak prediksyon, apre sa swiv dyagram nan etap pa etap pou verifye l.", ar:"أجب عن كل توقع، ثم تابع المخطط خطوة بخطوة للتحقق منه."},
+  meClassifyTitle:{en:"Classify: Matter, Energy, or Both?", es:"Clasifica: ¿Materia, Energía o Ambas?", ht:"Klase: Matyè, Enèji, oswa Toulède?", ar:"صنّف: مادة أم طاقة أم كلاهما؟"},
+  meHint:{en:"Not quite. Ask yourself: is the thing moving between spheres a substance you could hold (like water), or heat and light?",
+          es:"No es correcto. Pregúntate: ¿lo que se mueve entre las esferas es una sustancia que podrías sostener (como el agua), o calor y luz?",
+          ht:"Se pa sa. Mande tèt ou: èske sa k ap deplase ant sfè yo se yon sibstans ou ta ka kenbe (tankou dlo), oswa chalè ak limyè?",
+          ar:"ليس تمامًا. اسأل نفسك: هل الشيء المتحرك بين الأغلفة مادة يمكنك الإمساك بها (مثل الماء)، أم حرارة وضوء؟"},
+  correctAnswerIs:{en:"The correct answer is: {ans}", es:"La respuesta correcta es: {ans}", ht:"Bon repons lan se: {ans}", ar:"الإجابة الصحيحة هي: {ans}"},
+  showPathBtn:{en:"Show the path", es:"Mostrar el camino", ht:"Montre chemen an", ar:"أظهر المسار"},
+  nextStep:{en:"Next step", es:"Siguiente paso", ht:"Pwochen etap", ar:"الخطوة التالية"},
+  stepOf:{en:"Step {n} of {total}", es:"Paso {n} de {total}", ht:"Etap {n} sou {total}", ar:"الخطوة {n} من {total}"},
+  predMatched:{en:"Your prediction matched!", es:"¡Tu predicción coincidió!", ht:"Prediksyon ou te bon!", ar:"توقعك كان صحيحًا!"},
+  predDiffered:{en:"Your prediction was different — read the conclusion carefully.", es:"Tu predicción fue diferente: lee la conclusión con atención.", ht:"Prediksyon ou te diferan — li konklizyon an byen.", ar:"توقعك كان مختلفًا — اقرأ الاستنتاج بعناية."},
+  finishTitle:{en:"Turn In", es:"Entregar", ht:"Remèt", ar:"تسليم"},
+  nameLabel:{en:"Name", es:"Nombre", ht:"Non", ar:"الاسم"},
+  hourLabel:{en:"Hour / Section", es:"Hora / Sección", ht:"Lè / Seksyon", ar:"الحصة / القسم"},
+  namePlaceholder:{en:"First and last name", es:"Nombre y apellido", ht:"Non ak siyati", ar:"الاسم الأول والأخير"},
+  hourPlaceholder:{en:"e.g. 3rd hour", es:"ej. 3ra hora", ht:"pa egzanp 3yèm lè", ar:"مثال: الحصة الثالثة"},
+  generateBtn:{en:"Generate my summary", es:"Generar mi resumen", ht:"Kreye rezime m", ar:"إنشاء ملخصي"},
+  nameRequired:{en:"Please type your name first.", es:"Por favor escribe tu nombre primero.", ht:"Tanpri ekri non ou anvan.", ar:"من فضلك اكتب اسمك أولاً."},
+  turninHint:{en:"Copy this and paste it into Google Classroom (or wherever your teacher asks).", es:"Copia esto y pégalo en Google Classroom (o donde tu maestro te pida).", ht:"Kopye sa epi kole l nan Google Classroom (oswa kote pwofesè w mande a).", ar:"انسخ هذا والصقه في Google Classroom (أو حيث يطلب معلمك)."},
+  copyText:{en:"Copy as text", es:"Copiar como texto", ht:"Kopye tankou tèks", ar:"نسخ كنص"},
+  copied:{en:"Copied!", es:"¡Copiado!", ht:"Kopye!", ar:"تم النسخ!"},
+  copyFail:{en:"If copying doesn't work, select the text in the box and copy it by hand.", es:"Si copiar no funciona, selecciona el texto del cuadro y cópialo a mano.", ht:"Si kopye pa mache, chwazi tèks ki nan bwat la epi kopye l ak men.", ar:"إذا لم يعمل النسخ، حدد النص في المربع وانسخه يدويًا."},
+  startOver:{en:"Start over (erase my answers)", es:"Empezar de nuevo (borrar mis respuestas)", ht:"Rekòmanse (efase repons mwen yo)", ar:"البدء من جديد (مسح إجاباتي)"},
+  startOverConfirm:{en:"Click again to erase everything", es:"Haz clic otra vez para borrar todo", ht:"Klike ankò pou efase tout", ar:"انقر مرة أخرى لمسح كل شيء"},
+  checkBtn:{en:"Check", es:"Comprobar", ht:"Verifye", ar:"تحقق"},
+  nextBtn:{en:"Next", es:"Siguiente", ht:"Pwochen", ar:"التالي"},
+  correctLabel:{en:"Correct!", es:"¡Correcto!", ht:"Kòrèk!", ar:"صحيح!"},
+  incorrectLabel:{en:"Not quite.", es:"No es correcto.", ht:"Se pa sa.", ar:"ليس تمامًا."},
+  readAloud:{en:"Read aloud", es:"Leer en voz alta", ht:"Li awotvwa", ar:"اقرأ بصوت عالٍ"},
+  noVoice:{en:"This device has no voice for that language — reading English only.", es:"Este dispositivo no tiene voz para ese idioma; solo se lee en inglés.", ht:"Aparèy sa a pa gen vwa pou lang sa a — se sèlman angle y ap li.", ar:"لا يوجد صوت لهذه اللغة على هذا الجهاز — تتم القراءة بالإنجليزية فقط."},
+  matterOpt:{en:"Matter", es:"Materia", ht:"Matyè", ar:"مادة"},
+  energyOpt:{en:"Energy", es:"Energía", ht:"Enèji", ar:"طاقة"},
+  bothOpt:{en:"Both", es:"Ambas", ht:"Toulède", ar:"كلاهما"},
+  scoreOf:{en:"Score: {n} / {total}", es:"Puntaje: {n} / {total}", ht:"Pwen: {n} / {total}", ar:"النتيجة: {n} / {total}"},
+  firstTryOf:{en:"Correct on the first try: {n} / {total}", es:"Correctas al primer intento: {n} / {total}", ht:"Kòrèk nan premye eseye: {n} / {total}", ar:"صحيحة من المحاولة الأولى: {n} / {total}"},
+  sectionDone:{en:"Section complete! Correct on the first try: {n} / {total}.", es:"¡Sección completa! Correctas al primer intento: {n} / {total}.", ht:"Seksyon fini! Kòrèk nan premye eseye: {n} / {total}.", ar:"اكتمل القسم! صحيحة من المحاولة الأولى: {n} / {total}."},
+  submitSelect:{en:"Tap at least one sphere first.", es:"Toca al menos una esfera primero.", ht:"Peze omwen yon sfè anvan.", ar:"اضغط على غلاف واحد على الأقل أولاً."},
+  diagramLabel:{en:"Diagram of Earth's four main spheres around an event", es:"Diagrama de las cuatro esferas principales de la Tierra alrededor de un evento", ht:"Dyagram kat prensipal sfè Latè yo otou yon evènman", ar:"مخطط الأغلفة الأربعة الرئيسية للأرض حول حدث"}
+};
+
+/* =========================================================
+   DATA EXTENSIONS (still part of the single content model)
+   ========================================================= */
+ME_PATHS.matter.predict = {
+  q:{en:"Predict: When the puddle dries up, what happens to the water?", es:"Predice: Cuando el charco se seca, ¿qué le pasa al agua?", ht:"Prevwa: Lè flak dlo a seche, kisa ki rive dlo a?", ar:"توقّع: عندما تجف البركة، ماذا يحدث للماء؟"},
+  options:[
+    {key:"gone", correct:false, text:{en:"It is gone — Earth loses that water.", es:"Desaparece: la Tierra pierde esa agua.", ht:"Li disparèt — Latè pèdi dlo sa a.", ar:"يختفي — تفقد الأرض ذلك الماء."}},
+    {key:"moves", correct:true, text:{en:"It moves into another sphere — Earth keeps it.", es:"Se mueve a otra esfera: la Tierra la conserva.", ht:"Li deplase nan yon lòt sfè — Latè kenbe l.", ar:"ينتقل إلى غلاف آخر — تحتفظ به الأرض."}}
+  ]
+};
+ME_PATHS.energy.predict = {
+  q:{en:"Predict: Where does the energy that dries the puddle come from?", es:"Predice: ¿De dónde viene la energía que seca el charco?", ht:"Prevwa: Ki kote enèji ki seche flak dlo a soti?", ar:"توقّع: من أين تأتي الطاقة التي تجفف البركة؟"},
+  options:[
+    {key:"reused", correct:false, text:{en:"Earth reuses the same energy over and over — nothing new comes in.", es:"La Tierra reutiliza la misma energía una y otra vez; no entra nada nuevo.", ht:"Latè itilize menm enèji a ankò e ankò — anyen nouvo pa antre.", ar:"تعيد الأرض استخدام الطاقة نفسها مرارًا — لا يدخل شيء جديد."}},
+    {key:"sun", correct:true, text:{en:"New energy arrives every day, mostly from the Sun.", es:"Llega energía nueva todos los días, principalmente del Sol.", ht:"Nouvo enèji rive chak jou, sitou nan Solèy la.", ar:"تصل طاقة جديدة كل يوم، معظمها من الشمس."}}
+  ]
+};
+var IMPACT_ICON = { g1:"🏗️ 💧 ⚡", g2:"☀️ 🏜️ 💧", g3:"⚡ 🌲 🔥" };
+
+/* =========================================================
+   VISUAL CONSTANTS — same palette as the paper note sheet
+   ========================================================= */
+var HEX = {atmosphere:"#9cc9e8", geosphere:"#8c6a3f", hydrosphere:"#2f79a3", biosphere:"#4f8a43",
+           lithosphere:"#a3652e", cryosphere:"#d6eef5", anthrosphere:"#6e5a92", sun:"#f2b134"};
+var DARK_ON = {atmosphere:true, cryosphere:true, sun:true};
+function textOn(id){ return DARK_ON[id] ? "#1c2b2e" : "#ffffff"; }
+var MAIN_IDS = ["hydrosphere","atmosphere","geosphere","biosphere"];
+var LANGS = ["en","es","ht","ar"];
+var SVG_FONT = "Segoe UI, Verdana, Arial, sans-serif";
+
+/* =========================================================
+   STATE (per-browser; key bumped so old saves don't collide)
+   ========================================================= */
+var STORE_KEY = "unit2ReviewState_v2";
+function freshState(lang){
+  return { lang: lang || "", learnSelected:null,
+    matchDone:{}, matchSelected:null, matchMisses:0, matchFeedback:null,
+    interactIndex:0, interactSel:{}, interactAttempts:{}, interactLastSel:{}, interactDone:{}, interactFirst:{}, interactFeedback:{},
+    impactIndex:0, impactPicks:{},
+    mePred:{}, meStep:{}, meIndex:0, meCPicks:{} };
+}
+var state = freshState("");
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+(function load(){ try{ var raw = localStorage.getItem(STORE_KEY); if(raw){ var s = JSON.parse(raw); for(var k in s){ if(Object.prototype.hasOwnProperty.call(s,k)) state[k] = s[k]; } } }catch(e){} })();
+
+/* =========================================================
+   TEXT HELPERS
+   ========================================================= */
+function esc(v){ return String(v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function companionHTML(obj){
+  if(!state.lang || !obj || !obj[state.lang]) return "";
+  var rtl = state.lang === "ar";
+  return '<span class="companion'+(rtl?' rtl':'')+'" lang="'+state.lang+'"'+(rtl?' dir="rtl"':'')+'>'+esc(obj[state.lang])+'</span>';
+}
+function withC(obj){ return esc(obj.en) + companionHTML(obj); }
+function fill(tpl, vals){
+  var out = {};
+  LANGS.forEach(function(L){
+    var s = tpl[L] || tpl.en;
+    out[L] = s.replace(/\{(\w+)\}/g, function(_, k){
+      var v = vals[k]; if(v === undefined || v === null) return "";
+      if(typeof v === "object") return v[L] || v.en;
+      return String(v);
+    });
+  });
+  return out;
+}
+function ui(key, vals){
+  var t = UI[key];
+  if(!t){ if(window.console) console.error("Missing UI key: " + key); return {en:key}; }
+  return vals ? fill(t, vals) : t;
+}
+function joinNames(ids){
+  var out = {};
+  LANGS.forEach(function(L){ out[L] = ids.map(function(id){ var s = sphereById(id); return s.name[L] || s.name.en; }).join(" + "); });
+  return out;
+}
+function setHTML(sel, html){ var el = document.querySelector(sel); if(el) el.innerHTML = html; }
+
+/* =========================================================
+   READ-ALOUD
+   ========================================================= */
+var VOICE_LOCALE = {es:"es", ht:"ht", ar:"ar"};
+function hasVoice(prefix){
+  try{ var vs = window.speechSynthesis.getVoices() || []; return vs.some(function(v){ return (v.lang||"").toLowerCase().indexOf(prefix) === 0; }); }catch(e){ return false; }
+}
+function speak(obj){
+  try{
+    if(!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    window.speechSynthesis.cancel();
+    var u1 = new SpeechSynthesisUtterance(obj.en); u1.lang = "en-US"; window.speechSynthesis.speak(u1);
+    var note = document.getElementById("voiceNote"); if(note) note.textContent = "";
+    if(state.lang && obj[state.lang]){
+      var pre = VOICE_LOCALE[state.lang];
+      if(hasVoice(pre)){ var u2 = new SpeechSynthesisUtterance(obj[state.lang]); u2.lang = pre; window.speechSynthesis.speak(u2); }
+      else if(note){ note.innerHTML = withC(ui("noVoice")); }
+    }
+  }catch(e){}
+}
+function speakerBtn(obj){
+  var b = document.createElement("button");
+  b.className = "speaker-btn"; b.type = "button";
+  b.setAttribute("aria-label", ui("readAloud").en); b.title = ui("readAloud").en;
+  b.textContent = "🔊";
+  b.addEventListener("click", function(){ speak(obj); });
+  return b;
+}
+function feedbackInto(el, kind, obj){
+  el.style.display = "block";
+  el.className = "feedback " + kind;
+  el.setAttribute("aria-live","polite");
+  el.innerHTML = '<span class="fb-text">' + withC(obj) + '</span>';
+  el.appendChild(speakerBtn(obj));
+}
+
+/* =========================================================
+   SVG: HUB DIAGRAM (same layout as the test + note sheet)
+   ========================================================= */
+var HUB_POS = {hydrosphere:[82,72], atmosphere:[278,72], geosphere:[82,228], biosphere:[278,228]};
+var HUB_CURVE = {"biosphere|hydrosphere":[239,78], "atmosphere|geosphere":[121,78]};
+function hubPath(a, b){
+  var p = HUB_POS[a], q = HUB_POS[b], c = HUB_CURVE[[a,b].sort().join("|")];
+  if(c) return "M"+p[0]+","+p[1]+" Q"+c[0]+","+c[1]+" "+q[0]+","+q[1];
+  return "M"+p[0]+","+p[1]+" L"+q[0]+","+q[1];
+}
+function pairs(ids){ var out = []; for(var i=0;i<ids.length;i++) for(var j=i+1;j<ids.length;j++) out.push([ids[i], ids[j]]); return out; }
+function hubSVG(opts){
+  opts = opts || {}; var st = opts.states || {}; var links = opts.links || [];
+  var s = '<svg class="hub-svg" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="'+esc(ui("diagramLabel").en)+'">';
+  MAIN_IDS.forEach(function(id){ var p = HUB_POS[id]; s += '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="180" y2="150" stroke="#d9a441" stroke-width="3" opacity="0.6"/>'; });
+  [["hydrosphere","atmosphere"],["geosphere","biosphere"],["hydrosphere","geosphere"],["atmosphere","biosphere"]].forEach(function(pr){
+    s += '<path d="'+hubPath(pr[0],pr[1])+'" fill="none" stroke="#d9a441" stroke-width="3" opacity="0.6"/>';
+  });
+  links.forEach(function(l){ s += '<path d="'+hubPath(l[0],l[1])+'" fill="none" stroke="'+(l[2]||"#e08a00")+'" stroke-width="9" stroke-linecap="round"/>'; });
+  s += '<circle cx="180" cy="150" r="30" fill="#222222"/><text x="180" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff" font-family="'+SVG_FONT+'">Event</text>';
+  MAIN_IDS.forEach(function(id){
+    var sp = sphereById(id), p = HUB_POS[id], mode = st[id] || "normal";
+    var stroke = "#ffffff", sw = 3, dash = "", op = 1, badge = "";
+    if(mode === "selected"){ stroke = "#ff9800"; sw = 7; }
+    if(mode === "correct"){ stroke = "#2e7d32"; sw = 7; badge = "✓"; }
+    if(mode === "missed"){ stroke = "#b3261e"; sw = 6; dash = ' stroke-dasharray="8 5"'; badge = "!"; }
+    if(mode === "wrong"){ stroke = "#b3261e"; sw = 7; badge = "✗"; }
+    if(mode === "dim"){ op = 0.35; }
+    var attrs = opts.clickable ? ' tabindex="0" role="button" aria-pressed="'+(mode==="selected")+'" aria-label="'+esc(sp.name.en)+'"' : ' aria-label="'+esc(sp.name.en)+(badge?" "+badge:"")+'"';
+    s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="46" fill="#ffffff"/>';
+    s += '<g class="sphere-node'+(opts.clickable?" clickable":"")+'" data-sphere="'+id+'"'+attrs+' opacity="'+op+'">';
+    s += '<circle class="main" cx="'+p[0]+'" cy="'+p[1]+'" r="44" fill="'+HEX[id]+'" stroke="'+stroke+'" stroke-width="'+sw+'"'+dash+'/>';
+    s += '<text x="'+p[0]+'" y="'+(p[1]+(badge?-2:5))+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="'+textOn(id)+'" font-family="'+SVG_FONT+'">'+esc(sp.name.en)+'</text>';
+    if(badge) s += '<text x="'+p[0]+'" y="'+(p[1]+22)+'" text-anchor="middle" font-size="18" font-weight="700" fill="'+textOn(id)+'" font-family="'+SVG_FONT+'">'+badge+'</text>';
+    s += '</g>';
+  });
+  return s + '</svg>';
+}
+var lastFocusSphere = null;
+function attachHub(container, onPick){
+  Array.prototype.forEach.call(container.querySelectorAll(".sphere-node.clickable"), function(g){
+    var id = g.getAttribute("data-sphere");
+    function go(){ lastFocusSphere = id; onPick(id); }
+    g.addEventListener("click", go);
+    g.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
+  });
+  if(lastFocusSphere){
+    var again = container.querySelector('.sphere-node[data-sphere="'+lastFocusSphere+'"]');
+    if(again && document.activeElement === document.body){ try{ again.focus(); }catch(e){} }
+    lastFocusSphere = null;
+  }
+}
+
+/* =========================================================
+   SVG: MATTER / ENERGY PATH (same layout as the note sheet)
+   ========================================================= */
+var ME_LAYOUT = {
+  matter: { r:38, nodes:{atmosphere:[180,44,""], hydrosphere:[180,170,"(puddle)"], biosphere:[306,272,""], geosphere:[54,272,""]},
+            arrows:[["atmosphere","hydrosphere",14],["hydrosphere","biosphere",0],["hydrosphere","geosphere",0],["hydrosphere","atmosphere",14]], color:"#2e7d32" },
+  energy: { r:38, nodes:{sun:[50,46,""], geosphere:[64,232,"(soil)"], hydrosphere:[222,232,"(puddle)"], atmosphere:[308,76,""]},
+            arrows:[["sun","geosphere",0],["geosphere","hydrosphere",0],["hydrosphere","atmosphere",0]], color:"#c9681a" }
+};
+function seg(p, q, r1, r2, off){
+  var dx = q[0]-p[0], dy = q[1]-p[1], L = Math.sqrt(dx*dx+dy*dy), ux = dx/L, uy = dy/L, px = -uy*off, py = ux*off;
+  return [p[0]+ux*(r1+5)+px, p[1]+uy*(r1+5)+py, q[0]-ux*(r2+5)+px, q[1]-uy*(r2+5)+py];
+}
+function pathSVG(key, stepsShown){
+  var lay = ME_LAYOUT[key], R = lay.r, active = stepsShown - 1;
+  var s = '<svg class="path-svg" viewBox="0 0 360 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(ME_PATHS[key].label.en)+'">';
+  s += '<defs>';
+  [["on",lay.color],["past","#6b7b7d"],["off","#c3cdce"]].forEach(function(m){
+    s += '<marker id="ah-'+key+'-'+m[0]+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="'+m[1]+'"/></marker>';
+  });
+  s += '</defs>';
+  var involved = {};
+  lay.arrows.forEach(function(a, i){
+    var p = lay.nodes[a[0]], q = lay.nodes[a[1]], g = seg(p, q, R, R, a[2]);
+    var kind = i < active ? "past" : (i === active ? "on" : "off");
+    var col = kind === "on" ? lay.color : (kind === "past" ? "#6b7b7d" : "#c3cdce");
+    var w = kind === "on" ? 6 : 3, dash = kind === "off" ? ' stroke-dasharray="6 5"' : "";
+    s += '<line x1="'+g[0].toFixed(1)+'" y1="'+g[1].toFixed(1)+'" x2="'+g[2].toFixed(1)+'" y2="'+g[3].toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"'+dash+' marker-end="url(#ah-'+key+'-'+kind+')"/>';
+    if(i <= active){
+      var mx = (g[0]+g[2])/2, my = (g[1]+g[3])/2, nx = -(g[3]-g[1]), ny = (g[2]-g[0]), nl = Math.sqrt(nx*nx+ny*ny) || 1, o = a[2] ? 14 : 16;
+      var bx = mx + nx/nl*o*(a[2] ? Math.sign(a[2]) : 1), by = my + ny/nl*o*(a[2] ? Math.sign(a[2]) : 1);
+      s += '<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="11" fill="'+(kind==="on"?lay.color:"#6b7b7d")+'"/><text x="'+bx.toFixed(1)+'" y="'+(by+4.5).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="'+SVG_FONT+'">'+(i+1)+'</text>';
+    }
+    if(i === active){ involved[a[0]] = true; involved[a[1]] = true; }
+  });
+  if(key === "energy"){
+    var gp = lay.nodes.geosphere;
+    s += '<line x1="'+gp[0]+'" y1="322" x2="'+gp[0]+'" y2="'+(gp[1]+R+5)+'" stroke="#c9681a" stroke-width="3" marker-end="url(#ah-energy-past)"/>';
+    s += '<text x="'+(gp[0]+10)+'" y="318" font-size="12" fill="#1c2b2e" font-family="'+SVG_FONT+'">Earth\'s interior heat</text>';
+  }
+  Object.keys(lay.nodes).forEach(function(id){
+    var n = lay.nodes[id], label = id === "sun" ? "Sun" : sphereById(id).name.en;
+    var hot = involved[id];
+    s += '<circle cx="'+n[0]+'" cy="'+n[1]+'" r="'+R+'" fill="'+HEX[id]+'" stroke="'+(hot?"#ff9800":"#ffffff")+'" stroke-width="'+(hot?6:3)+'"/>';
+    s += '<text x="'+n[0]+'" y="'+(n[1]+(n[2]?-2:5))+'" text-anchor="middle" font-size="'+(id==="sun"?15:10)+'" font-weight="700" fill="'+textOn(id)+'" font-family="'+SVG_FONT+'">'+esc(label)+'</text>';
+    if(n[2]) s += '<text x="'+n[0]+'" y="'+(n[1]+13)+'" text-anchor="middle" font-size="9.5" fill="'+textOn(id)+'" font-family="'+SVG_FONT+'">'+esc(n[2])+'</text>';
+  });
+  return s + '</svg>';
+}
+
+/* =========================================================
+   GRADERS — the ONE model every view reads from
+   ========================================================= */
+function gradeInteract(sc, sel){
+  sel = sel || [];
+  var hits = sel.filter(function(id){ return sc.correct.indexOf(id) > -1; });
+  var extras = sel.filter(function(id){ return sc.correct.indexOf(id) === -1; });
+  var misses = sc.correct.filter(function(id){ return sel.indexOf(id) === -1; });
+  return { correct: extras.length === 0 && misses.length === 0, hits:hits, extras:extras, misses:misses };
+}
+function impactCorrectLetter(q){ return q.options.filter(function(o){ return o.correct; })[0].letter; }
+function impactStatus(q){
+  var picks = state.impactPicks[q.id] || [];
+  var ans = impactCorrectLetter(q);
+  var solved = picks.indexOf(ans) > -1;
+  return { picks:picks, answer:ans, done: solved || picks.length >= 2, first: picks[0] === ans, solved:solved };
+}
+function meCStatus(q){
+  var picks = state.meCPicks[q.id] || [];
+  var solved = picks.indexOf(q.answer) > -1;
+  return { picks:picks, done: solved || picks.length >= 2, first: picks[0] === q.answer };
+}
+function countFirst(list, statusFn){ return list.filter(function(q){ var st = statusFn(q); return st.done && st.first; }).length; }
+function countDone(list, statusFn){ return list.filter(function(q){ return statusFn(q).done; }).length; }
+function interactStatus(sc){ return { done: !!state.interactDone[sc.id], first: !!state.interactFirst[sc.id] }; }
+var ME_OPT = {matter:"matterOpt", energy:"energyOpt", both:"bothOpt"};
+
+/* =========================================================
+   HEADER / NAV / LANGUAGE
+   ========================================================= */
+function applyUIStrings(){
+  document.getElementById("appTitle").textContent = ui("appTitle").en;
+  document.getElementById("langLabel").textContent = ui("langLabel").en;
+  document.title = ui("appTitle").en;
+  var tabKeys = {learn:"tabLearn", match:"tabMatch", interact:"tabInteract", impact:"tabImpact", matterenergy:"tabME", finish:"tabFinish"};
+  Array.prototype.forEach.call(document.querySelectorAll("nav.tabs button"), function(btn){
+    var o = ui(tabKeys[btn.getAttribute("data-panel")]);
+    btn.innerHTML = withC(o);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function(b){
+    var on = (b.getAttribute("data-lang") || "") === state.lang;
+    b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on));
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function(btn){
+  btn.addEventListener("click", function(){ state.lang = btn.getAttribute("data-lang") || ""; save(); renderAll(); });
+});
+Array.prototype.forEach.call(document.querySelectorAll("nav.tabs button"), function(btn){
+  btn.addEventListener("click", function(){ showPanel(btn.getAttribute("data-panel")); });
+});
+function showPanel(name){
+  Array.prototype.forEach.call(document.querySelectorAll("nav.tabs button"), function(b){
+    var on = b.getAttribute("data-panel") === name; b.classList.toggle("active", on);
+    if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("section.panel"), function(p){ p.classList.remove("active"); });
+  document.getElementById("panel-"+name).classList.add("active");
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+
+/* =========================================================
+   1. LEARN
+   ========================================================= */
+function renderLearn(){
+  setHTML("#panel-learn h2.section-title", withC(ui("learnTitle")));
+  var instr = document.querySelector("#panel-learn p.instructions");
+  instr.innerHTML = withC(ui("learnInstr")); instr.appendChild(speakerBtn(ui("learnInstr")));
+  var d = document.getElementById("sphereDiagram");
+  var st = {}; MAIN_IDS.forEach(function(id){ st[id] = state.learnSelected === id ? "selected" : "normal"; });
+  d.innerHTML = '<div class="hub-wrap">' + hubSVG({states:st, clickable:true}) + '</div>' +
+                '<p class="sub-label">' + withC(ui("subPartsLabel")) + '</p><div class="sub-row"></div>';
+  attachHub(d, function(id){ state.learnSelected = id; save(); renderLearn(); });
+  var row = d.querySelector(".sub-row");
+  SPHERES.filter(function(s){ return s.category !== "main"; }).forEach(function(sp){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "sub-btn" + (state.learnSelected === sp.id ? " selected" : "");
+    b.style.background = HEX[sp.id]; b.style.color = textOn(sp.id);
+    b.setAttribute("aria-pressed", String(state.learnSelected === sp.id));
+    b.innerHTML = esc(sp.emoji + " " + sp.name.en) + companionHTML(sp.name);
+    b.addEventListener("click", function(){ state.learnSelected = sp.id; save(); renderLearn(); });
+    row.appendChild(b);
+  });
+  var detail = document.getElementById("sphereDetail");
+  if(!state.learnSelected){ detail.style.display = "none"; return; }
+  var sp = sphereById(state.learnSelected);
+  detail.style.display = "block";
+  detail.style.borderLeft = "8px solid " + HEX[sp.id];
+  detail.innerHTML = '<h3 class="detail-title">' + esc(sp.emoji + " " + sp.name.en) + companionHTML(sp.name) + '</h3>' +
+                     '<p>' + withC(sp.def) + '</p><p><strong>' + withC(ui("exampleLabel")) + '</strong> ' + withC(sp.example) + '</p>';
+  detail.querySelector("h3").appendChild(speakerBtn({en: sp.name.en + ". " + sp.def.en + " " + ui("exampleLabel").en + " " + sp.example.en,
+                                                     es: sp.name.es + ". " + sp.def.es, ht: sp.name.ht + ". " + sp.def.ht, ar: sp.name.ar + ". " + sp.def.ar}));
+}
+
+/* =========================================================
+   2. MATCH
+   ========================================================= */
+function renderMatch(){
+  setHTML("#panel-match h2.section-title", withC(ui("matchTitle")));
+  var instr = document.querySelector("#panel-match p.instructions");
+  instr.innerHTML = withC(ui("matchInstr")); instr.appendChild(speakerBtn(ui("matchInstr")));
+  var done = Object.keys(state.matchDone).length;
+  document.getElementById("matchScore").innerHTML = withC(ui("scoreOf", {n:done, total:MATCH_ITEMS.length}));
+  var itemsWrap = document.getElementById("matchItems"); itemsWrap.innerHTML = "";
+  MATCH_ITEMS.forEach(function(item){
+    if(state.matchDone[item.id]) return;
+    var chip = document.createElement("button");
+    var sel = state.matchSelected === item.id;
+    chip.type = "button"; chip.className = "chip" + (sel ? " selected" : "");
+    chip.setAttribute("aria-pressed", String(sel));
+    chip.innerHTML = withC(item.text);
+    chip.addEventListener("click", function(){ state.matchSelected = item.id; state.matchFeedback = null; save(); renderMatch(); });
+    itemsWrap.appendChild(chip);
+  });
+  var targets = document.getElementById("matchTargets"); targets.innerHTML = "";
+  SPHERES.forEach(function(sp){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip target";
+    b.style.background = HEX[sp.id]; b.style.borderColor = sp.id === "cryosphere" ? "#7fb3c8" : HEX[sp.id]; b.style.color = textOn(sp.id);
+    b.innerHTML = esc(sp.emoji + " " + sp.name.en) + companionHTML(sp.name);
+    b.addEventListener("click", function(){
+      if(!state.matchSelected){ state.matchFeedback = {kind:"incorrect", obj:ui("pickItemFirst")}; renderMatch(); return; }
+      var item = MATCH_ITEMS.filter(function(i){ return i.id === state.matchSelected; })[0];
+      if(item.sphere === sp.id){
+        state.matchDone[item.id] = true; state.matchSelected = null;
+        state.matchFeedback = {kind:"correct", obj:ui("matchCorrect", {item:item.text, sphere:sp.name})};
+      } else {
+        state.matchMisses++;
+        state.matchFeedback = {kind:"incorrect", obj:ui("matchHint", {sphere:sp.name, def:sp.def, item:item.text})};
+      }
+      save(); renderMatch();
+    });
+    targets.appendChild(b);
+  });
+  var fb = document.getElementById("matchFeedback");
+  if(done === MATCH_ITEMS.length) feedbackInto(fb, "correct", ui("allMatched"));
+  else if(state.matchFeedback) feedbackInto(fb, state.matchFeedback.kind, state.matchFeedback.obj);
+  else fb.style.display = "none";
+}
+
+/* =========================================================
+   3. INTERACTIONS
+   ========================================================= */
+function renderInteract(){
+  setHTML("#panel-interact h2.section-title", withC(ui("interactTitle")));
+  var instr = document.querySelector("#panel-interact p.instructions");
+  instr.innerHTML = withC(ui("interactInstr")); instr.appendChild(speakerBtn(ui("interactInstr")));
+  var first = countFirst(INTERACTIONS, interactStatus);
+  document.getElementById("interactScore").innerHTML = withC(ui("firstTryOf", {n:first, total:INTERACTIONS.length})) + progressDots(INTERACTIONS.length, state.interactIndex);
+  var area = document.getElementById("interactCardArea"); area.innerHTML = "";
+  if(state.interactIndex >= INTERACTIONS.length){
+    var fbd = document.createElement("div"); area.appendChild(fbd);
+    feedbackInto(fbd, "correct", ui("sectionDone", {n:first, total:INTERACTIONS.length})); return;
+  }
+  var sc = INTERACTIONS[state.interactIndex];
+  var done = !!state.interactDone[sc.id];
+  var sel = state.interactSel[sc.id] || [];
+  var p = document.createElement("p"); p.className = "scenario"; p.innerHTML = withC(sc.text); p.appendChild(speakerBtn(sc.text)); area.appendChild(p);
+
+  var states = {}, links = [];
+  if(!done){
+    MAIN_IDS.forEach(function(id){ states[id] = sel.indexOf(id) > -1 ? "selected" : "normal"; });
+    pairs(sel).forEach(function(pr){ links.push([pr[0], pr[1], "#e08a00"]); });
+  } else {
+    var g = gradeInteract(sc, state.interactLastSel[sc.id]);
+    MAIN_IDS.forEach(function(id){ states[id] = "dim"; });
+    g.hits.forEach(function(id){ states[id] = "correct"; });
+    g.misses.forEach(function(id){ states[id] = "missed"; });
+    g.extras.forEach(function(id){ states[id] = "wrong"; });
+    pairs(sc.correct).forEach(function(pr){ links.push([pr[0], pr[1], "#2e7d32"]); });
+  }
+  var hw = document.createElement("div"); hw.className = "hub-wrap";
+  hw.innerHTML = hubSVG({states:states, links:links, clickable:!done}); area.appendChild(hw);
+  if(!done) attachHub(hw, function(id){ toggleInteract(sc, id); });
+  if(done){ var lg = document.createElement("p"); lg.className = "legend"; lg.innerHTML = withC(ui("legend")); area.appendChild(lg); }
+
+  var chips = document.createElement("div"); chips.className = "item-list centered";
+  MAIN_IDS.forEach(function(id){
+    var sp = sphereById(id), on = sel.indexOf(id) > -1;
+    var c = document.createElement("button"); c.type = "button";
+    c.className = "chip" + (on ? " selected" : ""); c.disabled = done; c.setAttribute("aria-pressed", String(on));
+    c.innerHTML = esc(sp.emoji + " " + sp.name.en) + companionHTML(sp.name);
+    c.addEventListener("click", function(){ toggleInteract(sc, id); });
+    chips.appendChild(c);
+  });
+  area.appendChild(chips);
+
+  var fb = document.createElement("div"); fb.style.display = "none"; area.appendChild(fb);
+  var f = state.interactFeedback[sc.id];
+  if(f) feedbackInto(fb, f.kind, f.obj);
+
+  var btn = document.createElement("button"); btn.className = "primary"; btn.type = "button";
+  if(done){
+    btn.textContent = ui("nextBtn").en;
+    btn.addEventListener("click", function(){ state.interactIndex++; save(); renderInteract(); });
+  } else {
+    btn.textContent = ui("checkBtn").en;
+    btn.addEventListener("click", function(){
+      var cur = (state.interactSel[sc.id] || []).slice();
+      if(cur.length === 0){ state.interactFeedback[sc.id] = {kind:"incorrect", obj:ui("submitSelect")}; renderInteract(); return; }
+      var att = (state.interactAttempts[sc.id] || 0) + 1; state.interactAttempts[sc.id] = att;
+      state.interactLastSel[sc.id] = cur;
+      var g = gradeInteract(sc, cur), n = sc.correct.length;
+      if(g.correct){
+        state.interactDone[sc.id] = true; state.interactFirst[sc.id] = (att === 1);
+        state.interactFeedback[sc.id] = {kind:"correct", obj:ui("interactCorrect", {list:joinNames(sc.correct)})};
+      } else if(att >= 2){
+        state.interactDone[sc.id] = true; state.interactFirst[sc.id] = false;
+        state.interactFeedback[sc.id] = {kind:"incorrect", obj:ui("interactReveal", {list:joinNames(sc.correct)})};
+      } else {
+        var key = g.misses.length === 0 ? "interactTooMany" : (g.extras.length === 0 ? "interactTooFew" : "interactMixed");
+        state.interactFeedback[sc.id] = {kind:"incorrect", obj:ui(key, {n:n})};
+      }
+      save(); renderInteract();
+    });
+  }
+  area.appendChild(btn);
+}
+function toggleInteract(sc, id){
+  if(state.interactDone[sc.id]) return;
+  var arr = (state.interactSel[sc.id] || []).slice(), i = arr.indexOf(id);
+  if(i > -1) arr.splice(i, 1); else arr.push(id);
+  state.interactSel[sc.id] = arr; save(); renderInteract();
+}
+function progressDots(total, idx){
+  var s = '<span class="dots" aria-hidden="true">';
+  for(var i=0;i<total;i++) s += '<span class="progress-dot'+(i<idx?" done":"")+(i===idx?" current":"")+'"></span>';
+  return s + '</span>';
+}
+
+/* =========================================================
+   4. GREATEST IMPACT
+   ========================================================= */
+function renderImpact(){
+  setHTML("#panel-impact h2.section-title", withC(ui("impactTitle")));
+  var instr = document.querySelector("#panel-impact p.instructions");
+  instr.innerHTML = withC(ui("impactInstr")); instr.appendChild(speakerBtn(ui("impactInstr")));
+  var first = countFirst(IMPACT, impactStatus);
+  document.getElementById("impactScore").innerHTML = withC(ui("firstTryOf", {n:first, total:IMPACT.length})) + progressDots(IMPACT.length, state.impactIndex);
+  var area = document.getElementById("impactCardArea"); area.innerHTML = "";
+  if(state.impactIndex >= IMPACT.length){
+    var fbd = document.createElement("div"); area.appendChild(fbd);
+    feedbackInto(fbd, "correct", ui("sectionDone", {n:first, total:IMPACT.length})); return;
+  }
+  var q = IMPACT[state.impactIndex], st = impactStatus(q);
+  var icon = document.createElement("div"); icon.className = "scenario-icon"; icon.setAttribute("aria-hidden","true"); icon.textContent = IMPACT_ICON[q.id] || ""; area.appendChild(icon);
+  var p = document.createElement("p"); p.className = "scenario"; p.innerHTML = withC(q.text); p.appendChild(speakerBtn(q.text)); area.appendChild(p);
+  q.options.forEach(function(opt){
+    var b = document.createElement("button"); b.type = "button"; b.className = "option-btn";
+    var picked = st.picks.indexOf(opt.letter) > -1;
+    if(picked && !opt.correct) b.className += " incorrect";
+    if(opt.correct && (st.solved || st.done)) b.className += " correct";
+    b.disabled = st.done || picked;
+    var mark = (picked && !opt.correct) ? "✗ " : ((opt.correct && st.done) ? "✓ " : "");
+    b.innerHTML = '<strong>' + mark + opt.letter + '.</strong> ' + withC(opt.text);
+    b.addEventListener("click", function(){
+      var arr = (state.impactPicks[q.id] || []).slice(); arr.push(opt.letter); state.impactPicks[q.id] = arr; save(); renderImpact();
+    });
+    area.appendChild(b);
+  });
+  if(st.picks.length){
+    var last = q.options.filter(function(o){ return o.letter === st.picks[st.picks.length-1]; })[0];
+    var extra = st.solved ? null : (st.done ? ui("impactReveal") : ui("impactRetry"));
+    var obj = extra ? fill({en:"{a} {b}", es:"{a} {b}", ht:"{a} {b}", ar:"{a} {b}"}, {a:last.feedback, b:extra}) : last.feedback;
+    var fb = document.createElement("div"); area.appendChild(fb);
+    feedbackInto(fb, st.solved ? "correct" : "incorrect", obj);
+  }
+  if(st.done){
+    var nb = document.createElement("button"); nb.className = "primary"; nb.type = "button"; nb.textContent = ui("nextBtn").en;
+    nb.addEventListener("click", function(){ state.impactIndex++; save(); renderImpact(); });
+    area.appendChild(nb);
+  }
+}
+
+/* =========================================================
+   5. MATTER & ENERGY
+   ========================================================= */
+function renderME(){
+  var titles = document.querySelectorAll("#panel-matterenergy h2.section-title");
+  titles[0].innerHTML = withC(ui("meTitle")); titles[1].innerHTML = withC(ui("meClassifyTitle"));
+  var instr = document.querySelector("#panel-matterenergy p.instructions");
+  instr.innerHTML = withC(ui("meInstr")); instr.appendChild(speakerBtn(ui("meInstr")));
+  var area = document.getElementById("meWalkArea"); area.innerHTML = "";
+  renderWalk(area, "matter");
+  var mSteps = ME_PATHS.matter.steps.length;
+  if((state.meStep.matter || 0) >= mSteps) renderWalk(area, "energy");
+  renderMEClassify();
+}
+function renderWalk(area, key){
+  var path = ME_PATHS[key], pr = path.predict, pick = state.mePred[key], shown = state.meStep[key] || 0, total = path.steps.length;
+  var box = document.createElement("div"); box.className = "walk-box";
+  var h = document.createElement("h3"); h.innerHTML = withC(path.label); box.appendChild(h);
+  var q = document.createElement("p"); q.className = "scenario"; q.innerHTML = withC(pr.q); q.appendChild(speakerBtn(pr.q)); box.appendChild(q);
+  pr.options.forEach(function(o){
+    var b = document.createElement("button"); b.type = "button";
+    b.className = "option-btn" + (pick === o.key ? " selected" : ""); b.disabled = !!pick;
+    b.innerHTML = withC(o.text);
+    b.addEventListener("click", function(){ state.mePred[key] = o.key; save(); renderME(); });
+    box.appendChild(b);
+  });
+  if(pick){
+    if(shown === 0){
+      var sb = document.createElement("button"); sb.className = "primary"; sb.type = "button"; sb.textContent = ui("showPathBtn").en;
+      sb.addEventListener("click", function(){ state.meStep[key] = 1; save(); renderME(); });
+      box.appendChild(sb);
+    } else {
+      var sw = document.createElement("div"); sw.className = "hub-wrap"; sw.innerHTML = pathSVG(key, shown); box.appendChild(sw);
+      var cnt = document.createElement("p"); cnt.className = "step-count"; cnt.innerHTML = withC(ui("stepOf", {n:shown, total:total})); box.appendChild(cnt);
+      var stepObj = path.steps[shown-1].text;
+      var stp = document.createElement("p"); stp.className = "step-text"; stp.setAttribute("aria-live","polite"); stp.innerHTML = withC(stepObj); stp.appendChild(speakerBtn(stepObj)); box.appendChild(stp);
+      if(shown < total){
+        var nb = document.createElement("button"); nb.className = "primary"; nb.type = "button"; nb.textContent = ui("nextStep").en;
+        nb.addEventListener("click", function(){ state.meStep[key] = shown + 1; save(); renderME(); });
+        box.appendChild(nb);
+      } else {
+        var concl = document.createElement("p"); concl.className = "conclusion"; concl.innerHTML = withC(path.conclusion); concl.appendChild(speakerBtn(path.conclusion)); box.appendChild(concl);
+        var right = pr.options.filter(function(o){ return o.key === pick; })[0].correct;
+        var fb = document.createElement("div"); box.appendChild(fb);
+        feedbackInto(fb, right ? "correct" : "incorrect", ui(right ? "predMatched" : "predDiffered"));
+      }
+    }
+  }
+  area.appendChild(box);
+}
+function renderMEClassify(){
+  var first = countFirst(ME_CLASSIFY, meCStatus);
+  document.getElementById("meScore").innerHTML = withC(ui("firstTryOf", {n:first, total:ME_CLASSIFY.length}));
+  var area = document.getElementById("meCardArea"); area.innerHTML = "";
+  if(state.meIndex >= ME_CLASSIFY.length){
+    var fbd = document.createElement("div"); area.appendChild(fbd);
+    feedbackInto(fbd, "correct", ui("sectionDone", {n:first, total:ME_CLASSIFY.length})); return;
+  }
+  var q = ME_CLASSIFY[state.meIndex], st = meCStatus(q);
+  var p = document.createElement("p"); p.className = "scenario"; p.innerHTML = withC(q.text); p.appendChild(speakerBtn(q.text)); area.appendChild(p);
+  ["matter","energy","both"].forEach(function(k){
+    var b = document.createElement("button"); b.type = "button"; b.className = "option-btn";
+    var picked = st.picks.indexOf(k) > -1;
+    if(picked && k !== q.answer) b.className += " incorrect";
+    if(k === q.answer && st.done) b.className += " correct";
+    b.disabled = st.done || picked;
+    b.innerHTML = ((picked && k !== q.answer) ? "✗ " : ((k === q.answer && st.done) ? "✓ " : "")) + withC(ui(ME_OPT[k]));
+    b.addEventListener("click", function(){ var arr = (state.meCPicks[q.id] || []).slice(); arr.push(k); state.meCPicks[q.id] = arr; save(); renderMEClassify(); });
+    area.appendChild(b);
+  });
+  if(st.picks.length){
+    var fb = document.createElement("div"); area.appendChild(fb);
+    var solved = st.picks.indexOf(q.answer) > -1;
+    if(solved) feedbackInto(fb, "correct", ui("correctLabel"));
+    else if(st.done) feedbackInto(fb, "incorrect", ui("correctAnswerIs", {ans:ui(ME_OPT[q.answer])}));
+    else feedbackInto(fb, "incorrect", ui("meHint"));
+  }
+  if(st.done){
+    var nb = document.createElement("button"); nb.className = "primary"; nb.type = "button"; nb.textContent = ui("nextBtn").en;
+    nb.addEventListener("click", function(){ state.meIndex++; save(); renderMEClassify(); });
+    area.appendChild(nb);
+  }
+}
+
+/* =========================================================
+   6. FINISH / TURN-IN
+   ========================================================= */
+var startOverArmed = false;
+function renderFinish(){
+  setHTML("#panel-finish h2.section-title", withC(ui("finishTitle")));
+  var labels = document.querySelectorAll("#panel-finish label.field-label");
+  labels[0].innerHTML = withC(ui("nameLabel")); labels[1].innerHTML = withC(ui("hourLabel"));
+  document.getElementById("studentName").placeholder = ui("namePlaceholder").en;
+  document.getElementById("studentHour").placeholder = ui("hourPlaceholder").en;
+  document.getElementById("generateBtn").textContent = ui("generateBtn").en;
+  var so = document.getElementById("startOverBtn");
+  so.textContent = startOverArmed ? ui("startOverConfirm").en : ui("startOver").en;
+  so.classList.toggle("armed", startOverArmed);
+}
+function buildSummary(name, hour){
+  var mc = function(list, fn){ return countFirst(list, fn) + " / " + list.length + " first-try correct (" + countDone(list, fn) + " finished)"; };
+  var pred = function(k){ var p = state.mePred[k]; if(!p) return "not answered"; return ME_PATHS[k].predict.options.filter(function(o){ return o.key === p; })[0].correct ? "correct" : "incorrect"; };
+  return "UNIT 2 INTERACTIVE REVIEW — SUMMARY\n" +
+    "Name: " + name + "\nHour: " + hour + "\nDate: " + new Date().toLocaleDateString() + "\n" +
+    "-----------------------------------\n" +
+    "Match the Spheres: " + Object.keys(state.matchDone).length + " / " + MATCH_ITEMS.length + " matched (" + state.matchMisses + " wrong tries)\n" +
+    "Interactions: " + mc(INTERACTIONS, interactStatus) + "\n" +
+    "Greatest Impact: " + mc(IMPACT, impactStatus) + "\n" +
+    "Matter prediction: " + pred("matter") + "   Energy prediction: " + pred("energy") + "\n" +
+    "Matter/Energy classify: " + mc(ME_CLASSIFY, meCStatus) + "\n";
+}
+document.getElementById("generateBtn").addEventListener("click", function(){
+  var name = document.getElementById("studentName").value.trim();
+  var hour = document.getElementById("studentHour").value.trim() || "(not entered)";
+  var area = document.getElementById("turninArea"); area.innerHTML = "";
+  if(!name){ var m = document.createElement("div"); area.appendChild(m); feedbackInto(m, "incorrect", ui("nameRequired")); document.getElementById("studentName").focus(); return; }
+  var summary = buildSummary(name, hour);
+  var hint = document.createElement("p"); hint.innerHTML = withC(ui("turninHint")); area.appendChild(hint);
+  var pre = document.createElement("textarea"); pre.className = "turnin-summary"; pre.readOnly = true; pre.rows = 10; pre.value = summary;
+  pre.setAttribute("aria-label", "Summary text"); area.appendChild(pre);
+  var copyBtn = document.createElement("button"); copyBtn.className = "primary"; copyBtn.type = "button"; copyBtn.textContent = ui("copyText").en;
+  var msg = document.createElement("p"); msg.className = "copy-msg"; msg.setAttribute("aria-live","polite");
+  copyBtn.addEventListener("click", function(){
+    function ok(){ msg.innerHTML = withC(ui("copied")); }
+    function fallback(){
+      try{ pre.focus(); pre.select(); if(document.execCommand && document.execCommand("copy")) ok(); else msg.innerHTML = withC(ui("copyFail")); }
+      catch(e){ msg.innerHTML = withC(ui("copyFail")); }
+    }
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(summary).then(ok, fallback); } else fallback(); }
+    catch(e){ fallback(); }
+  });
+  area.appendChild(copyBtn); area.appendChild(msg);
+});
+document.getElementById("startOverBtn").addEventListener("click", function(){
+  if(!startOverArmed){ startOverArmed = true; renderFinish(); setTimeout(function(){ startOverArmed = false; renderFinish(); }, 5000); return; }
+  startOverArmed = false;
+  state = freshState(state.lang); save();
+  document.getElementById("studentName").value = ""; document.getElementById("studentHour").value = "";
+  document.getElementById("turninArea").innerHTML = "";
+  renderAll(); showPanel("learn");
+});
+
+/* =========================================================
+   RENDER ALL
+   ========================================================= */
+function renderAll(){
+  applyUIStrings(); renderLearn(); renderMatch(); renderInteract(); renderImpact(); renderME(); renderFinish();
+}
+renderAll();
+
+})();
+</script>
+</body>
+</html>

@@ -1,4 +1,867 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mechanical Weathering</title><meta http-equiv="refresh" content="0;url=https://sites.google.com/ccscards.org/mrbrantleysscienceclassroom/unit-5-changes-to-earth-surface/mechanical-weathering"><link rel="stylesheet" href="../../assets/site.css"></head><body>
-<main class="wrap"><h1>Mechanical Weathering</h1><p><a class="btn" href="https://sites.google.com/ccscards.org/mrbrantleysscienceclassroom/unit-5-changes-to-earth-surface/mechanical-weathering">Open Mechanical Weathering</a></p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Mechanical Weathering Field Lab</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f8f7f2, #1b201e);
+  --surface: light-dark(#fffefa, #222a26);
+  --ink: light-dark(#252c29, #eaece5);
+  --muted: light-dark(#56615b, #bac4bc);
+  --line: light-dark(#d5d9cf, #49554e);
+  --wash: light-dark(#ebece3, #303c34);
+  --accent: light-dark(#933d27, #ffc39e);
+  --primary: light-dark(#303f37, #dce8d8);
+  --on-primary: light-dark(#fff, #26372b);
+  --serif: Georgia, 'Times New Roman', serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 system-ui, sans-serif }
+[hidden] { display: none !important }
+h1, h2, h3, p, figure { margin: 0 }
+a { color: var(--accent); text-underline-offset: .2em }
+button, select, input { font: inherit }
+button, select {
+  border: 1px solid var(--line); border-radius: 3px; background: var(--surface); color: var(--ink);
+  padding: 7px 11px; min-height: 42px; font-size: .875rem; font-weight: 600;
+}
+button:not(:disabled), select, summary { cursor: pointer }
+button:not(:disabled):hover, select:hover { background: var(--wash) }
+button:disabled { opacity: .53 }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--wash) }
+button.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary) }
+button.primary:not(:disabled):hover { opacity: .9 }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.masthead, main { max-width: 1440px; margin-inline: auto; padding-inline: clamp(14px, 4vw, 56px) }
+header { background: var(--surface); border-top: 4px solid var(--primary); border-bottom: 1px solid var(--line) }
+.masthead { display: flex; gap: 10px 24px; flex-wrap: wrap; justify-content: space-between; align-items: center; padding-block: 18px }
+h1 { font: 400 clamp(1.45rem, 3vw, 2.2rem)/1.1 var(--serif); letter-spacing: -.025em }
+h2 { font: 400 clamp(1.85rem, 4vw, 3.5rem)/1.05 var(--serif); letter-spacing: -.035em }
+h3 { font-size: 1rem; line-height: 1.35 }
+.header-actions, .buttons, .views, .field-links, .field-credit { display: flex; align-items: center; gap: 7px; flex-wrap: wrap }
+.header-actions button { background: transparent }
+main { padding-block: clamp(18px, 3vw, 38px) 48px }
+.definition { color: var(--muted); max-width: 62ch; margin-block-end: 24px }
+.definition strong { color: var(--ink) }
+.lab-grid { display: grid; grid-template-columns: 165px minmax(0, 1fr); gap: clamp(18px, 3vw, 40px) }
+.lab-grid:has(nav[hidden]) { grid-template-columns: minmax(0, 1fr) }
+nav h2 { font: 600 .75rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-block: 2px 10px }
+nav button {
+  display: block; text-align: left; width: 100%; border: 0; border-block-start: 1px solid var(--line); border-radius: 0;
+  padding: 10px 8px; min-height: 46px; background: transparent;
+}
+nav button:last-child { border-block-end: 1px solid var(--line) }
+nav button[aria-pressed="true"] { box-shadow: inset 3px 0 var(--accent); border-color: var(--line); font-weight: 700 }
+.lead { border-block-start: 1px solid var(--line); padding-block-start: 13px }
+.location { color: var(--muted); margin-block: 6px 12px }
+.views { border-bottom: 1px solid var(--line); column-gap: 22px; margin-bottom: 18px }
+.views button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding-inline: 3px; background: transparent }
+.views button[aria-pressed="true"] { border-bottom-color: var(--accent) }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(175px, 28%); gap: clamp(16px, 2.1vw, 28px); align-items: start }
+[data-model], [data-field], aside { min-width: 0 }
+aside { border-left: 1px solid var(--line); padding-inline-start: clamp(12px, 2vw, 22px) }
+aside h3 { font-family: var(--serif); font-weight: 600; font-size: 1.15rem }
+.prompt, .extra, .field-copy, .review p { margin-block: 6px 12px }
+.extra, .small-label, .starter { color: var(--muted); font-size: .875rem }
+.hint, .evidence, .station-photo { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 14px }
+summary { font-size: .875rem; font-weight: 600 }
+.prediction { margin-block-end: 15px }
+.prediction .buttons, .evidence .buttons { margin-block: 7px }
+[role="status"]:empty { display: none }
+.model-plate { border: 1px solid var(--line); background: var(--surface) }
+.model-heading { padding: 12px 14px; border-bottom: 1px solid var(--line) }
+.model-heading .small-label { font-family: var(--mono); font-size: .75rem; margin-bottom: 4px }
+.visuals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.visuals figure + figure { border-left: 1px solid var(--line) }
+.visuals figure { display: grid; align-content: start; grid-template-rows: minmax(44px, auto) auto 1fr }
+.visuals strong { display: flex; align-items: center; padding: 7px 10px; font-size: .84rem }
+figcaption { padding: 8px 10px; color: var(--muted); font-size: .85rem }
+canvas { display: block; width: 100%; aspect-ratio: 300 / 170; background: #e2eae9 }
+.controls { border-top: 1px solid var(--line); padding: 12px; display: grid; gap: 8px }
+.timeline { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto; align-items: center; gap: 8px; font-size: .85rem }
+.timeline output { font-family: var(--mono); color: var(--muted); white-space: nowrap }
+input[type="range"] { min-width: 0; width: 100%; accent-color: var(--accent) }
+.compare-controls label { color: var(--muted); font-size: .85rem; font-weight: 600 }
+.model-note { margin-top: 8px }
+.field-figure { border: 1px solid var(--line); background: var(--surface); margin-top: 8px }
+.photo-frame { display: grid; place-items: center; min-height: 110px; background: #262e2a }
+.photo-frame img { display: block; max-width: 100%; max-height: min(63vh, 550px); object-fit: contain }
+.photo-frame canvas { aspect-ratio: 480 / 170 }
+.field-credit { margin-top: 4px }
+.photo-guide, [data-photo-select] { margin-block: 8px }
+.station-photo { display: grid; gap: 6px; justify-items: start }
+.station-photo img { display: block; width: 100%; max-height: 152px; aspect-ratio: 3 / 2; object-fit: cover }
+.review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 18px; margin-top: 20px }
+.review-grid article { padding-block-start: 12px; border-top: 1px solid var(--line) }
+.worksheet-page { max-width: 900px; background: var(--surface); border: 1px solid var(--line); padding: clamp(10px, 3vw, 30px) }
+.sheet-head { display: flex; gap: 10px; justify-content: space-between; align-items: start; flex-wrap: wrap }
+.sheet-head h2 { font-size: clamp(1.75rem, 3vw, 2.5rem) }
+.student-info { margin-block: 16px; overflow-wrap: anywhere }
+.worksheet-page h3 { margin: 13px 0 4px }
+.worksheet-page table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; table-layout: fixed }
+.worksheet-page th, .worksheet-page td { border: 1px solid var(--line); padding: 7px; text-align: left; vertical-align: top; overflow-wrap: anywhere }
+.worksheet-page thead th { background: var(--wash) }
+.worksheet-page tbody th { height: 50px }
+.worksheet-page small { display: block; font-weight: 400; color: var(--muted) }
+.answer-line { height: 23px; border-bottom: 1px solid var(--line) }
+.starter { margin-top: 5px }
+@media (max-width: 1080px) {
+  .lab-grid { grid-template-columns: minmax(0, 1fr); gap: 18px }
+  nav > div { display: flex; gap: 0; flex-wrap: wrap; border-bottom: 1px solid var(--line) }
+  nav h2 { margin: 0 0 4px }
+  nav button, nav button:last-child { border: 0; width: auto; padding-inline: 9px }
+  nav button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--accent) }
+  .definition { margin-bottom: 16px }
+}
+@media (max-width: 750px) {
+  .layout { grid-template-columns: minmax(0, 1fr) }
+  aside { border-left: 0; border-top: 1px solid var(--line); padding: 14px 0 0 }
+  .station-photo img { max-width: 300px }
+}
+@media (max-width: 450px) {
+  .visuals strong, figcaption { padding-inline: 6px }
+  .controls { padding-inline: 8px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-station] .enter { animation: reveal 175ms ease-out both }
+  @keyframes reveal { from { opacity: .72; transform: translateY(4px) } to { opacity: 1; transform: translateY(0) } }
+}
+@page { size: letter; margin: .52in }
+@media print {
+  :root { --surface: white; --ink: black; --line: #666; --wash: #eee; --muted: #333 }
+  body { margin: 0; padding: 0; background: white; color: black; font-size: 11pt }
+  header, .definition, nav, [data-station], .review, [data-print] { display: none !important }
+  main, .lab-grid { display: block; padding: 0 }
+  [data-worksheet-page][hidden], [data-worksheet-page] { display: block !important; padding: 0; border: 0 }
+  .worksheet-page tr { break-inside: avoid }
+  .worksheet-page tbody th { height: 42px }
+}
+</style>
+</head>
+<body>
+<div id="weather-field-lab">
+<header><div class="masthead">
+<h1>Mechanical Weathering Field Lab</h1>
+<div class="header-actions">
+<button type="button" data-review aria-pressed="false">Quick reference</button>
+<button type="button" data-worksheet-button aria-pressed="false">Worksheet</button>
+</div>
+</div></header>
+<main>
+<p class="definition"><strong>Mechanical weathering</strong> breaks or wears rock into smaller pieces. The minerals stay the same.</p>
+<div class="lab-grid">
+<nav aria-labelledby="station-index"><h2 id="station-index">Stations</h2><div data-station-index></div></nav>
+<section data-station>
+<div class="lead"><div><h2 data-title></h2><p class="location"></p></div>
+<div class="views" aria-label="Station views"><button type="button" data-view="model" aria-pressed="true">Compare models</button><button type="button" data-view="site" aria-pressed="false">Explore field site</button></div>
+</div>
+<div class="layout">
+<div class="box" data-model>
+<div class="prediction"><h3 data-question></h3><div class="buttons" data-guesses></div><p class="small-label" data-guess-status role="status"></p></div>
+<div class="model-plate"><div class="model-heading"><div class="small-label" data-variable></div>
+<h3 data-step-name></h3></div>
+<div class="visuals">
+<figure><strong data-label="0"></strong><canvas data-trial="0" role="img"></canvas><figcaption data-caption="0"></figcaption></figure>
+<figure><strong data-label="1"></strong><canvas data-trial="1" role="img"></canvas><figcaption data-caption="1"></figcaption></figure>
+</div>
+<div class="controls"><div class="buttons"><button type="button" class="primary" data-play>Play model</button><button type="button" data-back>Previous step</button><button type="button" data-next></button><button type="button" data-replay>Reset</button></div>
+<div class="timeline"><label for="lab-stage">Model steps</label><input id="lab-stage" type="range" min="0" value="0" step="1"><output for="lab-stage" data-status aria-live="polite"></output></div>
+<div class="buttons compare-controls"><button type="button" data-before aria-pressed="false">Hold left at start</button><button type="button" data-labels aria-pressed="true">Model labels</button><label for="lab-speed">Speed</label><select id="lab-speed"><option value="1">1×</option><option value="0.5">½×</option></select></div></div></div>
+<p class="small-label model-note">Model scale and timing are illustrative.</p>
+</div>
+<div class="box" data-field hidden>
+<h3 data-field-title></h3>
+<figure class="field-figure">
+<div class="photo-frame">
+<img data-field-photo decoding="async" referrerpolicy="no-referrer" alt="">
+<canvas data-landscape role="img" hidden></canvas>
+</div>
+<figcaption>
+<p data-photo-caption></p>
+<p class="field-credit"><a data-photo target="_blank" rel="noopener noreferrer"></a><a data-license target="_blank" rel="noopener noreferrer" hidden></a></p>
+</figcaption>
+</figure>
+<p data-photo-fallback class="small-label" hidden>The photograph could not load. The illustration and field notes show the features to look for.</p>
+<div class="buttons" data-photo-select hidden><button type="button" data-photo-index="0">Landscape</button><button type="button" data-photo-index="1">Root close-up</button></div>
+<p class="field-copy"></p>
+<details class="photo-guide"><summary>What to look for in the photo</summary><p class="extra" data-photo-guide></p></details>
+<div class="field-links"><a data-source target="_blank" rel="noopener noreferrer">Read NPS site notes</a></div>
+<div class="evidence"><h3>Spot the evidence</h3><div class="buttons" data-choices></div><p role="status"></p></div>
+</div>
+<aside class="box"><h3>Read first</h3><p class="prompt" data-read></p><details><summary>How it happens</summary><p class="extra" data-extra></p></details>
+<div class="hint"><h3>On your worksheet</h3><p class="prompt" data-worksheet></p></div>
+<div class="station-photo" data-photo-preview><img data-photo-thumb alt="" decoding="async" referrerpolicy="no-referrer"><button type="button" data-photo-open>Explore this field photo</button><p class="small-label" data-thumb-credit></p></div>
+</aside>
+</div>
+</section>
+<section class="review" hidden><h2>Quick reference</h2><div class="review-grid"></div></section>
+<section class="worksheet-page" data-worksheet-page hidden aria-labelledby="worksheet-heading">
+<div class="sheet-head"><div><h2 id="worksheet-heading">Mechanical Weathering Field Notes</h2><p>Independent investigation · 30 minutes</p></div><button type="button" data-print>Print worksheet</button></div>
+<p class="student-info">Name ________________________________ &nbsp;&nbsp; Date ________________</p>
+<h3>Start here · 3 minutes</h3>
+<p>Read the definition on the site. What changes during mechanical weathering? What stays the same?</p>
+<div class="answer-line"></div>
+<h3>Explore five stations · 20 minutes</h3>
+<p>Make a prediction. Run the comparison, then open the field site. For each row, write what caused the change and one detail you saw in the model or field photo.</p>
+<table>
+<thead><tr><th scope="col">Station</th><th scope="col">What caused a change?</th><th scope="col">What did you observe?</th></tr></thead>
+<tbody>
+<tr><th scope="row">Exfoliation <small>Track the curved sheet.</small></th><td></td><td></td></tr>
+<tr><th scope="row">Abrasion <small>Compare the same corner.</small></th><td></td><td></td></tr>
+<tr><th scope="row">Ice wedging <small>Compare after thawing.</small></th><td></td><td></td></tr>
+<tr><th scope="row">Root pry <small>Look where the root touches.</small></th><td></td><td></td></tr>
+<tr><th scope="row">Gravity and rockfall <small>Distinguish falling from breaking.</small></th><td></td><td></td></tr>
+</tbody>
+</table>
+<h3>Use two kinds of evidence · 7 minutes</h3>
+<p>How can ice wedging help an opening grow in a rock wall at Bryce Canyon? Use one observation from the wet-versus-dry model and one field clue. Explain how your evidence supports your answer.</p>
+<p class="starter">In the model, I saw ___. At Bryce Canyon, I noticed ___. Together, these show ___.</p>
+<div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div>
+</section>
+</div>
+</main>
+<script>
+(() => {
+const root=document.getElementById('weather-field-lab');
+const get=(selector)=>root.querySelector(selector);
+const all=(selector)=>[...root.querySelectorAll(selector)];
+const models={
+  ice:{
+    question:'Which crack will widen after both samples are cooled below freezing and warmed again?',answer:1,
+    title:'Ice wedging',place:'Bryce Canyon National Park · Utah',
+    labels:['Dry crack','Water in crack'],variable:'Change one thing · Water in the crack',
+    stages:['Before freezing','Below freezing','After thawing','After repeated cycles'],
+    moves:['Freeze both cracks','Thaw both cracks','Repeat freeze–thaw'],
+    captions:[['Air fills the crack.','The dry crack stays narrow.','The crack stays narrow.','The crack looks like it did at the start.'],['Water fills part of the crack.','Ice expands against both sides.','The ice melts. The opening stays wider.','Repeated wedging separates the rock.']],
+    read:'Ice wedging starts when water gets into a crack and freezes. As ice forms, it takes up more space and pushes against the crack walls.',
+    more:'After a thaw, water can seep into the enlarged crack. Repeated freezes can eventually split the rock. A dry crack has no water available to freeze.',
+    field:'At Bryce Canyon, water seeps into cracks in thin walls of rock called fins. Freeze–thaw helps enlarge openings in the fins. Rain and chemical weathering also shape the landscape.',
+    url:'https://www.nps.gov/brca/learn/nature/hoodoos.htm',
+    alt:'Illustration of layered fins, a rock window and hoodoos at Bryce Canyon.',
+    choices:['Openings in rock fins','Rounded beach cobbles'], clue:'Look for gaps in the fins. A window may form as cracks enlarge.',
+    worksheet:'Compare the cracks after thawing. Describe what changed and connect it to one clue at Bryce Canyon.'
+  },
+  exfoliation:{
+    question:'Which sample will leave an outer sheet?',answer:1,
+    title:'Exfoliation',place:'Royal Arches, Yosemite National Park · California',
+    labels:['Near-surface crack closed','Near-surface crack opening'],variable:'Compare · Two states of a sheeting joint',
+    stages:['Curved joint','Joint opens','Outer sheet separates'],moves:['Open the joint','Advance to separation'],
+    captions:[['A curved joint follows the surface.','The outer sheet stays attached.','The sheet stays attached in this trial.'],['A curved joint follows the surface.','The gap grows along the curved joint.','An outer sheet detaches.']],
+    read:'Exfoliation happens when sheets peel from the outside of rock along fractures that roughly follow its surface.',
+    more:'These fractures are called sheeting joints. Stress in exposed rock can help form them. The model starts with a joint already present so you can track what happens when it opens.',
+    field:'The Royal Arches are broad curves in Yosemite’s granite. Look for curved surfaces that follow the face of the cliff.',
+    url:'https://www.nps.gov/yose/learn/nature/rockfall.htm',
+    alt:'Illustration of broad nested curves rising above a wooded valley at Royal Arches.',
+    choices:['Curved sheets along the slope','A root inside a narrow crack'],clue:'The nested curves trace surfaces of broad sheets in the granite.',
+    worksheet:'Describe the shape of the fracture and the piece that separates. Where do you see a similar shape at Royal Arches?'
+  },
+  abrasion:{
+    question:'Which cobble will have rounder corners?',answer:1,
+    title:'Abrasion',place:'Cobble Beach, Acadia National Park · Maine',
+    labels:['Cobble without collisions','Cobble tumbled with others'],variable:'Change one thing · Repeated contact between cobbles',
+    stages:['Same starting cobble','After contact','After repeated contact'],moves:['Run one pass','Run more passes'],
+    captions:[['The starting cobble has sharp corners.','The cobble avoids repeated collisions.','The edges stay angular in this trial.'],['The starting cobble has sharp corners.','Collisions chip the exposed edges.','Repeated collisions round the edges.']],
+    read:'Abrasion is wear caused by scraping or bumping. Waves can roll cobbles against one another and chip off sharp corners.',
+    more:'Cobbles are larger than pebbles. Moving water transports them. Contact with other rocks wears their surfaces down.',
+    field:'At Cobble Beach, the waves repeatedly roll rocks against one another. Rounded cobbles are a clue to that repeated contact.',
+    url:'https://www.nps.gov/places/cobble-beach.htm',
+    alt:'Illustration of rounded cobbles beside waves and a wooded headland in Acadia.',
+    choices:['Rounded cobble edges','Curved sheets on a cliff'],clue:'Look at the outline of several cobbles. Repeated contact wears the corners down.',
+    worksheet:'Compare the same corner in each trial. What changed, and what would you look for on the beach?'
+  },
+  root:{
+    question:'Which sample already has a crack at the start?',answer:2,
+    title:'Root pry',place:'Lamar Canyon, Yellowstone National Park · Wyoming',
+    labels:['Crack without a root','Root growing in crack'],variable:'Change one thing · A growing root in the crack',
+    stages:['Same starting crack','Root thickens','After more growth'],moves:['Grow the root','Advance growth'],
+    captions:[['The rock already has a crack.','The two sides stay in place.','The crack stays near its original width.'],['A thin root enters the crack.','The root presses against both sides.','The growing root pushes the rock apart.']],
+    read:'Root pry starts when a root grows into an opening. As it thickens, it can slowly push the two sides farther apart.',
+    more:'Look for the part of the root touching both crack walls. Following the contact points helps explain how the crack can widen.',
+    field:'The National Park Service uses a rock face in Lamar Canyon to show how roots and ice can expand natural fractures. A root inside a widened crack is one clue to look for.',
+    url:'https://home.nps.gov/subjects/erosion/weathering.htm',
+    alt:'Illustration of roots among fractures in a layered rock face at Lamar Canyon.',
+    choices:['Roots following cracks','A cobble rolling in a wave'],clue:'Look where vegetation meets the rock and trace a root along an opening.',
+    worksheet:'Compare how wide the cracks are after both trials. Point to where the root pushes and name one clue you would look for in the field.'
+  },
+  gravity:{
+    question:'Which rock will move before impact?',answer:2,
+    title:'Gravity and rockfall',place:'El Capitan, Yosemite National Park · California',
+    labels:['Rock stops on a soft bed','Rock strikes exposed rock'],variable:'Change one thing · Landing surface in the model',
+    stages:['Loose rock at the ledge','During the fall','After impact'],moves:['Release both rocks','Show both impacts'],
+    captions:[['The loose rock starts intact.','Gravity pulls the whole rock downward.','The soft bed slows the rock. It stays intact in this trial.'],['The loose rock starts intact.','Gravity pulls the whole rock downward.','The rock breaks on impact in this trial.']],
+    read:'Gravity pulls loose rock downhill. During a rockfall, pieces can break when they strike a hard surface.',
+    more:'The fall moves the rock. A break at impact is mechanical weathering. Real impacts can have different outcomes depending on the rock, the fall, and the landing surface.',
+    field:'The National Park Service documented rockfalls from El Capitan. Loose fragments can collect in a debris pile below steep cliffs.',
+    url:'https://www.nps.gov/yose/learn/nature/rockfall.htm',
+    alt:'Illustration of a high granite cliff and angular fragments at its base.',
+    choices:['Angular debris below the cliff','A root inside a crack'],clue:'Look below the cliff for angular pieces of broken rock.',
+    worksheet:'Which step shows movement? Which trial shows mechanical weathering? Use evidence from the impact.'
+  }
+};
+const photographs = {
+  ice: [{
+    src: 'https://npgallery.nps.gov/GetAsset/60a5897fc33e4a7fbeb5ad9b9ff682a6/proxyhires.jpg',
+    page: 'https://npgallery.nps.gov/AssetDetail/60a5897fc33e4a7fbeb5ad9b9ff682a6',
+    credit: 'Bryce Canyon National Park / NPS · Public domain',
+    alt: 'Orange sedimentary rock at Bryce Canyon with narrow fins and tall hoodoos.',
+    caption: 'Fins and hoodoos at Bryce Canyon, Utah.',
+    guide: 'Find a narrow wall of rock, then compare it with a nearby isolated spire. An opening can enlarge in a fin as the rock breaks down. The photograph shows the landforms. Use the model to explain what happens inside a crack.'
+  }],
+  exfoliation: [{
+    src: 'https://upload.wikimedia.org/wikipedia/commons/c/c5/RoyalArches.jpg',
+    page: 'https://commons.wikimedia.org/wiki/File:RoyalArches.jpg',
+    credit: 'François E. Matthes / USGS · Public domain',
+    alt: 'Historic photograph of nested, curved rock surfaces on the Royal Arches cliff in Yosemite.',
+    caption: 'Royal Arches and North Dome, photographed around 1914.',
+    guide: 'Look for curved lines on the granite cliff. Trace one curve with your eyes. Compare its shape with the curved fracture in the close-up model.'
+  }],
+  abrasion: [{
+    src: 'https://www.nps.gov/common/uploads/cropped_image/primary/930C44DC-DB86-ACCC-3DEA8EEE62E62CEC.jpg?mode=crop&quality=90&width=1600',
+    page: 'https://www.nps.gov/places/cobble-beach.htm',
+    credit: 'Alex Ennes / NPS',
+    alt: 'A rocky stretch of the Acadia shoreline with round cobbles below a forest.',
+    caption: 'Cobble Beach, Acadia National Park, Maine.',
+    guide: 'Look at the outlines of the stones near the front of the photo. Wave action can move stones and make them rub or collide. Compare those outlines with the cobble that tumbled in the model.'
+  }],
+  root: [{
+    src: 'https://home.nps.gov/subjects/erosion/images/f613237e-dc66-47ac-b98f-a143d0704505Original.jpg?autorotate=false&maxwidth=1300',
+    page: 'https://www.nps.gov/media/photo/gallery-item.htm?gid=E92946A0-5614-4254-8A5B-550CD321A00C&id=f613237e-dc66-47ac-b98f-a143d0704505',
+    credit: 'Jim Peaco / NPS',
+    alt: 'A metamorphic rock wall in Lamar Canyon, Yellowstone, with many existing fractures.',
+    caption: 'Fractured rock in Lamar Canyon, Yellowstone National Park.',
+    guide: 'Trace a fracture from the edge of the rock into the wall. That opening gives a root a possible path. Switch to the root close-up to see direct contact between a root and a rock.'
+  }, {
+    src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Physical_weathering_%28mechanical_breakdown%29_of_sedimentary_rock_boulder_by_tree_roots.jpg/960px-Physical_weathering_%28mechanical_breakdown%29_of_sedimentary_rock_boulder_by_tree_roots.jpg',
+    page: 'https://commons.wikimedia.org/wiki/File:Physical_weathering_(mechanical_breakdown)_of_sedimentary_rock_boulder_by_tree_roots.jpg',
+    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    licenseName: 'CC BY-SA 4.0',
+    credit: 'Tubogmichael / Wikimedia Commons',
+    alt: 'Close-up of tree roots alongside and between pieces of a sedimentary boulder.',
+    caption: 'Root wedging close-up at a separate site from Lamar Canyon.',
+    guide: 'Follow a root to where it touches the rock on both sides. Compare that contact point with the thickening root in the model.'
+  }],
+  gravity: [{
+    src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/El_Capitan_3.jpg/960px-El_Capitan_3.jpg',
+    page: 'https://commons.wikimedia.org/wiki/File:El_Capitan_3.jpg',
+    license: 'https://creativecommons.org/licenses/by/2.0/',
+    licenseName: 'CC BY 2.0',
+    credit: 'Alex Demas / USGS',
+    alt: 'South face of El Capitan, a high granite cliff in Yosemite Valley.',
+    caption: 'El Capitan, Yosemite Valley. Rockfall debris can gather at the foot of steep cliffs.',
+    guide: 'Find the nearly vertical rock wall and imagine the path of a falling piece. Look toward the foot of the wall for where pieces could stop. Use the model to compare movement with breakage at impact.'
+  }]
+};
+let active='ice',step=0,view='model',screen='stations',chosen=-1,guess=-1;
+let holdStart=false,labels=true,photoIndex=0,photoKey='';
+let visiblePhase=0,animationId=0,playing=false,segment=null;
+const playButton=get('[data-play]');
+const speedControl=get('#lab-speed');
+let playbackRate=1;
+let renderedStation='';
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const timeline=get('#lab-stage');
+const fieldPhoto=get('[data-field-photo]');
+const worksheetButton=get('[data-worksheet-button]');
+const thumb=get('[data-photo-thumb]');
+let thumbnailKey='';
+thumb.addEventListener('error',()=>{thumb.hidden=true;});
+get('[data-photo-open]').addEventListener('click',()=>{
+  stopMotion();view='site';render();get('[data-view="site"]').focus();
+});
+const sceneNames=Object.keys(models);
+const nav=get('nav');
+const index=get('[data-station-index]');
+function button(label,action) {
+  const el=document.createElement('button');
+  el.type='button';el.textContent=label;el.addEventListener('click',action);
+  return el;
+}
+const tabs=Object.fromEntries(sceneNames.map(id => {
+  const el=button(models[id].title,()=>openStation(id));index.append(el);return [id,el];
+}));
+const reference=get('[data-review]');
+for (const id of sceneNames) {
+  const item=models[id];
+  const card=document.createElement('article');card.className='box';
+  const title=document.createElement('h3');title.textContent=item.title;
+  const copy=document.createElement('p');copy.textContent=item.read;
+  const more=button('Open station',()=>{openStation(id);tabs[id].focus();});
+  more.setAttribute('aria-label','Open '+item.title+' station');card.append(title,copy,more);get('.review-grid').append(card);
+}
+function openStation(id) {
+  if(active!==id||screen!=='stations'){
+    active=id;step=0;visiblePhase=0;view='model';chosen=-1;guess=-1;holdStart=false;photoIndex=0;
+    stopMotion();
+    get('aside details').open=false;
+  }
+  screen='stations';render();
+}
+function render() {
+  const m=models[active];
+  nav.hidden=screen!=='stations';
+  get('[data-station]').hidden=screen!=='stations';
+  get('.review').hidden=screen!=='review';
+  get('[data-worksheet-page]').hidden=screen!=='worksheet';
+  reference.setAttribute('aria-pressed',String(screen==='review'));
+  worksheetButton.setAttribute('aria-pressed',String(screen==='worksheet'));
+  reference.textContent=screen==='review'?'Back to field lab':'Quick reference';
+  worksheetButton.textContent=screen==='worksheet'?'Back to field lab':'Worksheet';
+  if(screen!=='stations')return;
+  for(const id of sceneNames) tabs[id].setAttribute('aria-pressed',String(id===active));
+  get('[data-title]').textContent=m.title;
+  get('.location').textContent=m.place;
+  all('[data-view]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.view===view)));
+  get('[data-model]').hidden=view!=='model';
+  get('[data-field]').hidden=view!=='site';
+  get('[data-question]').textContent=m.question;
+  get('[data-guesses]').replaceChildren(...['Left sample','Right sample','Both samples'].map((label,index)=>{
+    const el=button(label,()=>{guess=index;paintGuess();});el.dataset.guess=String(index);return el;
+  }));
+  paintGuess();
+  get('[data-variable]').textContent=m.variable;
+  get('[data-step-name]').textContent=m.stages[step];
+  get('[data-read]').textContent=m.read;
+  get('[data-extra]').textContent=m.more;
+  get('[data-worksheet]').textContent=m.worksheet;
+  get('[data-field-title]').textContent=m.place;
+  get('.field-copy').textContent=m.field;
+  get('[data-source]').href=m.url;
+  get('[data-photo-preview]').hidden=view!=='model';
+  if(view==='site') showPhoto();
+  else if(thumbnailKey!==active){
+    thumbnailKey=active;
+    const photo=photographs[active][0];
+    thumb.hidden=false;thumb.alt=photo.alt;thumb.src=photo.src;
+    get('[data-thumb-credit]').textContent=photo.credit;
+  }
+  get('[data-landscape]').setAttribute('aria-label',m.alt);
+  for(let i=0;i<2;i++){
+    const frame=i===0&&holdStart?0:step;
+    get('[data-label="'+i+'"]').textContent=m.labels[i]+(i===0&&holdStart?' · Start':'');
+    get('[data-caption="'+i+'"]').textContent=m.captions[i][frame];
+    get('[data-trial="'+i+'"]').setAttribute('aria-label',m.labels[i]+'. '+m.captions[i][frame]);
+  }
+  const next=get('[data-next]');
+  next.textContent=m.moves[step]||'Comparison complete';
+  next.disabled=step===m.moves.length;
+  get('[data-back]').disabled=step===0;
+  get('[data-replay]').disabled=step===0;
+  get('[data-status]').textContent=(step+1)+' / '+m.stages.length;
+  timeline.max=m.moves.length;
+  timeline.value=step;
+  timeline.setAttribute('aria-valuetext',m.stages[step]);
+  get('[data-before]').setAttribute('aria-pressed',String(holdStart));
+  get('[data-labels]').setAttribute('aria-pressed',String(labels));
+  const choices=get('[data-choices]');
+  const options = active==='ice'||active==='gravity'?[1,0]:[0,1];
+  choices.replaceChildren(...options.map(index=>{
+    const label=m.choices[index];
+    const el=button(label,()=>{chosen=index;paintEvidence();});
+    el.dataset.answer=String(index);
+    return el;
+  }));
+  paintEvidence();
+  const displayedView=active+':'+view;
+  if(renderedStation!==displayedView){
+    renderedStation=displayedView;
+    const panel=get(view==='model'?'[data-model]':'[data-field]');
+    panel.classList.remove('enter');
+    requestAnimationFrame(()=>{if(renderedStation===displayedView)panel.classList.add('enter');});
+  }
+  paint();
+  updatePlayback();
+}
+function showPhoto() {
+  const collection=photographs[active];
+  const photo=collection[photoIndex];
+  get('[data-photo-select]').hidden=collection.length<2;
+  all('[data-photo-index]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.photoIndex)===photoIndex)));
+  get('[data-photo-caption]').textContent=photo.caption;
+  get('[data-photo-guide]').textContent=photo.guide;
+  const credit=get('[data-photo]');
+  credit.textContent=photo.credit;credit.href=photo.page;
+  const license=get('[data-license]');
+  license.hidden=!photo.license;
+  if(photo.license){license.href=photo.license;license.textContent=photo.licenseName;}
+  const key=active+':'+photoIndex;
+  if(photoKey===key)return;
+  photoKey=key;
+  fieldPhoto.hidden=false;
+  get('[data-landscape]').hidden=true;
+  get('[data-photo-fallback]').hidden=true;
+  fieldPhoto.alt=photo.alt;
+  fieldPhoto.src=photo.src;
+}
+fieldPhoto.addEventListener('error',()=>{
+  fieldPhoto.hidden=true;
+  get('[data-landscape]').hidden=false;
+  get('[data-photo-fallback]').hidden=false;
+  paint();
+});
+all('[data-photo-index]').forEach(el=>el.addEventListener('click',()=>{
+  photoIndex=Number(el.dataset.photoIndex);showPhoto();
+}));
+function paintGuess() {
+  const m=models[active];
+  all('[data-guess]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.guess)===guess)));
+  get('[data-guess-status]').textContent=guess<0?'':step<m.moves.length?'Prediction recorded. Run the comparison.':guess===m.answer?'Your prediction matches the model. What did you see?':'The model showed a different result. Find the step that explains it.';
+}
+function paintEvidence() {
+  const m=models[active];
+  all('[data-answer]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.answer)===chosen)));
+  get('.evidence [role="status"]').textContent=chosen===0?m.clue:chosen===1?'Try again. Match the clue to the process at this site.':'';
+}
+function openScreen(name){stopMotion();screen=screen===name?'stations':name;render();}
+reference.addEventListener('click',()=>openScreen('review'));
+worksheetButton.addEventListener('click',()=>openScreen('worksheet'));
+get('[data-print]').addEventListener('click',()=>window.print());
+all('[data-view]').forEach(el=>el.addEventListener('click',()=>{stopMotion();view=el.dataset.view;render();}));
+get('[data-before]').addEventListener('click',()=>{holdStart=!holdStart;render();});
+get('[data-labels]').addEventListener('click',()=>{
+  labels=!labels;get('[data-labels]').setAttribute('aria-pressed',String(labels));paint();
+});
+get('[data-back]').addEventListener('click',()=>{seek(step-1);if(!step)get('[data-next]').focus();});
+get('[data-next]').addEventListener('click',()=>{
+  stopMotion();
+  if(reducedMotion.matches) seek(step+1);
+  else runSegment(step+1);
+  if(get('[data-next]').disabled) playButton.focus();
+});
+get('[data-replay]').addEventListener('click',()=>{seek(0);playButton.focus();});
+timeline.addEventListener('input',()=>seek(Number(timeline.value)));
+speedControl.addEventListener('change',()=>{playbackRate=Number(speedControl.value);});
+playButton.addEventListener('click',()=>{
+  if(playing||segment){stopMotion();return;}
+  if(reducedMotion.matches){seek(step===models[active].moves.length?0:step+1);return;}
+  if(step===models[active].moves.length)seek(0);
+  playing=true;runSegment(step+1);
+});
+reducedMotion.addEventListener('change',()=>{stopMotion();updatePlayback();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden) stopMotion();});
+
+function updatePlayback() {
+  if(reducedMotion.matches){
+    playButton.textContent=step===models[active].moves.length?'Restart model':'Show next step';
+  }else{
+    playButton.textContent=playing||segment?'Pause':step===models[active].moves.length?'Play again':visiblePhase!==step?'Resume model':'Play model';
+  }
+  const next=get('[data-next]');
+  next.disabled=!!segment||step===models[active].moves.length;
+  get('[data-replay]').disabled=step===0&&visiblePhase===0&&!segment;
+  speedControl.disabled=reducedMotion.matches;
+}
+function stopMotion() {
+  cancelAnimationFrame(animationId);
+  animationId=0;playing=false;segment=null;
+  updatePlayback();
+}
+function seek(target) {
+  stopMotion();
+  step=target;visiblePhase=target;render();
+}
+function runSegment(target) {
+  const duration=active==='ice'&&target===3?2500:active==='abrasion'?1700:1450;
+  segment={start:visiblePhase,target,duration,elapsed:0,last:performance.now(),hold:0};
+  updatePlayback();
+  animationId=requestAnimationFrame(advance);
+}
+function advance(now) {
+  const current=segment;
+  if(!current)return;
+  const delta=Math.min(80,Math.max(0,now-current.last));
+  current.last=now;
+  if(current.hold>0){
+    current.hold-=delta;
+    if(current.hold<=0){runSegment(step+1);return;}
+  }else{
+    current.elapsed+=delta*playbackRate;
+    const portion=Math.min(1,current.elapsed/current.duration);
+    const eased=portion*portion*(3-2*portion);
+    visiblePhase=current.start+(current.target-current.start)*eased;
+    paint();
+    if(portion===1){
+      step=current.target;
+      if(playing&&step<models[active].moves.length) current.hold=520;
+      else {segment=null;playing=false;}
+      render();
+      if(!segment)return;
+    }
+  }
+  animationId=requestAnimationFrame(advance);
+}
+function paint() {
+  if(screen!=='stations')return;
+  if(view==='model') all('[data-trial]').forEach(canvas=>{
+    const trial=Number(canvas.dataset.trial);draw(canvas,trial,false,trial===0&&holdStart?0:visiblePhase);
+  });
+  else if(!get('[data-landscape]').hidden)draw(get('[data-landscape]'),0,true,0);
+}
+function draw(canvas,trial,site,phase) {
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  const pixel=Math.min(window.devicePixelRatio||1,2);
+  const width=Math.round(w*pixel),height=Math.round(h*pixel);
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+  const cw=site?480:300,ch=170;
+  function interpolate(values) {
+    const left=Math.min(values.length-1,Math.floor(phase));
+    const right=Math.min(values.length-1,left+1);
+    return values[left]+(values[right]-values[left])*(phase-left);
+  }
+  const scale=Math.min(w/cw,h/ch);
+  const c=canvas.getContext('2d');
+  c.setTransform(1,0,0,1,0,0);
+  c.clearRect(0,0,width,height);
+  c.setTransform(scale*pixel,0,0,scale*pixel,(w-scale*cw)*pixel/2,(h-scale*ch)*pixel/2);
+  const clay=['#c57d59','#865239','#e6ad83'];
+  const granite=['#a8998b','#57524b','#e0d3b9'];
+  const basalt=['#8f9790','#424f4e','#c5c8ab'];
+  function path(points,fill,stroke,width=1.5) {
+    c.beginPath();
+    for(const [index,[x,y]] of points.entries()) index?c.lineTo(x,y):c.moveTo(x,y);
+    if(fill){c.closePath();c.fillStyle=fill;c.fill();}
+    if(stroke){c.lineJoin='round';c.lineCap='round';c.lineWidth=width;c.strokeStyle=stroke;c.stroke();}
+  }
+  function flat(x,y,width,height,fill){c.fillStyle=fill;c.fillRect(x,y,width,height);}
+  function ellipse(x,y,rx,ry,color){
+    c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=color;c.fill();
+  }
+  function gradient(from,to,horizon){
+    const fill=c.createLinearGradient(0,0,0,horizon);
+    fill.addColorStop(0,from);fill.addColorStop(1,to);
+    return fill;
+  }
+  function noise(x){const n=Math.sin(x*127.1+311.7)*43758.5453;return n-Math.floor(n);}
+  function rock(points,palette,seed=0,bands=0) {
+    c.save();
+    path(points,gradient(palette[2],palette[0],160),palette[1]);
+    c.clip();
+    c.globalAlpha=.27;
+    for(let i=0;i<85;i++){
+      const x=noise(seed+i*2)*cw,y=noise(seed+i*2+1)*ch;
+      path([[x,y],[x+1+noise(i)*6,y+noise(i+42)*2]],null,i%2?palette[1]:palette[2],.9);
+    }
+    for(let i=0;i<bands;i++){
+      const y=24+15*i;
+      path([[0,y+4],[72,y],[144,y+5],[219,y-1],[cw,y+4]],null,i%2?palette[1]:palette[2],i%3===0?3:1.5);
+    }
+    c.restore();
+  }
+  function arrow(x,y,dX,dY,color='#20473d') {
+    const angle=Math.atan2(dY-y,dX-x);
+    path([[x,y],[dX,dY]],null,color,2);
+    path([[dX-7*Math.cos(angle-.6),dY-7*Math.sin(angle-.6)],[dX,dY],[dX-7*Math.cos(angle+.6),dY-7*Math.sin(angle+.6)]],null,color,2);
+  }
+  function tag(label,x,y) {
+    if(!labels||scale<.77)return;
+    c.font='700 12px system-ui';
+    const width=c.measureText(label).width;
+    flat(x-width/2-5,y-12,width+10,17,'#f6f0dc');
+    c.fillStyle='#263934';c.textAlign='center';c.fillText(label,x,y);
+  }
+  function stone(x,y,r,round=false,tone=granite) {
+    if(round){ellipse(x,y,r,r*.65,tone[0]);ellipse(x-r*.2,y-r*.24,r*.43,r*.17,tone[2]);return;}
+    rock([[x-r,y+.45*r],[x-.7*r,y-.5*r],[x+.2*r,y-.8*r],[x+.9*r,y-.22*r],[x+r,y+.5*r],[x+.1*r,y+.65*r]],tone,x+y);
+  }
+  function tree(x,y,size){
+    path([[x,y],[x,y-size*.98]],null,'#493c30',1.5);
+    path([[x-size*.34,y-3],[x,y-size],[x+size*.32,y-3],[x+1,y-8]],'#294c41');
+  }
+  flat(0,0,cw,ch,gradient('#dce9e8','#f2eee0',150));
+  if(site){
+    if(active==='ice'){
+      path([[0,134],[48,107],[136,107],[195,75],[244,99],[315,73],[400,87],[479,68],[480,170],[0,170]],'#b26d54');
+      for(let i=0;i<11;i++){
+        const x=i*47-11,y=70+noise(i+15)*52;
+        rock([[x-18,170],[x-10,y+37],[x-4,y+24],[x-9,y+15],[x+1,y+5],[x+10,y],[x+20,y+10],[x+14,y+23],[x+22,y+34],[x+32,170]],clay,15+i,10);
+      }
+      rock([[158,170],[168,103],[181,78],[210,72],[241,81],[257,112],[268,170]],clay,13,10);
+      path([[194,147],[188,126],[195,108],[205,103],[216,105],[224,117],[222,133],[213,148]],'#e3e7d4','#764f3d');
+      tag('Window in a rock fin',230,49);arrow(235,55,212,102);
+    } else if(active==='abrasion'){
+      flat(0,45,480,125,gradient('#6cabb5','#afdcd4',170));
+      path([[0,53],[27,55],[61,72],[118,75],[148,95],[0,126]],'#4d6d54');
+      for(let i=0;i<17;i++) tree(3+i*7,61+noise(i+4)*20,11+noise(i)*19);
+      for(let i=0;i<4;i++){
+        const y=64+20*i;
+        path([[119,y+16],[203,y+8],[295,y+15],[387,y-1],[477,y+4]],null,'#e0f1df',2);
+      }
+      path([[0,114],[89,106],[194,125],[275,127],[368,145],[480,153],[480,170],[0,170]],'#8f8a79');
+      for(let i=0;i<65;i++){
+        const x=noise(i)*480,y=113+noise(i*2+70)*57;
+        if(y>110+x*.076)stone(x,y,3+noise(90+i)*9,true,i%3===0?granite:basalt);
+      }
+      tag('Rounded cobbles',103,92);arrow(103,100,125,130);
+    } else if(active==='root'){
+      rock([[0,51],[70,26],[157,41],[230,32],[323,22],[390,55],[480,39],[480,170],[0,170]],basalt,33,10);
+      for(let i=0;i<9;i++){
+        const x=i*59;
+        path([[x+7,57],[x+34,91],[x+13,120],[x+36,169]],null,'#4a554b',2);
+      }
+      for(let i=0;i<7;i++) tree(129+i*23,42+noise(i+20)*8,15+noise(i)*25);
+      path([[246,37],[250,61],[270,79],[249,118],[264,148]],null,'#6d482b',5);
+      path([[250,61],[229,85],[236,109]],null,'#6d482b',3);
+      tag('Root in a fracture',343,94);arrow(300,101,256,112);
+    } else {
+      rock([[12,149],[57,100],[97,60],[143,30],[229,17],[324,32],[383,64],[431,115],[454,150],[444,170],[12,170]],granite,42);
+      if(active==='exfoliation'){
+        for(let i=0;i<5;i++){
+          const y=24+i*14;
+          path([[79,y+84],[136,y+32],[192,y+12],[256,y+3],[306,y+9],[360,y+35],[390,y+75]],null,i%2?'#e4d8c3':'#635a50',2);
+        }
+        tag('Curved sheets',371,34);arrow(342,44,291,70);
+      } else {
+        rock([[147,30],[223,18],[305,35],[341,66],[328,151],[121,151],[136,98]],granite,5,9);
+        for(let i=0;i<9;i++){
+          const x=125+i*28;
+          stone(x,144+noise(i+3)*12,3+noise(i)*7,false,granite);
+        }
+        tag('Debris at cliff base',381,121);arrow(381,128,344,148);
+      }
+      for(let i=0;i<33;i++) tree(7+i*15,170+noise(i+2)*8,10+noise(i+15)*16);
+    }
+    return;
+  }
+  flat(0,146,cw,24,'#9b8d72');
+  if(active==='ice'||active==='root'){
+    const isIce=active==='ice', tone=isIce?clay:basalt;
+    const repeatedCycle=Math.max(0,phase-2);
+    const cycleWave=isIce&&repeatedCycle>0?Math.sin(repeatedCycle*Math.PI*4):0;
+    const cycleWidening=cycleWave>0?cycleWave*1.5:0;
+    const gap=trial?(isIce?interpolate([4,11,11,23])+cycleWidening:interpolate([4,10,20])):4;
+    const bottom=trial?(isIce?interpolate([0,0,0,19]):interpolate([0,0,15])):0;
+    const joint=[[150,53],[143,78],[158,102],[143,124],[149,147]];
+    const edge=(direction)=>joint.map(([x,y],i)=>[x+direction*(i===4?bottom:gap),y]);
+    const l=edge(-1),r=edge(1);
+    path([[18,147],[277,147],[289,157],[8,157]],'#756a56');
+    rock([[22,147],[30,99],[74,69],[112,51],...l],tone,38,9);
+    rock([...r,[277,147],[266,101],[230,74],[197,53],r[0]],tone,58,9);
+    if(trial&&isIce&&phase<2.93){
+      const iceAmount=phase<=2?Math.max(0,1-Math.abs(1-phase)):Math.max(0,cycleWave);
+      const depth=(1-iceAmount)*7;
+      const fillShape=[[l[0][0],l[0][1]+depth],...l.slice(1,4),...r.slice(1,4).reverse(),[r[0][0],r[0][1]+depth]];
+      const waterOpacity=phase>2.7?Math.max(0,1-(phase-2.7)*4):1;
+      c.globalAlpha=waterOpacity;
+      path(fillShape,'#397fa5');
+      c.globalAlpha=iceAmount*waterOpacity;
+      path(fillShape,'#c0edff');
+      if(iceAmount>.08){
+        path([[147,66],[153,76],[148,85],[158,94],[152,109]],null,'#6bb3d2',1.4);
+        const reach=12+iceAmount*20;
+        arrow(140,85,140-reach,85);arrow(160,85,160+reach,85);
+      }
+      c.globalAlpha=waterOpacity;
+      tag(iceAmount>.5?'Expanding ice':'Liquid water',150,28);arrow(150,34,150,51);
+      c.globalAlpha=1;
+    }
+    if(trial&&!isIce){
+      path([[150,52],[151,31],[141,20]],null,'#48765b',3);
+      ellipse(141,22,13,5,'#527e4f');ellipse(157,28,10,4,'#608d53');
+      const rootWidth=interpolate([4,11,21]);
+      const tipProgress=Math.min(1,phase/2);
+      const tip=[143+6*tipProgress,124+23*tipProgress];
+      const growingRoot=[...joint.slice(0,4),tip];
+      path(growingRoot,null,'#744b33',rootWidth);
+      path(growingRoot,null,'#bb8c57',rootWidth*.3);
+      const sideRoot=Math.max(0,phase-1);
+      if(sideRoot>0)path([[153,98],[153+11*sideRoot,98+11*sideRoot]],null,'#805138',rootWidth*.25);
+      if(phase>.66){arrow(137,78,114,78);arrow(161,78,184,78);}
+      tag('Growing root',222,35);
+    }
+    if(!trial)tag(isIce?'Dry fracture':'Empty fracture',150,29);
+  } else if(active==='exfoliation'){
+    const lift=trial?interpolate([0,8,25]):0;
+    const dome=[[24,147],[37,125],[63,99],[93,78],[124,64],[151,58],[176,62],[203,76],[234,101],[270,147]];
+    const surface=dome.slice(1,-1);
+    rock(dome,granite,15);
+    path(dome.slice(2,-2).map(([x,y])=>[x,y+28]),null,'#6c6258',2);
+    const separate=([x,y],offset)=>{
+      const taper=.34+.66*(x-37)/197;
+      return [x+lift*.52,y+offset-lift*taper];
+    };
+    const outer=surface.map(point=>separate(point,-7));
+    rock([...outer,...surface.map(point=>separate(point,4)).reverse()],granite,60);
+    if(lift<4)tag('Sheeting joint',155,34);
+    if(lift) {tag('Outer sheet',212,24);arrow(205,30,194,64-lift);}
+  } else if(active==='abrasion'){
+    flat(0,105,300,65,gradient('#7fb4bc','#416c71',170));
+    for(let i=0;i<13;i++)stone(noise(i+13)*300,142+noise(i+73)*29,6+noise(i+8)*9,true,i%2?granite:basalt);
+    const round=trial?interpolate([0,.45,1]):0;
+    const hard=[[72,131],[73,92],[111,51],[161,52],[199,65],[220,93],[202,130],[151,140]];
+    const smooth=[[77,118],[82,80],[116,58],[161,53],[188,68],[207,94],[193,122],[150,138]];
+    const points=hard.map(([x,y],i)=>[x+(smooth[i][0]-x)*round,y+(smooth[i][1]-y)*round]);
+    if(round===0) rock(points,granite,49);
+    else {
+      c.beginPath();
+      const end=points.at(-1);c.moveTo((end[0]+points[0][0])/2,(end[1]+points[0][1])/2);
+      points.forEach(([x,y],i)=>{
+        const end=points[(i+1)%points.length];
+        c.quadraticCurveTo(x,y,(x+end[0])/2,(y+end[1])/2);
+      });
+      c.closePath();
+      c.fillStyle=gradient(granite[2],granite[0],155);c.fill();
+      c.strokeStyle=granite[1];c.lineWidth=1.5;c.stroke();
+      ellipse(128,83,29,8,'#cfbfa8');
+    }
+    if(trial&&phase>0){
+      const pass=phase<1?phase:(phase-1)*3;
+      const travel=Math.sin(Math.PI*(pass%1));
+      const turn=(pass%1)*1.6;
+      const wave=4*Math.sin(phase*Math.PI*4);
+      for(let i=0;i<3;i++)path([[2,115+i*9],[26,113+i*9+wave],[45,117+i*9],[63,115+i*9-wave]],null,'#b8d9d7',1.4);
+      const roll=(x,y,rotation)=>{
+        c.save();c.translate(x,y);c.rotate(rotation);stone(0,0,11,true,basalt);c.restore();
+      };
+      roll(49+travel*30,76+travel*15,turn);
+      roll(256-travel*36,80+travel*13,-turn);
+      arrow(34,54,79,65,'#275b72');arrow(267,57,224,67,'#275b72');
+      for(let i=0;i<Math.floor(phase*3);i++)stone(204+i*7,124+noise(i+30)*15,2.3,false,clay);
+      if(travel>.78){
+        for(let i=0;i<3;i++)stone(216+i*5,91+(travel-.78)*55+i*5,2.1,false,granite);
+      }
+    }
+    tag('Compare the same edge',150,22);
+  } else {
+    rock([[0,27],[94,27],[112,55],[91,73],[77,88],[78,146],[0,146]],granite,91,8);
+    if(trial)rock([[81,146],[122,142],[172,146],[218,140],[300,145],[300,170],[78,170]],granite,80);
+    else {
+      flat(78,146,222,24,'#8a7250');
+      for(let i=0;i<25;i++)ellipse(85+i*9,151+noise(i+30)*14,3,1.4,'#c6a77e');
+    }
+    const distance=Math.min(1,phase/1.78),x=95+distance*99,y=18+114*distance*distance;
+    const impact=Math.min(1,Math.max(0,(phase-1.78)/.22));
+    if(impact===0||!trial){
+      c.save();c.translate(x,y);c.rotate(distance*.65);stone(0,0,19,false,granite);c.restore();
+    }else{
+      for(let i=0;i<7;i++){
+        const spread=i-3;
+        const fleckX=x+spread*(3+9*impact);
+        const fleckY=140-32*Math.sin(Math.PI*impact)*(.35+noise(i+10)*.65)+noise(i+30)*6;
+        c.save();c.translate(fleckX,fleckY);c.rotate(impact*spread*.34);stone(0,0,4+noise(i)*6,false,granite);c.restore();
+      }
+      if(impact<.91){
+        c.globalAlpha=(1-impact)*.46;
+        ellipse(x,143,13+impact*29,3+impact*6,'#d9c6a5');
+        c.globalAlpha=1;
+      }
+    }
+    if(phase>.3&&phase<1.65)arrow(x+25,y,x+25,y+29);
+    if(phase>=1.98)tag(trial?'Impact fragments':'Rock stays intact',205,100);
+  }
+}
+const resize=new ResizeObserver(paint);
+all('canvas').forEach(canvas=>resize.observe(canvas));
+render();
+})();
+</script>
+</div>
+<script>/* added by site/build.py: the way back to the unit room */
+(function(){var d=document,a=d.createElement('a');a.href="../../unit-5/index.html";a.textContent="Back to Unit 5";a.id='site-back';
+a.style.cssText='display:block;box-sizing:border-box;margin:0;background:#111;color:#fff;font:600 17px/1.3 Verdana,sans-serif;padding:8px 18px;text-decoration:underline;position:static;text-align:left';
+d.documentElement.insertBefore(a,d.body);var s=d.createElement('style');s.textContent='@media print{#site-back{display:none!important}}';d.head.appendChild(s)})();</script></body>
+</html>

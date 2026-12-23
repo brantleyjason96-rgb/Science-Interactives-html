@@ -1,0 +1,3037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth's Structure &amp; The Plates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Unit 4 shared design tokens (locked in Activity 1; reuse verbatim in 2–4) ===== */
+:root {
+  color-scheme: light;
+  /* UI */
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #eef1f4;
+  --border: #d5d9de;
+  --text: #1c2430;
+  --text-muted: #4f5b69;
+  --accent: #2b6cb0;          /* the ONE "press or move this" color */
+  --accent-strong: #1f5590;
+  --accent-soft: #dbe8f6;
+  --on-accent: #ffffff;
+  --focus: #f0a500;
+  --lang-secondary: #6b7280;  /* second-language companion line */
+  --correct: #2f9e44;         /* feedback only, always with ✓ + word */
+  --correct-soft: #e3f4e6;
+  --incorrect: #c0392b;       /* feedback only, always with ✗ + word */
+  --incorrect-soft: #fbe6e3;
+  /* Diagram language */
+  --continental: #c99a5b;
+  --continental-edge: #8a6436;
+  --oceanic: #4a6a7a;
+  --oceanic-edge: #2c4452;
+  --mystery: #9aa0a6;
+  --mystery-edge: #5f656b;
+  --lithosphere-mantle: #8c6f5a;   /* rigid upper mantle under the crust */
+  --asthenosphere: #d9895a;        /* soft flowing mantle */
+  --mantle-deep: #b8643e;
+  --mantle-hot: #e8452c;           /* convection arrow, rising end */
+  --mantle-cool: #f2a93b;          /* convection arrow, sinking end */
+  --water: #7fb3d5;
+  --sky: #dcecf7;
+  --stage-label: #1c2430;
+  --stage-label-halo: rgba(255,255,255,.85);
+  /* Boundary accents */
+  --divergent: #2f9e8f;
+  --convergent: #c0392b;
+  --transform: #7b5ea7;
+  /* Type */
+  --font-head: 'Lexend', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-arabic: 'Noto Sans Arabic', 'Atkinson Hyperlegible', sans-serif;
+  --fs-body: 17px;
+  --fs-small: 14px;
+  --fs-min: 13px;
+  --fs-secondary: 0.82em;          /* translated line ≈ 80% of English */
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12161c; --surface: #1b2129; --surface-2: #232b35; --border: #36404c;
+    --text: #e8ecf1; --text-muted: #a9b4c0;
+    --accent: #5a9be0; --accent-strong: #7fb2ea; --accent-soft: #1e3450; --on-accent: #0b1320;
+    --focus: #ffc23d; --lang-secondary: #9ca3af;
+    --correct: #4cc265; --correct-soft: #173222; --incorrect: #ef6a5b; --incorrect-soft: #3a1c19;
+    --continental: #c99a5b; --continental-edge: #e0bb86; --oceanic: #6a8fa1; --oceanic-edge: #a3c2d1;
+    --mystery: #7d848b; --mystery-edge: #b7bdc3;
+    --lithosphere-mantle: #6e5646; --asthenosphere: #a8603a; --mantle-deep: #7e3f24;
+    --mantle-hot: #ff6a4d; --mantle-cool: #ffbf5a;
+    --water: #2f5f80; --sky: #1a2a3a;
+    --stage-label: #f1f4f8; --stage-label-halo: rgba(10,14,20,.8);
+    --divergent: #45c2b1; --convergent: #ef6a5b; --transform: #a488d0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12161c; --surface: #1b2129; --surface-2: #232b35; --border: #36404c;
+  --text: #e8ecf1; --text-muted: #a9b4c0;
+  --accent: #5a9be0; --accent-strong: #7fb2ea; --accent-soft: #1e3450; --on-accent: #0b1320;
+  --focus: #ffc23d; --lang-secondary: #9ca3af;
+  --correct: #4cc265; --correct-soft: #173222; --incorrect: #ef6a5b; --incorrect-soft: #3a1c19;
+  --continental: #c99a5b; --continental-edge: #e0bb86; --oceanic: #6a8fa1; --oceanic-edge: #a3c2d1;
+  --mystery: #7d848b; --mystery-edge: #b7bdc3;
+  --lithosphere-mantle: #6e5646; --asthenosphere: #a8603a; --mantle-deep: #7e3f24;
+  --mantle-hot: #ff6a4d; --mantle-cool: #ffbf5a;
+  --water: #2f5f80; --sky: #1a2a3a;
+  --stage-label: #f1f4f8; --stage-label-halo: rgba(10,14,20,.8);
+  --divergent: #45c2b1; --convergent: #ef6a5b; --transform: #a488d0;
+}
+
+/* ===== Stage (Unit 4 · Activity 1) — all rules scoped under .u4-stage ===== */
+.u4-stage {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; font-family: var(--font-body);
+}
+.u4-stage .u4-stage-fig { position: relative; background: var(--sky); line-height: 0; }
+.u4-stage .u4-stage-svg {
+  display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; overflow: hidden;
+}
+
+/* ---- layers ---- */
+.u4-stage .u4-sky { fill: var(--sky); }
+.u4-stage .u4-water { fill: var(--water); opacity: .9; }
+.u4-stage .u4-water-top { stroke: var(--oceanic-edge); stroke-width: 2; opacity: .45; }
+.u4-stage .u4-cont { fill: var(--continental); stroke: var(--continental-edge); stroke-width: 2.5; stroke-linejoin: round; }
+.u4-stage .u4-oce { fill: var(--oceanic); stroke: var(--oceanic-edge); stroke-width: 2.5; stroke-linejoin: round; }
+.u4-stage .u4-lith { fill: var(--lithosphere-mantle); }
+.u4-stage .u4-plate-lith { stroke: var(--mantle-deep); stroke-width: 2; stroke-linejoin: round; }
+.u4-stage .u4-asth { fill: url(#u4-asth-fill); }
+.u4-stage .u4-asth-front { opacity: .62; pointer-events: none; }
+.u4-stage .u4-surface { stroke: var(--stage-label); stroke-width: 1.6; opacity: .7; pointer-events: none; }
+.u4-stage .u4-asth-top { stroke: var(--mantle-deep); stroke-width: 3; }
+.u4-stage .u4-tex { stroke: none; pointer-events: none; }
+.u4-stage .u4-tex-c { fill: var(--continental-edge); opacity: .45; }
+.u4-stage .u4-tex-o { fill: none; stroke: var(--oceanic-edge); stroke-width: 2; stroke-linecap: round; opacity: .35; }
+.u4-stage .u4-myst { fill: var(--mystery); stroke: var(--mystery-edge); stroke-width: 2.5; }
+.u4-stage .u4-q { fill: var(--surface); stroke: var(--mystery-edge); stroke-width: 3; paint-order: stroke; font-family: var(--font-head); font-weight: 700; }
+.u4-stage .u4-guide { stroke: var(--stage-label); stroke-width: 2; stroke-dasharray: 7 6; opacity: .55; }
+.u4-stage .u4-guide-continental { stroke: var(--continental-edge); stroke-width: 3; opacity: 1; stroke-dasharray: none; }
+.u4-stage .u4-guide-oceanic { stroke: var(--oceanic-edge); stroke-width: 3; opacity: 1; stroke-dasharray: none; }
+.u4-stage .u4-ghost { fill: none; stroke: var(--stage-label); stroke-width: 2; stroke-dasharray: 6 6; opacity: .5; }
+.u4-stage .u4-magma { fill: url(#u4-magma); stroke: var(--mantle-hot); stroke-width: 2; }
+.u4-stage .u4-bracket { fill: none; stroke: var(--stage-label); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.u4-stage.u4-hl-lith .u4-bracket { stroke: var(--accent); stroke-width: 4; }
+
+/* ---- convection: the unit's signature arrows ---- */
+.u4-stage .u4-flow { fill: none; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 12 16; }
+.u4-stage .u4-flow-head { stroke: none; }
+
+/* ---- motion arrows, icons, pills ---- */
+.u4-stage .u4-motion-line { fill: none; stroke: var(--stage-label); stroke-width: 7; stroke-linecap: round; }
+.u4-stage .u4-motion-halo { fill: none; stroke: var(--stage-label-halo); stroke-width: 13; stroke-linecap: round; }
+.u4-stage .u4-icon-bg { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.u4-stage .u4-pill { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.u4-stage .u4-toast .u4-pill { stroke: var(--accent); }
+
+/* ---- labels ---- */
+.u4-stage .u4-lbl { pointer-events: none; }
+.u4-stage .u4-t {
+  font-family: var(--font-body); fill: var(--stage-label);
+  paint-order: stroke; stroke: var(--stage-label-halo); stroke-width: 4px; stroke-linejoin: round;
+}
+.u4-stage .u4-strong .u4-t { font-weight: 700; }
+.u4-stage .u4-strong .u4-t.u4-alt, .u4-stage .u4-t.u4-alt { font-weight: 400; fill: var(--lang-secondary); }
+.u4-stage .u4-t.u4-rtl { font-family: var(--font-arabic); }
+.u4-stage .u4-soft .u4-t { font-style: italic; }
+.u4-stage .u4-flowlbl .u4-t { font-weight: 700; }
+.u4-stage .u4-pill + .u4-t, .u4-stage .u4-hint .u4-t, .u4-stage .u4-toast .u4-t { stroke: none; }
+.u4-stage .u4-readout { font-family: var(--font-head); font-weight: 700; }
+
+/* ---- Michigan inset ---- */
+.u4-stage .u4-inset-box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; opacity: .96; }
+.u4-stage .u4-inset-lake { fill: var(--water); opacity: .55; }
+.u4-stage .u4-mi { fill: var(--continental); stroke: var(--continental-edge); stroke-width: 1.5; stroke-linejoin: round; }
+.u4-stage .u4-pin { fill: var(--mantle-hot); stroke: var(--surface); stroke-width: 1.5; }
+.u4-stage .u4-pin-dot { fill: var(--surface); }
+.u4-stage .u4-leader { fill: none; stroke: var(--stage-label); stroke-width: 1.5; opacity: .6; }
+
+/* ---- tappable layers ---- */
+.u4-stage .u4-hit { cursor: pointer; outline: none; }
+.u4-stage .u4-hitarea { fill: transparent; stroke: none; pointer-events: all; }
+.u4-stage .u4-hl {
+  fill: var(--accent); fill-opacity: 0; stroke: var(--accent); stroke-width: 0; stroke-linejoin: round;
+  pointer-events: none; transition: fill-opacity .15s, stroke-width .15s;
+}
+.u4-stage .u4-hit:hover .u4-hl { fill-opacity: .1; stroke-width: 3; }
+.u4-stage .u4-hit:focus-visible .u4-hl { fill-opacity: .14; stroke-width: 5; stroke-dasharray: 10 6; }
+.u4-stage .u4-hit.is-hl .u4-hl { fill-opacity: .2; stroke-width: 5; stroke-dasharray: none; }
+.u4-stage[data-mode="float"] .u4-stage-ctrl { display: none; } /* heat is irrelevant to floating */
+.u4-stage[data-mode="explore"] .u4-hits { display: inline; }
+.u4-stage:not([data-mode="explore"]) .u4-hits { display: none; }
+
+/* ---- controls: heat slider + caption ---- */
+.u4-stage .u4-stage-ctrl {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px;
+  padding: 8px 16px 9px; border-top: 1px solid var(--border); background: var(--surface);
+}
+.u4-stage .u4-heat { display: flex; align-items: center; gap: 12px; flex: 0 1 320px; min-width: 250px; }
+.u4-stage .u4-heat-lbl { font-family: var(--font-head); font-weight: 600; font-size: var(--fs-small); line-height: 1.2; flex: 0 0 auto; }
+.u4-stage .u4-heat-track { flex: 1 1 auto; min-width: 150px; }
+.u4-stage .u4-heat-input {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 30px; margin: 0; background: transparent; cursor: pointer;
+}
+.u4-stage .u4-heat-input::-webkit-slider-runnable-track {
+  height: 10px; border-radius: 5px; border: 1px solid var(--border);
+  background: linear-gradient(90deg, var(--mantle-cool), var(--mantle-hot));
+}
+.u4-stage .u4-heat-input::-moz-range-track {
+  height: 10px; border-radius: 5px; border: 1px solid var(--border);
+  background: linear-gradient(90deg, var(--mantle-cool), var(--mantle-hot));
+}
+.u4-stage .u4-heat-input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%;
+  background: var(--accent); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--accent-strong);
+}
+.u4-stage .u4-heat-input::-moz-range-thumb {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface);
+}
+.u4-stage .u4-heat-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.u4-stage .u4-heat-input:disabled { cursor: not-allowed; }
+.u4-stage.u4-heat-off .u4-heat { opacity: .5; }
+.u4-stage .u4-heat-ticks { display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: var(--fs-min); color: var(--text-muted); line-height: 1.15; }
+.u4-stage .u4-tick:nth-child(2) { text-align: center; }
+.u4-stage .u4-tick:nth-child(3) { text-align: end; }
+.u4-stage .u4-tick.is-on { color: var(--text); font-weight: 700; }
+.u4-stage .u4-en, .u4-stage .u4-alt { display: block; }
+.u4-stage .u4-alt { color: var(--lang-secondary); font-size: var(--fs-secondary); font-weight: 400; }
+.u4-stage .u4-rtl { font-family: var(--font-arabic); direction: rtl; text-align: right; }
+.u4-stage .u4-cap { flex: 1 1 300px; min-width: 0; }
+.u4-stage .u4-cap-main { font-weight: 700; font-size: var(--fs-body); line-height: 1.3; }
+.u4-stage .u4-cap-note { font-size: var(--fs-min); color: var(--text-muted); line-height: 1.3; margin-top: 2px; }
+.u4-stage .u4-cap-main:empty, .u4-stage .u4-cap-note:empty { display: none; }
+.u4-stage.u4-narrow .u4-stage-ctrl { padding: 8px 12px 10px; }
+.u4-stage.u4-narrow .u4-heat { flex-basis: 100%; min-width: 0; }
+.u4-stage.u4-narrow .u4-cap-main { font-size: var(--fs-small); }
+
+@media (prefers-reduced-motion: reduce) {
+  .u4-stage .u4-hl { transition: none; }
+}
+
+/* Dark theme: keep oceanic crust clearly darker blue-gray than continental tan (stage-side only, no token change) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .u4-stage .u4-oce { filter: url(#u4-darken); stroke-opacity: .55; }
+  :root:not([data-theme="light"]) .u4-stage .u4-tex-o { opacity: .16; }
+}
+:root[data-theme="dark"] .u4-stage .u4-oce { filter: url(#u4-darken); stroke-opacity: .55; }
+:root[data-theme="dark"] .u4-stage .u4-tex-o { opacity: .16; }
+
+
+/* ============================================================
+   App shell styles. Colors ONLY via var(--token). ES2019, no libs.
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html,body{height:100%;margin:0;}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:var(--font-body); font-size:var(--fs-body);
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit;}
+h1,h2,h3{font-family:var(--font-head);margin:0 0 6px;}
+p{margin:0 0 10px;}
+a{color:var(--accent);}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+#app{display:flex;flex-direction:column;min-height:100vh;}
+
+/* ---- Header ---- */
+.app-header{
+  flex:0 0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;
+  padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border);
+}
+.app-header .titles{flex:1 1 260px;min-width:0;}
+.app-header h1{font-size:19px;line-height:1.2;}
+.app-header .subtitle{font-size:var(--fs-small);color:var(--text-muted);}
+.step-bar{display:flex;gap:6px;flex-wrap:wrap;}
+.step-btn{
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  border-radius:999px;padding:7px 12px;min-height:38px;cursor:pointer;
+  font-size:var(--fs-small);display:flex;align-items:center;gap:6px;
+}
+.step-btn .num{
+  width:20px;height:20px;border-radius:50%;background:var(--border);color:var(--surface);
+  display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:0 0 auto;
+}
+.step-btn[aria-current="step"]{background:var(--accent-soft);border-color:var(--accent);font-weight:700;}
+.step-btn[aria-current="step"] .num{background:var(--accent);color:var(--on-accent);}
+.step-btn.is-done .num{background:var(--correct);color:#fff;}
+.step-btn:disabled{opacity:.45;cursor:not-allowed;}
+.header-controls{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.header-controls select{
+  min-height:38px;border:1px solid var(--border);border-radius:8px;background:var(--surface);
+  color:var(--text);padding:4px 8px;
+}
+.theme-toggle{
+  min-height:38px;min-width:38px;border:1px solid var(--border);border-radius:8px;background:var(--surface);
+  cursor:pointer;
+}
+
+/* ---- Main layout ---- */
+#mainLayout{flex:1 1 auto;display:flex;min-height:0;}
+#stageWrap{flex:0 0 58%;min-width:0;padding:12px;overflow:auto;border-right:1px solid var(--border);background:var(--surface-2);}
+#stageContainer{width:100%;min-height:420px;}
+#panel{flex:1 1 42%;min-width:0;display:flex;flex-direction:column;min-height:0;background:var(--surface);}
+.panel-body{flex:1 1 auto;overflow-y:auto;padding:16px;}
+.action-bar{
+  flex:0 0 auto;position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--border);
+  padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+}
+
+@media (max-width:900px){
+  #mainLayout{flex-direction:column;}
+  #stageWrap{flex:0 0 auto;border-right:none;border-bottom:1px solid var(--border);}
+  #stageContainer{min-height:300px;}
+  #panel{flex:1 1 auto;}
+}
+
+/* ---- Bilingual text ---- */
+.bi{display:block;}
+.bi-en{display:block;font-weight:600;}
+.bi-alt{display:block;color:var(--lang-secondary);font-size:var(--fs-secondary);margin-top:2px;font-weight:400;}
+.bi-alt[lang="ar"]{font-family:var(--font-arabic);}
+.bi-inline{display:inline;}
+p .bi-en,label .bi-en{font-weight:400;}
+
+/* ---- Read-aloud ---- */
+.with-speak{display:flex;align-items:flex-start;gap:8px;}
+.speaker-btn{
+  flex:0 0 auto;width:34px;height:34px;min-width:34px;min-height:34px;border-radius:50%;
+  border:1px solid var(--border);background:var(--surface-2);cursor:pointer;font-size:16px;line-height:1;
+  display:flex;align-items:center;justify-content:center;color:var(--text);
+}
+.speaker-btn:hover{background:var(--accent-soft);}
+.speaker-btn svg{display:block;}
+#voiceNote{
+  position:fixed;left:50%;bottom:12px;transform:translateX(-50%);background:var(--text);color:var(--bg);
+  padding:8px 14px;border-radius:8px;font-size:var(--fs-small);z-index:50;max-width:90vw;text-align:center;
+}
+#voiceNote[hidden]{display:none;}
+
+/* ---- Buttons ---- */
+.btn{
+  border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  padding:9px 16px;min-height:38px;cursor:pointer;font-weight:600;
+}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+.btn-primary:hover:not(:disabled){background:var(--accent-strong);}
+.btn-danger{background:var(--incorrect-soft);border-color:var(--incorrect);color:var(--incorrect);}
+
+/* ---- Choice groups ---- */
+.choice-group{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px;}
+.choice-btn{
+  border:2px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;
+  padding:9px 14px;min-height:44px;cursor:pointer;text-align:left;
+}
+.choice-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);}
+.choice-btn[aria-pressed="true"]::before{content:"✓ ";}
+.choice-btn .bi-en{display:inline;}
+fieldset{border:none;padding:0;margin:0 0 14px;}
+legend{font-weight:600;padding:0 0 4px;}
+
+/* ---- Cards ---- */
+.card{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2);padding:12px;margin:0 0 12px;}
+.card .chip{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:middle;}
+.chip-continental{background:var(--continental);border:1px solid var(--continental-edge);}
+.chip-oceanic{background:var(--oceanic);border:1px solid var(--oceanic-edge);}
+.chip-lithosphere{background:var(--lithosphere-mantle);}
+.chip-asthenosphere{background:var(--asthenosphere);}
+.chip-crust{background:var(--continental);}
+
+/* ---- Checklist ---- */
+.checklist{list-style:none;margin:0 0 14px;padding:0;}
+.checklist li{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border);}
+.checklist .mark{
+  flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.checklist li.done .mark{background:var(--correct);border-color:var(--correct);color:#fff;}
+.checklist-summary{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin:10px 0 16px;}
+
+/* ---- Compare panel ---- */
+.compare{border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin:10px 0;background:var(--surface-2);}
+.compare .result-badge{
+  display:inline-flex;align-items:flex-start;gap:6px;font-weight:700;border-radius:999px;padding:5px 12px;margin:6px 0;
+}
+.result-badge.correct{background:var(--correct-soft);color:var(--correct);}
+.result-badge.incorrect{background:var(--incorrect-soft);color:var(--incorrect);}
+.result-badge .badge-symbol{line-height:1.3;}
+.compare .sg-link{font-size:var(--fs-small);color:var(--text-muted);margin-top:8px;}
+
+/* ---- Item pills ---- */
+.item-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.item-pill{
+  border:1px solid var(--border);background:var(--surface-2);border-radius:999px;padding:5px 10px;
+  min-height:32px;cursor:pointer;font-size:var(--fs-small);
+}
+.item-pill[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700;}
+.item-pill.correct{border-color:var(--correct);background:var(--correct-soft);color:var(--correct);}
+.item-pill.incorrect{border-color:var(--incorrect);background:var(--incorrect-soft);color:var(--incorrect);}
+.item-pill[aria-current="true"].correct,.item-pill[aria-current="true"].incorrect{font-weight:700;}
+.item-pill:disabled{opacity:.4;cursor:not-allowed;}
+
+/* ---- Explore card highlight ---- */
+.card-flash{outline:3px solid var(--focus);outline-offset:2px;animation:cardFlash 1.6s ease-out;}
+@keyframes cardFlash{from{background:var(--accent-soft);}to{background:var(--surface-2);}}
+@media (prefers-reduced-motion:reduce){.card-flash{animation:none;outline:3px solid var(--focus);}}
+
+/* ---- Turn-in ---- */
+.field{margin:0 0 14px;}
+.field label{display:block;font-weight:600;margin-bottom:4px;}
+.field input[type="text"],.field select{
+  width:100%;max-width:360px;border:1px solid var(--border);border-radius:8px;padding:9px 10px;
+  min-height:40px;background:var(--surface);color:var(--text);
+}
+.field .field-error{color:var(--incorrect);font-size:var(--fs-small);margin-top:4px;display:none;}
+.field.has-error input,.field.has-error select{border-color:var(--incorrect);}
+.field.has-error .field-error{display:block;}
+.log-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin:10px 0;}
+table.log-table{border-collapse:collapse;width:100%;min-width:640px;font-size:var(--fs-small);}
+table.log-table th,table.log-table td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top;}
+table.log-table thead th{background:var(--surface-2);position:sticky;top:0;}
+.status-line{font-size:var(--fs-small);color:var(--correct);margin-left:8px;}
+.log-note{font-size:var(--fs-small);color:var(--text-muted);}
+.coming-up{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;}
+.coming-up .b-icon{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:var(--fs-small);text-align:center;width:90px;}
+.coming-up svg{width:44px;height:44px;}
+.app-footer{padding:10px 16px;font-size:var(--fs-min);color:var(--text-muted);border-top:1px solid var(--border);background:var(--surface);}
+
+/* ---- Answer key overlay ---- */
+.answer-key-panel{margin:0;padding:14px 16px;background:var(--accent-soft);border-bottom:2px solid var(--accent);}
+.key-table{border-collapse:collapse;width:100%;font-size:var(--fs-small);}
+.key-table th,.key-table td{border:1px solid var(--border);padding:6px 8px;text-align:left;}
+
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <div class="titles">
+      <h1>Earth's Structure &amp; The Plates</h1>
+      <div class="subtitle">Unit 4 · Activity 1</div>
+    </div>
+    <nav class="step-bar" id="stepBar" aria-label="Activity steps"></nav>
+    <div class="header-controls">
+      <label class="visually-hidden" for="langSelect">Language</label>
+      <select id="langSelect"></select>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
+    </div>
+  </header>
+
+  <div id="mainLayout">
+    <div id="stageWrap">
+      <div id="stageContainer"></div>
+    </div>
+    <div id="panel">
+      <div class="panel-body" id="panelBody"></div>
+      <div class="action-bar" id="actionBar"></div>
+    </div>
+  </div>
+
+  <footer class="app-footer" id="appFooter"></footer>
+</div>
+<div id="voiceNote" role="status" aria-live="polite" hidden></div>
+<div id="iconSpriteHost" hidden aria-hidden="true"></div>
+
+<script>
+/* ============================================================
+   MODEL — the one authoritative model for Activity 1.
+   The stage animation, the grader, the feedback text, the turn-in
+   log, and the teacher answer key ALL call these functions.
+   Never recompute an outcome anywhere else.
+   Activity 2 reuses CRUST, crustDensity(), and collide() unchanged.
+   ============================================================ */
+const MODEL = (() => {
+  'use strict';
+
+  // ---- Crust + mantle properties (8th-grade textbook values) ----
+  const CRUST = {
+    continental: { rock: 'granite', density: 2.7, thicknessKm: [30, 70], ageMaxYrs: 4e9 },
+    oceanic:     { rock: 'basalt',  density: 3.0, thicknessKm: [5, 10],  ageMaxYrs: 2e8 }
+  };
+  const MANTLE_DENSITY = 3.3;          // asthenosphere, g/cm³
+  const DENSITY_CUTOFF = 2.85;         // below → continental, above → oceanic
+
+  /** Properties of a crust type plus how high it floats.
+   *  floatHeight = fraction of an equal-size block that sits ABOVE the
+   *  mantle surface (isostasy: 1 − ρcrust / ρmantle). Bigger = floats higher. */
+  function crustDensity(type) {
+    const c = CRUST[type];
+    if (!c) throw new Error('Unknown crust type: ' + type);
+    return { type, ...c, floatHeight: 1 - c.density / MANTLE_DENSITY };
+  }
+
+  /** Classify a sample from its properties. Density decides; rock type agrees. */
+  function classify(sample) {
+    return sample.density < DENSITY_CUTOFF ? 'continental' : 'oceanic';
+  }
+
+  /** floatHeight for any sample (known type or mystery block with a density). */
+  function floatHeightOf(sample) {
+    const d = sample.density != null ? sample.density : CRUST[sample.kind].density;
+    return 1 - d / MANTLE_DENSITY;
+  }
+
+  /** Two crust types meet. The denser one sinks beneath the other.
+   *  Same type → no simple winner at this level (Activity 2 handles C-C / O-O). */
+  function collide(typeA, typeB) {
+    const a = CRUST[typeA].density, b = CRUST[typeB].density;
+    if (a === b) return { sinks: null, stays: null };
+    return a > b ? { sinks: typeA, stays: typeB } : { sinks: typeB, stays: typeA };
+  }
+
+  // ---- Convection ----
+  // A cell spans x0..x1 (0..1 across the stage). rise: 'left' | 'right' = the
+  // side where hot mantle rises. Asthenosphere depth y: 0 = top, 1 = bottom.
+  // Heat level: 1 = Low, 2 = Medium, 3 = High.
+  const HEAT_SPEED = { 1: 1, 2: 2, 3: 3.2 };   // relative current speed
+  function heatSpeed(heat) { return HEAT_SPEED[heat] || 1; }
+
+  function spin(cell) { return cell.rise === 'left' ? 1 : -1; } // +1 = clockwise on screen
+
+  /** Flow vector at a point inside a cell (screen coords: +y is DOWN).
+   *  Drives the arrow animation. Returns {vx, vy} scaled by heat. */
+  function convectionDirection(cell, x, y, heat) {
+    const cx = (cell.x0 + cell.x1) / 2, rx = (cell.x1 - cell.x0) / 2;
+    const cy = 0.5, ry = 0.5;
+    const s = spin(cell) * heatSpeed(heat || 1);
+    return { vx: -s * (y - cy) / ry, vy: s * (x - cx) / rx };
+  }
+
+  /** Direction of flow along the TOP of the mantle at x: +1 right, −1 left, 0 none. */
+  function surfaceFlow(cells, x) {
+    const cell = cells.find(c => x >= c.x0 && x <= c.x1);
+    return cell ? spin(cell) : 0;
+  }
+
+  /** Signed horizontal plate velocity (relative units; + = right).
+   *  Average surface flow under the plate × heat speed. */
+  function plateVelocity(cells, plate, heat) {
+    const N = 20; let sum = 0;
+    for (let i = 0; i <= N; i++) sum += surfaceFlow(cells, plate.x0 + (plate.x1 - plate.x0) * i / N);
+    const v = (sum / (N + 1)) * heatSpeed(heat);
+    return Math.abs(v) < 1e-9 ? 0 : v;
+  }
+
+  /** Two plates meeting at a boundary: do they move apart, together, or not at all? */
+  function boundaryMotion(cells, leftPlate, rightPlate, heat) {
+    const rel = plateVelocity(cells, rightPlate, heat) - plateVelocity(cells, leftPlate, heat);
+    return rel > 0 ? 'apart' : rel < 0 ? 'together' : 'none';
+  }
+
+  // ---- Practice items (scene config for the stage + what is asked) ----
+  // Text for every key lives in content-en.js (English) and the I18N dictionary.
+  const ITEMS = [
+    { id: 'F1', sg: '4, 24', round: 'float', promptKey: 'q.f1',
+      scene: { type: 'float', blocks: [{ id: 'A', kind: 'continental', label: 'stage.continental' },
+                                       { id: 'B', kind: 'oceanic', label: 'stage.oceanic' }], sameSize: true },
+      ask: 'higher',
+      choices: ['continental', 'oceanic'],
+      reasons: ['lessDense', 'moreMass', 'thinner', 'older'] },
+    { id: 'F2', sg: '4, 23', round: 'float', promptKey: 'q.f2',
+      scene: { type: 'collide', blocks: [{ id: 'A', kind: 'continental', label: 'stage.continental' },
+                                         { id: 'B', kind: 'oceanic', label: 'stage.oceanic' }] },
+      ask: 'sinks',
+      choices: ['continental', 'oceanic'],
+      reasons: ['moreDense', 'thicker', 'heavier', 'younger'] },
+    { id: 'F3', sg: '24', round: 'float', promptKey: 'q.f3',
+      scene: { type: 'float', blocks: [{ id: 'M', kind: 'mystery', label: 'stage.mystery',
+               sample: { rock: 'basalt', density: 3.0, ageYrs: 8e7, thicknessKm: 7 } }], sameSize: true },
+      ask: 'mystery',
+      choices: ['continental', 'oceanic'],
+      floats: ['high', 'low'] },
+    { id: 'F4', sg: '24', round: 'float', promptKey: 'q.f4',
+      scene: { type: 'float', blocks: [{ id: 'M', kind: 'mystery', label: 'stage.mystery',
+               sample: { rock: 'granite', density: 2.7, ageYrs: 2e9, thicknessKm: 40 } }], sameSize: true },
+      ask: 'mystery',
+      choices: ['continental', 'oceanic'],
+      floats: ['high', 'low'] },
+    { id: 'C1', sg: '1, 21, 37', round: 'current', promptKey: 'q.c1',
+      scene: { type: 'current', cells: [{ x0: 0.1, x1: 0.9, rise: 'left' }],
+               plates: [{ id: 'P', x0: 0.3, x1: 0.7, kind: 'oceanic', label: 'stage.plate' }], heat: 2 },
+      ask: 'direction',
+      choices: ['left', 'right', 'none'] },
+    { id: 'C2', sg: '18, 30', round: 'current', promptKey: 'q.c2',
+      scene: { type: 'current', cells: [{ x0: 0, x1: 0.5, rise: 'right' }, { x0: 0.5, x1: 1, rise: 'left' }],
+               plates: [{ id: 'A', x0: 0.08, x1: 0.49, kind: 'oceanic', label: 'stage.plateA' },
+                        { id: 'B', x0: 0.51, x1: 0.92, kind: 'oceanic', label: 'stage.plateB' }], heat: 2 },
+      ask: 'boundary',
+      choices: ['apart', 'together', 'none'] },
+    { id: 'C3', sg: '19', round: 'current', promptKey: 'q.c3',
+      scene: { type: 'current', cells: [{ x0: 0, x1: 0.5, rise: 'left' }, { x0: 0.5, x1: 1, rise: 'right' }],
+               plates: [{ id: 'A', x0: 0.08, x1: 0.49, kind: 'continental', label: 'stage.plateA' },
+                        { id: 'B', x0: 0.51, x1: 0.92, kind: 'oceanic', label: 'stage.plateB' }], heat: 2 },
+      ask: 'boundary',
+      choices: ['apart', 'together', 'none'] },
+    { id: 'C4', sg: '21', round: 'current', promptKey: 'q.c4',
+      scene: { type: 'current', cells: [{ x0: 0.1, x1: 0.9, rise: 'left' }],
+               plates: [{ id: 'P', x0: 0.3, x1: 0.7, kind: 'oceanic', label: 'stage.plate' }],
+               heat: 1, heatTo: 3 },
+      ask: 'heat',
+      choices: ['increase', 'decrease', 'same'],
+      reasons: ['hotRisesFaster', 'hotSinks', 'meltsPlate'] }
+  ];
+  const itemById = id => ITEMS.find(i => i.id === id);
+
+  /** What actually happens in an item's scene — computed ONLY from the model. */
+  function outcomeOf(item) {
+    const sc = item.scene;
+    switch (item.ask) {
+      case 'higher': {
+        const [a, b] = sc.blocks;
+        return { choice: floatHeightOf(a) > floatHeightOf(b) ? a.kind : b.kind, reason: 'lessDense' };
+      }
+      case 'sinks': {
+        const [a, b] = sc.blocks;
+        return { choice: collide(a.kind, b.kind).sinks, reason: 'moreDense' };
+      }
+      case 'mystery': {
+        const s = sc.blocks[0].sample;
+        const kind = classify(s);
+        // "high" = floats as high as continental crust does
+        const fh = floatHeightOf(s), mid = (crustDensity('continental').floatHeight + crustDensity('oceanic').floatHeight) / 2;
+        return { choice: kind, float: fh > mid ? 'high' : 'low' };
+      }
+      case 'direction': {
+        const v = plateVelocity(sc.cells, sc.plates[0], sc.heat);
+        return { choice: v > 0 ? 'right' : v < 0 ? 'left' : 'none' };
+      }
+      case 'boundary':
+        return { choice: boundaryMotion(sc.cells, sc.plates[0], sc.plates[1], sc.heat) };
+      case 'heat': {
+        const p = sc.plates[0];
+        const before = Math.abs(plateVelocity(sc.cells, p, sc.heat));
+        const after  = Math.abs(plateVelocity(sc.cells, p, sc.heatTo));
+        return { choice: after > before ? 'increase' : after < before ? 'decrease' : 'same', reason: 'hotRisesFaster' };
+      }
+    }
+    throw new Error('Unknown ask: ' + item.ask);
+  }
+
+  // Which misconception each wrong reason reveals.
+  const REASON_MISTAKE = {
+    moreMass: 'massNotDensity', heavier: 'massNotDensity',
+    thinner: 'thicknessNotDensity', thicker: 'thicknessNotDensity',
+    older: 'ageNotCause', younger: 'ageNotCause',
+    hotSinks: 'risingSinkingSwap', meltsPlate: 'heatWrongMechanism'
+  };
+
+  /** Grade a prediction. prediction = { choice, reason?, float? }.
+   *  Returns { correct, outcome, mistake, parts } where mistake is null or one of
+   *  MISTAKES (→ feedback key 'fb.' + mistake). parts = which pieces were right. */
+  function evaluate(item, prediction) {
+    const out = outcomeOf(item);
+    const p = prediction || {};
+    const choiceOK = p.choice === out.choice;
+    let mistake = null, parts = { choice: choiceOK };
+
+    switch (item.ask) {
+      case 'higher':
+      case 'sinks': {
+        const reasonOK = p.reason === out.reason;
+        parts.reason = reasonOK;
+        if (!choiceOK && (reasonOK || !REASON_MISTAKE[p.reason])) mistake = 'densityReversed';
+        else if (!reasonOK) mistake = REASON_MISTAKE[p.reason] || 'densityReversed';
+        break;
+      }
+      case 'mystery': {
+        const floatOK = p.float === out.float;
+        parts.float = floatOK;
+        if (!choiceOK) mistake = 'rockTypeSwap';
+        else if (!floatOK) mistake = 'densityReversed';
+        break;
+      }
+      case 'direction':
+        if (!choiceOK) mistake = p.choice === 'none' ? 'noMotion' : 'flowReversed';
+        break;
+      case 'boundary':
+        if (!choiceOK) mistake = p.choice === 'none' ? 'noMotion' : 'risingSinkingSwap';
+        break;
+      case 'heat': {
+        const reasonOK = p.reason === out.reason;
+        parts.reason = reasonOK;
+        if (!choiceOK) mistake = p.choice === 'same' ? 'heatNoEffect' : 'heatSpeedReversed';
+        else if (!reasonOK) mistake = REASON_MISTAKE[p.reason];
+        break;
+      }
+    }
+    return { correct: mistake === null, outcome: out, mistake, parts };
+  }
+
+  /** Every mistake category evaluate() can return — used by the i18n audit. */
+  const MISTAKES = ['densityReversed', 'thicknessNotDensity', 'massNotDensity', 'ageNotCause',
+    'rockTypeSwap', 'flowReversed', 'risingSinkingSwap', 'heatSpeedReversed',
+    'heatWrongMechanism', 'heatNoEffect', 'noMotion'];
+
+  /** Teacher answer key, derived by running the model — never hand-typed. */
+  function answerKey() {
+    return ITEMS.map(it => ({ id: it.id, promptKey: it.promptKey, answer: outcomeOf(it) }));
+  }
+
+  return { CRUST, MANTLE_DENSITY, crustDensity, classify, floatHeightOf, collide,
+    heatSpeed, convectionDirection, surfaceFlow, plateVelocity, boundaryMotion,
+    ITEMS, itemById, outcomeOf, evaluate, MISTAKES, answerKey };
+})();
+
+
+/* ============================================================
+   CONTENT_EN — authoritative ENGLISH text for all science content:
+   stage labels, vocab cards, crust ID cards, practice items,
+   and feedback. The shell's I18N dictionary must contain every key
+   here in all 5 languages (en copied verbatim from this file).
+   Shell adds its own UI-chrome keys (buttons, step names, turn-in…).
+   Rules: short sentences, one idea per sentence, same terms every time.
+   ============================================================ */
+const CONTENT_EN = {
+  /* ---- Stage labels (drawn inside the SVG by Stage) ---- */
+  'stage.crust': 'Crust',
+  'stage.lithosphere': 'Lithosphere',
+  'stage.asthenosphere': 'Asthenosphere',
+  'stage.upperMantle': 'Rigid upper mantle',
+  'stage.continental': 'Continental crust',
+  'stage.oceanic': 'Oceanic crust',
+  'stage.mystery': 'Mystery block',
+  'stage.ocean': 'Ocean',
+  'stage.plate': 'Plate',
+  'stage.plateA': 'Plate A',
+  'stage.plateB': 'Plate B',
+  'stage.rising': 'Hot mantle rises',
+  'stage.sinking': 'Cool mantle sinks',
+  'stage.heat': 'Mantle heat',
+  'stage.heatLow': 'Low',
+  'stage.heatMed': 'Medium',
+  'stage.heatHigh': 'High',
+  'stage.capLow': 'Cooler mantle → slow currents → plates creep slowly',
+  'stage.capMed': 'Warmer mantle → faster currents → plates move faster',
+  'stage.capHigh': 'Hottest mantle → fastest currents → plates move fastest',
+  'stage.speedNote': 'Sped up! Real plates move about 2–10 cm per year — about as fast as your fingernails grow.',
+  'stage.youAreHere': 'You are here',
+  'stage.naPlate': 'North American Plate',
+  'stage.tapLayer': 'Tap a layer to learn its name',
+  'stage.sameSize': 'Same-size samples',
+  'stage.released': 'Released!',
+
+  /* ---- Explore: layer vocab cards ---- */
+  'vocab.crust.term': 'Crust',
+  'vocab.crust.def': 'The thin, rocky outer layer of Earth. We live on the crust. There are two kinds: continental and oceanic.',
+  'vocab.lithosphere.term': 'Lithosphere',
+  'vocab.lithosphere.def': 'The lithosphere is the crust plus the uppermost part of the mantle. It is solid, but it is broken into plates.',
+  'vocab.asthenosphere.term': 'Asthenosphere',
+  'vocab.asthenosphere.def': 'The hot, soft layer of the upper mantle under the lithosphere. It flows very slowly, like thick putty. Convection currents happen here.',
+  'vocab.plate.term': 'Plates (tectonic plates)',
+  'vocab.plate.def': 'The large and small separate slabs of the lithosphere that move slowly over Earth\'s upper layers. Michigan is on the North American Plate.',
+  'vocab.convection.term': 'Convection current',
+  'vocab.convection.def': 'The transfer of thermal energy that makes hot mantle material rise and cooler material sink. Convection currents are the main cause of plate movement.',
+
+  /* ---- Explore: crust ID cards ---- */
+  'id.continental.title': 'Continental crust',
+  'id.continental.rock': 'Rock: granite',
+  'id.continental.density': 'Density: about 2.7 g/cm³ (less dense)',
+  'id.continental.thick': 'Thickness: 30–70 km (thick)',
+  'id.continental.age': 'Age: up to 4 billion years (old)',
+  'id.oceanic.title': 'Oceanic crust',
+  'id.oceanic.rock': 'Rock: basalt',
+  'id.oceanic.density': 'Density: about 3.0 g/cm³ (more dense)',
+  'id.oceanic.thick': 'Thickness: 5–10 km (thin)',
+  'id.oceanic.age': 'Age: less than 200 million years (young)',
+  'id.mantle.density': 'The mantle is about 3.3 g/cm³. Both crusts are less dense, so both float on it.',
+
+  /* ---- Explore: guided task instructions ---- */
+  'ex.intro': 'This is a slice of Earth, seen from the side. Try all three tasks.',
+  'ex.taskA': 'A. Tap each layer: crust, lithosphere, and asthenosphere.',
+  'ex.taskB': 'B. Move the heat slider. Watch the orange currents and the plates.',
+  'ex.taskC': 'C. Tap both crust blocks to open their ID cards.',
+  'ex.heatDone': 'Nice! More heat makes the convection currents flow faster. The plates on top ride along.',
+  'ex.mantleTap': 'Where the current rises, it pushes up and outward. Where it sinks, it pulls the plates together.',
+
+  /* ---- Practice prompts ---- */
+  'q.f1': 'Two same-size blocks will drop onto the mantle. Which block will float higher?',
+  'q.f2': 'Now the two crust blocks are pushed together. When they meet, which one will sink under the other?',
+  'q.f3': 'Read the mystery block\'s ID card: basalt, 3.0 g/cm³, 80 million years old, 7 km thick. What kind of crust is it? Will it float high or low?',
+  'q.f4': 'Read the mystery block\'s ID card: granite, 2.7 g/cm³, 2 billion years old, 40 km thick. What kind of crust is it? Will it float high or low?',
+  'q.c1': 'Hot mantle rises on the left and cool mantle sinks on the right. Which way will the plate on top move?',
+  'q.c2': 'Two currents rise together in the middle. What will the two plates above them do?',
+  'q.c3': 'Two currents sink together in the middle. What will the two plates above them do?',
+  'q.c4': 'The mantle heat is Low. It will be turned up to High. What will happen to the plate\'s speed?',
+  'q.pickChoice': 'Your prediction:',
+  'q.pickReason': 'Why?',
+  'q.pickFloat': 'Will it float high or low?',
+
+  /* ---- Choice labels ---- */
+  'ch.continental': 'Continental crust',
+  'ch.oceanic': 'Oceanic crust',
+  'ch.high': 'Floats high',
+  'ch.low': 'Floats low',
+  'ch.left': '← Moves left',
+  'ch.right': 'Moves right →',
+  'ch.none': 'Will not move',
+  'ch.apart': '← → Move apart',
+  'ch.together': '→ ← Move together',
+  'ch.increase': 'Speeds up',
+  'ch.decrease': 'Slows down',
+  'ch.same': 'Stays the same',
+
+  /* ---- Reason labels ---- */
+  'rs.lessDense': 'It is less dense.',
+  'rs.moreMass': 'It has more mass (it is heavier).',
+  'rs.thinner': 'It is thinner.',
+  'rs.older': 'It is older.',
+  'rs.moreDense': 'It is more dense.',
+  'rs.thicker': 'It is thicker.',
+  'rs.heavier': 'It is heavier.',
+  'rs.younger': 'It is younger.',
+  'rs.hotRisesFaster': 'Hotter mantle rises and flows faster.',
+  'rs.hotSinks': 'Hot mantle sinks faster.',
+  'rs.meltsPlate': 'The heat melts the plate.',
+
+  /* ---- Outcome sentences (shown in the Compare panel, from MODEL.outcomeOf) ---- */
+  'out.F1': 'The continental block floated higher. Granite is less dense than basalt.',
+  'out.F2': 'The oceanic crust sank under the continental crust. Denser crust sinks.',
+  'out.F3': 'It was oceanic crust. Basalt is dense, so it floated low.',
+  'out.F4': 'It was continental crust. Granite is less dense, so it floated high.',
+  'out.C1': 'The plate moved right. It rode along the top of the current, from the rising side to the sinking side.',
+  'out.C2': 'The plates moved apart (away from each other). The rising current pushes up and outward and splits the lithosphere.',
+  'out.C3': 'The plates moved together. The sinking current pulls the plates toward each other. The denser oceanic plate starts to sink under.',
+  'out.C4': 'The plate sped up. Hotter mantle rises and flows faster, so it carries the plate faster.',
+
+  /* ---- Feedback (key = 'fb.' + MODEL.evaluate().mistake) ---- */
+  'fb.correct': 'Your prediction matched what happened.',
+  'fb.partial': 'Your answer was right, but check your reason.',
+  'fb.densityReversed': 'You had the densities flipped. Basalt (oceanic) is denser than granite (continental).',
+  'fb.thicknessNotDensity': 'Thickness does not decide it. How high a block floats depends on density, not size.',
+  'fb.massNotDensity': 'Heavier is not the same as denser. Density is how tightly packed the material is.',
+  'fb.ageNotCause': 'Age is a clue, but it does not make crust float or sink. Check the density.',
+  'fb.rockTypeSwap': 'Check the rock type. Granite goes with continental crust. Basalt goes with oceanic crust.',
+  'fb.flowReversed': 'Follow the arrow along the top of the current. The plate rides in that direction.',
+  'fb.risingSinkingSwap': 'Hot mantle rises and spreads out. Cool mantle sinks and pulls in. Check which one is happening in the middle.',
+  'fb.heatSpeedReversed': 'More heat makes the currents stronger, so the plate moves faster, not slower.',
+  'fb.heatWrongMechanism': 'The heat does not melt the plate here. It makes the mantle rise and flow faster.',
+  'fb.heatNoEffect': 'Heat changes how fast the mantle flows. Watch the plate speed as the heat goes up.',
+  'fb.noMotion': 'Convection never stops. The plate on top always gets carried along.',
+  'fb.next': 'Read what happened, then press Next.',
+  'sg.link': 'Study guide connection:'
+};
+
+
+/* ============================================================
+   Stage — Unit 4 · Activity 1 cross-section + animation engine.
+   Global `Stage` → Stage.mount(container, {model, label}) and Stage.ICON_SPRITE.
+   Every outcome (flow direction, plate velocity, float height, who sinks)
+   is read from MODEL. The stage only draws what MODEL says.
+   Reusable diagram defs (copy verbatim into later activities):
+     #u4-conv-hot-left / #u4-conv-hot-right  convection stroke gradients (hot → cool)
+     #u4-arrowhead                           motion-arrow marker
+     #u4-asth-fill, #u4-hot-glow, #u4-magma  mantle fills
+   ============================================================ */
+var Stage = (function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var PI = Math.PI;
+  var AMP = 2.2;       // ONE shared visual amplification of MODEL.floatHeightOf (same for every block)
+  var DASH_K = 38;     // dash flow, svg units/s per MODEL.heatSpeed unit
+  var PLATE_K = 15;    // plate drift, svg units/s per MODEL.plateVelocity unit
+  var EXPLORE_CELLS = [{ x0: 0, x1: 0.5, rise: 'left' }, { x0: 0.5, x1: 1, rise: 'right' }];
+  var EXPLORE_PLATES = { continental: { x0: 0, x1: 0.47 }, oceanic: { x0: 0.47, x1: 1 } };
+  var HEAT_KEYS = { 1: 'stage.heatLow', 2: 'stage.heatMed', 3: 'stage.heatHigh' };
+  var CAP_KEYS = { 1: 'stage.capLow', 2: 'stage.capMed', 3: 'stage.capHigh' };
+  var uid = 0;
+
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    if (attrs) for (var k in attrs) if (attrs[k] != null) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function hel(tag, cls, parent) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function r1(n) { return Math.round(n * 10) / 10; }
+  function poly(list) { return list.map(function (p, i) { return (i ? 'L' : 'M') + r1(p[0]) + ',' + r1(p[1]); }).join(''); }
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+
+  /* ---------- Boundary icons (shared sprite + inline copies) ---------- */
+  function iconBody(kind) {
+    var c = 'var(--' + kind + ')';
+    var S = 'style="fill:none;stroke:' + c + ';stroke-width:4;stroke-linecap:round"';
+    var F = 'style="fill:' + c + '"';
+    var B = 'style="fill:' + c + ';opacity:.28"';
+    if (kind === 'divergent') {
+      return '<rect x="3" y="31" width="18" height="9" rx="2" ' + B + '/><rect x="27" y="31" width="18" height="9" rx="2" ' + B + '/>' +
+        '<path d="M21 18H11M27 18H37" ' + S + '/><path d="M4 18l9-7v14zM44 18l-9-7v14z" ' + F + '/>' +
+        '<path d="M24 27v17" style="fill:none;stroke:' + c + ';stroke-width:2.5;stroke-dasharray:3 3"/>';
+    }
+    if (kind === 'convergent') {
+      return '<rect x="3" y="31" width="20.5" height="9" rx="2" ' + B + '/><rect x="24.5" y="31" width="20.5" height="9" rx="2" ' + B + '/>' +
+        '<path d="M4 18h9M44 18h-9" ' + S + '/><path d="M22 18l-9-7v14zM26 18l9-7v14z" ' + F + '/>';
+    }
+    return '<rect x="3" y="6" width="42" height="16" rx="2" ' + B + '/><rect x="3" y="26" width="42" height="16" rx="2" ' + B + '/>' +
+      '<path d="M8 14h24M40 34H16" ' + S + '/><path d="M42 14l-9-6v12zM6 34l9-6v12z" ' + F + '/>';
+  }
+  var ICON_SPRITE = '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" ' +
+    'style="position:absolute;width:0;height:0;overflow:hidden">' +
+    ['divergent', 'convergent', 'transform'].map(function (k) {
+      return '<symbol id="u4-icon-' + k + '" viewBox="0 0 48 48">' + iconBody(k) + '</symbol>';
+    }).join('') + '</svg>';
+
+  var DEFS = '<linearGradient id="u4-conv-hot-left" x1="0" y1="0" x2="1" y2="0">' +
+    '<stop offset="0" style="stop-color:var(--mantle-hot)"/><stop offset="1" style="stop-color:var(--mantle-cool)"/></linearGradient>' +
+    '<linearGradient id="u4-conv-hot-right" x1="1" y1="0" x2="0" y2="0">' +
+    '<stop offset="0" style="stop-color:var(--mantle-hot)"/><stop offset="1" style="stop-color:var(--mantle-cool)"/></linearGradient>' +
+    '<marker id="u4-arrowhead" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="3.2" markerHeight="3.2" ' +
+    'orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10z" style="fill:var(--stage-label)"/></marker>' +
+    '<linearGradient id="u4-asth-fill" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" style="stop-color:var(--asthenosphere)"/><stop offset="1" style="stop-color:var(--mantle-deep)"/></linearGradient>' +
+    '<radialGradient id="u4-hot-glow"><stop offset="0" style="stop-color:var(--mantle-hot);stop-opacity:.5"/>' +
+    '<stop offset="1" style="stop-color:var(--mantle-hot);stop-opacity:0"/></radialGradient>' +
+    '<filter id="u4-darken" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.3"/>' +
+    '<feComponentTransfer><feFuncR type="linear" slope=".64"/><feFuncG type="linear" slope=".64"/><feFuncB type="linear" slope=".68"/></feComponentTransfer></filter>' +
+    '<linearGradient id="u4-magma" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" style="stop-color:var(--mantle-hot)"/><stop offset="1" style="stop-color:var(--asthenosphere)"/></linearGradient>';
+
+  /* ---------- Michigan (lon, lat), simplified by hand ---------- */
+  var MI_LP = [[-86.82, 41.76], [-84.8, 41.7], [-83.45, 41.73], [-83.3, 42.05], [-83.1, 42.3], [-82.9, 42.45], [-82.5, 42.6],
+    [-82.42, 42.97], [-82.52, 43.5], [-82.62, 43.85], [-82.8, 44.05], [-83.05, 44.05], [-83.3, 43.93], [-83.6, 43.73],
+    [-83.92, 43.62], [-83.95, 43.85], [-83.6, 44.05], [-83.35, 44.3], [-83.32, 44.7], [-83.4, 45.05], [-83.6, 45.3],
+    [-84.1, 45.52], [-84.5, 45.68], [-84.73, 45.78], [-85.0, 45.73], [-85.1, 45.42], [-85.38, 45.25], [-85.5, 44.95],
+    [-85.6, 44.78], [-85.65, 45.05], [-85.85, 45.0], [-86.1, 44.95], [-86.25, 44.6], [-86.4, 44.2], [-86.5, 43.9],
+    [-86.45, 43.5], [-86.25, 43.05], [-86.2, 42.75], [-86.3, 42.4], [-86.55, 42.1]];
+  var MI_UP = [[-83.85, 46.05], [-84.1, 46.3], [-84.4, 46.5], [-84.65, 46.47], [-84.95, 46.75], [-85.4, 46.7], [-85.95, 46.68],
+    [-86.5, 46.45], [-86.9, 46.47], [-87.35, 46.5], [-87.6, 46.8], [-88.0, 46.92], [-88.25, 47.0], [-87.95, 47.25],
+    [-87.75, 47.45], [-88.2, 47.4], [-88.6, 47.2], [-89.0, 46.95], [-89.4, 46.85], [-89.9, 46.7], [-90.42, 46.57],
+    [-90.1, 46.35], [-89.2, 46.12], [-88.6, 46.0], [-88.1, 45.8], [-87.8, 45.4], [-87.6, 45.1], [-87.45, 45.35],
+    [-87.2, 45.6], [-87.0, 45.75], [-86.7, 45.85], [-86.6, 45.65], [-86.4, 45.9], [-85.95, 46.0], [-85.5, 46.1],
+    [-85.0, 46.02], [-84.75, 45.9], [-84.35, 45.98]];
+  var MI_PIN = [-85.0, 41.94]; // Coldwater, MI
+  function miXY(p) { return [(p[0] + 90.6) * 0.72, 47.6 - p[1]]; }
+
+  /* ================================================================ */
+  function mount(container, opts) {
+    opts = opts || {};
+    var M = opts.model || (typeof MODEL !== 'undefined' ? MODEL : null);
+    if (!M) throw new Error('Stage.mount needs {model: MODEL}');
+    var labelFn = typeof opts.label === 'function' ? opts.label : function (k) { return { en: k, alt: '' }; };
+    var id = 'u4s' + (++uid);
+    var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    function reduced() { return !!(mq && mq.matches); }
+    function L(key) {
+      var r = null;
+      try { r = labelFn(key); } catch (e) { r = null; }
+      if (typeof r === 'string') r = { en: r };
+      r = r || {};
+      return { en: r.en != null ? String(r.en) : key, alt: r.alt ? String(r.alt) : '', rtl: !!r.rtl };
+    }
+    function aria(key) { var r = L(key); return r.en + (r.alt ? ' — ' + r.alt : ''); }
+
+    var S = { mode: 'explore', scene: null, heat: 1, hs: 1, hl: null, released: false, anim: null,
+      phase: 0, toast: 0, dead: false, narrow: false };
+    var W = 1000, H = 560, FS = 18, FSS = 15;
+    var listeners = {};
+    var labels = [], hits = {}, loops = [], tick = null, ctx = {};
+    function emit(ev, arg) {
+      (listeners[ev] || []).slice().forEach(function (fn) { try { fn(arg); } catch (e) { console.error(e); } });
+    }
+
+    /* ---------- DOM skeleton ---------- */
+    var root = hel('div', 'u4-stage');
+    var fig = hel('div', 'u4-stage-fig', root);
+    var svg = el('svg', { class: 'u4-stage-svg', role: 'group', focusable: 'false' }, fig);
+    var defs = el('defs', null, svg);
+    defs.innerHTML = DEFS;
+    var gScene = el('g', { 'aria-hidden': 'true' }, svg);
+    var gHits = el('g', { class: 'u4-hits' }, svg);
+    var gTop = el('g', { 'aria-hidden': 'true', class: 'u4-top' }, svg);
+
+    var ctrl = hel('div', 'u4-stage-ctrl', root);
+    var heatBox = hel('div', 'u4-heat', ctrl);
+    var heatLbl = hel('label', 'u4-heat-lbl', heatBox);
+    heatLbl.htmlFor = id + '-heat';
+    var track = hel('div', 'u4-heat-track', heatBox);
+    var input = hel('input', 'u4-heat-input', track);
+    input.type = 'range'; input.id = id + '-heat';
+    input.setAttribute('min', '1'); input.setAttribute('max', '3'); input.setAttribute('step', '1'); input.value = '1';
+    var tickRow = hel('div', 'u4-heat-ticks', track);
+    tickRow.setAttribute('aria-hidden', 'true');
+    var tickEls = [1, 2, 3].map(function () { return hel('span', 'u4-tick', tickRow); });
+    var cap = hel('div', 'u4-cap', ctrl);
+    cap.setAttribute('aria-live', 'polite');
+    var capMain = hel('div', 'u4-cap-main', cap), capNote = hel('div', 'u4-cap-note', cap);
+    container.appendChild(root);
+
+    function htmlLabel(node, key) {
+      clear(node);
+      var r = L(key);
+      hel('span', 'u4-en', node).textContent = r.en;
+      if (r.alt) {
+        var a = hel('span', 'u4-alt' + (r.rtl ? ' u4-rtl' : ''), node);
+        a.textContent = r.alt;
+        if (r.rtl) a.dir = 'rtl';
+      }
+    }
+
+    /* ---------- SVG labels (English line + optional second-language line, haloed) ---------- */
+    function mkLabel(key, x, y, o, parent) {
+      o = o || {};
+      var g = el('g', { class: 'u4-lbl' + (o.cls ? ' ' + o.cls : '') }, parent || gTop);
+      var e = { g: g, key: key, o: o, x: x, y: y };
+      renderLabel(e); setPos(e, x, y);
+      labels.push(e);
+      return e;
+    }
+    function setPos(e, x, y) { e.x = x; e.y = y; e.g.setAttribute('transform', 'translate(' + r1(x) + ',' + r1(y) + ')'); }
+    function renderLabel(e) {
+      var g = e.g, o = e.o, r = L(e.key), s = o.size || FS, a = o.anchor || 'middle';
+      clear(g);
+      var bg = o.pill ? el('rect', { class: 'u4-pill', rx: 8 }, g) : null;
+      var sa = r1(s * 0.84), tot = s + (r.alt ? sa * 1.15 : 0);
+      var top = o.v === 'top' ? 0 : o.v === 'bottom' ? -tot : -tot / 2;
+      var t = el('text', { x: 0, y: r1(top + s * 0.8), 'text-anchor': a, 'font-size': s, class: 'u4-t' }, g);
+      t.textContent = r.en;
+      var t2 = null;
+      if (r.alt) {
+        var ta = r.rtl && a !== 'middle' ? (a === 'start' ? 'end' : 'start') : a;
+        t2 = el('text', { x: 0, y: r1(top + s + sa * 0.98), 'text-anchor': ta, 'font-size': sa,
+          class: 'u4-t u4-alt' + (r.rtl ? ' u4-rtl' : ''), direction: r.rtl ? 'rtl' : null }, g);
+        t2.textContent = r.alt;
+      }
+      if (bg) {
+        var wEst = function (txt, sz) { return txt.length * sz * 0.54; };
+        var w = Math.max(wEst(r.en, s), r.alt ? wEst(r.alt, sa) : 0);
+        try {
+          var w1 = t.getComputedTextLength(), w2 = t2 ? t2.getComputedTextLength() : 0;
+          if (w1 > 0) w = Math.max(w1, w2);
+        } catch (x) { /* not rendered yet */ }
+        var pad = 10, x0 = a === 'start' ? -pad : a === 'end' ? -w - pad : -w / 2 - pad;
+        bg.setAttribute('x', r1(x0)); bg.setAttribute('y', r1(top - 6));
+        bg.setAttribute('width', r1(w + 2 * pad)); bg.setAttribute('height', r1(tot + 12));
+      }
+    }
+    function relabel(e, key) { if (e.key !== key) { e.key = key; renderLabel(e); } }
+
+    /* ---------- building blocks ---------- */
+    function texPattern(sd, kind) {
+      var pid = id + '-tex' + (++uid);
+      var p = el('pattern', { id: pid, width: 46, height: 30, patternUnits: 'userSpaceOnUse' }, sd);
+      if (kind === 'continental') {
+        [[6, 6, 1.8], [20, 14, 1.4], [34, 5, 1.6], [40, 22, 1.9], [12, 24, 1.3], [28, 26, 1.5]].forEach(function (c) {
+          el('circle', { cx: c[0], cy: c[1], r: c[2], class: 'u4-tex-c' }, p);
+        });
+      } else {
+        el('path', { d: 'M3 11q5-6 10 0M21 23q5-6 10 0M30 9q4-5 8 0', class: 'u4-tex-o' }, p);
+      }
+      return { el: p, url: 'url(#' + pid + ')', shift: function (dx) { p.setAttribute('patternTransform', 'translate(' + r1(dx % 46) + ',0)'); } };
+    }
+    function mkArrow(x, y, parent) {
+      var g = el('g', { class: 'u4-motion' }, parent || gTop);
+      var halo = el('path', { class: 'u4-motion-halo' }, g);
+      var line = el('path', { class: 'u4-motion-line', 'marker-end': 'url(#u4-arrowhead)' }, g);
+      var o = { g: g, x: x, y: y, set: function (v, nx, ny) {
+        if (nx != null) { o.x = nx; o.y = ny; }
+        if (!v || Math.abs(v) < 1e-6) { g.style.display = 'none'; return; }
+        g.style.display = '';
+        var len = 26 + Math.abs(v) * 24, d = v > 0 ? 1 : -1, a = o.x - d * len / 2;
+        halo.setAttribute('d', 'M' + r1(a) + ',' + r1(o.y) + 'H' + r1(o.x + d * len / 2));
+        line.setAttribute('d', 'M' + r1(a) + ',' + r1(o.y) + 'H' + r1(o.x + d * (len / 2 - 15)));
+      } };
+      return o;
+    }
+    function mkHit(target, d, key) {
+      var g = el('g', { class: 'u4-hit', tabindex: '0', role: 'button', 'data-target': target }, gHits);
+      el('path', { d: d, class: 'u4-hitarea' }, g);
+      el('path', { d: d, class: 'u4-hl' }, g);
+      hits[target] = { g: g, key: key };
+      g.setAttribute('aria-label', aria(key));
+    }
+    function inlineIcon(kind, x, y, size, parent) {
+      var g = el('g', { class: 'u4-icon', transform: 'translate(' + r1(x - size / 2) + ',' + r1(y - size / 2) + ') scale(' + (size / 48).toFixed(3) + ')' }, parent || gTop);
+      el('rect', { x: -4, y: -4, width: 56, height: 56, rx: 12, class: 'u4-icon-bg' }, g);
+      var inner = el('g', null, g);
+      inner.innerHTML = iconBody(kind);
+      return g;
+    }
+
+    /* Convection cell: superellipse loop split into 4 arrows (up, across, down, back). */
+    function drawLoop(cell, top, bot, idx, n) {
+      var x0 = cell.x0 * W + 22, x1 = cell.x1 * W - 22, cx = (x0 + x1) / 2, cy = (top + bot) / 2;
+      var rx = (x1 - x0) / 2, ry = (bot - top) / 2, e = 0.62;
+      var vTop = M.convectionDirection(cell, (cell.x0 + cell.x1) / 2, 0, 1); // flow at the top of the cell
+      var cw = vTop.vx > 0, sg = cw ? 1 : -1, th0 = cw ? 0.75 * PI : 0.25 * PI;
+      function P(u) {
+        var th = th0 + sg * u * 2 * PI, c = Math.cos(th), s = Math.sin(th);
+        return [cx + rx * (c < 0 ? -1 : 1) * Math.pow(Math.abs(c), e), cy + ry * (s < 0 ? -1 : 1) * Math.pow(Math.abs(s), e)];
+      }
+      var segs = [[0.035, 0.215], [0.285, 0.465], [0.535, 0.715], [0.785, 0.965]], d = '', hd = '';
+      segs.forEach(function (sgm) {
+        var list = [];
+        for (var i = 0; i <= 18; i++) list.push(P(sgm[0] + (sgm[1] - sgm[0]) * i / 18));
+        d += poly(list);
+        var a = P(sgm[1] - 0.004), b = P(sgm[1]), tx = b[0] - a[0], ty = b[1] - a[1], tl = Math.hypot(tx, ty) || 1;
+        tx /= tl; ty /= tl;
+        hd += poly([[b[0] + tx * 13, b[1] + ty * 13], [b[0] - tx * 9 - ty * 12, b[1] - ty * 9 + tx * 12],
+          [b[0] - tx * 9 + ty * 12, b[1] - ty * 9 - tx * 12]]) + 'Z';
+        // sanity check against MODEL: the drawn tangent must agree with convectionDirection
+        var m0 = P((sgm[0] + sgm[1]) / 2 - 0.004), m1 = P((sgm[0] + sgm[1]) / 2 + 0.004);
+        var v = M.convectionDirection(cell, m0[0] / W, (m0[1] - top) / (bot - top), 1);
+        if ((m1[0] - m0[0]) * v.vx + (m1[1] - m0[1]) * v.vy <= 0) console.warn('Stage: loop direction disagrees with MODEL', cell);
+      });
+      var riseLeft = cw; // clockwise on screen = rises on the left
+      var grad = 'url(#u4-conv-hot-' + (riseLeft ? 'left' : 'right') + ')';
+      var gx = riseLeft ? x0 + 6 : x1 - 6;
+      el('ellipse', { cx: r1(gx), cy: r1(cy), rx: 52, ry: r1(ry + 10), fill: 'url(#u4-hot-glow)' }, gScene);
+      var g = el('g', { class: 'u4-cell', 'data-rise': riseLeft ? 'left' : 'right' }, gScene);
+      var path = el('path', { d: d, class: 'u4-flow', stroke: grad }, g);
+      el('path', { d: hd, class: 'u4-flow-head', fill: grad }, g);
+      var sinkX = riseLeft ? x1 : x0, riseX = riseLeft ? x0 : x1;
+      if (n === 1 || idx === 0) {
+        mkLabel('stage.rising', riseX + (riseLeft ? 30 : -30), top + 0.4 * (bot - top), { size: FSS, anchor: riseLeft ? 'start' : 'end', cls: 'u4-flowlbl' });
+      }
+      if (n === 1 || idx === 1) {
+        mkLabel('stage.sinking', sinkX + (riseLeft ? -30 : 30), top + 0.64 * (bot - top), { size: FSS, anchor: riseLeft ? 'end' : 'start', cls: 'u4-flowlbl' });
+      }
+      return { path: path, cell: cell };
+    }
+    function drawMantle(yA, cells) {
+      el('rect', { x: -10, y: yA, width: W + 20, height: H - yA + 10, class: 'u4-asth' }, gScene);
+      var top = yA + 20, bot = H - 66;
+      loops = cells.map(function (c, i) { return drawLoop(c, top, bot, i, cells.length); });
+      el('line', { x1: -10, y1: yA, x2: W + 10, y2: yA, class: 'u4-asth-top' }, gScene);
+      mkLabel('stage.asthenosphere', W / 2, H - 30, { size: FS, cls: 'u4-strong' });
+      setFlow(0);
+    }
+    function setFlow(ph) { loops.forEach(function (l) { l.path.setAttribute('stroke-dashoffset', r1(-ph % 280)); }); }
+
+    /* Subducting slab (reused in Activity 2): past the hinge the slab's dip angle ramps
+       smoothly (smoothstep) from 0 to `pm` over arc length L, then continues straight.
+       Curvature stays continuous, and L > 1.5·pm·thickness keeps the inner edge from folding.
+       Offsets are measured from the slab TOP along the downward normal. */
+    var bendCache = {};
+    function bendTable(L, pm) {
+      var k = L + ':' + pm;
+      if (bendCache[k]) return bendCache[k];
+      var ds = 2, X = [0], Y = [0], P = [0];
+      for (var i = 1; i * ds <= L + ds; i++) {
+        var ph = pm * ease((i - 0.5) * ds / L);
+        X.push(X[i - 1] + Math.cos(ph) * ds); Y.push(Y[i - 1] + Math.sin(ph) * ds); P.push(pm * ease(i * ds / L));
+      }
+      return (bendCache[k] = { ds: ds, X: X, Y: Y, P: P });
+    }
+    function bendPt(x, y0, b) {
+      if (!b) return [x, y0, 0, 1];
+      var o = (x - b.xh) * b.dir;
+      if (o <= 0) return [x, y0, 0, 1];
+      var T = bendTable(b.L, b.pm), n = T.X.length - 1, u = o / T.ds, bx, by, ph;
+      if (u >= n) { var r = o - n * T.ds; ph = b.pm; bx = T.X[n] + r * Math.cos(ph); by = T.Y[n] + r * Math.sin(ph); }
+      else {
+        var i = Math.floor(u), f = u - i;
+        bx = T.X[i] + (T.X[i + 1] - T.X[i]) * f; by = T.Y[i] + (T.Y[i + 1] - T.Y[i]) * f; ph = T.P[i] + (T.P[i + 1] - T.P[i]) * f;
+      }
+      return [b.xh + b.dir * bx, y0 + by, -b.dir * Math.sin(ph), Math.cos(ph)];
+    }
+    // taper > 0 pulls the top-right corner in, < 0 the top-left (sloped leading edge of the overriding plate).
+    // floor(x) = y of the subducting slab's top: the overriding plate's base rests on it (mantle wedge).
+    function slabD(x0, x1, yRef, o0, o1, bend, taper, floor) {
+      var N = bend || floor ? 60 : 1, top = [], bot = [];
+      for (var i = 0; i <= N; i++) {
+        var c = bendPt(x0 + (x1 - x0) * i / N, yRef, bend);
+        top.push([c[0] + c[2] * o0, c[1] + c[3] * o0]);
+        bot.push([c[0] + c[2] * o1, c[1] + c[3] * o1]);
+        if (floor) { var f = floor(c[0]); top[i][1] = Math.min(top[i][1], f); bot[i][1] = Math.min(bot[i][1], f); }
+      }
+      if (taper) top.forEach(function (p) { p[0] = taper > 0 ? Math.min(p[0], x1 - taper) : Math.max(p[0], x0 - taper); });
+      return poly(top.concat(bot.reverse())) + 'Z';
+    }
+    function slabTopFloor(x0, x1, yTop, bend) {
+      var pts = [];
+      for (var i = 0; i <= 80; i++) { var c = bendPt(x0 + (x1 - x0) * i / 80, yTop, bend); pts.push([c[0], c[1]]); }
+      pts.sort(function (p, q) { return p[0] - q[0]; });
+      return function (x) {
+        if (x < pts[0][0] || x > pts[pts.length - 1][0]) return Infinity;
+        for (var j = 1; j < pts.length; j++) if (pts[j][0] >= x) {
+          var p = pts[j - 1], q = pts[j], t = q[0] - p[0] ? (x - p[0]) / (q[0] - p[0]) : 0;
+          return p[1] + (q[1] - p[1]) * t - 1;
+        }
+        return Infinity;
+      };
+    }
+
+    /* ================= Scenes ================= */
+    function buildExplore() {
+      var D = S.narrow ? 36 : 0, y = { land: 110 + D, sea: 140 + D, ot: 190 + D, ob: 222 + D, cb: 250 + D, a: 295 + D };
+      var sd = el('defs', null, gScene);
+      el('rect', { x: -10, y: -10, width: W + 20, height: H + 20, class: 'u4-sky' }, gScene);
+      drawMantle(y.a, EXPLORE_CELLS);
+      el('rect', { x: -10, y: y.ot, width: W + 20, height: y.a - y.ot, class: 'u4-lith' }, gScene);
+      el('rect', { x: r1(0.37 * W), y: y.sea, width: r1(0.63 * W + 10), height: y.ot - y.sea + 6, class: 'u4-water' }, gScene);
+      el('line', { x1: r1(0.43 * W), y1: y.sea, x2: W + 10, y2: y.sea, class: 'u4-water-top' }, gScene);
+      var oD = 'M' + r1(0.44 * W) + ',' + y.ot + 'H' + (W + 10) + 'V' + y.ob + 'H' + r1(0.44 * W) + 'Z';
+      var tO = texPattern(sd, 'oceanic'), tC = texPattern(sd, 'continental');
+      el('path', { d: oD, class: 'u4-oce' }, gScene);
+      el('path', { d: oD, fill: tO.url, class: 'u4-tex' }, gScene);
+      var cD = 'M-10,' + y.land + 'H' + r1(0.39 * W) + 'Q' + r1(0.43 * W) + ',' + (y.land + 2) + ' ' + r1(0.455 * W) + ',' + (y.land + 50) +
+        'L' + r1(0.47 * W) + ',' + (y.ot + 8) + 'L' + r1(0.5 * W) + ',' + y.cb + 'H-10Z';
+      el('path', { d: cD, class: 'u4-cont' }, gScene);
+      el('path', { d: cD, fill: tC.url, class: 'u4-tex' }, gScene);
+      // lithosphere bracket (crust + rigid upper mantle)
+      el('path', { d: 'M' + (W - 24) + ',' + y.ot + 'h10V' + y.a + 'h-10', class: 'u4-bracket' }, gTop);
+      // hit areas, in reading order
+      var lithD = 'M-10,' + y.cb + 'H' + r1(0.5 * W) + 'L' + r1(0.484 * W) + ',' + y.ob + 'H' + (W + 10) + 'V' + y.a + 'H-10Z';
+      mkHit('continental', cD, 'stage.continental');
+      mkHit('oceanic', 'M' + r1(0.466 * W) + ',' + y.ot + 'H' + (W + 10) + 'V' + y.ob + 'H' + r1(0.484 * W) + 'Z', 'stage.oceanic');
+      mkHit('lithosphere', lithD, 'stage.lithosphere');
+      mkHit('asthenosphere', 'M-10,' + y.a + 'H' + (W + 10) + 'V' + (H + 10) + 'H-10Z', 'stage.asthenosphere');
+      // labels
+      mkLabel('stage.continental', 0.2 * W, (y.land + y.cb) / 2 + 6, { size: FS, cls: 'u4-strong' });
+      mkLabel('stage.oceanic', 0.72 * W, (y.ot + y.ob) / 2, { size: FS, cls: 'u4-strong' });
+      mkLabel('stage.ocean', 0.6 * W, (y.sea + y.ot) / 2 - 2, { size: FSS, cls: 'u4-soft' });
+      mkLabel('stage.upperMantle', (S.narrow ? 0.46 : 0.6) * W, (y.ob + y.a) / 2 + 2, { size: FSS });
+      mkLabel('stage.lithosphere', W - 32, (y.ob + y.a) / 2 + 2, { size: FS, anchor: 'end', cls: 'u4-strong' });
+      mkLabel('stage.tapLayer', 16, 14, { size: FSS, anchor: 'start', v: 'top', pill: true, cls: 'u4-hint' });
+      var aC = mkArrow(0.2 * W, 80 + D), aO = mkArrow(0.82 * W, (y.sea + y.ot) / 2);
+      var offC = 0, offO = 0;
+      tick = function (dt, red) {
+        var sp = S.hs / M.heatSpeed(S.heat);
+        var vC = M.plateVelocity(EXPLORE_CELLS, EXPLORE_PLATES.continental, S.heat) * sp;
+        var vO = M.plateVelocity(EXPLORE_CELLS, EXPLORE_PLATES.oceanic, S.heat) * sp;
+        aC.set(vC); aO.set(vO);
+        if (red) { setFlow(S.phase); return false; }
+        S.phase += S.hs * DASH_K * dt; setFlow(S.phase);
+        offC += vC * PLATE_K * dt; offO += vO * PLATE_K * dt;
+        tC.shift(offC); tO.shift(offO);
+        return true;
+      };
+    }
+
+    function mantleFront(yT) { // translucent mantle in front of floating blocks = the submerged part looks sunk in
+      el('rect', { x: -10, y: yT, width: W + 20, height: H - yT + 10, class: 'u4-asth u4-asth-front' }, gScene);
+      el('line', { x1: -10, y1: yT, x2: W + 10, y2: yT, class: 'u4-asth-top' }, gScene);
+      el('line', { x1: -10, y1: yT, x2: W + 10, y2: yT, class: 'u4-surface' }, gScene); // thin waterline: above vs below
+    }
+    function blockDims(kind) { return kind === 'continental' ? 120 : 60; }
+    function kindOf(b) { return b.kind === 'mystery' ? M.classify(b.sample) : b.kind; }
+    function aboveFrac(b) { return M.floatHeightOf(b.sample || b) * AMP; }
+
+    function buildFloat(sc) {
+      var yT = S.narrow ? 460 : 330, sd = el('defs', null, gScene);
+      el('rect', { x: -10, y: -10, width: W + 20, height: H + 20, class: 'u4-sky' }, gScene);
+      el('rect', { x: -10, y: yT, width: W + 20, height: H - yT + 10, class: 'u4-asth' }, gScene);
+      el('line', { x1: -10, y1: yT, x2: W + 10, y2: yT, class: 'u4-asth-top' }, gScene);
+      mkLabel('stage.asthenosphere', 18, H - 30, { size: FS, anchor: 'start', cls: 'u4-strong' });
+      if (sc.sameSize) mkLabel('stage.sameSize', 16, 14, { size: FSS, anchor: 'start', v: 'top', pill: true, cls: 'u4-hint' });
+      if (sc.type === 'collide') return buildCollide(sc, yT, sd);
+      var n = sc.blocks.length, bw = S.narrow ? 130 : 160, bh = 150;
+      var xs = n === 1 ? [0.4] : S.narrow ? [0.27, 0.62] : [0.3, 0.6];
+      var gBlocks = el('g', null, gScene), guides = el('g', { class: 'u4-guides', opacity: 0 }, gTop);
+      var blocks = sc.blocks.map(function (b, i) {
+        var kind = kindOf(b), cx = xs[i] * W, y0 = yT - 70 - bh;
+        var g = el('g', { class: 'u4-block' }, gBlocks);
+        el('rect', { x: -bw / 2, y: 0, width: bw, height: bh, rx: 6, class: kind === 'continental' ? 'u4-cont' : 'u4-oce' }, g);
+        el('rect', { x: -bw / 2, y: 0, width: bw, height: bh, rx: 6, fill: texPattern(sd, kind).url, class: 'u4-tex' }, g);
+        var myst = null;
+        if (b.kind === 'mystery') {
+          myst = el('g', { class: 'u4-myst-cover' }, g);
+          el('rect', { x: -bw / 2, y: 0, width: bw, height: bh, rx: 6, class: 'u4-myst' }, myst);
+          var q = el('text', { x: 0, y: bh * 0.5 + 30, 'text-anchor': 'middle', 'font-size': 88, class: 'u4-q' }, myst);
+          q.textContent = '?';
+        }
+        var above = aboveFrac(b);
+        var o = { b: b, g: g, cx: cx, h: bh, y: y0, y0: y0, yRest: yT - above * bh, sRest: bh * (1 - above), myst: myst,
+          delay: i * 0.14, revealed: !myst, lbl: mkLabel(b.label || 'stage.' + kind, cx, y0 - 10, { size: FS, v: 'bottom', cls: 'u4-strong' }) };
+        if (n > 1) el('line', { x1: r1(xs[0] * W - bw / 2 - 26), x2: r1(xs[n - 1] * W + bw / 2 + 26), y1: r1(o.yRest), y2: r1(o.yRest), class: 'u4-guide' }, guides);
+        return o;
+      });
+      if (n === 1) { // reference scale: where continental vs oceanic crust would float (from MODEL)
+        var rx = xs[0] * W + bw / 2 + 10;
+        [['continental', 'ch.high', 'bottom', -3], ['oceanic', 'ch.low', 'top', 3]].forEach(function (r) {
+          var yy = yT - M.floatHeightOf({ kind: r[0] }) * AMP * bh;
+          el('line', { x1: r1(rx), x2: r1(rx + 60), y1: r1(yy), y2: r1(yy), class: 'u4-guide u4-guide-' + r[0] }, guides);
+          mkLabel(r[1], rx + 68, yy + r[3], { size: FSS, anchor: 'start', v: r[2], cls: 'u4-strong' }, guides);
+        });
+      }
+      function place(o) { o.g.setAttribute('transform', 'translate(' + r1(o.cx) + ',' + r1(o.y) + ')'); setPos(o.lbl, o.cx, o.y - 10); }
+      function reveal(o, a) {
+        if (!o.myst) return;
+        o.myst.setAttribute('opacity', Math.round((1 - a) * 100) / 100);
+        if (a > 0 && !o.revealed) { o.revealed = true; relabel(o.lbl, 'stage.' + kindOf(o.b)); }
+      }
+      mantleFront(yT);
+      blocks.forEach(function (o) { place(o); });
+      var TF = 0.5, ZETA = 0.35, OM = 5.5, WD = OM * Math.sqrt(1 - ZETA * ZETA), SETTLE = 2.5;
+      ctx.makeAnim = function () {
+        var dur = blocks[blocks.length - 1].delay + TF + SETTLE;
+        return { dur: dur, update: function (t) {
+          blocks.forEach(function (o) {
+            var tt = t - o.delay, fall = (yT - o.h) - o.y0; // distance until the bottom touches the surface
+            if (t >= dur) o.y = o.yRest;
+            else if (tt <= 0) o.y = o.y0;
+            else if (tt < TF) o.y = o.y0 + fall * (tt / TF) * (tt / TF);
+            else {
+              var tau = tt - TF, x0 = -o.sRest, v0 = 2 * fall / TF;
+              var B = (v0 + ZETA * OM * x0) / WD;
+              o.y = o.yRest + Math.exp(-ZETA * OM * tau) * (x0 * Math.cos(WD * tau) + B * Math.sin(WD * tau));
+            }
+            place(o);
+            reveal(o, t >= dur ? 1 : clamp((tt - TF - 0.7) / 0.5, 0, 1));
+          });
+          guides.setAttribute('opacity', r1(clamp((t - dur + 0.6) / 0.6, 0, 1)));
+        } };
+      };
+    }
+
+    function buildCollide(sc, yT, sd) {
+      var w = S.narrow ? 220 : 300, gap = S.narrow ? 44 : 70, xh = W / 2;
+      var res = M.collide(sc.blocks[0].kind, sc.blocks[1].kind);
+      var slabs = sc.blocks.map(function (b, i) {
+        var kind = kindOf(b), th = blockDims(kind), top = yT - aboveFrac(b) * th;
+        var x0 = i === 0 ? xh - gap / 2 - w : xh + gap / 2;
+        return { b: b, kind: kind, th: th, top: top, x0: x0, x1: x0 + w, dir: i === 0 ? 1 : -1, dx: 0, sinks: res.sinks === b.kind };
+      });
+      var order = slabs.slice().sort(function (a, b) { return (b.sinks ? 1 : 0) - (a.sinks ? 1 : 0); });
+      order.forEach(function (s) {
+        var g = el('g', null, gScene);
+        s.p = el('path', { class: s.kind === 'continental' ? 'u4-cont' : 'u4-oce' }, g);
+        s.t = el('path', { fill: texPattern(sd, s.kind).url, class: 'u4-tex' }, g);
+        s.bend = s.sinks ? { xh: xh, dir: s.dir, L: Math.round(s.th * 1.8), pm: 0.95 } : null;
+        s.lbl = mkLabel(s.b.label || 'stage.' + s.kind, 0, 0, { size: FS, v: 'bottom', cls: 'u4-strong' });
+      });
+      mantleFront(yT);
+      var over = null;
+      slabs.forEach(function (s) { if (res.sinks && !s.sinks) over = s; });
+      function draw() {
+        // trench hinge sits just outboard of the overriding block's leading edge
+        var hx = over ? (over.dir > 0 ? over.x1 + over.dx + 26 : over.x0 + over.dx - 26) : xh;
+        var floor = null;
+        slabs.forEach(function (s) { if (s.bend) { s.bend.xh = hx; floor = slabTopFloor(s.x0 + s.dx, s.x1 + s.dx, s.top, s.bend); } });
+        slabs.forEach(function (s) {
+          var a = s.x0 + s.dx, b = s.x1 + s.dx;
+          var d = slabD(a, b, s.top, 0, s.th, s.bend, s === over ? s.dir * s.th * 0.32 : 0, s === over ? floor : null);
+          s.p.setAttribute('d', d); s.t.setAttribute('d', d);
+          var lo = a, hi = b;
+          if (s.bend) { if (s.dir < 0) lo = Math.max(lo, hx); else hi = Math.min(hi, hx); }
+          setPos(s.lbl, clamp((lo + hi) / 2, 90, W - 90), s.top - 10);
+        });
+      }
+      draw();
+      ctx.makeAnim = function () {
+        var dur = 3.2, D = gap / 2 + (S.narrow ? 150 : 180), icon = null;
+        return { dur: dur, update: function (t) {
+          var dist = ease(t / dur) * D;
+          slabs.forEach(function (s) { s.dx = s.dir * (s.sinks ? dist : Math.min(dist, gap / 2)); });
+          draw();
+        }, finish: function () { if (!icon && res.sinks) icon = inlineIcon('convergent', xh, yT - 108, 46); } };
+      };
+    }
+
+    function buildCurrent(sc) {
+      var D = S.narrow ? 36 : 0, y = { sea: 170 + D, a: 280 + D }, sd = el('defs', null, gScene);
+      var DIM = { oceanic: { top: 203 + D, crust: 32, lith: 45 }, continental: { top: 140 + D, crust: 110, lith: 30 } };
+      el('rect', { x: -10, y: -10, width: W + 20, height: H + 20, class: 'u4-sky' }, gScene);
+      el('rect', { x: -10, y: y.sea, width: W + 20, height: y.a - y.sea, class: 'u4-water' }, gScene);
+      el('line', { x1: -10, y1: y.sea, x2: W + 10, y2: y.sea, class: 'u4-water-top' }, gScene);
+      drawMantle(y.a, sc.cells);
+      var two = sc.plates.length === 2;
+      var motion = two ? M.boundaryMotion(sc.cells, sc.plates[0], sc.plates[1], sc.heat) : 'none';
+      var res = two && motion === 'together' ? M.collide(sc.plates[0].kind, sc.plates[1].kind) : null;
+      var mixed = two && sc.plates[0].kind !== sc.plates[1].kind;
+      var magma = null, glow = null, xh = two ? (sc.plates[0].x1 + sc.plates[1].x0) / 2 * W : 0;
+      if (motion === 'apart') {
+        glow = el('ellipse', { cx: r1(xh), cy: y.a, rx: 60, ry: 70, fill: 'url(#u4-hot-glow)', opacity: 0 }, gScene);
+        magma = el('path', { class: 'u4-magma', opacity: 0 }, gScene);
+      }
+      var gGhost = el('g', { class: 'u4-ghosts', opacity: 0 }, gScene);
+      var plates = sc.plates.map(function (p) {
+        var dm = DIM[p.kind] || DIM.oceanic;
+        return { p: p, kind: p.kind, dm: dm, x0: p.x0 * W, x1: p.x1 * W, dx: 0, v: 0,
+          sinks: !!(res && res.sinks === p.kind), stays: !!(res && res.sinks !== p.kind) };
+      });
+      plates.slice().sort(function (a, b) { return (b.sinks ? 1 : 0) - (a.sinks ? 1 : 0); }).forEach(function (pl) {
+        var g = el('g', { class: 'u4-plate' }, gScene), tot = pl.dm.crust + pl.dm.lith;
+        pl.gl = el('path', { class: 'u4-lith u4-plate-lith' }, g);
+        pl.gc = el('path', { class: pl.kind === 'continental' ? 'u4-cont' : 'u4-oce' }, g);
+        pl.tex = texPattern(sd, pl.kind);
+        pl.gt = el('path', { fill: pl.tex.url, class: 'u4-tex' }, g);
+        el('path', { d: 'M' + r1(pl.x0) + ',' + pl.dm.top + 'h' + r1(pl.x1 - pl.x0) + 'v' + tot + 'h' + r1(pl.x0 - pl.x1) + 'Z', class: 'u4-ghost' }, gGhost);
+        pl.lbl = mkLabel(pl.p.label || 'stage.plate', 0, 0, { size: FS, cls: 'u4-strong' });
+        if (mixed) pl.kl = mkLabel('stage.' + pl.kind, 0, 0, { size: FSS });
+        pl.arrow = mkArrow(0, 0);
+        pl.arrow.set(0);
+      });
+      var over = null; // the overriding plate (collide().stays): the trench hinge rides on its leading edge
+      plates.forEach(function (pl) { if (pl.stays && res && res.sinks) over = pl; });
+      function hinge() {
+        if (!over) return xh;
+        var d = M.plateVelocity(sc.cells, over.p, sc.heat) > 0 ? 1 : -1;
+        return d > 0 ? over.x1 + over.dx + 30 : over.x0 + over.dx - 30;
+      }
+      var readout = sc.heatTo != null ? el('text', { class: 'u4-t u4-readout', 'text-anchor': 'middle', 'font-size': FS + 4 }, gTop) : null;
+      var icon = null;
+      function bendOf(pl) { return pl.sinks ? { xh: hinge(), dir: M.plateVelocity(sc.cells, pl.p, sc.heat) < 0 ? -1 : 1, L: 130, pm: 0.95 } : null; }
+      function draw() {
+        var floor = null;
+        plates.forEach(function (pl) { if (pl.sinks && over) floor = slabTopFloor(pl.x0 + pl.dx, pl.x1 + pl.dx, pl.dm.top, bendOf(pl)); });
+        plates.forEach(function (pl) {
+          var a = pl.x0 + pl.dx, b = pl.x1 + pl.dx, dm = pl.dm, tot = dm.crust + dm.lith;
+          var hx = hinge(), bend = bendOf(pl), fl = pl === over ? floor : null;
+          var taper = pl === over ? (M.plateVelocity(sc.cells, pl.p, sc.heat) > 0 ? 1 : -1) * dm.crust * 0.3 : 0;
+          pl.gc.setAttribute('d', slabD(a, b, dm.top, 0, dm.crust, bend, taper, fl));
+          pl.gt.setAttribute('d', pl.gc.getAttribute('d'));
+          pl.gl.setAttribute('d', slabD(a, b, dm.top, dm.crust, tot, bend, 0, fl));
+          pl.tex.shift(pl.dx);
+          var lo = a, hi = b;
+          if (bend) { if (bend.dir < 0) lo = Math.max(lo, hx); else hi = Math.min(hi, hx); }
+          var cx = clamp((lo + hi) / 2, 70, W - 70), cont = pl.kind === 'continental';
+          setPos(pl.lbl, cx, cont ? dm.top + 38 : dm.top + dm.crust / 2);
+          if (pl.kl) setPos(pl.kl, cx, cont ? dm.top + 76 : dm.top - 16);
+          pl.arrow.set(pl.v, cx, cont ? dm.top - 30 : dm.top - (pl.kl ? 46 : 30));
+        });
+        if (magma) {
+          var gl = plates[0].x1 + plates[0].dx, gr = plates[1].x0 + plates[1].dx, gw = Math.max(0, gr - gl);
+          var op = r1(clamp(gw / 50, 0, 1)), tp = DIM.oceanic.top + 6;
+          magma.setAttribute('d', 'M' + r1(gl - 6) + ',' + (y.a + 4) + 'V' + (tp + 14) + 'Q' + r1(gl - 6) + ',' + tp + ' ' + r1(gl + 8) + ',' + tp +
+            'H' + r1(gr - 8) + 'Q' + r1(gr + 6) + ',' + tp + ' ' + r1(gr + 6) + ',' + (tp + 14) + 'V' + (y.a + 4) + 'Z');
+          magma.setAttribute('opacity', op); glow.setAttribute('opacity', op);
+          glow.setAttribute('rx', r1(40 + gw / 2));
+        }
+        if (readout) {
+          var pl0 = plates[0], ax = clamp((pl0.x0 + pl0.x1) / 2 + pl0.dx, 70, W - 70);
+          readout.setAttribute('x', r1(ax)); readout.setAttribute('y', pl0.dm.top - 56);
+          readout.textContent = pl0.v ? '×' + Math.abs(pl0.v).toFixed(1) : '';
+        }
+      }
+      draw();
+      ctx.makeAnim = function () {
+        var steps = [sc.heat];
+        if (sc.heatTo != null) { var s = sc.heatTo > sc.heat ? 1 : -1; for (var h = sc.heat + s; s > 0 ? h <= sc.heatTo : h >= sc.heatTo; h += s) steps.push(h); }
+        var dur = steps.length > 1 ? 1.3 * steps.length : 3.2, stepT = dur / steps.length;
+        return { dur: dur, start: function () { gGhost.setAttribute('opacity', 1); }, update: function (t, dt, instant) {
+          var hNow = steps[Math.min(steps.length - 1, Math.floor(t / stepT))];
+          if (hNow !== S.heat) { S.heat = hNow; if (instant) S.hs = M.heatSpeed(hNow); syncControls(); }
+          var sp = instant ? 1 : S.hs / M.heatSpeed(S.heat), env = ease(t / 0.35) * ease((dur - t) / 0.35);
+          plates.forEach(function (pl) {
+            pl.v = M.plateVelocity(sc.cells, pl.p, S.heat) * sp;
+            pl.dx += pl.v * PLATE_K * (W / 1000) * env * dt;
+            if (pl.stays && !over) { // same-type plates: no simple winner, both stop at the boundary
+              var lim = pl.v > 0 ? xh + 8 - pl.x1 : xh - 8 - pl.x0;
+              if (pl.v > 0 ? pl.dx > lim : pl.dx < lim) pl.dx = lim;
+            }
+          });
+          if (!instant) { S.phase += S.hs * sp * DASH_K * env * dt; setFlow(S.phase); }
+          draw();
+        }, finish: function () {
+          plates.forEach(function (pl) { pl.v = M.plateVelocity(sc.cells, pl.p, S.heat); });
+          draw();
+          if (!icon && motion !== 'none') icon = inlineIcon(motion === 'apart' ? 'divergent' : 'convergent', Math.min(hinge(), W - (S.narrow ? 264 : 244) - 46), 96 + D, 50);
+        } };
+      };
+    }
+
+    /* ---------- Michigan inset ---------- */
+    function buildInset() {
+      if (ctx.inset) { // rebuild in place (label language may change its height)
+        var old = ctx.inset;
+        labels = labels.filter(function (e) { return old.labels.indexOf(e) < 0; });
+        if (old.g.parentNode) old.g.parentNode.removeChild(old.g);
+      }
+      var nar = S.narrow, fsI = nar ? 22 : 18, mapH = nar ? 60 : 84, iw = nar ? 264 : 244;
+      function lh(key) { return L(key).alt ? fsI * (1 + 0.84 * 1.15) : fsI; }
+      var hY = lh('stage.youAreHere'), hN = lh('stage.naPlate');
+      var ih = nar ? 8 + mapH + 8 + hY + 6 + hN + 8 : 10 + mapH + 8 + hN + 8;
+      var g = el('g', { class: 'u4-inset', transform: 'translate(' + (W - iw - 10) + ',8)' }, gTop);
+      var mine = [], n0 = labels.length;
+      el('rect', { width: iw, height: ih, rx: 10, class: 'u4-inset-box' }, g);
+      var sc = mapH / 5.9, mw = 5.85 * sc, ox = nar ? (iw - mw) / 2 : iw - 14 - mw, oy = nar ? 8 : 10;
+      el('rect', { x: nar ? 6 : ox - 8, y: oy - 4, width: nar ? iw - 12 : mw + 16, height: mapH + 8, rx: 7, class: 'u4-inset-lake' }, g);
+      function T(p) { var q = miXY(p); return [ox + q[0] * sc, oy + q[1] * sc]; }
+      el('path', { d: poly(MI_LP.map(T)) + 'Z' + poly(MI_UP.map(T)) + 'Z', class: 'u4-mi' }, g);
+      var pin = T(MI_PIN), ps = nar ? 0.75 : 1;
+      el('path', { d: 'M' + r1(pin[0]) + ',' + r1(pin[1]) + 'c' + [-3, -6, -8, -9, -8, -14].map(function (v) { return r1(v * ps); }).join(' ') +
+        'a' + r1(8 * ps) + ' ' + r1(8 * ps) + ' 0 0 1 ' + r1(16 * ps) + ' 0c' + [0, 5, -5, 8, -8, 14].map(function (v) { return r1(v * ps); }).join(' ') + 'z', class: 'u4-pin' }, g);
+      el('circle', { cx: r1(pin[0]), cy: r1(pin[1] - 14 * ps), r: r1(3 * ps), class: 'u4-pin-dot' }, g);
+      if (nar) { // labels stacked below the outline so nothing covers the map
+        mkLabel('stage.youAreHere', iw / 2, oy + mapH + 8, { size: fsI, v: 'top', cls: 'u4-strong' }, g);
+        mkLabel('stage.naPlate', iw / 2, oy + mapH + 8 + hY + 6, { size: fsI, v: 'top', cls: 'u4-strong' }, g);
+      } else { // "You are here" to the left of the map with a leader line to the pin
+        el('path', { d: 'M' + r1(ox - 6) + ',' + r1(pin[1] - 14) + 'H' + r1(pin[0] - 9), class: 'u4-leader' }, g);
+        mkLabel('stage.youAreHere', ox - 10, pin[1] - 14, { size: fsI, anchor: 'end', cls: 'u4-strong' }, g);
+        mkLabel('stage.naPlate', iw / 2, oy + mapH + 8, { size: fsI, v: 'top', cls: 'u4-strong' }, g);
+      }
+      mine = labels.slice(n0);
+      ctx.inset = { g: g, labels: mine };
+    }
+
+    /* ---------- build / state ---------- */
+    function sceneMode(sc) { return !sc ? 'explore' : sc.type === 'current' ? 'current' : 'float'; }
+    function build() {
+      [gScene, gHits, gTop].forEach(clear);
+      labels = []; hits = {}; loops = []; tick = null; ctx = {};
+      S.narrow = (container.clientWidth || 800) < 560;
+      W = S.narrow ? 640 : 1000; H = S.narrow ? 640 : 530; FS = S.narrow ? 25 : 19.5; FSS = S.narrow ? 22 : 17.5;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      root.setAttribute('data-mode', S.mode);
+      root.classList.toggle('u4-narrow', S.narrow);
+      if (S.mode === 'explore' || !S.scene) buildExplore();
+      else if (S.scene.type === 'current') buildCurrent(S.scene);
+      else buildFloat(S.scene);
+      buildInset();
+      ctx.toast = mkLabel('stage.released', W / 2, 14, { size: FSS + 1, v: 'top', pill: true, cls: 'u4-toast' });
+      ctx.toast.g.setAttribute('opacity', 0);
+      describe(); applyHighlight(); syncControls();
+      if (S.released && ctx.makeAnim) { var a = ctx.makeAnim(); a.t = 0; if (a.start) a.start(); runToEnd(a); }
+      if (tick) tick(0, true);
+      kick();
+    }
+    function describe() {
+      var keys = S.mode === 'explore' || !S.scene ? ['stage.continental', 'stage.oceanic', 'stage.ocean', 'stage.lithosphere', 'stage.upperMantle', 'stage.asthenosphere', 'stage.rising', 'stage.sinking']
+        : S.scene.type === 'current' ? S.scene.plates.map(function (p) { return p.label || 'stage.plate'; }).concat(['stage.asthenosphere', 'stage.rising', 'stage.sinking'])
+          : S.scene.blocks.map(function (b) { return b.kind === 'mystery' && S.released ? 'stage.' + kindOf(b) : b.label || 'stage.' + b.kind; })
+            .concat(S.scene.sameSize ? ['stage.sameSize'] : [], ['stage.asthenosphere']);
+      keys = keys.concat(['stage.youAreHere', 'stage.naPlate']);
+      svg.setAttribute('aria-label', keys.map(function (k) { return L(k).en; }).join('; '));
+    }
+    function applyHighlight() {
+      var on = { crust: ['continental', 'oceanic'], lithosphere: ['continental', 'oceanic', 'lithosphere'] }[S.hl] || [S.hl];
+      Object.keys(hits).forEach(function (k) { hits[k].g.classList.toggle('is-hl', on.indexOf(k) >= 0); });
+      root.classList.toggle('u4-hl-lith', S.hl === 'lithosphere');
+    }
+    function syncControls() {
+      input.value = String(S.heat);
+      input.setAttribute('aria-valuetext', L(HEAT_KEYS[S.heat]).en);
+      htmlLabel(heatLbl, 'stage.heat');
+      tickEls.forEach(function (t, i) { htmlLabel(t, HEAT_KEYS[i + 1]); t.classList.toggle('is-on', S.heat === i + 1); });
+      if (S.mode === 'explore') htmlLabel(capMain, CAP_KEYS[S.heat]); else clear(capMain);
+      if (S.mode !== 'float') htmlLabel(capNote, 'stage.speedNote'); else clear(capNote);
+    }
+
+    /* ---------- animation loop (single rAF) ---------- */
+    var raf = 0, last = 0;
+    function kick() { if (!raf && !S.dead) { last = 0; raf = requestAnimationFrame(frame); } }
+    function frame(ts) {
+      raf = 0;
+      if (S.dead) return;
+      var dt = last ? Math.min(0.05, (ts - last) / 1000) : 1 / 60, red = reduced(), busy = false;
+      last = ts;
+      var target = M.heatSpeed(S.heat);
+      if (red || Math.abs(target - S.hs) < 0.003) S.hs = target;
+      else { S.hs += (target - S.hs) * Math.min(1, dt * 3.5); busy = true; }
+      var a = S.anim;
+      if (a) {
+        if (red) runToEnd(a);
+        else { a.t = Math.min(a.dur, a.t + dt); a.update(a.t, dt, false); }
+        if (a.t >= a.dur) complete(a); else busy = true;
+      }
+      if (tick && tick(dt, red)) busy = true;
+      if (S.toast > 0) {
+        S.toast -= dt;
+        var op = red ? (S.toast > 0 ? 1 : 0) : clamp(Math.min(S.toast / 0.4, (2.2 - S.toast) / 0.25), 0, 1);
+        if (ctx.toast) ctx.toast.g.setAttribute('opacity', r1(op));
+        busy = true;
+      }
+      if (busy && !raf) raf = requestAnimationFrame(frame);
+    }
+    function runToEnd(a) {
+      var dt = 1 / 60;
+      while (a.t < a.dur) { var st = Math.min(dt, a.dur - a.t); a.t += st; a.update(a.t, st, true); }
+      if (!a.finished && a.finish) a.finish();
+      a.finished = true;
+    }
+    function complete(a) {
+      if (S.anim !== a) return;
+      clearTimeout(a.watchdog);
+      if (!a.finished && a.finish) a.finish();
+      S.anim = null; S.released = true;
+      S.toast = 2.2; describe();
+      var type = S.scene ? S.scene.type : 'explore';
+      a.resolve(type);
+      emit('released', type);
+      kick();
+    }
+    function cancelAnim() {
+      var a = S.anim;
+      S.anim = null;
+      if (a) { clearTimeout(a.watchdog); a.resolve(null); }
+    }
+
+    function onActivate(target) {
+      if (S.mode !== 'explore' || !target) return;
+      if (target === 'continental' || target === 'oceanic') { emit('layerTap', 'crust'); emit('crustTap', target); }
+      else emit('layerTap', target);
+    }
+    function hitOf(ev) { var t = ev.target; return t && t.closest ? t.closest('.u4-hit') : null; }
+    function onClick(ev) { var h = hitOf(ev); if (h) onActivate(h.getAttribute('data-target')); }
+    function onKey(ev) {
+      var h = hitOf(ev);
+      if (h && (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar')) { ev.preventDefault(); onActivate(h.getAttribute('data-target')); }
+    }
+    function onInput() {
+      var lv = clamp(Math.round(+input.value) || 1, 1, 3);
+      if (lv === S.heat) return;
+      S.heat = lv; syncControls(); kick();
+      emit('heatChange', lv);
+    }
+    svg.addEventListener('click', onClick);
+    svg.addEventListener('keydown', onKey);
+    input.addEventListener('input', onInput);
+    input.addEventListener('change', onInput);
+    var ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(function () {
+      var nar = (container.clientWidth || 800) < 560;
+      if (nar !== S.narrow && !S.dead) { if (S.anim) { var a = S.anim; runToEnd(a); complete(a); } build(); }
+    }) : null;
+    if (ro) ro.observe(container);
+
+    /* ---------- public API ---------- */
+    var api = {
+      setMode: function (mode) {
+        if (['explore', 'float', 'current'].indexOf(mode) < 0) return;
+        if (mode === S.mode && sceneMode(S.scene) === mode) return;
+        cancelAnim(); S.released = false; S.mode = mode;
+        if (sceneMode(S.scene) !== mode) {
+          var first = null;
+          M.ITEMS.some(function (it) { if (sceneMode(it.scene) === mode) { first = it.scene; return true; } return false; });
+          S.scene = mode === 'explore' ? null : first;
+          if (S.scene && S.scene.type === 'current') { S.heat = S.scene.heat; S.hs = M.heatSpeed(S.heat); }
+        }
+        build();
+      },
+      setScene: function (scene) {
+        cancelAnim();
+        S.scene = scene || null; S.mode = sceneMode(S.scene); S.released = false; S.toast = 0;
+        if (S.scene && S.scene.type === 'current' && S.scene.heat) { S.heat = S.scene.heat; S.hs = M.heatSpeed(S.heat); }
+        build();
+      },
+      release: function () {
+        if (S.anim) return S.anim.promise;
+        var type = S.scene ? S.scene.type : 'explore';
+        if (!ctx.makeAnim || S.released) return Promise.resolve(type);
+        var a = ctx.makeAnim(), resolve;
+        a.t = 0;
+        a.promise = new Promise(function (r) { resolve = r; });
+        a.resolve = resolve;
+        S.anim = a;
+        if (a.start) a.start();
+        if (reduced()) { runToEnd(a); Promise.resolve().then(function () { complete(a); }); }
+        else {
+          kick();
+          // rAF can be paused (hidden tab, off-screen iframe): guarantee the promise still resolves
+          a.watchdog = setTimeout(function () { if (S.anim === a) { runToEnd(a); complete(a); } }, (a.dur + 1.5) * 1000);
+        }
+        return a.promise;
+      },
+      setHeat: function (level) {
+        var lv = clamp(Math.round(+level) || 1, 1, 3);
+        S.heat = lv;
+        if (reduced()) S.hs = M.heatSpeed(lv);
+        syncControls(); kick();
+      },
+      getHeat: function () { return S.heat; },
+      enableHeat: function (on) { input.disabled = !on; root.classList.toggle('u4-heat-off', !on); },
+      highlight: function (target) { S.hl = target || null; applyHighlight(); },
+      refreshLabels: function () {
+        labels.forEach(renderLabel);
+        buildInset();
+        Object.keys(hits).forEach(function (k) { hits[k].g.setAttribute('aria-label', aria(hits[k].key)); });
+        syncControls(); describe();
+      },
+      on: function (ev, fn) {
+        (listeners[ev] = listeners[ev] || []).push(fn);
+        return function () { listeners[ev] = (listeners[ev] || []).filter(function (f) { return f !== fn; }); };
+      },
+      destroy: function () {
+        if (S.dead) return;
+        cancelAnim(); S.dead = true;
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        if (ro) ro.disconnect();
+        svg.removeEventListener('click', onClick);
+        svg.removeEventListener('keydown', onKey);
+        input.removeEventListener('input', onInput);
+        input.removeEventListener('change', onInput);
+        listeners = {};
+        if (root.parentNode) root.parentNode.removeChild(root);
+      }
+    };
+    build();
+    return api;
+  }
+
+  return { mount: mount, ICON_SPRITE: ICON_SPRITE };
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   I18N — English content is authoritative (from content-en.js,
+   merged below as I18N.en). All non-English text is an AI first
+   draft pending review by language-support staff. See REVIEW_FLAGS.
+   ============================================================ */
+var REVIEW_FLAGS = [
+  'asthenosphere (Astenosfè / الغلاف الموري)',
+  'lithosphere (Litosfè / الغلاف الصخري)',
+  'convection current (Kouran konveksyon / تيار الحمل الحراري)',
+  'density (Dansite / الكثافة)',
+  'crust terms in Haitian Creole (Kwout kontinantal / oseyanik)',
+  'granite / basalt in Haitian Creole (granit / bazalt)',
+  'plate tectonics vocabulary in Arabic (الصفائح التكتونية)'
+];
+
+/*@@I18N_START@@*/
+var UI_EN = {
+  'ui.title': "Earth's Structure & The Plates",
+  'ui.subtitle': 'Unit 4 · Activity 1',
+  'ui.step1': 'Explore', 'ui.step2': 'Float Test', 'ui.step3': 'Current Test', 'ui.step4': 'Turn In',
+  'ui.stepLocked': 'Finish the previous step first.',
+  'ui.langLabel': 'Language',
+  'ui.lang.en': 'English', 'ui.lang.es': 'Español', 'ui.lang.fr': 'Français', 'ui.lang.ht': 'Kreyòl ayisyen', 'ui.lang.ar': 'العربية',
+  'ui.readAloud': 'Read aloud',
+  'ui.checklistLabel': 'Explore checklist',
+  'ui.checklistCount': '{n} of 3 done',
+  'ui.continueFloat': "I'm ready for the Float Test →",
+  'ui.continueCurrent': "I'm ready for the Current Test →",
+  'ui.continueTurnIn': "I'm ready to turn in →",
+  'ui.lockIn': 'Lock in my prediction',
+  'ui.release': 'Release', 'ui.releasing': 'Releasing…', 'ui.next': 'Next',
+  'ui.yourPrediction': 'Your prediction:', 'ui.whatHappened': 'What happened:',
+  'ui.why': 'Why:',
+  'ui.correct': 'Correct', 'ui.notQuite': 'Not quite',
+  'ui.resume': 'Back to my current item',
+  'ui.turninTitle': 'Turn In',
+  'ui.name': 'Name', 'ui.namePlaceholder': 'Type your first and last name',
+  'ui.hour': 'Hour', 'ui.hourPlaceholder': 'Select your hour',
+  'ui.errName': 'Please enter your name.', 'ui.errHour': 'Please select your hour.',
+  'ui.score': 'Score:', 'ui.scoreOf': '{x} of {y} correct',
+  'ui.logEnglishNote': 'This record is kept in English so your teacher can read it.',
+  'ui.logItem': 'Item', 'ui.logPrompt': 'Question', 'ui.logPrediction': 'Your prediction',
+  'ui.logOutcome': 'What happened', 'ui.logResult': 'Result', 'ui.logOffBy': 'What was off',
+  'ui.download': 'Download record', 'ui.copy': 'Copy as text', 'ui.copied': 'Copied!',
+  'ui.startOver': 'Start over', 'ui.startOverConfirm': 'Click again to erase all progress',
+  'ui.comingUp': 'Coming up in this unit',
+  'ui.divergent': 'Divergent boundary', 'ui.convergent': 'Convergent boundary', 'ui.transform': 'Transform boundary',
+  'ui.translationNote': 'Translations are drafts pending language-support review.',
+  'ui.noVoice': 'No voice available for this language on this device. Reading English only.',
+  'ui.theme': 'Dark mode',
+  'ui.keyTitle': 'Teacher Answer Key', 'ui.keyItem': 'Item', 'ui.keyAnswer': 'Answer',
+  'ui.keyChoice': 'Choice', 'ui.keyReason': 'Reason', 'ui.keyFloat': 'Floats',
+  'ui.recordTitle': "Unit 4 Activity 1: Earth's Structure & The Plates",
+  'ui.recordDate': 'Date', 'ui.recordName': 'Name', 'ui.recordHour': 'Hour', 'ui.recordScore': 'Score',
+  'ui.dash': '—', 'ui.skipLink': 'Skip to questions',
+  'ui.stageHeading': 'Cross-section stage', 'ui.panelHeading': 'Questions'
+};
+var UI_ES = {
+  'ui.title': 'La estructura de la Tierra y las placas', 'ui.subtitle': 'Unidad 4 · Actividad 1',
+  'ui.step1': 'Explorar', 'ui.step2': 'Prueba de flotación', 'ui.step3': 'Prueba de corrientes', 'ui.step4': 'Entregar',
+  'ui.stepLocked': 'Termina el paso anterior primero.',
+  'ui.langLabel': 'Idioma',
+  'ui.lang.en': 'English', 'ui.lang.es': 'Español', 'ui.lang.fr': 'Français', 'ui.lang.ht': 'Kreyòl ayisyen', 'ui.lang.ar': 'العربية',
+  'ui.readAloud': 'Leer en voz alta',
+  'ui.checklistLabel': 'Lista de exploración', 'ui.checklistCount': '{n} de 3 completadas',
+  'ui.continueFloat': 'Estoy listo para la Prueba de flotación →',
+  'ui.continueCurrent': 'Estoy listo para la Prueba de corrientes →',
+  'ui.continueTurnIn': 'Estoy listo para entregar →',
+  'ui.lockIn': 'Fijar mi predicción', 'ui.release': 'Liberar', 'ui.releasing': 'Liberando…', 'ui.next': 'Siguiente',
+  'ui.yourPrediction': 'Tu predicción:', 'ui.whatHappened': 'Lo que pasó:',
+  'ui.why': 'Por qué:',
+  'ui.correct': 'Correcto', 'ui.notQuite': 'No es correcto', 'ui.resume': 'Volver a mi ítem actual',
+  'ui.turninTitle': 'Entregar', 'ui.name': 'Nombre', 'ui.namePlaceholder': 'Escribe tu nombre y apellido',
+  'ui.hour': 'Hora', 'ui.hourPlaceholder': 'Selecciona tu hora',
+  'ui.errName': 'Por favor escribe tu nombre.', 'ui.errHour': 'Por favor selecciona tu hora.',
+  'ui.score': 'Puntaje:', 'ui.scoreOf': '{x} de {y} correctas',
+  'ui.logEnglishNote': 'Este registro se guarda en inglés para que tu maestro pueda leerlo.',
+  'ui.logItem': 'Ítem', 'ui.logPrompt': 'Pregunta', 'ui.logPrediction': 'Tu predicción',
+  'ui.logOutcome': 'Lo que pasó', 'ui.logResult': 'Resultado', 'ui.logOffBy': 'Qué estuvo mal',
+  'ui.download': 'Descargar registro', 'ui.copy': 'Copiar como texto', 'ui.copied': '¡Copiado!',
+  'ui.startOver': 'Empezar de nuevo', 'ui.startOverConfirm': 'Haz clic otra vez para borrar todo el progreso',
+  'ui.comingUp': 'Próximamente en esta unidad',
+  'ui.divergent': 'Límite divergente', 'ui.convergent': 'Límite convergente', 'ui.transform': 'Límite de transformación',
+  'ui.translationNote': 'Las traducciones son borradores a la espera de revisión del personal de apoyo lingüístico.',
+  'ui.noVoice': 'No hay voz disponible para este idioma en este dispositivo. Se leerá solo en inglés.',
+  'ui.theme': 'Modo oscuro',
+  'ui.keyTitle': 'Clave de respuestas para el maestro', 'ui.keyItem': 'Ítem', 'ui.keyAnswer': 'Respuesta',
+  'ui.keyChoice': 'Elección', 'ui.keyReason': 'Razón', 'ui.keyFloat': 'Flota',
+  'ui.recordTitle': 'Unidad 4 Actividad 1: La estructura de la Tierra y las placas',
+  'ui.recordDate': 'Fecha', 'ui.recordName': 'Nombre', 'ui.recordHour': 'Hora', 'ui.recordScore': 'Puntaje',
+  'ui.dash': '—', 'ui.skipLink': 'Saltar a las preguntas',
+  'ui.stageHeading': 'Escenario del corte transversal', 'ui.panelHeading': 'Preguntas'
+};
+var UI_FR = {
+  'ui.title': 'La structure de la Terre et les plaques', 'ui.subtitle': 'Unité 4 · Activité 1',
+  'ui.step1': 'Explorer', 'ui.step2': 'Test de flottaison', 'ui.step3': 'Test des courants', 'ui.step4': 'Remettre',
+  'ui.stepLocked': "Termine d'abord l'étape précédente.",
+  'ui.langLabel': 'Langue',
+  'ui.lang.en': 'English', 'ui.lang.es': 'Español', 'ui.lang.fr': 'Français', 'ui.lang.ht': 'Kreyòl ayisyen', 'ui.lang.ar': 'العربية',
+  'ui.readAloud': 'Lire à voix haute',
+  'ui.checklistLabel': "Liste d'exploration", 'ui.checklistCount': '{n} sur 3 terminées',
+  'ui.continueFloat': 'Je suis prêt(e) pour le Test de flottaison →',
+  'ui.continueCurrent': 'Je suis prêt(e) pour le Test des courants →',
+  'ui.continueTurnIn': 'Je suis prêt(e) à remettre →',
+  'ui.lockIn': 'Fixer ma prédiction', 'ui.release': 'Relâcher', 'ui.releasing': 'Relâchement…', 'ui.next': 'Suivant',
+  'ui.yourPrediction': 'Ta prédiction :', 'ui.whatHappened': 'Ce qui est arrivé :',
+  'ui.why': 'Pourquoi :',
+  'ui.correct': 'Correct', 'ui.notQuite': 'Pas tout à fait', 'ui.resume': 'Retour à mon item actuel',
+  'ui.turninTitle': 'Remettre', 'ui.name': 'Nom', 'ui.namePlaceholder': 'Écris ton prénom et ton nom',
+  'ui.hour': 'Heure', 'ui.hourPlaceholder': 'Choisis ton heure',
+  'ui.errName': 'Veuillez écrire votre nom.', 'ui.errHour': 'Veuillez choisir votre heure.',
+  'ui.score': 'Score :', 'ui.scoreOf': '{x} sur {y} correctes',
+  'ui.logEnglishNote': "Ce relevé est conservé en anglais pour que ton enseignant puisse le lire.",
+  'ui.logItem': 'Item', 'ui.logPrompt': 'Question', 'ui.logPrediction': 'Ta prédiction',
+  'ui.logOutcome': 'Ce qui est arrivé', 'ui.logResult': 'Résultat', 'ui.logOffBy': "Ce qui n'allait pas",
+  'ui.download': 'Télécharger le relevé', 'ui.copy': 'Copier comme texte', 'ui.copied': 'Copié !',
+  'ui.startOver': 'Recommencer', 'ui.startOverConfirm': 'Cliquez encore pour effacer tout le progrès',
+  'ui.comingUp': 'À venir dans cette unité',
+  'ui.divergent': 'Limite divergente', 'ui.convergent': 'Limite convergente', 'ui.transform': 'Limite transformante',
+  'ui.translationNote': 'Les traductions sont des brouillons en attente de révision par le personnel de soutien linguistique.',
+  'ui.noVoice': 'Aucune voix disponible pour cette langue sur cet appareil. Lecture en anglais seulement.',
+  'ui.theme': 'Mode sombre',
+  'ui.keyTitle': "Corrigé pour l'enseignant", 'ui.keyItem': 'Item', 'ui.keyAnswer': 'Réponse',
+  'ui.keyChoice': 'Choix', 'ui.keyReason': 'Raison', 'ui.keyFloat': 'Flotte',
+  'ui.recordTitle': 'Unité 4 Activité 1 : La structure de la Terre et les plaques',
+  'ui.recordDate': 'Date', 'ui.recordName': 'Nom', 'ui.recordHour': 'Heure', 'ui.recordScore': 'Score',
+  'ui.dash': '—', 'ui.skipLink': 'Aller aux questions',
+  'ui.stageHeading': 'Scène de la coupe transversale', 'ui.panelHeading': 'Questions'
+};
+var UI_HT = {
+  'ui.title': 'Estrikti Latè ak Plak yo', 'ui.subtitle': 'Inite 4 · Aktivite 1',
+  'ui.step1': 'Eksplore', 'ui.step2': 'Tès Flote', 'ui.step3': 'Tès Kouran', 'ui.step4': 'Remèt',
+  'ui.stepLocked': 'Fini etap anvan an dabò.',
+  'ui.langLabel': 'Lang',
+  'ui.lang.en': 'English', 'ui.lang.es': 'Español', 'ui.lang.fr': 'Français', 'ui.lang.ht': 'Kreyòl ayisyen', 'ui.lang.ar': 'العربية',
+  'ui.readAloud': 'Li a wo vwa',
+  'ui.checklistLabel': 'Lis eksplorasyon', 'ui.checklistCount': '{n} nan 3 fini',
+  'ui.continueFloat': 'Mwen pare pou Tès Flote a →',
+  'ui.continueCurrent': 'Mwen pare pou Tès Kouran an →',
+  'ui.continueTurnIn': 'Mwen pare pou remèt →',
+  'ui.lockIn': 'Fikse prediksyon mwen', 'ui.release': 'Lage', 'ui.releasing': 'Ap lage…', 'ui.next': 'Swivan',
+  'ui.yourPrediction': 'Prediksyon ou:', 'ui.whatHappened': 'Sa ki te rive:',
+  'ui.why': 'Poukisa:',
+  'ui.correct': 'Kòrèk', 'ui.notQuite': 'Pa tout afè kòrèk', 'ui.resume': 'Tounen nan kesyon aktyèl mwen',
+  'ui.turninTitle': 'Remèt', 'ui.name': 'Non', 'ui.namePlaceholder': 'Ekri non ak siyati ou',
+  'ui.hour': 'Lè klas', 'ui.hourPlaceholder': 'Chwazi lè klas ou',
+  'ui.errName': 'Tanpri ekri non ou.', 'ui.errHour': 'Tanpri chwazi lè klas ou.',
+  'ui.score': 'Pwen:', 'ui.scoreOf': '{x} sou {y} kòrèk',
+  'ui.logEnglishNote': 'Rejis sa a kenbe an Anglè pou pwofesè ou ka li li.',
+  'ui.logItem': 'Kesyon', 'ui.logPrompt': 'Kesyon', 'ui.logPrediction': 'Prediksyon ou',
+  'ui.logOutcome': 'Sa ki te rive', 'ui.logResult': 'Rezilta', 'ui.logOffBy': 'Sa ki te mal',
+  'ui.download': 'Telechaje rejis la', 'ui.copy': 'Kopye tankou tèks', 'ui.copied': 'Kopye!',
+  'ui.startOver': 'Rekòmanse', 'ui.startOverConfirm': 'Klike ankò pou efase tout pwogrè',
+  'ui.comingUp': 'K ap vini nan inite sa a',
+  'ui.divergent': 'Limit divergan', 'ui.convergent': 'Limit konvergan', 'ui.transform': 'Limit transfòmasyon',
+  'ui.translationNote': 'Tradiksyon yo se premye bwouyon; y ap tann revizyon pèsonèl sipò lang.',
+  'ui.noVoice': 'Pa gen vwa disponib pou lang sa a sou aparèy sa a. L ap li nan Anglè sèlman.',
+  'ui.theme': 'Mòd fonse',
+  'ui.keyTitle': 'Kle Repons pou Pwofesè', 'ui.keyItem': 'Kesyon', 'ui.keyAnswer': 'Repons',
+  'ui.keyChoice': 'Chwa', 'ui.keyReason': 'Rezon', 'ui.keyFloat': 'Flote',
+  'ui.recordTitle': 'Inite 4 Aktivite 1: Estrikti Latè ak Plak yo',
+  'ui.recordDate': 'Dat', 'ui.recordName': 'Non', 'ui.recordHour': 'Lè klas', 'ui.recordScore': 'Pwen',
+  'ui.dash': '—', 'ui.skipLink': 'Ale nan kesyon yo',
+  'ui.stageHeading': 'Sèn koub tranvèsal la', 'ui.panelHeading': 'Kesyon'
+};
+var UI_AR = {
+  'ui.title': 'تركيب الأرض والصفائح', 'ui.subtitle': 'الوحدة 4 · النشاط 1',
+  'ui.step1': 'استكشاف', 'ui.step2': 'اختبار الطفو', 'ui.step3': 'اختبار التيارات', 'ui.step4': 'التسليم',
+  'ui.stepLocked': 'أكمل الخطوة السابقة أولاً.',
+  'ui.langLabel': 'اللغة',
+  'ui.lang.en': 'English', 'ui.lang.es': 'Español', 'ui.lang.fr': 'Français', 'ui.lang.ht': 'Kreyòl ayisyen', 'ui.lang.ar': 'العربية',
+  'ui.readAloud': 'اقرأ بصوت عالٍ',
+  'ui.checklistLabel': 'قائمة الاستكشاف', 'ui.checklistCount': '{n} من 3 اكتملت',
+  'ui.continueFloat': 'أنا مستعد لاختبار الطفو ←',
+  'ui.continueCurrent': 'أنا مستعد لاختبار التيارات ←',
+  'ui.continueTurnIn': 'أنا مستعد للتسليم ←',
+  'ui.lockIn': 'تثبيت توقعي', 'ui.release': 'إفراج', 'ui.releasing': 'جارٍ الإفراج…', 'ui.next': 'التالي',
+  'ui.yourPrediction': 'توقعك:', 'ui.whatHappened': 'ما الذي حدث:',
+  'ui.why': 'لماذا:',
+  'ui.correct': 'صحيح', 'ui.notQuite': 'ليس تمامًا', 'ui.resume': 'العودة إلى سؤالي الحالي',
+  'ui.turninTitle': 'التسليم', 'ui.name': 'الاسم', 'ui.namePlaceholder': 'اكتب اسمك الأول واسم العائلة',
+  'ui.hour': 'الحصة', 'ui.hourPlaceholder': 'اختر حصتك',
+  'ui.errName': 'الرجاء كتابة اسمك.', 'ui.errHour': 'الرجاء اختيار حصتك.',
+  'ui.score': 'النتيجة:', 'ui.scoreOf': '{x} من {y} صحيحة',
+  'ui.logEnglishNote': 'يُحفظ هذا السجل بالإنجليزية ليتمكن معلمك من قراءته.',
+  'ui.logItem': 'السؤال', 'ui.logPrompt': 'السؤال', 'ui.logPrediction': 'توقعك',
+  'ui.logOutcome': 'ما الذي حدث', 'ui.logResult': 'النتيجة', 'ui.logOffBy': 'ما الذي كان خاطئًا',
+  'ui.download': 'تنزيل السجل', 'ui.copy': 'نسخ كنص', 'ui.copied': 'تم النسخ!',
+  'ui.startOver': 'البدء من جديد', 'ui.startOverConfirm': 'انقر مرة أخرى لمسح كل التقدم',
+  'ui.comingUp': 'قادم في هذه الوحدة',
+  'ui.divergent': 'حد متباعد', 'ui.convergent': 'حد متقارب', 'ui.transform': 'حد تحويلي',
+  'ui.translationNote': 'الترجمات مسودات أولية بانتظار مراجعة فريق الدعم اللغوي.',
+  'ui.noVoice': 'لا يوجد صوت متاح لهذه اللغة على هذا الجهاز. ستتم القراءة بالإنجليزية فقط.',
+  'ui.theme': 'الوضع الداكن',
+  'ui.keyTitle': 'مفتاح الإجابات للمعلم', 'ui.keyItem': 'السؤال', 'ui.keyAnswer': 'الإجابة',
+  'ui.keyChoice': 'الاختيار', 'ui.keyReason': 'السبب', 'ui.keyFloat': 'الطفو',
+  'ui.recordTitle': 'الوحدة 4 النشاط 1: تركيب الأرض والصفائح',
+  'ui.recordDate': 'التاريخ', 'ui.recordName': 'الاسم', 'ui.recordHour': 'الحصة', 'ui.recordScore': 'النتيجة',
+  'ui.dash': '—', 'ui.skipLink': 'الانتقال إلى الأسئلة',
+  'ui.stageHeading': 'مشهد المقطع العرضي', 'ui.panelHeading': 'الأسئلة'
+};
+
+var CONTENT_ES = {
+  'stage.crust': 'Corteza', 'stage.lithosphere': 'Litosfera', 'stage.asthenosphere': 'Astenosfera',
+  'stage.upperMantle': 'Manto superior rígido', 'stage.continental': 'Corteza continental', 'stage.oceanic': 'Corteza oceánica',
+  'stage.mystery': 'Bloque misterioso', 'stage.ocean': 'Océano', 'stage.plate': 'Placa', 'stage.plateA': 'Placa A', 'stage.plateB': 'Placa B',
+  'stage.rising': 'El manto caliente sube', 'stage.sinking': 'El manto frío baja', 'stage.heat': 'Calor del manto',
+  'stage.heatLow': 'Bajo', 'stage.heatMed': 'Medio', 'stage.heatHigh': 'Alto',
+  'stage.capLow': 'Manto más frío → corrientes lentas → las placas avanzan lentamente',
+  'stage.capMed': 'Manto más caliente → corrientes más rápidas → las placas se mueven más rápido',
+  'stage.capHigh': 'Manto muy caliente → corrientes muy rápidas → las placas se mueven al máximo',
+  'stage.speedNote': '¡Acelerado! Las placas reales se mueven de 2 a 10 cm por año, casi lo que crecen tus uñas.',
+  'stage.youAreHere': 'Estás aquí', 'stage.naPlate': 'Placa Norteamericana',
+  'stage.tapLayer': 'Toca una capa para aprender su nombre', 'stage.sameSize': 'Muestras del mismo tamaño', 'stage.released': '¡Liberado!',
+  'vocab.crust.term': 'Corteza',
+  'vocab.crust.def': 'La capa exterior rocosa y delgada de la Tierra. Vivimos sobre la corteza. Hay dos tipos: continental y oceánica.',
+  'vocab.lithosphere.term': 'Litosfera',
+  'vocab.lithosphere.def': 'La litosfera es la corteza más la parte superior rígida del manto. Es sólida, pero está dividida en placas.',
+  'vocab.asthenosphere.term': 'Astenosfera',
+  'vocab.asthenosphere.def': 'La capa caliente y blanda del manto superior debajo de la litosfera. Fluye muy lentamente, como masilla espesa. Aquí ocurren las corrientes de convección.',
+  'vocab.plate.term': 'Placas (placas tectónicas)',
+  'vocab.plate.def': 'Los grandes y pequeños bloques separados de la litosfera que se mueven lentamente sobre las capas superiores de la Tierra. Michigan está sobre la Placa Norteamericana.',
+  'vocab.convection.term': 'Corriente de convección',
+  'vocab.convection.def': 'La transferencia de energía térmica que hace subir el material caliente del manto y bajar el material más frío. Las corrientes de convección son la causa principal del movimiento de las placas.',
+  'id.continental.title': 'Corteza continental', 'id.continental.rock': 'Roca: granito',
+  'id.continental.density': 'Densidad: cerca de 2.7 g/cm³ (menos densa)', 'id.continental.thick': 'Espesor: 30–70 km (gruesa)',
+  'id.continental.age': 'Edad: hasta 4 mil millones de años (antigua)',
+  'id.oceanic.title': 'Corteza oceánica', 'id.oceanic.rock': 'Roca: basalto',
+  'id.oceanic.density': 'Densidad: cerca de 3.0 g/cm³ (más densa)', 'id.oceanic.thick': 'Espesor: 5–10 km (delgada)',
+  'id.oceanic.age': 'Edad: menos de 200 millones de años (joven)',
+  'id.mantle.density': 'El manto tiene cerca de 3.3 g/cm³. Ambas cortezas son menos densas, así que ambas flotan sobre él.',
+  'ex.intro': 'Esta es una rebanada de la Tierra, vista de lado. Prueba las tres tareas.',
+  'ex.taskA': 'A. Toca cada capa: corteza, litosfera y astenosfera.',
+  'ex.taskB': 'B. Mueve el control de calor. Observa las corrientes anaranjadas y las placas.',
+  'ex.taskC': 'C. Toca los dos bloques de corteza para abrir sus tarjetas de identificación.',
+  'ex.heatDone': '¡Bien! Más calor hace que las corrientes de convección fluyan más rápido. Las placas de arriba se mueven con ellas.',
+  'ex.mantleTap': 'Donde la corriente sube, empuja hacia arriba y hacia afuera. Donde baja, jala las placas entre sí.',
+  'q.f1': 'Dos bloques del mismo tamaño caerán sobre el manto. ¿Cuál bloque flotará más alto?',
+  'q.f2': 'Ahora los dos bloques de corteza se empujan uno contra el otro. Cuando se encuentren, ¿cuál se hundirá debajo del otro?',
+  'q.f3': 'Lee la tarjeta del bloque misterioso: basalto, 3.0 g/cm³, 80 millones de años, 7 km de espesor. ¿Qué tipo de corteza es? ¿Flotará alto o bajo?',
+  'q.f4': 'Lee la tarjeta del bloque misterioso: granito, 2.7 g/cm³, 2 mil millones de años, 40 km de espesor. ¿Qué tipo de corteza es? ¿Flotará alto o bajo?',
+  'q.c1': 'El manto caliente sube por la izquierda y el manto frío baja por la derecha. ¿Hacia dónde se moverá la placa de arriba?',
+  'q.c2': 'Dos corrientes suben juntas en el medio. ¿Qué harán las dos placas de arriba?',
+  'q.c3': 'Dos corrientes bajan juntas en el medio. ¿Qué harán las dos placas de arriba?',
+  'q.c4': 'El calor del manto está en Bajo. Se subirá a Alto. ¿Qué le pasará a la velocidad de la placa?',
+  'q.pickChoice': 'Tu predicción:', 'q.pickReason': '¿Por qué?', 'q.pickFloat': '¿Flotará alto o bajo?',
+  'ch.continental': 'Corteza continental', 'ch.oceanic': 'Corteza oceánica', 'ch.high': 'Flota alto', 'ch.low': 'Flota bajo',
+  'ch.left': '← Se mueve a la izquierda', 'ch.right': 'Se mueve a la derecha →', 'ch.none': 'No se moverá',
+  'ch.apart': '← → Se separan', 'ch.together': '→ ← Se juntan', 'ch.increase': 'Aumenta', 'ch.decrease': 'Disminuye', 'ch.same': 'Sigue igual',
+  'rs.lessDense': 'Es menos densa.', 'rs.moreMass': 'Tiene más masa (es más pesada).', 'rs.thinner': 'Es más delgada.', 'rs.older': 'Es más antigua.',
+  'rs.moreDense': 'Es más densa.', 'rs.thicker': 'Es más gruesa.', 'rs.heavier': 'Es más pesada.', 'rs.younger': 'Es más joven.',
+  'rs.hotRisesFaster': 'El manto más caliente sube y fluye más rápido.', 'rs.hotSinks': 'El manto caliente se hunde más rápido.', 'rs.meltsPlate': 'El calor derrite la placa.',
+  'out.F1': 'El bloque continental flotó más alto. El granito es menos denso que el basalto.',
+  'out.F2': 'La corteza oceánica se hundió debajo de la continental. La corteza más densa se hunde.',
+  'out.F3': 'Era corteza oceánica. El basalto es denso, así que flotó bajo.',
+  'out.F4': 'Era corteza continental. El granito es menos denso, así que flotó alto.',
+  'out.C1': 'La placa se movió a la derecha. Viajó por encima de la corriente, desde el lado que sube hasta el lado que baja.',
+  'out.C2': 'Las placas se separaron. La corriente que sube empuja hacia arriba y hacia afuera, y divide la litosfera.',
+  'out.C3': 'Las placas se juntaron. La corriente que baja las jala una hacia la otra. La placa oceánica, más densa, comienza a hundirse debajo.',
+  'out.C4': 'La placa aumentó su velocidad. El manto más caliente sube y fluye más rápido, así que arrastra la placa más rápido.',
+  'fb.correct': 'Tu predicción coincidió con lo que pasó.', 'fb.partial': 'Tu respuesta fue correcta, pero revisa tu razón.',
+  'fb.densityReversed': 'Invertiste las densidades. El basalto (oceánica) es más denso que el granito (continental).',
+  'fb.thicknessNotDensity': 'El espesor no lo decide. Qué tan alto flota un bloque depende de la densidad, no del tamaño.',
+  'fb.massNotDensity': 'Más pesado no es lo mismo que más denso. La densidad es qué tan compacto está el material.',
+  'fb.ageNotCause': 'La edad es una pista, pero no hace que la corteza flote o se hunda. Revisa la densidad.',
+  'fb.rockTypeSwap': 'Revisa el tipo de roca. El granito va con la corteza continental. El basalto va con la corteza oceánica.',
+  'fb.flowReversed': 'Sigue la flecha por encima de la corriente. La placa viaja en esa dirección.',
+  'fb.risingSinkingSwap': 'El manto caliente sube y se extiende. El manto frío baja y jala hacia adentro. Revisa cuál está pasando en el medio.',
+  'fb.heatSpeedReversed': 'Más calor hace las corrientes más fuertes, así que la placa se mueve más rápido, no más lento.',
+  'fb.heatWrongMechanism': 'Aquí el calor no derrite la placa. Hace que el manto suba y fluya más rápido.',
+  'fb.heatNoEffect': 'El calor cambia qué tan rápido fluye el manto. Observa la velocidad de la placa cuando sube el calor.',
+  'fb.noMotion': 'La convección nunca se detiene. La placa de arriba siempre es arrastrada.',
+  'fb.next': 'Lee lo que pasó y luego presiona Siguiente.', 'sg.link': 'Conexión con la guía de estudio:'
+};
+var CONTENT_FR = {
+  'stage.crust': 'Croûte', 'stage.lithosphere': 'Lithosphère', 'stage.asthenosphere': 'Asthénosphère',
+  'stage.upperMantle': 'Manteau supérieur rigide', 'stage.continental': 'Croûte continentale', 'stage.oceanic': 'Croûte océanique',
+  'stage.mystery': 'Bloc mystère', 'stage.ocean': 'Océan', 'stage.plate': 'Plaque', 'stage.plateA': 'Plaque A', 'stage.plateB': 'Plaque B',
+  'stage.rising': 'Le manteau chaud monte', 'stage.sinking': 'Le manteau froid descend', 'stage.heat': 'Chaleur du manteau',
+  'stage.heatLow': 'Faible', 'stage.heatMed': 'Moyen', 'stage.heatHigh': 'Élevé',
+  'stage.capLow': 'Manteau plus froid → courants lents → les plaques avancent lentement',
+  'stage.capMed': 'Manteau plus chaud → courants plus rapides → les plaques bougent plus vite',
+  'stage.capHigh': 'Manteau très chaud → courants très rapides → les plaques bougent au maximum',
+  'stage.speedNote': "Accéléré ! Les vraies plaques bougent de 2 à 10 cm par an, à peu près la vitesse à laquelle poussent tes ongles.",
+  'stage.youAreHere': 'Vous êtes ici', 'stage.naPlate': 'Plaque nord-américaine',
+  'stage.tapLayer': 'Touchez une couche pour apprendre son nom', 'stage.sameSize': 'Échantillons de même taille', 'stage.released': 'Relâché !',
+  'vocab.crust.term': 'Croûte',
+  'vocab.crust.def': "La couche extérieure rocheuse et fine de la Terre. Nous vivons sur la croûte. Il y en a deux types : continentale et océanique.",
+  'vocab.lithosphere.term': 'Lithosphère',
+  'vocab.lithosphere.def': "La lithosphère, c'est la croûte plus la partie rigide supérieure du manteau. Elle est solide, mais divisée en plaques.",
+  'vocab.asthenosphere.term': 'Asthénosphère',
+  'vocab.asthenosphere.def': "La couche chaude et molle du manteau supérieur, sous la lithosphère. Elle s'écoule très lentement, comme de la pâte épaisse. C'est là que se produisent les courants de convection.",
+  'vocab.plate.term': 'Plaques (plaques tectoniques)',
+  'vocab.plate.def': "Les grands et petits blocs séparés de la lithosphère qui se déplacent lentement sur les couches supérieures de la Terre. Le Michigan se trouve sur la plaque nord-américaine.",
+  'vocab.convection.term': 'Courant de convection',
+  'vocab.convection.def': "Le transfert d'énergie thermique qui fait monter la matière chaude du manteau et descendre la matière plus froide. Les courants de convection sont la principale cause du mouvement des plaques.",
+  'id.continental.title': 'Croûte continentale', 'id.continental.rock': 'Roche : granite',
+  'id.continental.density': 'Densité : environ 2,7 g/cm³ (moins dense)', 'id.continental.thick': 'Épaisseur : 30–70 km (épaisse)',
+  'id.continental.age': "Âge : jusqu'à 4 milliards d'années (ancienne)",
+  'id.oceanic.title': 'Croûte océanique', 'id.oceanic.rock': 'Roche : basalte',
+  'id.oceanic.density': 'Densité : environ 3,0 g/cm³ (plus dense)', 'id.oceanic.thick': 'Épaisseur : 5–10 km (fine)',
+  'id.oceanic.age': "Âge : moins de 200 millions d'années (jeune)",
+  'id.mantle.density': "Le manteau fait environ 3,3 g/cm³. Les deux croûtes sont moins denses, donc elles flottent toutes les deux dessus.",
+  'ex.intro': "Voici une tranche de la Terre, vue de côté. Essaie les trois tâches.",
+  'ex.taskA': 'A. Touchez chaque couche : croûte, lithosphère et asthénosphère.',
+  'ex.taskB': 'B. Déplacez le curseur de chaleur. Observez les courants orange et les plaques.',
+  'ex.taskC': 'C. Touchez les deux blocs de croûte pour ouvrir leurs fiches signalétiques.',
+  'ex.heatDone': 'Bien ! Plus de chaleur fait circuler les courants de convection plus vite. Les plaques du dessus suivent le mouvement.',
+  'ex.mantleTap': "Là où le courant monte, il pousse vers le haut et vers l'extérieur. Là où il descend, il tire les plaques l'une vers l'autre.",
+  'q.f1': 'Deux blocs de même taille vont tomber sur le manteau. Quel bloc flottera le plus haut ?',
+  'q.f2': "Maintenant, les deux blocs de croûte sont poussés l'un vers l'autre. Quand ils se rencontrent, lequel s'enfonce sous l'autre ?",
+  'q.f3': "Lis la fiche du bloc mystère : basalte, 3,0 g/cm³, 80 millions d'années, 7 km d'épaisseur. Quel type de croûte est-ce ? Flottera-t-il haut ou bas ?",
+  'q.f4': "Lis la fiche du bloc mystère : granite, 2,7 g/cm³, 2 milliards d'années, 40 km d'épaisseur. Quel type de croûte est-ce ? Flottera-t-il haut ou bas ?",
+  'q.c1': 'Le manteau chaud monte à gauche et le manteau froid descend à droite. Dans quel sens la plaque du dessus va-t-elle bouger ?',
+  'q.c2': 'Deux courants montent ensemble au milieu. Que vont faire les deux plaques au-dessus ?',
+  'q.c3': 'Deux courants descendent ensemble au milieu. Que vont faire les deux plaques au-dessus ?',
+  'q.c4': "La chaleur du manteau est au niveau Faible. Elle va passer à Élevé. Qu'arrivera-t-il à la vitesse de la plaque ?",
+  'q.pickChoice': 'Ta prédiction :', 'q.pickReason': 'Pourquoi ?', 'q.pickFloat': 'Flottera-t-il haut ou bas ?',
+  'ch.continental': 'Croûte continentale', 'ch.oceanic': 'Croûte océanique', 'ch.high': 'Flotte haut', 'ch.low': 'Flotte bas',
+  'ch.left': '← Se déplace à gauche', 'ch.right': 'Se déplace à droite →', 'ch.none': 'Ne bougera pas',
+  'ch.apart': "← → S'éloignent", 'ch.together': '→ ← Se rapprochent', 'ch.increase': 'Accélère', 'ch.decrease': 'Ralentit', 'ch.same': 'Reste pareil',
+  'rs.lessDense': 'Elle est moins dense.', 'rs.moreMass': 'Elle a plus de masse (elle est plus lourde).', 'rs.thinner': 'Elle est plus fine.', 'rs.older': 'Elle est plus vieille.',
+  'rs.moreDense': 'Elle est plus dense.', 'rs.thicker': 'Elle est plus épaisse.', 'rs.heavier': 'Elle est plus lourde.', 'rs.younger': 'Elle est plus jeune.',
+  'rs.hotRisesFaster': 'Un manteau plus chaud monte et circule plus vite.', 'rs.hotSinks': 'Le manteau chaud descend plus vite.', 'rs.meltsPlate': 'La chaleur fait fondre la plaque.',
+  'out.F1': 'Le bloc continental a flotté plus haut. Le granite est moins dense que le basalte.',
+  'out.F2': "La croûte océanique s'est enfoncée sous la continentale. La croûte la plus dense s'enfonce.",
+  'out.F3': "C'était de la croûte océanique. Le basalte est dense, donc il a flotté bas.",
+  'out.F4': "C'était de la croûte continentale. Le granite est moins dense, donc il a flotté haut.",
+  'out.C1': "La plaque s'est déplacée à droite. Elle a suivi le dessus du courant, du côté qui monte vers le côté qui descend.",
+  'out.C2': "Les plaques se sont éloignées l'une de l'autre. Le courant qui monte pousse vers le haut et vers l'extérieur, et sépare la lithosphère.",
+  'out.C3': "Les plaques se sont rapprochées. Le courant qui descend les tire l'une vers l'autre. La plaque océanique, plus dense, commence à s'enfoncer dessous.",
+  'out.C4': "La plaque a accéléré. Un manteau plus chaud monte et circule plus vite, donc il entraîne la plaque plus vite.",
+  'fb.correct': 'Ta prédiction correspondait à ce qui est arrivé.', 'fb.partial': 'Ta réponse était correcte, mais vérifie ta raison.',
+  'fb.densityReversed': 'Tu as inversé les densités. Le basalte (océanique) est plus dense que le granite (continental).',
+  'fb.thicknessNotDensity': "L'épaisseur ne décide pas. La hauteur à laquelle flotte un bloc dépend de la densité, pas de la taille.",
+  'fb.massNotDensity': "Plus lourd n'est pas la même chose que plus dense. La densité, c'est à quel point la matière est compacte.",
+  'fb.ageNotCause': "L'âge est un indice, mais il ne fait pas flotter ou couler la croûte. Vérifie la densité.",
+  'fb.rockTypeSwap': 'Vérifie le type de roche. Le granite va avec la croûte continentale. Le basalte va avec la croûte océanique.',
+  'fb.flowReversed': 'Suis la flèche le long du dessus du courant. La plaque se déplace dans cette direction.',
+  'fb.risingSinkingSwap': "Le manteau chaud monte et s'étale. Le manteau froid descend et tire vers l'intérieur. Vérifie ce qui se passe au milieu.",
+  'fb.heatSpeedReversed': 'Plus de chaleur rend les courants plus forts, donc la plaque bouge plus vite, pas plus lentement.',
+  'fb.heatWrongMechanism': 'Ici, la chaleur ne fait pas fondre la plaque. Elle fait monter et circuler le manteau plus vite.',
+  'fb.heatNoEffect': 'La chaleur change la vitesse du manteau. Observe la vitesse de la plaque quand la chaleur augmente.',
+  'fb.noMotion': "La convection ne s'arrête jamais. La plaque du dessus est toujours entraînée.",
+  'fb.next': 'Lis ce qui est arrivé, puis appuie sur Suivant.', 'sg.link': "Lien avec le guide d'étude :"
+};
+var CONTENT_HT = {
+  'stage.crust': 'Kwout', 'stage.lithosphere': 'Litosfè', 'stage.asthenosphere': 'Astenosfè',
+  'stage.upperMantle': 'Manto anwo ki di', 'stage.continental': 'Kwout kontinantal', 'stage.oceanic': 'Kwout oseyanik',
+  'stage.mystery': 'Blòk mistè', 'stage.ocean': 'Oseyan', 'stage.plate': 'Plak', 'stage.plateA': 'Plak A', 'stage.plateB': 'Plak B',
+  'stage.rising': 'Manto cho ap monte', 'stage.sinking': 'Manto fre ap desann', 'stage.heat': 'Chalè manto a',
+  'stage.heatLow': 'Ba', 'stage.heatMed': 'Mwayen', 'stage.heatHigh': 'Wo',
+  'stage.capLow': 'Manto pi fre → kouran lan → plak yo deplase dousman',
+  'stage.capMed': 'Manto pi cho → kouran pi vit → plak yo deplase pi vit',
+  'stage.capHigh': 'Manto trè cho → kouran trè vit → plak yo deplase pi vit toujou',
+  'stage.speedNote': 'Akselere! Plak toutbon deplase apeprè 2–10 cm pa ane — apeprè vitès zong ou pouse.',
+  'stage.youAreHere': 'Ou la a', 'stage.naPlate': 'Plak Amerik di Nò',
+  'stage.tapLayer': 'Peze yon kouch pou aprann non li', 'stage.sameSize': 'Echantiyon menm gwosè', 'stage.released': 'Lage!',
+  'vocab.crust.term': 'Kwout',
+  'vocab.crust.def': 'Kouch wòch fen ki sou deyò Latè a. Nou viv sou kwout la. Gen de kalite: kontinantal ak oseyanik.',
+  'vocab.lithosphere.term': 'Litosfè',
+  'vocab.lithosphere.def': 'Litosfè a se kwout la plis pati anwo manto a ki di. Li solid, men li kase an plak.',
+  'vocab.asthenosphere.term': 'Astenosfè',
+  'vocab.asthenosphere.def': 'Kouch cho ak mou nan manto anwo a, anba litosfè a. Li koule trè dousman, tankou yon pat epè. Se la kouran konveksyon yo fèt.',
+  'vocab.plate.term': 'Plak (plak tektonik)',
+  'vocab.plate.def': 'Gwo ak ti moso litosfè ki separe epi ki deplase dousman sou kouch anwo Latè yo. Michigan sou Plak Amerik di Nò a.',
+  'vocab.convection.term': 'Kouran konveksyon',
+  'vocab.convection.def': 'Transfè enèji chalè ki fè materyèl cho nan manto a monte epi materyèl pi fre desann. Kouran konveksyon se prensipal rezon plak yo deplase.',
+  'id.continental.title': 'Kwout kontinantal', 'id.continental.rock': 'Wòch: granit',
+  'id.continental.density': 'Dansite: apeprè 2.7 g/cm³ (mwens dans)', 'id.continental.thick': 'Epesè: 30–70 km (epè)',
+  'id.continental.age': 'Laj: rive jiska 4 milya lane (ansyen)',
+  'id.oceanic.title': 'Kwout oseyanik', 'id.oceanic.rock': 'Wòch: bazalt',
+  'id.oceanic.density': 'Dansite: apeprè 3.0 g/cm³ (pi dans)', 'id.oceanic.thick': 'Epesè: 5–10 km (fen)',
+  'id.oceanic.age': 'Laj: mwens pase 200 milyon lane (jèn)',
+  'id.mantle.density': 'Manto a gen apeprè 3.3 g/cm³. De kwout yo mwens dans, se sa ki fè toude flote sou li.',
+  'ex.intro': 'Sa a se yon tranch Latè, wè sou kote. Eseye tout twa tach yo.',
+  'ex.taskA': 'A. Peze chak kouch: kwout, litosfè, ak astenosfè.',
+  'ex.taskB': 'B. Deplase kontwòl chalè a. Gade flèch oranj yo ak plak yo.',
+  'ex.taskC': 'C. Peze de blòk kwout yo pou louvri kat idantifikasyon yo.',
+  'ex.heatDone': 'Bon travay! Plis chalè fè kouran konveksyon yo koule pi vit. Plak ki anwo yo swiv mouvman an.',
+  'ex.mantleTap': 'Kote kouran an monte, li pouse anwo ak deyò. Kote li desann, li rale plak yo ansanm.',
+  'q.f1': 'De blòk menm gwosè pral tonbe sou manto a. Ki blòk ki pral flote pi wo?',
+  'q.f2': 'Kounye a, de blòk kwout yo ap pouse youn kont lòt. Lè yo rankontre, kilès ki pral desann anba lòt la?',
+  'q.f3': 'Li kat blòk mistè a: bazalt, 3.0 g/cm³, 80 milyon lane, 7 km epesè. Ki kalite kwout sa ye? Èske li pral flote wo oswa ba?',
+  'q.f4': 'Li kat blòk mistè a: granit, 2.7 g/cm³, 2 milya lane, 40 km epesè. Ki kalite kwout sa ye? Èske li pral flote wo oswa ba?',
+  'q.c1': 'Manto cho ap monte sou gòch, manto fre ap desann sou dwat. Nan ki sans plak ki anwo a pral deplase?',
+  'q.c2': 'De kouran ap monte ansanm nan mitan. Kisa de plak ki anwo yo pral fè?',
+  'q.c3': 'De kouran ap desann ansanm nan mitan. Kisa de plak ki anwo yo pral fè?',
+  'q.c4': 'Chalè manto a nan nivo Ba. Yo pral monte l rive Wo. Kisa ki pral rive vitès plak la?',
+  'q.pickChoice': 'Prediksyon ou:', 'q.pickReason': 'Poukisa?', 'q.pickFloat': 'Èske li pral flote wo oswa ba?',
+  'ch.continental': 'Kwout kontinantal', 'ch.oceanic': 'Kwout oseyanik', 'ch.high': 'Flote wo', 'ch.low': 'Flote ba',
+  'ch.left': '← Deplase agoch', 'ch.right': 'Deplase adwat →', 'ch.none': 'Li pap deplase',
+  'ch.apart': '← → Separe', 'ch.together': '→ ← Rankontre', 'ch.increase': 'Vin pi vit', 'ch.decrease': 'Vin pi lan', 'ch.same': 'Rete menm jan',
+  'rs.lessDense': 'Li mwens dans.', 'rs.moreMass': 'Li gen plis mas (li pi lou).', 'rs.thinner': 'Li pi fen.', 'rs.older': 'Li pi ansyen.',
+  'rs.moreDense': 'Li pi dans.', 'rs.thicker': 'Li pi epè.', 'rs.heavier': 'Li pi lou.', 'rs.younger': 'Li pi jèn.',
+  'rs.hotRisesFaster': 'Manto ki pi cho monte epi koule pi vit.', 'rs.hotSinks': 'Manto cho desann pi vit.', 'rs.meltsPlate': 'Chalè a fonn plak la.',
+  'out.F1': 'Blòk kontinantal la flote pi wo. Granit mwens dans pase bazalt.',
+  'out.F2': 'Kwout oseyanik la desann anba kwout kontinantal la. Kwout ki pi dans lan desann.',
+  'out.F3': 'Se te kwout oseyanik. Bazalt dans, se sa ki fè li flote ba.',
+  'out.F4': 'Se te kwout kontinantal. Granit mwens dans, se sa ki fè li flote wo.',
+  'out.C1': 'Plak la deplase adwat. Li vwayaje sou tèt kouran an, soti nan kote li monte a rive kote li desann lan.',
+  'out.C2': 'Plak yo separe youn ak lòt. Kouran ki monte a pouse anwo epi deyò, li separe litosfè a.',
+  'out.C3': 'Plak yo rankontre. Kouran ki desann lan rale yo youn vè lòt. Plak oseyanik la, ki pi dans, kòmanse desann anba lòt la.',
+  'out.C4': 'Plak la vin pi vit. Manto ki pi cho monte epi koule pi vit, se sa ki fè li pouse plak la pi vit.',
+  'fb.correct': 'Prediksyon ou te matche ak sa ki te rive.', 'fb.partial': 'Repons ou te kòrèk, men tcheke rezon ou.',
+  'fb.densityReversed': 'Ou te mele dansite yo. Bazalt (oseyanik) pi dans pase granit (kontinantal).',
+  'fb.thicknessNotDensity': 'Se pa epesè ki deside. Kijan yon blòk flote depann sou dansite, pa sou gwosè.',
+  'fb.massNotDensity': 'Pi lou pa menm bagay ak pi dans. Dansite se kijan materyèl la sere ansanm.',
+  'fb.ageNotCause': 'Laj se yon endis, men se pa li ki fè kwout la flote oswa desann. Tcheke dansite a.',
+  'fb.rockTypeSwap': 'Tcheke kalite wòch la. Granit ale ak kwout kontinantal. Bazalt ale ak kwout oseyanik.',
+  'fb.flowReversed': 'Swiv flèch la sou tèt kouran an. Plak la vwayaje nan direksyon sa a.',
+  'fb.risingSinkingSwap': 'Manto cho monte epi gaye. Manto fre desann epi rale antre. Tcheke kilès k ap pase nan mitan an.',
+  'fb.heatSpeedReversed': 'Plis chalè fè kouran yo pi fò, se sa ki fè plak la deplase pi vit, pa pi lan.',
+  'fb.heatWrongMechanism': 'Isit la, chalè a pa fonn plak la. Li fè manto a monte epi koule pi vit.',
+  'fb.heatNoEffect': 'Chalè chanje kijan manto a koule vit. Gade vitès plak la lè chalè a monte.',
+  'fb.noMotion': 'Konveksyon pa janm sispann. Plak ki anwo a toujou ap pote ale.',
+  'fb.next': 'Li sa ki te rive, epi peze Swivan.', 'sg.link': 'Koneksyon ak gid etid la:'
+};
+var CONTENT_AR = {
+  'stage.crust': 'القشرة', 'stage.lithosphere': 'الغلاف الصخري', 'stage.asthenosphere': 'الغلاف الموري',
+  'stage.upperMantle': 'الوشاح العلوي الصلب', 'stage.continental': 'القشرة القارية', 'stage.oceanic': 'القشرة المحيطية',
+  'stage.mystery': 'كتلة غامضة', 'stage.ocean': 'المحيط', 'stage.plate': 'الصفيحة', 'stage.plateA': 'الصفيحة A', 'stage.plateB': 'الصفيحة B',
+  'stage.rising': 'الوشاح الساخن يرتفع', 'stage.sinking': 'الوشاح البارد يغرق', 'stage.heat': 'حرارة الوشاح',
+  'stage.heatLow': 'منخفضة', 'stage.heatMed': 'متوسطة', 'stage.heatHigh': 'عالية',
+  'stage.capLow': 'وشاح أبرد ← تيارات بطيئة ← الصفائح تزحف ببطء',
+  'stage.capMed': 'وشاح أسخن ← تيارات أسرع ← الصفائح تتحرك أسرع',
+  'stage.capHigh': 'وشاح شديد السخونة ← تيارات شديدة السرعة ← الصفائح تتحرك بأقصى سرعة',
+  'stage.speedNote': 'الحركة مُسرَّعة هنا! الصفائح الحقيقية تتحرك حوالي 2 إلى 10 سم في السنة، بسرعة نمو أظافرك تقريبًا.',
+  'stage.youAreHere': 'أنت هنا', 'stage.naPlate': 'صفيحة أمريكا الشمالية',
+  'stage.tapLayer': 'اضغط على طبقة لتتعرف على اسمها', 'stage.sameSize': 'عينات بنفس الحجم', 'stage.released': 'تم الإفراج!',
+  'vocab.crust.term': 'القشرة',
+  'vocab.crust.def': 'الطبقة الصخرية الخارجية الرقيقة للأرض. نحن نعيش على القشرة. هناك نوعان: قارية ومحيطية.',
+  'vocab.lithosphere.term': 'الغلاف الصخري',
+  'vocab.lithosphere.def': 'الغلاف الصخري هو القشرة مع الجزء العلوي الصلب من الوشاح. إنه صلب، لكنه مقسم إلى صفائح.',
+  'vocab.asthenosphere.term': 'الغلاف الموري',
+  'vocab.asthenosphere.def': 'الطبقة الساخنة واللينة من الوشاح العلوي تحت الغلاف الصخري. تتدفق ببطء شديد، مثل معجون كثيف. هنا تحدث تيارات الحمل الحراري.',
+  'vocab.plate.term': 'الصفائح (الصفائح التكتونية)',
+  'vocab.plate.def': 'الكتل الكبيرة والصغيرة المنفصلة من الغلاف الصخري التي تتحرك ببطء فوق الطبقات العليا للأرض. تقع ميشيغان على صفيحة أمريكا الشمالية.',
+  'vocab.convection.term': 'تيار الحمل الحراري',
+  'vocab.convection.def': 'انتقال الطاقة الحرارية الذي يجعل مادة الوشاح الساخنة ترتفع والمادة الأبرد تغرق. تيارات الحمل الحراري هي السبب الرئيسي لحركة الصفائح.',
+  'id.continental.title': 'القشرة القارية', 'id.continental.rock': 'الصخر: الجرانيت',
+  'id.continental.density': 'الكثافة: حوالي 2.7 غ/سم³ (أقل كثافة)', 'id.continental.thick': 'السماكة: 30–70 كم (سميكة)',
+  'id.continental.age': 'العمر: حتى 4 مليارات سنة (قديمة)',
+  'id.oceanic.title': 'القشرة المحيطية', 'id.oceanic.rock': 'الصخر: البازلت',
+  'id.oceanic.density': 'الكثافة: حوالي 3.0 غ/سم³ (أكثر كثافة)', 'id.oceanic.thick': 'السماكة: 5–10 كم (رقيقة)',
+  'id.oceanic.age': 'العمر: أقل من 200 مليون سنة (حديثة)',
+  'id.mantle.density': 'كثافة الوشاح حوالي 3.3 غ/سم³. كلتا القشرتين أقل كثافة منه، لذلك تطفو كلتاهما فوقه.',
+  'ex.intro': 'هذا مقطع عرضي للأرض من الجانب. جرّب المهام الثلاث.',
+  'ex.taskA': 'أ. اضغط على كل طبقة: القشرة، الغلاف الصخري، والغلاف الموري.',
+  'ex.taskB': 'ب. حرّك منزلق الحرارة. راقب التيارات البرتقالية والصفائح.',
+  'ex.taskC': 'ج. اضغط على كتلتي القشرة لفتح بطاقتي التعريف الخاصتين بهما.',
+  'ex.heatDone': 'أحسنت! زيادة الحرارة تجعل تيارات الحمل الحراري تتدفق أسرع. الصفائح فوقها تتحرك معها.',
+  'ex.mantleTap': 'حيث يرتفع التيار، يدفع للأعلى وللخارج. وحيث يغرق، يسحب الصفائح نحو بعضها.',
+  'q.f1': 'ستسقط كتلتان بنفس الحجم على الوشاح. أي كتلة ستطفو أعلى؟',
+  'q.f2': 'الآن تُدفع كتلتا القشرة نحو بعضهما البعض. عندما تلتقيان، أيهما ستغرق تحت الأخرى؟',
+  'q.f3': 'اقرأ بطاقة الكتلة الغامضة: بازلت، 3.0 غ/سم³، عمرها 80 مليون سنة، سماكتها 7 كم. ما نوع هذه القشرة؟ هل ستطفو عاليًا أم منخفضًا؟',
+  'q.f4': 'اقرأ بطاقة الكتلة الغامضة: جرانيت، 2.7 غ/سم³، عمرها 2 مليار سنة، سماكتها 40 كم. ما نوع هذه القشرة؟ هل ستطفو عاليًا أم منخفضًا؟',
+  'q.c1': 'الوشاح الساخن يرتفع من اليسار والوشاح البارد يغرق من اليمين. في أي اتجاه ستتحرك الصفيحة فوقه؟',
+  'q.c2': 'يرتفع تياران معًا في المنتصف. ماذا ستفعل الصفيحتان فوقهما؟',
+  'q.c3': 'يغرق تياران معًا في المنتصف. ماذا ستفعل الصفيحتان فوقهما؟',
+  'q.c4': 'حرارة الوشاح على مستوى منخفض. ستُرفع إلى مستوى عالٍ. ماذا سيحدث لسرعة الصفيحة؟',
+  'q.pickChoice': 'توقعك:', 'q.pickReason': 'لماذا؟', 'q.pickFloat': 'هل ستطفو عاليًا أم منخفضًا؟',
+  'ch.continental': 'القشرة القارية', 'ch.oceanic': 'القشرة المحيطية', 'ch.high': 'تطفو عاليًا', 'ch.low': 'تطفو منخفضًا',
+  'ch.left': '← تتحرك يسارًا', 'ch.right': 'تتحرك يمينًا →', 'ch.none': 'لن تتحرك',
+  'ch.apart': '← → تتباعدان', 'ch.together': '→ ← تتقاربان', 'ch.increase': 'تزداد سرعتها', 'ch.decrease': 'تقل سرعتها', 'ch.same': 'تبقى كما هي',
+  'rs.lessDense': 'كثافتها أقل.', 'rs.moreMass': 'لديها كتلة أكبر (أثقل).', 'rs.thinner': 'أرق.', 'rs.older': 'أقدم.',
+  'rs.moreDense': 'كثافتها أكبر.', 'rs.thicker': 'أسمك.', 'rs.heavier': 'أثقل.', 'rs.younger': 'أحدث.',
+  'rs.hotRisesFaster': 'الوشاح الأسخن يرتفع ويتدفق أسرع.', 'rs.hotSinks': 'الوشاح الساخن يغرق أسرع.', 'rs.meltsPlate': 'الحرارة تذيب الصفيحة.',
+  'out.F1': 'طفت الكتلة القارية أعلى. الجرانيت أقل كثافة من البازلت.',
+  'out.F2': 'غرقت القشرة المحيطية تحت القارية. القشرة الأكثر كثافة تغرق.',
+  'out.F3': 'كانت قشرة محيطية. البازلت كثيف، لذلك طفا منخفضًا.',
+  'out.F4': 'كانت قشرة قارية. الجرانيت أقل كثافة، لذلك طفا عاليًا.',
+  'out.C1': 'تحركت الصفيحة يمينًا. سارت فوق التيار، من الجانب المرتفع إلى الجانب الغارق.',
+  'out.C2': 'تباعدت الصفيحتان. التيار الصاعد يدفع للأعلى وللخارج، ويشق الغلاف الصخري.',
+  'out.C3': 'تقاربت الصفيحتان. التيار الغارق يسحبهما نحو بعضهما. الصفيحة المحيطية الأكثر كثافة تبدأ بالغرق تحت الأخرى.',
+  'out.C4': 'ازدادت سرعة الصفيحة. الوشاح الأسخن يرتفع ويتدفق أسرع، فيحمل الصفيحة بسرعة أكبر.',
+  'fb.correct': 'توقعك طابق ما حدث.', 'fb.partial': 'إجابتك كانت صحيحة، لكن تحقق من سببك.',
+  'fb.densityReversed': 'لقد عكست الكثافات. البازلت (المحيطية) أكثر كثافة من الجرانيت (القارية).',
+  'fb.thicknessNotDensity': 'السماكة لا تحدد ذلك. ارتفاع طفو الكتلة يعتمد على الكثافة، لا على الحجم.',
+  'fb.massNotDensity': 'الأثقل ليس بالضرورة الأكثر كثافة. الكثافة هي مدى تراص المادة.',
+  'fb.ageNotCause': 'العمر دليل، لكنه لا يجعل القشرة تطفو أو تغرق. تحقق من الكثافة.',
+  'fb.rockTypeSwap': 'تحقق من نوع الصخر. الجرانيت يرافق القشرة القارية. البازلت يرافق القشرة المحيطية.',
+  'fb.flowReversed': 'اتبع السهم على طول أعلى التيار. تتحرك الصفيحة في ذلك الاتجاه.',
+  'fb.risingSinkingSwap': 'الوشاح الساخن يرتفع وينتشر. الوشاح البارد يغرق ويسحب للداخل. تحقق مما يحدث في المنتصف.',
+  'fb.heatSpeedReversed': 'زيادة الحرارة تجعل التيارات أقوى، فتتحرك الصفيحة أسرع لا أبطأ.',
+  'fb.heatWrongMechanism': 'الحرارة هنا لا تذيب الصفيحة. إنها تجعل الوشاح يرتفع ويتدفق أسرع.',
+  'fb.heatNoEffect': 'الحرارة تغيّر سرعة تدفق الوشاح. راقب سرعة الصفيحة عند ارتفاع الحرارة.',
+  'fb.noMotion': 'الحمل الحراري لا يتوقف أبدًا. الصفيحة فوقه تُحمل دائمًا معه.',
+  'fb.next': 'اقرأ ما حدث، ثم اضغط التالي.', 'sg.link': 'الرابط بدليل الدراسة:'
+};
+
+var I18N = {
+  en: Object.assign({}, CONTENT_EN, UI_EN),
+  es: Object.assign({}, CONTENT_ES, UI_ES),
+  fr: Object.assign({}, CONTENT_FR, UI_FR),
+  ht: Object.assign({}, CONTENT_HT, UI_HT),
+  ar: Object.assign({}, CONTENT_AR, UI_AR)
+};
+/*@@I18N_END@@*/
+
+/* ============================================================
+   App state
+   ============================================================ */
+var STORE_KEY = 'u4a1_v1';
+var LANGS = ['en','es','fr','ht','ar'];
+var FLOATS = MODEL.ITEMS.filter(function(i){ return i.round === 'float'; });
+var CURRENTS = MODEL.ITEMS.filter(function(i){ return i.round === 'current'; });
+
+function defaultState(){
+  return {
+    lang: 'en', theme: null, step: 1, name: '', hour: '',
+    explore: { layers: { crust:false, lithosphere:false, asthenosphere:false },
+               heatLevels: [], heatDone:false, crusts: { continental:false, oceanic:false }, order: [] },
+    floatIndex: 0, currentIndex: 0,
+    predictions: {}, results: {}
+  };
+}
+var state = loadState();
+function loadState(){
+  var s = defaultState();
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      var p = JSON.parse(raw);
+      s.lang = LANGS.indexOf(p.lang) !== -1 ? p.lang : 'en';
+      s.theme = p.theme || null;
+      s.step = [1,2,3,4].indexOf(p.step) !== -1 ? p.step : 1;
+      s.name = typeof p.name === 'string' ? p.name : '';
+      s.hour = p.hour || '';
+      s.floatIndex = typeof p.floatIndex === 'number' ? p.floatIndex : 0;
+      s.currentIndex = typeof p.currentIndex === 'number' ? p.currentIndex : 0;
+      s.predictions = p.predictions || {};
+      s.results = p.results || {};
+      if(p.explore){
+        s.explore.layers = Object.assign(s.explore.layers, p.explore.layers || {});
+        s.explore.heatLevels = Array.isArray(p.explore.heatLevels) ? p.explore.heatLevels : [];
+        s.explore.heatDone = !!p.explore.heatDone;
+        s.explore.crusts = Object.assign(s.explore.crusts, p.explore.crusts || {});
+        s.explore.order = Array.isArray(p.explore.order) ? p.explore.order.slice() : [];
+      }
+    }
+  }catch(e){}
+  return s;
+}
+function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ============================================================
+   i18n helpers
+   ============================================================ */
+function t(key){ var d = I18N[state.lang] || I18N.en; return (d && d[key]!=null) ? d[key] : (I18N.en[key]!=null ? I18N.en[key] : key); }
+function tpl(str, vars){ return str.replace(/\{(\w+)\}/g, function(m,k){ return (vars && vars[k]!=null) ? vars[k] : m; }); }
+function escapeHTML(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function wrapNumsAr(s){ return s.replace(/([0-9][0-9.,%°]*(\s?(g\/cm³|km|cm|mm|%|°))?)/g, function(m){ return m.trim() ? '<bdi dir="ltr">'+m+'</bdi>' : m; }); }
+function biHTML(key){
+  var en = I18N.en[key] != null ? I18N.en[key] : key;
+  var html = '<span class="bi-en">'+escapeHTML(en)+'</span>';
+  if(state.lang !== 'en'){
+    var alt = (I18N[state.lang] && I18N[state.lang][key] != null) ? I18N[state.lang][key] : en;
+    var esc = escapeHTML(alt);
+    if(state.lang === 'ar') esc = wrapNumsAr(esc);
+    var dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    html += '<span class="bi-alt" dir="'+dir+'" lang="'+state.lang+'">'+esc+'</span>';
+  }
+  return '<span class="bi">'+html+'</span>';
+}
+/* Same as biHTML but formats a raw (non-escaped) string pair through tpl() first —
+   used for chrome that combines a translated template with dynamic values (counts, scores). */
+function biTplHTML(key, vars){
+  var enRaw = I18N.en[key] != null ? I18N.en[key] : key;
+  var enStr = tpl(enRaw, vars);
+  var html = '<span class="bi-en">'+escapeHTML(enStr)+'</span>';
+  if(state.lang !== 'en'){
+    var altRaw = (I18N[state.lang] && I18N[state.lang][key] != null) ? I18N[state.lang][key] : enRaw;
+    var altStr = tpl(altRaw, vars);
+    var esc = escapeHTML(altStr);
+    if(state.lang === 'ar') esc = wrapNumsAr(esc);
+    var dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    html += '<span class="bi-alt" dir="'+dir+'" lang="'+state.lang+'">'+esc+'</span>';
+  }
+  return '<span class="bi">'+html+'</span>';
+}
+var SPEAKER_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">'+
+  '<path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4z"/>'+
+  '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M16.3 8.7a5 5 0 0 1 0 6.6M19 6a8.5 8.5 0 0 1 0 12"/>'+
+  '</svg>';
+function speakBtn(key, extraClass){
+  return '<button type="button" class="speaker-btn'+(extraClass?' '+extraClass:'')+'" data-speak="'+key+'" aria-label="'+escapeHTML(t('ui.readAloud'))+'">'+SPEAKER_SVG+'</button>';
+}
+function withSpeak(key){
+  return '<div class="with-speak">'+speakBtn(key)+'<div class="bi-wrap">'+biHTML(key)+'</div></div>';
+}
+
+/* ============================================================
+   Read-aloud (speechSynthesis)
+   ============================================================ */
+var voices = [];
+function loadVoices(){ try{ voices = (window.speechSynthesis && speechSynthesis.getVoices) ? speechSynthesis.getVoices() : []; }catch(e){ voices = []; } }
+if('speechSynthesis' in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+var LANG_VOICE_CODE = { es:'es', fr:'fr', ht:'ht', ar:'ar' };
+function findVoice(code){
+  for(var i=0;i<voices.length;i++){ if(voices[i].lang && voices[i].lang.toLowerCase().indexOf(code) === 0) return voices[i]; }
+  return null;
+}
+var voiceNoteTimer = null;
+function showVoiceNote(text){
+  var el = document.getElementById('voiceNote');
+  if(!el) return;
+  el.textContent = text; el.hidden = false;
+  clearTimeout(voiceNoteTimer);
+  voiceNoteTimer = setTimeout(function(){ el.hidden = true; }, 4000);
+}
+function speakKey(key){
+  if(!('speechSynthesis' in window)) return;
+  try{ speechSynthesis.cancel(); }catch(e){ return; }
+  var en = I18N.en[key] != null ? I18N.en[key] : '';
+  if(!en) return;
+  var uEn = new SpeechSynthesisUtterance(en);
+  uEn.lang = 'en-US';
+  var enVoice = findVoice('en'); if(enVoice) uEn.voice = enVoice;
+  var toSpeak = [uEn];
+  if(state.lang !== 'en'){
+    var alt = (I18N[state.lang] && I18N[state.lang][key]) || '';
+    var code = LANG_VOICE_CODE[state.lang];
+    var v = code ? findVoice(code) : null;
+    if(alt && v){
+      var uAlt = new SpeechSynthesisUtterance(alt);
+      uAlt.voice = v; uAlt.lang = v.lang;
+      toSpeak.push(uAlt);
+    } else if(alt){
+      showVoiceNote(t('ui.noVoice'));
+    }
+  }
+  toSpeak.forEach(function(u){ try{ speechSynthesis.speak(u); }catch(e){} });
+}
+document.addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('[data-speak]') : null;
+  if(btn) speakKey(btn.getAttribute('data-speak'));
+});
+
+/* ============================================================
+   Derived helpers / requirements
+   ============================================================ */
+function requiredParts(item){
+  if(item.ask === 'higher' || item.ask === 'sinks' || item.ask === 'heat') return ['choice','reason'];
+  if(item.ask === 'mystery') return ['choice','float'];
+  return ['choice'];
+}
+function choiceOptionsFor(item){ return item.choices || []; }
+function partLabelKey(part, value){
+  if(part === 'reason') return 'rs.' + value;
+  return 'ch.' + value;
+}
+function exploreDone(){
+  var e = state.explore;
+  return e.layers.crust && e.layers.lithosphere && e.layers.asthenosphere && e.heatDone && e.crusts.continental && e.crusts.oceanic;
+}
+function exploreCount(){
+  var e = state.explore, n = 0;
+  if(e.layers.crust && e.layers.lithosphere && e.layers.asthenosphere) n++;
+  if(e.heatDone) n++;
+  if(e.crusts.continental && e.crusts.oceanic) n++;
+  return n;
+}
+function floatDone(){ return FLOATS.every(function(it){ return !!state.results[it.id]; }); }
+function allDone(){ return MODEL.ITEMS.every(function(it){ return !!state.results[it.id]; }); }
+function stepUnlocked(n){
+  if(n === 1) return true;
+  if(n === 2) return exploreDone();
+  if(n === 3) return exploreDone() && floatDone();
+  if(n === 4) return allDone();
+  return false;
+}
+function computeScore(){
+  var correct = 0;
+  MODEL.ITEMS.forEach(function(it){ if(state.results[it.id] && state.results[it.id].correct) correct++; });
+  return { correct: correct, total: MODEL.ITEMS.length };
+}
+/* choice — Why: reason  /  choice — floatLabel  /  choice */
+function predictionText(item, pred, lang){
+  var d = I18N[lang] || I18N.en;
+  if(pred.choice == null) return '';
+  var choiceLabel = d['ch.'+pred.choice] || pred.choice;
+  var extra = '';
+  if(pred.reason != null){
+    extra = (d['ui.why'] || 'Why:') + ' ' + (d['rs.'+pred.reason] || pred.reason);
+  } else if(pred.float != null){
+    extra = d['ch.'+pred.float] || pred.float;
+  }
+  return extra ? (choiceLabel + ' — ' + extra) : choiceLabel;
+}
+/* Bilingual (English bold + secondary line) rendering of a prediction echo. */
+function predictionBiHTML(item, pred){
+  var enText = predictionText(item, pred, 'en');
+  var html = '<span class="bi-en">'+escapeHTML(enText)+'</span>';
+  if(state.lang !== 'en'){
+    var altText = predictionText(item, pred, state.lang);
+    var esc = escapeHTML(altText);
+    if(state.lang === 'ar') esc = wrapNumsAr(esc);
+    var dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    html += '<span class="bi-alt" dir="'+dir+'" lang="'+state.lang+'">'+esc+'</span>';
+  }
+  return '<span class="bi">'+html+'</span>';
+}
+
+/* ============================================================
+   Stage mount + label() callback + event wiring
+   ============================================================ */
+var stage = null;
+var lastStageKey = null;
+function labelFn(key){
+  return {
+    en: I18N.en[key] != null ? I18N.en[key] : key,
+    alt: state.lang !== 'en' ? ((I18N[state.lang] && I18N[state.lang][key]) || '') : '',
+    rtl: state.lang === 'ar'
+  };
+}
+function injectIconSprite(){
+  var host = document.getElementById('iconSpriteHost');
+  if(host && window.Stage && Stage.ICON_SPRITE && !host.dataset.injected){
+    host.innerHTML = Stage.ICON_SPRITE;
+    host.dataset.injected = '1';
+  }
+}
+function bindStageEvents(){
+  if(!stage) return;
+  stage.on('layerTap', function(layer){
+    if(state.step !== 1) return;
+    state.explore.layers[layer] = true;
+    var added = updateExploreOrder();
+    saveState();
+    if(stage.highlight) stage.highlight(layer);
+    renderPanel();
+    if(added) scrollHighlightCard(added);
+  });
+  stage.on('crustTap', function(kind){
+    if(state.step !== 1) return;
+    state.explore.crusts[kind] = true;
+    var added = updateExploreOrder();
+    saveState();
+    if(stage.highlight) stage.highlight(kind);
+    renderPanel();
+    if(added) scrollHighlightCard(added);
+  });
+  stage.on('heatChange', function(level){
+    if(state.step !== 1) return;
+    if(state.explore.heatLevels.indexOf(level) === -1) state.explore.heatLevels.push(level);
+    if(state.explore.heatLevels.length >= 2) state.explore.heatDone = true;
+    var added = updateExploreOrder();
+    saveState();
+    renderPanel();
+    if(added) scrollHighlightCard(added);
+  });
+}
+function reviewKey(round, item){ return 'review:' + round + ':' + item.id; }
+/* Single source of truth for putting the stage in the right pose for one item:
+   pre-release pose while predicting, OUTCOME pose (revealed mystery block, settled
+   blocks, moved plates, etc.) once it has a result — whether it just finished or is
+   being reviewed later via the item pills. */
+function syncStageForItem(round, item, hasResult, force){
+  if(!stage) return;
+  if(hasResult){
+    var rkey = reviewKey(round, item);
+    if(!force && lastStageKey === rkey) return;
+    lastStageKey = rkey;
+    stage.setMode(round); stage.setScene(item.scene); stage.enableHeat(false);
+    try{
+      var p = stage.release();
+      if(p && p.catch) p.catch(function(){});
+    }catch(e){}
+  } else {
+    var key = round + ':' + item.id;
+    if(!force && lastStageKey === key) return;
+    lastStageKey = key;
+    stage.setMode(round); stage.setScene(item.scene); stage.enableHeat(false);
+  }
+}
+function activateStageForStep(force){
+  if(!stage) return;
+  if(state.step === 1){
+    var key = 'explore';
+    if(force || lastStageKey !== key){ stage.setMode('explore'); stage.setScene(null); stage.enableHeat(true); lastStageKey = key; }
+  } else if(state.step === 2){
+    var fi = Math.min(state.floatIndex, FLOATS.length - 1);
+    var fItem = FLOATS[fi];
+    syncStageForItem('float', fItem, !!state.results[fItem.id], force);
+  } else if(state.step === 3){
+    var ci = Math.min(state.currentIndex, CURRENTS.length - 1);
+    var cItem = CURRENTS[ci];
+    syncStageForItem('current', cItem, !!state.results[cItem.id], force);
+  } else {
+    var key2 = 'turnin';
+    if(force || lastStageKey !== key2){ stage.setMode('explore'); stage.setScene(null); stage.enableHeat(false); lastStageKey = key2; }
+  }
+}
+
+/* ============================================================
+   Header / step bar
+   ============================================================ */
+function renderHeader(){
+  document.querySelector('.app-header h1').innerHTML = biHTML('ui.title');
+  document.querySelector('.app-header .subtitle').innerHTML = biHTML('ui.subtitle');
+}
+function renderStepBar(){
+  var bar = document.getElementById('stepBar');
+  var steps = [
+    {n:1, key:'ui.step1'}, {n:2, key:'ui.step2'}, {n:3, key:'ui.step3'}, {n:4, key:'ui.step4'}
+  ];
+  bar.innerHTML = steps.map(function(s){
+    var unlocked = stepUnlocked(s.n);
+    var done = s.n === 1 ? exploreDone() : s.n === 2 ? floatDone() : s.n === 3 ? allDone() : false;
+    var current = state.step === s.n;
+    var titleText = I18N.en['ui.stepLocked'] + (state.lang !== 'en' ? ' — ' + t('ui.stepLocked') : '');
+    return '<button type="button" class="step-btn'+(done?' is-done':'')+'" data-step="'+s.n+'" '+
+      (current ? 'aria-current="step"' : '') + (unlocked ? '' : 'disabled title="'+escapeHTML(titleText)+'"') + '>'+
+      '<span class="num">'+s.n+'</span><span class="step-label">'+biHTML(s.key)+'</span></button>';
+  }).join('');
+  Array.prototype.forEach.call(bar.querySelectorAll('.step-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var n = parseInt(btn.getAttribute('data-step'), 10);
+      if(!stepUnlocked(n)) return;
+      state.step = n;
+      saveState();
+      renderAll();
+      activateStageForStep(false);
+    });
+  });
+}
+function renderFooter(){
+  document.getElementById('appFooter').innerHTML = '<div class="bi-footer">' + biHTML('ui.translationNote') + '</div>';
+}
+
+/* ============================================================
+   Explore panel
+   ============================================================ */
+function vocabCard(termKey, defKey, chipClass, cardId){
+  return '<div class="card" data-card="'+(cardId||termKey)+'">' +
+    '<h3><span class="chip '+chipClass+'"></span>' + biHTML(termKey) + '</h3>' +
+    withSpeak(defKey) + '</div>';
+}
+function idCard(prefix, chipClass, cardId){
+  return '<div class="card" data-card="'+(cardId||prefix)+'">' +
+    '<h3><span class="chip '+chipClass+'"></span>' + biHTML(prefix+'.title') + '</h3>' +
+    withSpeak(prefix+'.rock') + withSpeak(prefix+'.density') + withSpeak(prefix+'.thick') + withSpeak(prefix+'.age') +
+    '</div>';
+}
+/* ---- Explore card reveal order: most-recently-opened card renders first ---- */
+var EXPLORE_CARD_IDS = ['crust','lithosphere','asthenosphere','plate','convection','id.continental','id.oceanic','mantle'];
+function exploreCardEligible(id){
+  var e = state.explore;
+  switch(id){
+    case 'crust': return e.layers.crust;
+    case 'lithosphere': return e.layers.lithosphere;
+    case 'asthenosphere': return e.layers.asthenosphere;
+    case 'plate': return e.layers.crust && e.layers.lithosphere && e.layers.asthenosphere;
+    case 'convection': return e.heatDone;
+    case 'id.continental': return e.crusts.continental;
+    case 'id.oceanic': return e.crusts.oceanic;
+    case 'mantle': return e.crusts.continental && e.crusts.oceanic;
+  }
+  return false;
+}
+function exploreCardHTML(id){
+  switch(id){
+    case 'crust': return vocabCard('vocab.crust.term','vocab.crust.def','chip-crust','crust');
+    case 'lithosphere': return vocabCard('vocab.lithosphere.term','vocab.lithosphere.def','chip-lithosphere','lithosphere');
+    case 'asthenosphere': return vocabCard('vocab.asthenosphere.term','vocab.asthenosphere.def','chip-asthenosphere','asthenosphere');
+    case 'plate': return vocabCard('vocab.plate.term','vocab.plate.def','chip-continental','plate');
+    case 'convection': return vocabCard('vocab.convection.term','vocab.convection.def','chip-asthenosphere','convection') + withSpeak('ex.heatDone');
+    case 'id.continental': return idCard('id.continental','chip-continental','id.continental');
+    case 'id.oceanic': return idCard('id.oceanic','chip-oceanic','id.oceanic');
+    case 'mantle': return '<div class="card" data-card="mantle">'+withSpeak('id.mantle.density')+'</div>';
+  }
+  return '';
+}
+/* Pushes any newly-eligible card id onto state.explore.order; returns the id just added (or null). */
+function updateExploreOrder(){
+  if(!state.explore.order) state.explore.order = [];
+  var added = null;
+  EXPLORE_CARD_IDS.forEach(function(id){
+    if(exploreCardEligible(id) && state.explore.order.indexOf(id) === -1){
+      state.explore.order.push(id);
+      added = id;
+    }
+  });
+  return added;
+}
+/* For state restored before this fix existed (no order[] yet): backfill in a stable default order. */
+function backfillExploreOrder(){
+  if(!state.explore.order) state.explore.order = [];
+  if(state.explore.order.length === 0){
+    EXPLORE_CARD_IDS.forEach(function(id){ if(exploreCardEligible(id)) state.explore.order.push(id); });
+  }
+}
+function scrollHighlightCard(cardId){
+  requestAnimationFrame(function(){
+    var el = document.querySelector('[data-card="'+cardId+'"]');
+    if(!el) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try{ el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest'}); }catch(e){}
+    el.classList.add('card-flash');
+    setTimeout(function(){ el.classList.remove('card-flash'); }, 1600);
+  });
+}
+function renderExplore(){
+  var e = state.explore;
+  var html = '';
+  html += '<h2>'+biHTML('ui.step1')+'</h2>';
+  html += withSpeak('ex.intro');
+  html += '<div class="checklist-summary"><strong>'+biHTML('ui.checklistLabel')+'</strong><span>'+
+    biTplHTML('ui.checklistCount', {n: exploreCount()})+'</span></div>';
+  html += '<ul class="checklist">';
+  var layersDone = e.layers.crust && e.layers.lithosphere && e.layers.asthenosphere;
+  html += '<li class="'+(layersDone?'done':'')+'"><span class="mark">'+(layersDone?'✓':'A')+'</span><div>'+withSpeak('ex.taskA')+'</div></li>';
+  html += '<li class="'+(e.heatDone?'done':'')+'"><span class="mark">'+(e.heatDone?'✓':'B')+'</span><div>'+withSpeak('ex.taskB')+'</div></li>';
+  var crustsDone = e.crusts.continental && e.crusts.oceanic;
+  html += '<li class="'+(crustsDone?'done':'')+'"><span class="mark">'+(crustsDone?'✓':'C')+'</span><div>'+withSpeak('ex.taskC')+'</div></li>';
+  html += '</ul>';
+
+  var order = (e.order || []).slice().reverse();
+  order.forEach(function(id){ html += exploreCardHTML(id); });
+
+  document.getElementById('panelBody').innerHTML = html;
+  var ready = exploreDone();
+  document.getElementById('actionBar').innerHTML =
+    '<button type="button" class="btn btn-primary" id="btnContinueFloat" '+(ready?'':'disabled')+'>'+biHTML('ui.continueFloat')+'</button>';
+  var cbtn = document.getElementById('btnContinueFloat');
+  if(cbtn) cbtn.addEventListener('click', function(){
+    if(!exploreDone()) return;
+    state.step = 2; saveState(); renderAll(); activateStageForStep(false);
+  });
+}
+
+/* ============================================================
+   Practice (Float / Current) — predict → lock → release → compare → next
+   ============================================================ */
+var viewFloatIdx = null, viewCurrentIdx = null;
+function practiceList(round){ return round === 'float' ? FLOATS : CURRENTS; }
+function practicePointer(round){
+  var list = practiceList(round);
+  var idx = round === 'float' ? state.floatIndex : state.currentIndex;
+  return Math.min(idx, list.length - 1);
+}
+function renderPracticePills(round, list, pointer, viewIdx){
+  return '<div class="item-pills" role="tablist" aria-label="'+escapeHTML(round)+'">' + list.map(function(it, i){
+    var res = state.results[it.id];
+    var has = !!res;
+    var enabled = has || i === pointer;
+    var current = i === viewIdx;
+    var cls = 'item-pill' + (has ? (res.correct ? ' correct' : ' incorrect') : '');
+    var symbol = has ? (res.correct ? ' ✓' : ' ✗') : '';
+    var title = has ? (res.correct ? I18N.en['ui.correct'] : I18N.en['ui.notQuite']) : '';
+    return '<button type="button" class="'+cls+'" data-idx="'+i+'" '+(title?'title="'+escapeHTML(title)+'"':'')+' '+
+      (current?'aria-current="true"':'') + (enabled?'':'disabled') + '>' + it.id + symbol + '</button>';
+  }).join('') + '</div>';
+}
+function renderPractice(round){
+  var list = practiceList(round);
+  var pointer = practicePointer(round);
+  var viewIdx = round === 'float' ? viewFloatIdx : viewCurrentIdx;
+  if(viewIdx == null) viewIdx = pointer;
+  viewIdx = Math.max(0, Math.min(viewIdx, list.length - 1));
+  var item = list[viewIdx];
+  var hasResult = !!state.results[item.id];
+  var isActive = viewIdx === pointer;
+
+  syncStageForItem(round, item, hasResult, false);
+
+  var pred = state.predictions[item.id] || {};
+  var parts = requiredParts(item);
+
+  var html = '';
+  html += '<h2>'+biHTML(round === 'float' ? 'ui.step2' : 'ui.step3')+'</h2>';
+  html += renderPracticePills(round, list, pointer, viewIdx);
+  if(!isActive){
+    html += '<button type="button" class="btn" id="btnResume">'+biHTML('ui.resume')+'</button>';
+  }
+  html += '<div class="prompt">'+withSpeak(item.promptKey)+'</div>';
+
+  if(hasResult){
+    html += renderCompare(item);
+  } else {
+    // choice picker
+    html += '<fieldset><legend>'+biHTML('q.pickChoice')+'</legend><div class="choice-group" data-role="choice">';
+    choiceOptionsFor(item).forEach(function(c){
+      var pressed = pred.choice === c;
+      html += '<button type="button" class="choice-btn" data-part="choice" data-value="'+c+'" aria-pressed="'+pressed+'" '+(pred.locked?'disabled':'')+'>'+biHTML('ch.'+c)+'</button>';
+    });
+    html += '</div></fieldset>';
+    if(parts.indexOf('reason') !== -1){
+      html += '<fieldset><legend>'+biHTML('q.pickReason')+'</legend><div class="choice-group" data-role="reason">';
+      (item.reasons||[]).forEach(function(r){
+        var pressed = pred.reason === r;
+        html += '<button type="button" class="choice-btn" data-part="reason" data-value="'+r+'" aria-pressed="'+pressed+'" '+(pred.locked?'disabled':'')+'>'+biHTML('rs.'+r)+'</button>';
+      });
+      html += '</div></fieldset>';
+    }
+    if(parts.indexOf('float') !== -1){
+      html += '<fieldset><legend>'+biHTML('q.pickFloat')+'</legend><div class="choice-group" data-role="float">';
+      (item.floats||[]).forEach(function(f){
+        var pressed = pred.float === f;
+        html += '<button type="button" class="choice-btn" data-part="float" data-value="'+f+'" aria-pressed="'+pressed+'" '+(pred.locked?'disabled':'')+'>'+biHTML('ch.'+f)+'</button>';
+      });
+      html += '</div></fieldset>';
+    }
+    if(pred.locked){
+      html += '<p><strong>'+biHTML('ui.yourPrediction')+'</strong> '+predictionBiHTML(item, pred)+'</p>';
+    }
+  }
+
+  document.getElementById('panelBody').innerHTML = html;
+
+  // action bar
+  var actionHtml = '';
+  if(!hasResult){
+    if(!pred.locked){
+      var canLock = parts.every(function(p){ return pred[p] != null; });
+      actionHtml = '<button type="button" class="btn btn-primary" id="btnLockIn" '+(canLock?'':'disabled')+'>'+biHTML('ui.lockIn')+'</button>';
+    } else {
+      actionHtml = '<button type="button" class="btn btn-primary" id="btnRelease">'+biHTML('ui.release')+'</button>';
+    }
+  } else if(isActive){
+    actionHtml = '<button type="button" class="btn btn-primary" id="btnNext">'+biHTML('ui.next')+'</button>';
+  }
+  document.getElementById('actionBar').innerHTML = actionHtml;
+
+  // wire choice buttons
+  Array.prototype.forEach.call(document.querySelectorAll('.choice-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      if(pred.locked) return;
+      var part = btn.getAttribute('data-part'), value = btn.getAttribute('data-value');
+      pred[part] = value;
+      state.predictions[item.id] = pred;
+      saveState();
+      renderPractice(round);
+    });
+  });
+  var pillBtns = document.querySelectorAll('.item-pill');
+  Array.prototype.forEach.call(pillBtns, function(btn){
+    btn.addEventListener('click', function(){
+      var i = parseInt(btn.getAttribute('data-idx'), 10);
+      if(round === 'float') viewFloatIdx = i; else viewCurrentIdx = i;
+      renderPractice(round);
+    });
+  });
+  var resumeBtn = document.getElementById('btnResume');
+  if(resumeBtn) resumeBtn.addEventListener('click', function(){
+    if(round === 'float') viewFloatIdx = null; else viewCurrentIdx = null;
+    renderPractice(round);
+  });
+  var lockBtn = document.getElementById('btnLockIn');
+  if(lockBtn) lockBtn.addEventListener('click', function(){
+    pred.locked = true;
+    state.predictions[item.id] = pred;
+    saveState();
+    renderPractice(round);
+  });
+  var releaseBtn = document.getElementById('btnRelease');
+  if(releaseBtn) releaseBtn.addEventListener('click', function(){
+    releaseBtn.disabled = true;
+    releaseBtn.innerHTML = biHTML('ui.releasing');
+    var p = Promise.resolve();
+    try{ p = stage.release() || Promise.resolve(); }catch(err){ p = Promise.resolve(); }
+    p.then(function(){
+      var res = MODEL.evaluate(item, pred);
+      state.results[item.id] = res;
+      pred.released = true;
+      lastStageKey = reviewKey(round, item); // the release() we just ran already ended in the outcome pose
+      saveState();
+      renderPractice(round);
+    });
+  });
+  var nextBtn = document.getElementById('btnNext');
+  if(nextBtn) nextBtn.addEventListener('click', function(){
+    var pointerNow = practicePointer(round);
+    var newPointer = pointerNow + 1;
+    if(round === 'float'){
+      state.floatIndex = newPointer;
+      viewFloatIdx = null;
+      if(newPointer >= FLOATS.length){ state.step = 3; }
+    } else {
+      state.currentIndex = newPointer;
+      viewCurrentIdx = null;
+      if(newPointer >= CURRENTS.length){ state.step = 4; }
+    }
+    saveState();
+    renderAll();
+    activateStageForStep(false);
+  });
+}
+function renderCompare(item){
+  var res = state.results[item.id];
+  var pred = state.predictions[item.id] || {};
+  var html = '<div class="compare" aria-live="polite">';
+  html += '<p><strong>'+biHTML('ui.yourPrediction')+'</strong> '+predictionBiHTML(item, pred)+'</p>';
+  html += '<div><strong>'+biHTML('ui.whatHappened')+'</strong></div>';
+  html += withSpeak('out.'+item.id);
+  html += '<div class="result-badge '+(res.correct?'correct':'incorrect')+'">'+
+    '<span class="badge-symbol" aria-hidden="true">'+(res.correct?'✓':'✗')+'</span>'+
+    biHTML(res.correct?'ui.correct':'ui.notQuite')+'</div>';
+  if(res.correct){
+    html += withSpeak('fb.correct');
+  } else {
+    if(pred.choice === (res.outcome && res.outcome.choice) && res.mistake){
+      html += withSpeak('fb.partial');
+    }
+    if(res.mistake) html += withSpeak('fb.'+res.mistake);
+  }
+  html += '<div class="sg-link">'+biHTML('sg.link')+' <bdi>#'+escapeHTML(item.sg)+'</bdi></div>';
+  html += '</div>';
+  return html;
+}
+
+/* ============================================================
+   Turn In
+   ============================================================ */
+var confirmingReset = false, resetTimer = null;
+function renderTurnIn(){
+  var score = computeScore();
+  var html = '<h2>'+biHTML('ui.turninTitle')+'</h2>';
+
+  var namePh = I18N.en['ui.namePlaceholder'] + (state.lang !== 'en' ? ' / ' + t('ui.namePlaceholder') : '');
+  var hourPh = I18N.en['ui.hourPlaceholder'] + (state.lang !== 'en' ? ' / ' + t('ui.hourPlaceholder') : '');
+
+  html += '<div class="field" id="fieldName"><label for="inpName">'+biHTML('ui.name')+'</label>'+
+    '<input type="text" id="inpName" placeholder="'+escapeHTML(namePh)+'" value="'+escapeHTML(state.name)+'">'+
+    '<div class="field-error">'+biHTML('ui.errName')+'</div></div>';
+
+  html += '<div class="field" id="fieldHour"><label for="selHour">'+biHTML('ui.hour')+'</label>'+
+    '<select id="selHour"><option value="">'+escapeHTML(hourPh)+'</option>'+
+    [1,2,4,5].map(function(h){ return '<option value="'+h+'" '+(state.hour==String(h)?'selected':'')+'>'+h+'</option>'; }).join('') +
+    '</select><div class="field-error">'+biHTML('ui.errHour')+'</div></div>';
+
+  html += '<p><strong>'+biHTML('ui.score')+'</strong> '+biTplHTML('ui.scoreOf',{x:score.correct,y:score.total})+'</p>';
+
+  html += '<p class="log-note">'+biHTML('ui.logEnglishNote')+'</p>';
+  html += '<div class="log-table-wrap"><table class="log-table"><thead><tr>'+
+    '<th>'+biHTML('ui.logItem')+'</th><th>'+biHTML('ui.logPrompt')+'</th>'+
+    '<th>'+biHTML('ui.logPrediction')+'</th><th>'+biHTML('ui.logOutcome')+'</th>'+
+    '<th>'+biHTML('ui.logResult')+'</th><th>'+biHTML('ui.logOffBy')+'</th></tr></thead><tbody>';
+  MODEL.ITEMS.forEach(function(it){
+    var res = state.results[it.id];
+    var pred = state.predictions[it.id] || {};
+    var off = (res && !res.correct) ? (I18N.en['fb.'+res.mistake] || '') : I18N.en['ui.dash'];
+    html += '<tr><td>'+it.id+'</td><td>'+escapeHTML(I18N.en[it.promptKey])+'</td>'+
+      '<td>'+escapeHTML(predictionText(it, pred, 'en'))+'</td>'+
+      '<td>'+escapeHTML(I18N.en['out.'+it.id])+'</td>'+
+      '<td>'+(res && res.correct ? '✓ '+escapeHTML(I18N.en['ui.correct']) : '✗ '+escapeHTML(I18N.en['ui.notQuite']))+'</td>'+
+      '<td>'+escapeHTML(off)+'</td></tr>';
+  });
+  html += '</tbody></table></div>';
+
+  html += '<h3>'+biHTML('ui.comingUp')+'</h3>';
+  html += '<div class="coming-up">' +
+    '<div class="b-icon"><svg aria-hidden="true"><use href="#u4-icon-divergent"></use></svg><span>'+biHTML('ui.divergent')+'</span></div>' +
+    '<div class="b-icon"><svg aria-hidden="true"><use href="#u4-icon-convergent"></use></svg><span>'+biHTML('ui.convergent')+'</span></div>' +
+    '<div class="b-icon"><svg aria-hidden="true"><use href="#u4-icon-transform"></use></svg><span>'+biHTML('ui.transform')+'</span></div>' +
+    '</div>';
+
+  document.getElementById('panelBody').innerHTML = html;
+
+  document.getElementById('inpName').addEventListener('input', function(){
+    state.name = this.value; saveState();
+    document.getElementById('fieldName').classList.remove('has-error');
+  });
+  document.getElementById('selHour').addEventListener('change', function(){
+    state.hour = this.value; saveState();
+    document.getElementById('fieldHour').classList.remove('has-error');
+  });
+
+  var actionHtml = '<button type="button" class="btn btn-primary" id="btnDownload">'+biHTML('ui.download')+'</button>'+
+    '<button type="button" class="btn" id="btnCopy">'+biHTML('ui.copy')+'</button>'+
+    '<span class="status-line" id="copyStatus" hidden></span>'+
+    '<button type="button" class="btn btn-danger" id="btnStartOver">'+biHTML(confirmingReset ? 'ui.startOverConfirm' : 'ui.startOver')+'</button>';
+  document.getElementById('actionBar').innerHTML = actionHtml;
+
+  function validate(){
+    var ok = true;
+    if(!state.name || !state.name.trim()){ document.getElementById('fieldName').classList.add('has-error'); ok = false; }
+    if(!state.hour){ document.getElementById('fieldHour').classList.add('has-error'); ok = false; }
+    if(!ok){
+      var firstErr = document.querySelector('.field.has-error input, .field.has-error select');
+      if(firstErr) firstErr.focus();
+    }
+    return ok;
+  }
+  var claudeDownloads = null;
+  try{ if(window.claude && window.claude.use){ window.claude.use('downloads').then(function(d){ claudeDownloads = d; }).catch(function(){}); } }catch(e){}
+  document.getElementById('btnDownload').addEventListener('click', function(){
+    if(!validate()) return;
+    var text = generateRecordText();
+    var blob = new Blob([text], {type:'text/plain'});
+    var safeName = (state.name||'student').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'') || 'student';
+    var fname = 'Activity1_'+safeName+'_Hour'+state.hour+'.txt';
+    // Inside a Claude artifact, downloads go through the viewer's save prompt.
+    if(claudeDownloads){
+      claudeDownloads.save({filename: fname, data: text}).catch(function(){});
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = fname;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('btnCopy').addEventListener('click', function(){
+    if(!validate()) return;
+    var text = generateRecordText();
+    var statusEl = document.getElementById('copyStatus');
+    function shown(){ statusEl.innerHTML = biHTML('ui.copied'); statusEl.hidden = false; setTimeout(function(){ statusEl.hidden = true; }, 3000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(shown).catch(function(){ fallbackCopy(text, shown); });
+    } else {
+      fallbackCopy(text, shown);
+    }
+  });
+  document.getElementById('btnStartOver').addEventListener('click', function(){
+    if(!confirmingReset){
+      confirmingReset = true;
+      renderTurnIn();
+      resetTimer = setTimeout(function(){ confirmingReset = false; renderTurnIn(); }, 4000);
+      return;
+    }
+    clearTimeout(resetTimer); confirmingReset = false;
+    state = defaultState();
+    try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+    viewFloatIdx = null; viewCurrentIdx = null;
+    lastStageKey = null;
+    renderAll();
+    activateStageForStep(true);
+  });
+}
+function fallbackCopy(text, onDone){
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ document.execCommand('copy'); onDone(); }catch(e){}
+  document.body.removeChild(ta);
+}
+function generateRecordText(){
+  var L = [];
+  L.push(I18N.en['ui.recordTitle']);
+  L.push(I18N.en['ui.recordDate']+': '+new Date().toLocaleString());
+  L.push(I18N.en['ui.recordName']+': '+(state.name||''));
+  L.push(I18N.en['ui.recordHour']+': '+(state.hour||''));
+  var score = computeScore();
+  L.push(I18N.en['ui.recordScore']+': '+score.correct+' / '+score.total);
+  L.push('');
+  MODEL.ITEMS.forEach(function(it){
+    var res = state.results[it.id];
+    var pred = state.predictions[it.id] || {};
+    L.push('['+it.id+'] '+I18N.en[it.promptKey]);
+    L.push('  '+I18N.en['ui.logPrediction']+': '+predictionText(it, pred, 'en'));
+    L.push('  '+I18N.en['ui.logOutcome']+': '+(I18N.en['out.'+it.id]||''));
+    L.push('  '+I18N.en['ui.logResult']+': '+(res && res.correct ? I18N.en['ui.correct'] : I18N.en['ui.notQuite']));
+    var off = (res && !res.correct) ? (I18N.en['fb.'+res.mistake] || '') : I18N.en['ui.dash'];
+    L.push('  '+I18N.en['ui.logOffBy']+': '+off);
+    L.push('');
+  });
+  return L.join('\n');
+}
+
+/* ============================================================
+   Teacher answer key (?key=1)
+   ============================================================ */
+function renderAnswerKey(){
+  if(document.getElementById('answerKeyPanel')) return;
+  var host = document.createElement('section');
+  host.id = 'answerKeyPanel';
+  host.className = 'answer-key-panel';
+  var rows = MODEL.answerKey().map(function(a){
+    var ansChoice = I18N.en['ch.'+a.answer.choice] || a.answer.choice || '';
+    var ansReason = a.answer.reason ? (I18N.en['rs.'+a.answer.reason] || a.answer.reason) : '';
+    var ansFloat = a.answer.float ? (I18N.en['ch.'+a.answer.float] || a.answer.float) : '';
+    return '<tr><td>'+a.id+'</td><td>'+escapeHTML(I18N.en[a.promptKey]||'')+'</td>'+
+      '<td>'+escapeHTML(ansChoice)+'</td><td>'+escapeHTML(ansReason)+'</td><td>'+escapeHTML(ansFloat)+'</td></tr>';
+  }).join('');
+  host.innerHTML = '<h2>'+escapeHTML(I18N.en['ui.keyTitle'])+'</h2>'+
+    '<table class="key-table"><thead><tr><th>'+escapeHTML(I18N.en['ui.keyItem'])+'</th><th>Prompt</th>'+
+    '<th>'+escapeHTML(I18N.en['ui.keyChoice'])+'</th><th>'+escapeHTML(I18N.en['ui.keyReason'])+'</th>'+
+    '<th>'+escapeHTML(I18N.en['ui.keyFloat'])+'</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  document.getElementById('app').insertBefore(host, document.getElementById('mainLayout'));
+}
+
+/* ============================================================
+   Language + theme controls
+   ============================================================ */
+function initLangSelect(){
+  var sel = document.getElementById('langSelect');
+  sel.innerHTML = LANGS.map(function(l){ return '<option value="'+l+'">'+escapeHTML(t('ui.lang.'+l))+'</option>'; }).join('');
+  sel.value = state.lang;
+  sel.addEventListener('change', function(){
+    state.lang = sel.value; saveState();
+    renderAll();
+    if(stage && stage.refreshLabels) stage.refreshLabels();
+    initLangSelect();
+  });
+}
+function initThemeToggle(){
+  var btn = document.getElementById('themeToggle');
+  if(state.theme === 'dark') document.documentElement.setAttribute('data-theme','dark');
+  else if(state.theme === 'light') document.documentElement.setAttribute('data-theme','light');
+  btn.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    var next = cur === 'dark' ? 'light' : cur === 'light' ? null : 'dark';
+    if(next) document.documentElement.setAttribute('data-theme', next);
+    else document.documentElement.removeAttribute('data-theme');
+    state.theme = next; saveState();
+  });
+}
+
+/* ============================================================
+   Panel dispatch + boot
+   ============================================================ */
+function renderPanel(){
+  if(state.step === 1) renderExplore();
+  else if(state.step === 2) renderPractice('float');
+  else if(state.step === 3) renderPractice('current');
+  else renderTurnIn();
+}
+function renderAll(){
+  renderHeader();
+  renderStepBar();
+  renderFooter();
+  renderPanel();
+}
+function boot(){
+  backfillExploreOrder();
+  injectIconSprite();
+  try{
+    stage = Stage.mount(document.getElementById('stageContainer'), { model: MODEL, label: labelFn });
+  }catch(e){ stage = null; }
+  if(stage){ bindStageEvents(); injectIconSprite(); }
+  initLangSelect();
+  initThemeToggle();
+  renderAll();
+  activateStageForStep(true);
+  var wantKey=false; try{ wantKey = false; /* off: this copy is on a public site */ }catch(e){}
+  if(wantKey) renderAnswerKey();
+}
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sea Breeze / Land Breeze Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=IBM+Plex+Mono:wght@500&amp;family=Noto+Sans+Arabic:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#F7F3EC;--surface:#FFFFFF;--surface-2:#FBF8F2;--ink:#20211D;--muted:#5B5A52;--line:#DAD3C4;
+      --accent:#C1541B;--accent-ink:#FFFFFF;--accent-soft:#F7E1D3;--l2c:#2E6B7A;
+      --good:#1F7A4C;--good-soft:#E4F2E9;--bad:#B23A2C;--bad-soft:#F9E5E1;
+      --land:#D8C9A3;--water:#4E7FA6;--day-sky:#BEE3F2;--night-sky:#1B2A4A;--sun:#F4B740;--moon:#D8DEE9;
+      --focus:#2563EB;--display:"Bricolage Grotesque",sans-serif;--body:"Atkinson Hyperlegible",sans-serif;--mono:"IBM Plex Mono",monospace;--arabic:"Noto Sans Arabic",sans-serif;
+    }
+    :root[data-theme="dark"]{
+      color-scheme:dark;--bg:#141A1F;--surface:#1B232A;--surface-2:#212B33;--ink:#EFEAE0;--muted:#A8A497;--line:#333D46;
+      --accent:#F2965A;--accent-ink:#1B232A;--accent-soft:#4E2D20;--l2c:#7FC4D6;
+      --good:#5FCB8E;--good-soft:#173A29;--bad:#F1897A;--bad-soft:#42201C;
+      --land:#4A4230;--water:#2C5878;--day-sky:#2A4A5E;--night-sky:#0B1220;--sun:#F4B740;--moon:#8B93A6;
+    }
+    @media(prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;--bg:#141A1F;--surface:#1B232A;--surface-2:#212B33;--ink:#EFEAE0;--muted:#A8A497;--line:#333D46;
+      --accent:#F2965A;--accent-ink:#1B232A;--accent-soft:#4E2D20;--l2c:#7FC4D6;
+      --good:#5FCB8E;--good-soft:#173A29;--bad:#F1897A;--bad-soft:#42201C;
+      --land:#4A4230;--water:#2C5878;--day-sky:#2A4A5E;--night-sky:#0B1220;--sun:#F4B740;--moon:#8B93A6;
+    }
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
+    button,input,select,textarea{font:inherit;color:inherit}
+    button{cursor:pointer}
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+    .app-wrap{width:100%;min-height:100vh;padding:12px 16px 28px}
+    .lab-shell{max-width:1180px;margin:auto}
+    h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0}
+    .topbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:4px 0 12px}
+    .brand{margin-right:auto;display:flex;gap:10px;align-items:center}
+    .brand-mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--water) 0 48%,var(--land) 48%);display:grid;place-items:center;color:white;font:800 18px var(--display);border:1px solid var(--line)}
+    .brand h1{font-size:clamp(1.35rem,3vw,2rem);font-weight:800}
+    .muted{color:var(--muted);font-size:.9rem}
+    .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .tools label{font-size:.85rem;color:var(--muted)}
+    select,input,textarea{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:8px 10px}
+    .btn{min-height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:7px 12px;font-weight:700;text-align:left}
+    .btn:hover{border-color:var(--accent)}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+    .btn.selected{background:var(--accent-soft);border:2px solid var(--accent);padding:6px 11px}
+    .btn:disabled{opacity:.52;cursor:not-allowed}
+    .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow:auto;margin-bottom:14px}
+    .tab{min-height:44px;border:0;border-bottom:3px solid transparent;background:none;padding:8px 16px;font-weight:700;color:var(--muted);white-space:nowrap}
+    .tab.active{border-color:var(--accent);color:var(--ink)}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:15px}
+    .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+    .learn-grid>figure{margin:0}.learn-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:16px}
+    .l2{display:none;color:var(--l2c);font-size:max(13px,.8em);line-height:1.32;margin-top:2px}
+    .ml-on .l2{display:block}
+    .l2[dir="rtl"]{font-family:var(--arabic);text-align:right;unicode-bidi:isolate}
+    .with-say{display:flex;gap:8px;align-items:flex-start}
+    .with-say>div{flex:1}
+    .say{width:38px;min-width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center;padding:0}
+    .say:hover{border-color:var(--accent)}
+    .toggle-row,.choices,.actions,.scenario-pills{display:flex;gap:8px;flex-wrap:wrap}
+    .diagram{width:100%;display:block;border-radius:13px;border:1px solid var(--line);background:var(--day-sky)}
+    .diagram.night{background:var(--night-sky)}
+    .diagram text{font-family:var(--body);font-weight:700;fill:var(--ink)} .diagram text.on-water{fill:#fff} .diagram.night text{fill:#fff}
+    .diagram .small{font-size:13px}
+    .vocab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .vocab-card{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px}
+    .vocab-icon{height:48px;display:grid;place-items:center;font-size:30px}
+    .vocab-card h3{font-size:1rem;margin:3px 0}
+    .vocab-card p{font-size:.9rem;margin:0}
+    .progress-pill{min-height:38px;font:500 13px var(--mono);padding:7px 10px;min-width:40px;border-radius:20px;border:1px solid var(--line);background:var(--surface)}
+    .progress-pill.current{border:2px solid var(--accent);background:var(--accent-soft)}
+    .progress-pill.done{border-color:var(--good);color:var(--good)}
+    .scenario-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.95fr);gap:14px}
+    .scenario-diagram{position:sticky;top:8px}
+    .question{padding:12px 0;border-bottom:1px dashed var(--line)}
+    .question:last-child{border-bottom:0}
+    .question h3{font-size:1.05rem;margin-bottom:8px}
+    .option{min-height:42px}
+    textarea{width:100%;min-height:94px;resize:vertical}
+    details{margin-top:10px;background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
+    summary{cursor:pointer;font-weight:700;min-height:30px}
+    .frame{margin-top:8px;padding:8px;border-left:3px solid var(--accent);background:var(--surface);border-radius:6px;font-size:.93rem}
+    .feedback{margin-top:12px;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+    .feedback.good{background:var(--good-soft);border:1px solid var(--good)}
+    .feedback.bad{background:var(--bad-soft);border:1px solid var(--bad)}
+    .sticky-actions{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:10;width:min(1150px,calc(100% - 20px));background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 22px rgba(20,20,20,.14);margin-top:14px}
+    .sticky-actions .feedback{flex:1;margin:0;min-width:180px} #practice-screen{padding-bottom:125px} .diagram{height:auto} .status-note{font-size:13px;color:var(--muted);margin-top:5px} .choice-group{display:flex;gap:8px;flex-wrap:wrap} .choice-group .btn{flex:1;min-width:150px} @media(max-width:700px){.sticky-actions .feedback{flex-basis:100%}.sticky-actions{gap:6px}.sticky-actions .btn{min-height:38px}#practice-screen{padding-bottom:210px}} @media print{.topbar,.tabs,#learn-screen,#practice-screen,.actions,.foot,#turnin-message,#record-output,#record-label{display:none!important}body{background:#fff;color:#000}.app-wrap{padding:0}#turnin-screen{display:block!important}.panel{border:0;padding:5px}.grid2{grid-template-columns:1fr 1fr}#result-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}.summary-card{break-inside:avoid;margin:0!important}input{border:0;padding:0}}
+    .score{font:500 14px var(--mono);color:var(--muted)}
+    .summary-card{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:11px}
+    .summary-card h3{font-size:1rem}
+    .record{width:100%;min-height:260px;font:13px/1.45 var(--mono);white-space:pre-wrap}
+    .hidden{display:none!important}
+    .status-symbol{font-weight:800}
+    .foot{margin-top:16px;color:var(--muted);font-size:13px}
+    @media(max-width:850px){.learn-grid,.scenario-layout,.grid2{grid-template-columns:1fr}.scenario-diagram{position:static}.vocab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.app-wrap{padding-inline:10px}.vocab{grid-template-columns:1fr}.brand{margin-right:0}.tools{width:100%}}
+    @media(prefers-reduced-motion:no-preference){.air-arrow{animation:float 1.45s ease-in-out infinite}.wind-line{stroke-dasharray:10 7;animation:flow 1.2s linear infinite}@keyframes flow{to{stroke-dashoffset:-17}}@keyframes float{50%{transform:translateY(-5px)}}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+ </head>
+ <body data-template-id="__page-root" id="__page-root">
+  <div class="app-wrap" id="app">
+   <div class="lab-shell">
+    <header class="topbar">
+     <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+       ⇄
+      </div>
+      <div>
+       <h1 data-template-id="lab-title" class="canva-text" id="lab-title"></h1>
+       <p data-template-id="lab-subtitle" class="canva-text muted" id="lab-subtitle"></p>
+      </div>
+     </div>
+     <div class="tools"><label for="language-select" data-template-id="language-label" class="canva-text" id="language-label"></label> <select id="language-select" aria-label="Choose a second language"> <option value="en">English only</option> <option value="es">Español</option> <option value="fr">Français</option> <option value="ht">Kreyòl</option> <option value="ar">العربية</option> </select> <button type="button" id="support-toggle" data-template-id="support-button" class="canva-button btn"></button> <button type="button" id="theme-toggle" data-template-id="theme-button" class="canva-button btn"></button>
+     </div>
+    </header>
+    <nav class="tabs" aria-label="Lab steps"><button type="button" class="tab active" data-tab="learn" data-template-id="learn-tab" id="learn-tab"></button> <button type="button" class="tab" data-tab="practice" data-template-id="practice-tab" id="practice-tab"></button> <button type="button" class="tab" data-tab="turnin" data-template-id="turnin-tab" id="turnin-tab"></button>
+    </nav>
+    <main>
+     <section id="learn-screen">
+      <div class="learn-grid">
+       <article class="panel">
+        <div class="with-say">
+         <div>
+          <h2 data-template-id="learn-heading" class="canva-text" id="learn-heading"></h2>
+          <p class="l2" data-l2="learnIntro"></p>
+          <p id="learn-intro"></p><div id="learn-voice-note" class="status-note" aria-live="polite"></div>
+         </div><button class="say" type="button" data-speak="learnIntro" aria-label="Read aloud">🔊</button>
+        </div>
+        <div class="toggle-row" style="margin-top:14px"><button type="button" id="day-button" data-template-id="day-button" class="canva-button btn primary"></button> <button type="button" id="night-button" data-template-id="night-button" class="canva-button btn"></button>
+        </div>
+        <div class="panel" style="margin-top:14px;background:var(--surface-2)">
+         <div class="with-say">
+          <div>
+           <h3 id="explanation-title"></h3>
+           <p id="explanation-text"></p>
+           <p class="l2" data-l2="explanation"></p>
+          </div><button class="say" type="button" data-speak="explanation" aria-label="Read aloud">🔊</button>
+         </div>
+        </div>
+       </article>
+       <figure class="panel">
+        <svg id="learn-diagram" class="diagram" viewBox="0 0 700 360" role="img" aria-label="Sea breeze diagram"><defs>
+          <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+           <path d="M0,0 L8,4 L0,8Z" fill="currentColor"></path>
+          </marker>
+         </defs> <rect id="sky-rect" width="700" height="360" fill="var(--day-sky)"></rect> <circle id="sun-moon" cx="90" cy="67" r="27" fill="var(--sun)"></circle> <text id="sky-label" x="130" y="73" class="small in-sky">
+          Day
+         </text> <path d="M0 260 H340 V210 H700 V360 H0Z" fill="var(--land)"></path> <rect x="340" y="210" width="360" height="150" fill="var(--water)"></rect> <line x1="340" y1="205" x2="340" y2="359" stroke="var(--ink)" stroke-width="2"></line> <text x="145" y="310">
+          LAND
+         </text><text x="500" y="310" class="on-water">
+          WATER
+         </text> <text id="land-temp" x="145" y="336" class="small"></text><text id="water-temp" x="500" y="336" class="small on-water"></text> <text id="land-pressure" x="155" y="185"></text><text id="water-pressure" x="500" y="185"></text> <path id="rise-arrow" class="air-arrow" d="" fill="none" stroke="var(--accent)" stroke-width="7" marker-end="url(#arrowhead)"></path> <path id="sink-arrow" class="air-arrow" d="" fill="none" stroke="var(--ink)" stroke-width="6" marker-end="url(#arrowhead)"></path> <path id="wind-arrow" class="wind-line" d="" fill="none" stroke="var(--accent)" stroke-width="7" marker-end="url(#arrowhead)"></path> <text id="wind-label" x="350" y="250" text-anchor="middle"></text> <text x="105" y="356" class="small">
+          Land heats and cools faster.
+         </text> <text x="450" y="356" class="small on-water">
+          Water changes slowly.
+         </text>
+        </svg>
+        <figcaption class="muted" style="margin-top:7px">
+         The arrows show rising air, sinking air, and surface wind.
+        </figcaption>
+       </figure>
+      </div>
+      <section class="panel" style="margin-top:14px">
+       <div class="with-say">
+        <div>
+         <h2 data-template-id="vocabulary-heading" class="canva-text" id="vocabulary-heading"></h2>
+         <p class="l2" data-l2="vocabHeading"></p>
+        </div><button class="say" type="button" data-speak="vocabHeading" aria-label="Read aloud">🔊</button>
+       </div>
+       <div class="vocab" id="vocab-list" style="margin-top:12px"></div>
+      </section>
+     </section>
+     <section id="practice-screen" class="hidden">
+      <div class="scenario-pills" id="scenario-pills" aria-label="Practice scenarios"></div><div id="practice-voice-note" class="status-note" aria-live="polite"></div>
+      <div class="scenario-layout" style="margin-top:12px">
+       <aside class="scenario-diagram panel">
+        <svg id="scenario-diagram" class="diagram" viewBox="0 0 620 320" role="img" aria-label="Coastal cross-section scenario"><defs>
+          <marker id="practice-head" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+           <path d="M0,0 L8,4 L0,8Z" fill="currentColor"></path>
+          </marker>
+         </defs> <rect id="practice-sky" width="620" height="320" fill="var(--day-sky)"></rect> <circle id="practice-orb" cx="75" cy="58" r="23" fill="var(--sun)"></circle> <path d="M0 240 H300 V195 H620 V320 H0Z" fill="var(--land)"></path> <rect x="300" y="195" width="320" height="125" fill="var(--water)"></rect> <line x1="300" y1="190" x2="300" y2="320" stroke="var(--ink)" stroke-width="2"></line> <text x="110" y="285">
+          LAND
+         </text><text x="440" y="285" class="on-water">
+          WATER
+         </text> <text x="110" y="220" class="small">A (land)</text><text x="445" y="180" class="small">B (water)</text> <text id="scenario-time" class="in-sky" x="315" y="42" text-anchor="middle"></text> <text id="scenario-detail" x="315" y="66" text-anchor="middle" class="small in-sky"></text> <path id="scenario-wind" d="" fill="none" stroke="var(--accent)" stroke-width="7" marker-end="url(#practice-head)"></path> <text id="scenario-wind-label" x="310" y="234" text-anchor="middle"></text> <text id="scenario-temp-label" x="310" y="110" text-anchor="middle"></text>
+        </svg>
+        <p class="muted" id="diagram-instruction" style="margin-top:8px"></p><button class="say" id="diagram-say" type="button" aria-label="Read aloud: diagram instruction">🔊</button>
+       </aside>
+       <section class="panel">
+        <div class="with-say">
+         <div>
+          <h2 id="scenario-title"></h2>
+          <p id="scenario-prompt"></p>
+          <p class="l2" data-l2="scenarioPrompt"></p>
+         </div><button class="say" type="button" data-speak="scenarioPrompt" aria-label="Read aloud">🔊</button>
+        </div>
+        <div class="question">
+         <div class="with-say">
+          <div>
+           <h3 id="wind-question"></h3>
+           <p class="l2" data-l2="windQuestion"></p>
+          </div><button class="say" type="button" data-speak="windQuestion" aria-label="Read aloud">🔊</button>
+         </div>
+         <div class="choices choice-group" id="wind-choices" role="group" aria-labelledby="wind-question"></div>
+        </div>
+        <div class="question">
+         <div class="with-say">
+          <div>
+           <h3 id="warm-question"></h3>
+           <p class="l2" data-l2="warmQuestion"></p>
+          </div><button class="say" type="button" data-speak="warmQuestion" aria-label="Read aloud">🔊</button>
+         </div>
+         <div class="choices choice-group" id="warm-choices" role="group" aria-labelledby="warm-question"></div>
+        </div>
+        <div class="question">
+         <div class="with-say">
+          <div>
+           <h3 id="reason-question"></h3>
+           <p class="l2" data-l2="reasonQuestion"></p>
+          </div><button class="say" type="button" data-speak="reasonQuestion" aria-label="Read aloud">🔊</button>
+         </div><label class="muted" for="reasoning-box" id="reason-label"></label> <textarea id="reasoning-box" placeholder="The water is warmer, so air rises over water..."></textarea>
+         <details id="frame-box"><summary id="frame-summary"></summary>
+          <div class="frame" id="sentence-frame"></div><button class="say" id="frame-say" type="button" aria-label="Read aloud: sentence frame">🔊</button>
+         </details><button type="button" id="hint-button" class="btn" style="margin-top:9px"></button>
+         <div id="hint-box" class="hidden muted" aria-live="polite" style="padding-top:8px"></div><button class="say hidden" id="hint-say" type="button" aria-label="Read aloud: hint">🔊</button>
+        </div>
+       </section>
+      </div>
+      <div class="sticky-actions">
+       <div id="feedback" class="feedback" aria-live="polite"></div><button class="say" id="feedback-say" type="button" aria-label="Read aloud: feedback">🔊</button><span class="score" id="check-count"></span> <button type="button" id="check-button" data-template-id="check-button" class="canva-button btn primary"></button> <button type="button" id="previous-button" data-template-id="previous-button" class="canva-button btn"></button> <button type="button" id="next-button" data-template-id="next-button" class="canva-button btn"></button>
+      </div>
+     </section>
+     <section id="turnin-screen" class="hidden">
+      <div class="grid2">
+       <section class="panel">
+        <div class="with-say">
+         <div>
+          <h2 data-template-id="turnin-heading" class="canva-text" id="turnin-heading"></h2>
+          <p id="turnin-instructions"></p>
+          <p class="l2" data-l2="turninInstructions"></p>
+         </div><button class="say" type="button" data-speak="turninInstructions" aria-label="Read aloud">🔊</button>
+        </div>
+        <div class="grid2" style="margin-top:14px">
+         <div>
+          <label for="student-name" id="name-label"></label><input id="student-name" type="text" autocomplete="name" style="width:100%">
+         </div>
+         <div>
+          <label for="class-hour" id="hour-label"></label><input id="class-hour" type="text" style="width:100%">
+         </div>
+        </div>
+        <div class="actions" style="margin-top:14px"><button type="button" id="pdf-button" data-template-id="pdf-button" class="canva-button btn primary"></button> <button type="button" id="copy-button" data-template-id="copy-button" class="canva-button btn"></button>
+        </div>
+        <div id="turnin-message" aria-live="polite" class="muted" style="margin-top:10px"></div><button id="turnin-say" class="say hidden" type="button" aria-label="Read aloud: turn-in message">🔊</button><div id="voice-note" class="status-note" aria-live="polite"></div>
+       </section>
+       <aside class="panel">
+        <h2 id="score-title"></h2>
+        <div id="score-summary" class="grid2" style="margin-top:12px"></div>
+        <div class="actions" style="margin-top:14px"><button type="button" id="reset-button" data-template-id="reset-button" class="canva-button btn"></button>
+        </div>
+       </aside>
+      </div>
+      <section class="panel" style="margin-top:14px">
+       <h2 id="results-heading"></h2>
+       <div id="result-list" style="margin-top:12px"></div>
+      </section>
+      <section class="panel" style="margin-top:14px"><label for="record-output" id="record-label"></label> <textarea id="record-output" class="record" readonly></textarea>
+      </section>
+     </section>
+    </main>
+    <footer class="foot">Earth Science lab • Sea breeze / land breeze</footer>
+   </div>
+  </div>
+  <script>
+    const TEXT = {
+      en:{
+        learn:"Learn",practice:"Practice",turnin:"Turn-In",support:"ML supports",theme:"Dark / light",
+        learnIntro:"Land heats and cools faster than water. The warmer surface heats air. Warm air rises. Surface wind moves toward the warmer surface.",
+        day:"Day: sea breeze",night:"Night: land breeze",seaTitle:"Sea breeze",landTitle:"Land breeze",
+        seaExplain:"During the day, land is warmer. Air rises over land. This makes lower pressure over land. Wind blows from water to land.",
+        landExplain:"At night, water stays warmer. Air rises over water. This makes lower pressure over water. Wind blows from land to water.",
+        vocabHeading:"Picture vocabulary",vocab:[
+          ["Sea breeze","Wind that blows from water to land during the day.","🌊→🏖️"],
+          ["Land breeze","Wind that blows from land to water at night.","🏖️→🌊"],
+          ["Rising air","Warmer air moves up.","↑"],
+          ["Sinking air","Cooler air moves down.","↓"]
+        ],
+        windQuestion:"1. Which way does the surface wind blow?",warmQuestion:"2. Which surface is warmer right now?",
+        reasonQuestion:"3. Explain your thinking.",onshore:"Onshore: water → land",offshore:"Offshore: land → water",land:"Land",water:"Water",
+        frame:"The ___ is warmer, so air rises over ___. The wind blows ___.",hint:"Think about the warmer surface. Air rises there. Surface wind moves toward that warmer surface.",
+        check:"Check",previous:"Previous",next:"Next",finish:"Go to Turn-In",
+        incomplete:"Answer both science questions and write at least 3 words before checking.",
+        correct:"✓ Correct. You connected the warmer surface, rising air, and wind direction.",
+        wrongWind:"✗ Check which surface is warmer right now. Air rises over the warmer surface, and surface wind moves toward it.",
+        wrongWarm:"✗ Check how land and water change temperature. Land changes temperature faster than water.",
+        wrongReason:"✗ Your choices may be ready, but add a science reason using warmer, rises, or wind.",
+        turninInstructions:"Type your name. Download a PDF if it works here. If it does not, copy the English record as text.",
+        name:"Student name",hour:"Class hour",pdf:"Download PDF",copy:"Copy as text",score:"Your score",results:"Scenario results",record:"English turn-in record",
+        reset:"Reset my progress",resetConfirm:"Click again to erase all saved progress",copied:"Copied. Paste the record where your teacher asks.",needName:"Type your name before making a turn-in record.",
+        pdfMessage:"Your browser opened the print dialog. Choose Save as PDF. If that does not work, use Copy as text.",
+        scenario:"Scenario",correctWord:"✓ Correct",notYet:"✗ Not yet"
+      },
+      es:{
+        learn:"Aprender",practice:"Practicar",turnin:"Entregar",support:"Apoyos de idioma",theme:"Oscuro / claro",
+        learnIntro:"La tierra se calienta y se enfría más rápido que el agua. El aire caliente sube. El viento de superficie se mueve hacia la superficie más cálida.",
+        day:"Día: brisa marina",night:"Noche: brisa terrestre",seaTitle:"Brisa marina",landTitle:"Brisa terrestre",
+        seaExplain:"Durante el día, la tierra está más cálida. El aire sube sobre la tierra. El viento sopla del agua a la tierra.",
+        landExplain:"Por la noche, el agua queda más cálida. El aire sube sobre el agua. El viento sopla de la tierra al agua.",
+        vocabHeading:"Vocabulario con imágenes",windQuestion:"1. ¿Hacia dónde sopla el viento de superficie?",warmQuestion:"2. ¿Qué superficie está más cálida ahora?",
+        reasonQuestion:"3. Explica tu idea.",onshore:"Hacia tierra: agua → tierra",offshore:"Hacia el agua: tierra → agua",land:"Tierra",water:"Agua",
+        frame:"El/la ___ está más cálido/a, así que el aire sube sobre ___. El viento sopla ___.",hint:"Piensa en la superficie más cálida. El aire sube allí. El viento de superficie se mueve hacia ella.",
+        check:"Revisar",previous:"Anterior",next:"Siguiente",finish:"Ir a Entregar",incomplete:"Responde las dos preguntas y escribe al menos 3 palabras.",correct:"✓ Correcto. Conectaste la superficie cálida, el aire que sube y el viento.",wrongWind:"✗ Revisa qué superficie está más cálida ahora.",wrongWarm:"✗ Recuerda: la tierra cambia de temperatura más rápido que el agua.",wrongReason:"✗ Añade una razón científica.",turninInstructions:"Escribe tu nombre. Descarga un PDF o copia el registro en inglés.",name:"Nombre",hour:"Hora de clase",pdf:"Descargar PDF",copy:"Copiar como texto",score:"Tu puntuación",results:"Resultados",record:"Registro en inglés",reset:"Reiniciar mi progreso",resetConfirm:"Haz clic otra vez para borrar el progreso",copied:"Copiado.",needName:"Escribe tu nombre primero.",pdfMessage:"El navegador abrió imprimir. Guarda como PDF.",scenario:"Escenario",correctWord:"✓ Correcto",notYet:"✗ Aún no"
+      },
+      fr:{learn:"Apprendre",practice:"S'entraîner",turnin:"Remettre",support:"Aides linguistiques",theme:"Sombre / clair",learnIntro:"La terre chauffe et refroidit plus vite que l'eau. L'air chaud monte. Le vent de surface se déplace vers la surface la plus chaude.",day:"Jour : brise de mer",night:"Nuit : brise de terre",seaTitle:"Brise de mer",landTitle:"Brise de terre",seaExplain:"Le jour, la terre est plus chaude. L'air monte au-dessus de la terre. Le vent souffle de l'eau vers la terre.",landExplain:"La nuit, l'eau reste plus chaude. L'air monte au-dessus de l'eau. Le vent souffle de la terre vers l'eau.",vocabHeading:"Vocabulaire en images",windQuestion:"1. Dans quel sens souffle le vent ?",warmQuestion:"2. Quelle surface est plus chaude ?",reasonQuestion:"3. Explique ton raisonnement.",onshore:"Vers la terre : eau → terre",offshore:"Vers l'eau : terre → eau",land:"Terre",water:"Eau",frame:"La/Le ___ est plus chaud(e), donc l'air monte au-dessus de ___. Le vent souffle ___.",hint:"Pense à la surface la plus chaude. L'air y monte.",check:"Vérifier",previous:"Retour",next:"Suivant",finish:"Aller à remettre",incomplete:"Réponds aux deux questions et écris 3 mots ou plus.",correct:"✓ Correct.",wrongWind:"✗ Vérifie quelle surface est plus chaude.",wrongWarm:"✗ La terre change de température plus vite que l'eau.",wrongReason:"✗ Ajoute une raison scientifique.",turninInstructions:"Écris ton nom. Télécharge un PDF ou copie le texte anglais.",name:"Nom",hour:"Heure de cours",pdf:"Télécharger PDF",copy:"Copier en texte",score:"Ton score",results:"Résultats",record:"Dossier anglais",reset:"Réinitialiser",resetConfirm:"Clique encore pour effacer",copied:"Copié.",needName:"Écris ton nom.",pdfMessage:"Le navigateur a ouvert l'impression.",scenario:"Scénario",correctWord:"✓ Correct",notYet:"✗ Pas encore"},
+      ht:{learn:"Aprann",practice:"Pratike",turnin:"Remèt",support:"Sipò lang",theme:"Fonse / klè",learnIntro:"Tè a chofe epi refwadi pi vit pase dlo. Lè cho monte. Van sifas la deplase bò sifas ki pi cho a.",day:"Lajounen: briz lanmè",night:"Lannuit: briz tè",seaTitle:"Briz lanmè",landTitle:"Briz tè",seaExplain:"Lajounen, tè a pi cho. Lè monte anlè tè a. Van an soufle soti nan dlo ale sou tè.",landExplain:"Lannuit, dlo a rete pi cho. Lè monte anlè dlo a. Van an soufle soti nan tè ale nan dlo.",vocabHeading:"Mo ak foto",windQuestion:"1. Nan ki direksyon van sifas la soufle?",warmQuestion:"2. Ki sifas ki pi cho kounye a?",reasonQuestion:"3. Eksplike sa w panse.",onshore:"Sou tè: dlo → tè",offshore:"Nan dlo: tè → dlo",land:"Tè",water:"Dlo",frame:"___ a pi cho, kidonk lè monte anlè ___. Van an soufle ___.",hint:"Panse ak sifas ki pi cho a. Lè monte la.",check:"Verifye",previous:"Retounen",next:"Pwochen",finish:"Ale nan Remèt",incomplete:"Reponn de kesyon yo epi ekri 3 mo oswa plis.",correct:"✓ Kòrèk.",wrongWind:"✗ Tcheke ki sifas ki pi cho.",wrongWarm:"✗ Tè chanje tanperati pi vit pase dlo.",wrongReason:"✗ Ajoute yon rezon syantifik.",turninInstructions:"Ekri non ou. Telechaje PDF oswa kopye tèks angle a.",name:"Non",hour:"Lè klas",pdf:"Telechaje PDF",copy:"Kopye kòm tèks",score:"Nòt ou",results:"Rezilta",record:"Dosye angle",reset:"Reyajiste",resetConfirm:"Klike ankò pou efase",copied:"Kopye.",needName:"Ekri non ou.",pdfMessage:"Navigatè a louvri enprime.",scenario:"Senaryo",correctWord:"✓ Kòrèk",notYet:"✗ Poko"},
+      ar:{learn:"تعلّم",practice:"تدرّب",turnin:"التسليم",support:"دعم اللغة",theme:"داكن / فاتح",learnIntro:"تسخن اليابسة وتبرد أسرع من الماء. يصعد الهواء الدافئ. تتحرك رياح السطح نحو السطح الأكثر دفئًا.",day:"نهار: نسيم البحر",night:"ليل: نسيم البر",seaTitle:"نسيم البحر",landTitle:"نسيم البر",seaExplain:"في النهار تكون اليابسة أدفأ. يصعد الهواء فوق اليابسة. تهب الرياح من الماء إلى اليابسة.",landExplain:"في الليل يبقى الماء أدفأ. يصعد الهواء فوق الماء. تهب الرياح من اليابسة إلى الماء.",vocabHeading:"مفردات مصوّرة",windQuestion:"1. إلى أين تهب رياح السطح؟",warmQuestion:"2. أي سطح أكثر دفئًا الآن؟",reasonQuestion:"3. اشرح تفكيرك.",onshore:"نحو اليابسة: ماء ← يابسة",offshore:"نحو الماء: يابسة → ماء",land:"اليابسة",water:"الماء",frame:"إن ___ أدفأ، لذلك يصعد الهواء فوق ___. تهب الرياح ___.",hint:"فكّر في السطح الأدفأ. يصعد الهواء هناك.",check:"تحقّق",previous:"رجوع",next:"التالي",finish:"اذهب إلى التسليم",incomplete:"أجب عن السؤالين واكتب 3 كلمات أو أكثر.",correct:"✓ صحيح.",wrongWind:"✗ تحقّق من السطح الأدفأ.",wrongWarm:"✗ تتغير حرارة اليابسة أسرع من الماء.",wrongReason:"✗ أضف سببًا علميًا.",turninInstructions:"اكتب اسمك. نزّل PDF أو انسخ السجل الإنجليزي.",name:"الاسم",hour:"الحصة",pdf:"تنزيل PDF",copy:"انسخ كنص",score:"درجتك",results:"النتائج",record:"سجل التسليم بالإنجليزية",reset:"إعادة ضبط",resetConfirm:"انقر مرة ثانية للحذف",copied:"تم النسخ.",needName:"اكتب اسمك أولًا.",pdfMessage:"فتح المتصفح الطباعة.",scenario:"الحالة",correctWord:"✓ صحيح",notYet:"✗ ليس بعد"}
+    };
+
+    const EXTRA = {
+      en:{heading:"Why do coastal winds change from day to night?",language:"Second language",reasonLabel:"Write in English. Use 3 or more words.",frameTitle:"Sentence frame",showHint:"Show a hint",hideHint:"Hide hint",diagramInstruction:"Use the time clue. Decide which surface is warmer right now.",ready:"Choose your answers. Then press Check.",checked:"Checked",scored:"correct scenarios",checkTotal:"scenarios checked",noAnswer:"no answer",noExplanation:"no explanation",time:"Time",wind:"Wind",warmer:"Warmer surface",explanation:"Explanation",selected:"Selected",missingVoice:"A voice for this language is unavailable. English was read aloud.",missingSpeech:"Read aloud is unavailable on this browser.",copyFallback:"The text is selected. Press Ctrl+C or ⌘C to copy it.",nextFirst:"Press Check before moving to the next scenario.",needHour:"Type your class hour before making a turn-in record.",reasonReminder:"Your explanation must use at least 3 words.",resetConfirm:"Click again to erase all saved progress",daySky:"Day",nightSky:"Night",landWarmer:"Land is warmer",waterWarmer:"Water is warmer",vocab:[["Sea breeze","Wind from water to land during the day."],["Land breeze","Wind from land to water at night."],["Rising air","Warmer air moves up."],["Sinking air","Cooler air moves down."]]},
+      es:{heading:"¿Por qué cambian los vientos costeros del día a la noche?",language:"Segundo idioma",reasonLabel:"Escribe en inglés. Usa 3 palabras o más.",frameTitle:"Modelo de oración",showHint:"Mostrar una pista",hideHint:"Ocultar pista",diagramInstruction:"Usa la hora como pista. Decide qué superficie está más cálida ahora.",ready:"Elige tus respuestas. Luego pulsa Revisar.",checked:"Revisados",scored:"escenarios correctos",checkTotal:"escenarios revisados",noAnswer:"sin respuesta",noExplanation:"sin explicación",time:"Hora",wind:"Viento",warmer:"Superficie más cálida",explanation:"Explicación",selected:"Seleccionado",missingVoice:"No hay voz para este idioma. Se leyó el inglés.",missingSpeech:"La lectura en voz alta no está disponible.",copyFallback:"El texto está seleccionado. Pulsa Ctrl+C o ⌘C.",nextFirst:"Pulsa Revisar antes de continuar.",needHour:"Escribe la hora de clase primero.",reasonReminder:"Escribe al menos 3 palabras.",daySky:"Día",nightSky:"Noche",landWarmer:"La tierra está más cálida",waterWarmer:"El agua está más cálida",vocab:[["Brisa marina","Viento del agua a la tierra durante el día."],["Brisa terrestre","Viento de la tierra al agua por la noche."],["Aire que sube","El aire más cálido sube."],["Aire que baja","El aire más frío baja."]]},
+      fr:{heading:"Pourquoi le vent côtier change-t-il entre le jour et la nuit ?",language:"Deuxième langue",reasonLabel:"Écris en anglais. Utilise au moins 3 mots.",frameTitle:"Modèle de phrase",showHint:"Voir un indice",hideHint:"Masquer l’indice",diagramInstruction:"Utilise l'heure. Choisis la surface la plus chaude maintenant.",ready:"Choisis tes réponses. Puis vérifie.",checked:"Vérifiés",scored:"scénarios corrects",checkTotal:"scénarios vérifiés",noAnswer:"sans réponse",noExplanation:"sans explication",time:"Heure",wind:"Vent",warmer:"Surface plus chaude",explanation:"Explication",selected:"Sélectionné",missingVoice:"Aucune voix disponible pour cette langue. L’anglais a été lu.",missingSpeech:"La lecture audio n’est pas disponible.",copyFallback:"Texte sélectionné. Appuie sur Ctrl+C ou ⌘C.",nextFirst:"Vérifie avant de continuer.",needHour:"Écris ton heure de cours.",reasonReminder:"Écris au moins 3 mots.",daySky:"Jour",nightSky:"Nuit",landWarmer:"La terre est plus chaude",waterWarmer:"L’eau est plus chaude",vocab:[["Brise de mer","Vent de l’eau vers la terre le jour."],["Brise de terre","Vent de la terre vers l’eau la nuit."],["Air ascendant","L’air plus chaud monte."],["Air descendant","L’air plus froid descend."]]},
+      ht:{heading:"Poukisa van kotyè a chanje ant lajounen ak lannuit?",language:"Dezyèm lang",reasonLabel:"Ekri ann angle. Itilize omwen 3 mo.",frameTitle:"Modèl fraz",showHint:"Montre yon endis",hideHint:"Kache endis la",diagramInstruction:"Gade lè a. Chwazi sifas ki pi cho kounye a.",ready:"Chwazi repons yo. Apre sa peze Verifye.",checked:"Verifye",scored:"senaryo ki kòrèk",checkTotal:"senaryo ki verifye",noAnswer:"pa gen repons",noExplanation:"pa gen esplikasyon",time:"Lè",wind:"Van",warmer:"Sifas ki pi cho",explanation:"Esplikasyon",selected:"Chwazi",missingVoice:"Pa gen vwa pou lang sa a. Yo li angle a.",missingSpeech:"Lekti awotvwa pa disponib.",copyFallback:"Tèks la chwazi. Peze Ctrl+C oswa ⌘C.",nextFirst:"Peze Verifye anvan ou kontinye.",needHour:"Ekri lè klas ou.",reasonReminder:"Ekri omwen 3 mo.",daySky:"Lajounen",nightSky:"Lannuit",landWarmer:"Tè a pi cho",waterWarmer:"Dlo a pi cho",vocab:[["Briz lanmè","Van ki soti nan dlo ale sou tè lajounen."],["Briz tè","Van ki soti sou tè ale nan dlo lannuit."],["Lè k ap monte","Lè ki pi cho monte."],["Lè k ap desann","Lè ki pi frèt desann."]]},
+      ar:{heading:"لماذا تتغير رياح الساحل بين النهار والليل؟",language:"اللغة الثانية",reasonLabel:"اكتب بالإنجليزية. استخدم 3 كلمات أو أكثر.",frameTitle:"بداية الجملة",showHint:"أظهر تلميحًا",hideHint:"أخفِ التلميح",diagramInstruction:"استخدم الوقت دليلًا. حدد السطح الأكثر دفئًا الآن.",ready:"اختر إجاباتك. ثم اضغط تحقّق.",checked:"تم التحقق",scored:"حالات صحيحة",checkTotal:"حالات تم التحقق منها",noAnswer:"لا إجابة",noExplanation:"لا تفسير",time:"الوقت",wind:"الرياح",warmer:"السطح الأدفأ",explanation:"التفسير",selected:"تم الاختيار",missingVoice:"لا يتوفر صوت لهذه اللغة. تمت قراءة الإنجليزية.",missingSpeech:"القراءة بصوت عال غير متاحة.",copyFallback:"تم تحديد النص. اضغط Ctrl+C أو ⌘C.",nextFirst:"اضغط تحقّق قبل المتابعة.",needHour:"اكتب حصة الصف أولًا.",reasonReminder:"اكتب 3 كلمات على الأقل.",daySky:"نهار",nightSky:"ليل",landWarmer:"اليابسة أدفأ",waterWarmer:"الماء أدفأ",vocab:[["نسيم البحر","رياح تهب من الماء إلى اليابسة نهارًا."],["نسيم البر","رياح تهب من اليابسة إلى الماء ليلًا."],["هواء صاعد","يرتفع الهواء الأكثر دفئًا."],["هواء هابط","يهبط الهواء الأكثر برودة."]]}
+    };
+    for(const code of Object.keys(EXTRA)) Object.assign(TEXT[code], EXTRA[code]);
+    const SCENARIOS = [
+      {time:"Sunny afternoon",detail:"The beach sand feels hot.",wind:"onshore",warm:"land",es:["Tarde soleada","La arena de la playa está caliente."],fr:["Après-midi ensoleillé","Le sable de la plage est chaud."],ht:["Apremidi solèy","Sab plaj la cho."],ar:["بعد ظهر مشمس","رمال الشاطئ ساخنة."]},
+      {time:"Clear night",detail:"The land cooled quickly after sunset.",wind:"offshore",warm:"water",es:["Noche despejada","La tierra se enfrió rápido tras la puesta del sol."],fr:["Nuit claire","La terre a vite refroidi après le coucher du soleil."],ht:["Lannuit klè","Tè a refwadi vit apre solèy kouche."],ar:["ليلة صافية","بردت اليابسة بسرعة بعد غروب الشمس."]},
+      {time:"Overcast afternoon",detail:"Clouds block the sun, but land is still warmer right now.",wind:"onshore",warm:"land",es:["Tarde nublada","Las nubes tapan el sol, pero la tierra aún está más cálida."],fr:["Après-midi couvert","Les nuages cachent le soleil, mais la terre reste plus chaude."],ht:["Apremidi nyaje","Nwaj kouvri solèy la, men tè a toujou pi cho."],ar:["بعد ظهر غائم","تحجب الغيوم الشمس، لكن اليابسة لا تزال أدفأ الآن."]},
+      {time:"Near sunset",detail:"The sun is low, but land is still warmer right now.",wind:"onshore",warm:"land",es:["Cerca del atardecer","El sol está bajo, pero la tierra aún está más cálida."],fr:["Près du coucher du soleil","Le soleil est bas, mais la terre reste plus chaude."],ht:["Prèske solèy kouche","Solèy la ba, men tè a toujou pi cho."],ar:["قرب الغروب","الشمس منخفضة، لكن اليابسة لا تزال أدفأ الآن."]},
+      {time:"Midnight",detail:"The water loses heat slowly, and is warmer right now.",wind:"offshore",warm:"water",es:["Medianoche","El agua pierde calor lentamente y está más cálida ahora."],fr:["Minuit","L’eau perd lentement sa chaleur et reste plus chaude."],ht:["Minwi","Dlo a pèdi chalè dousman epi li pi cho kounye a."],ar:["منتصف الليل","يفقد الماء حرارته ببطء وهو أدفأ الآن."]},
+      {time:"Early morning",detail:"Before sunrise, water is still warmer than land.",wind:"offshore",warm:"water",es:["Madrugada","Antes del amanecer, el agua aún está más cálida que la tierra."],fr:["Tôt le matin","Avant le lever du soleil, l’eau reste plus chaude que la terre."],ht:["Bonè nan maten","Anvan solèy leve, dlo a toujou pi cho pase tè a."],ar:["الصباح الباكر","قبل الشروق، يبقى الماء أدفأ من اليابسة."]}
+    ];
+    const STORE="sea-breeze-land-breeze-lab-v2";
+    const blank=()=>({wind:"",warm:"",reason:"",checked:false,correct:false,messageKey:""});
+    const fresh=()=>({tab:"learn",lang:"en",supports:false,mode:"day",current:0,answers:SCENARIOS.map(blank),name:"",hour:"",resetArmed:false});
+    let state=fresh(), messageKey="ready";
+    const $=id=>document.getElementById(id);
+    const validLang=code=>["en","es","fr","ht","ar"].includes(code)?code:"en";
+    function safeLoad(){try{const old=JSON.parse(localStorage.getItem(STORE));if(old&&Array.isArray(old.answers)&&old.answers.length===6){state={...fresh(),...old,lang:validLang(old.lang),tab:["learn","practice","turnin"].includes(old.tab)?old.tab:"learn",current:Number.isInteger(old.current)&&old.current>=0&&old.current<6?old.current:0,answers:old.answers.map(a=>({...blank(),wind:["onshore","offshore"].includes(a.wind)?a.wind:"",warm:["land","water"].includes(a.warm)?a.warm:"",reason:typeof a.reason==="string"?a.reason:"",checked:!!a.checked,correct:!!a.correct}))};state.resetArmed=false}}catch(e){}}
+    function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+    const tr=(key,lang=state.lang)=>TEXT[lang]?.[key]??TEXT.en[key]??key;
+    const isML=()=>state.supports&&state.lang!=="en";
+    function l2(text){const el=document.createElement("span");el.className="l2";el.lang=state.lang;if(state.lang==="ar")el.dir="rtl";else el.removeAttribute("dir");el.textContent=text;return el}
+    function bi(el,key,en=tr(key,"en")){el.replaceChildren(document.createTextNode(en));if(isML())el.append(l2(tr(key)))}
+    function pair(el,en,translation){el.replaceChildren(document.createTextNode(en));if(isML())el.append(l2(translation))}
+    function voiceNote(key){const box=state.tab==="learn"?$("learn-voice-note"):state.tab==="practice"?$("practice-voice-note"):$("voice-note");box.textContent=tr(key,"en")+(isML()?" / "+tr(key):"")}
+    function speak(en,translation){if(!("speechSynthesis" in window)){voiceNote("missingSpeech");return}speechSynthesis.cancel();$("learn-voice-note").textContent="";$("practice-voice-note").textContent="";$("voice-note").textContent="";const one=new SpeechSynthesisUtterance(en);one.lang="en-US";one.rate=.92;if(isML()){const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(state.lang));if(voice){one.onend=()=>{const two=new SpeechSynthesisUtterance(translation);two.voice=voice;two.lang=voice.lang;two.rate=.92;speechSynthesis.speak(two)}}else voiceNote("missingVoice")}speechSynthesis.speak(one)}
+    function speakKey(key){const k=key==="explanation"?(state.mode==="day"?"seaExplain":"landExplain"):key==="scenarioPrompt"?null:key;if(k)speak(tr(k,"en"),tr(k));else{const s=SCENARIOS[state.current],other=s[state.lang];speak(s.time+". "+s.detail,other?other.join(". "):s.time+". "+s.detail)}}
+    function renderVocab(){const box=$("vocab-list");box.replaceChildren();TEXT.en.vocab.forEach((v,i)=>{const card=document.createElement("article");card.className="vocab-card";const icon=document.createElement("div");icon.className="vocab-icon";icon.setAttribute("aria-hidden","true");icon.textContent=["🌊 → 🏖️","🏖️ → 🌊","↑","↓"][i];const wrap=document.createElement("div");const title=document.createElement("h3"),desc=document.createElement("p");const t=tr("vocab")[i];pair(title,v[0],t[0]);pair(desc,v[1],t[1]);wrap.append(title,desc);const btn=document.createElement("button");btn.className="say";btn.type="button";btn.textContent="🔊";btn.setAttribute("aria-label","Read aloud: "+v[0]);btn.onclick=()=>speak(v[0]+". "+v[1],t[0]+". "+t[1]);card.append(icon,wrap,btn);box.append(card)})}
+    function renderLearn(){const day=state.mode==="day";$("day-button").classList.toggle("primary",day);$("night-button").classList.toggle("primary",!day);$("day-button").setAttribute("aria-pressed",String(day));$("night-button").setAttribute("aria-pressed",String(!day));$("learn-diagram").classList.toggle("night",!day);$("learn-diagram").setAttribute("aria-label",day?"Day: warm land, rising air over land, onshore wind":"Night: warmer water, rising air over water, offshore wind");$("sky-rect").setAttribute("fill",day?"var(--day-sky)":"var(--night-sky)");$("sun-moon").setAttribute("fill",day?"var(--sun)":"var(--moon)");$("sky-label").textContent=day?"DAY":"NIGHT";$("land-temp").textContent=day?"warmer":"cooler";$("water-temp").textContent=day?"cooler":"warmer";$("land-pressure").textContent=day?"LOW pressure":"HIGH pressure";$("water-pressure").textContent=day?"HIGH pressure":"LOW pressure";$("rise-arrow").setAttribute("d",day?"M185 195 C185 150 185 118 185 82":"M530 195 C530 150 530 118 530 82");$("sink-arrow").setAttribute("d",day?"M520 80 C520 125 520 155 520 192":"M185 80 C185 125 185 155 185 192");$("wind-arrow").setAttribute("d",day?"M545 230 C450 230 355 230 205 230":"M160 230 C275 230 390 230 515 230");$("wind-label").textContent=day?"SEA BREEZE • onshore":"LAND BREEZE • offshore";bi($("explanation-title"),day?"seaTitle":"landTitle");$("explanation-text").textContent=day?tr("seaExplain","en"):tr("landExplain","en");$("explanation-text").nextElementSibling.textContent=isML()?tr(day?"seaExplain":"landExplain"):""}
+    function renderPills(){const box=$("scenario-pills");box.replaceChildren();state.answers.forEach((a,i)=>{const b=document.createElement("button");b.type="button";b.className="progress-pill"+(i===state.current?" current":"")+(a.checked&&a.correct?" done":"");b.textContent=`${i+1}${a.checked?(a.correct?" ✓":" ✗"):""}`;b.setAttribute("aria-label",`Scenario ${i+1}${a.checked?(a.correct?", correct":", retry needed"):""}`);b.setAttribute("aria-current",i===state.current?"step":"false");b.onclick=()=>{state.current=i;messageKey="ready";renderPractice();save()};box.append(b)})}
+    function renderChoices(id,key,options){const box=$(id),a=state.answers[state.current];box.replaceChildren();options.forEach(([value,label])=>{const b=document.createElement("button");b.type="button";b.className="btn option"+(a[key]===value?" selected":"");b.setAttribute("aria-pressed",String(a[key]===value));bi(b,label);b.onclick=()=>{a[key]=value;a.checked=false;a.correct=false;a.messageKey="";messageKey="ready";renderPractice();save()};box.append(b)})}
+    function feedback(key){const box=$("feedback");box.className="feedback "+(key==="correct"?"good":["wrongWind","wrongWarm","wrongReason","incomplete"].includes(key)?"bad":"");pair(box,tr(key,"en"),tr(key))}
+    function renderPractice(){const s=SCENARIOS[state.current],a=state.answers[state.current],day=s.wind==="onshore";pair($("scenario-title"),`Scenario ${state.current+1} of 6`,`${tr("scenario")} ${state.current+1} / 6`);$("scenario-prompt").textContent=s.time+". "+s.detail;$("scenario-prompt").nextElementSibling.textContent=isML()?(s[state.lang]||[s.time,s.detail]).join(". "):"";for(const key of ["windQuestion","warmQuestion","reasonQuestion"])$(""+key.replace("Question","-question").replace(/^wind/,"wind").replace(/^warm/,"warm").replace(/^reason/,"reason")).textContent=tr(key,"en");document.querySelectorAll("[data-l2]").forEach(el=>{if(["windQuestion","warmQuestion","reasonQuestion"].includes(el.dataset.l2)){el.textContent=isML()?tr(el.dataset.l2):"";el.lang=state.lang;if(state.lang==="ar")el.dir="rtl";else el.removeAttribute("dir")}});bi($("frame-summary"),"frameTitle");bi($("sentence-frame"),"frame");bi($("hint-button"),$("hint-box").classList.contains("hidden")?"showHint":"hideHint");bi($("hint-box"),"hint");$("reasoning-box").value=a.reason;$("practice-sky").setAttribute("fill",day?"var(--day-sky)":"var(--night-sky)");$("scenario-diagram").classList.toggle("night",!day);$("practice-orb").setAttribute("fill",day?"var(--sun)":"var(--moon)");$("scenario-time").textContent=s.time;$("scenario-detail").textContent=s.detail;$("scenario-wind").setAttribute("d",a.wind?(a.wind==="onshore"?"M500 218 C430 218 350 218 150 218":"M115 218 C250 218 370 218 515 218"):"");$("scenario-wind-label").textContent=a.wind?(a.wind==="onshore"?"onshore wind":"offshore wind"):"";$("scenario-temp-label").textContent=a.warm?(a.warm==="land"?"selected: land":"selected: water"):"";$("scenario-diagram").setAttribute("aria-label",`${s.time}. Land is left; water is right. ${a.wind?"Selected wind: "+a.wind:"No wind selected"}. ${a.warm?"Selected warmer surface: "+a.warm:"No warmer surface selected"}.`);renderChoices("wind-choices","wind",[["onshore","onshore"],["offshore","offshore"]]);renderChoices("warm-choices","warm",[["land","land"],["water","water"]]);pair($("check-count"),`Checked: ${state.answers.filter(x=>x.checked).length}/6`,`${tr("checked")}: ${state.answers.filter(x=>x.checked).length}/6`);$("previous-button").disabled=state.current===0;$("next-button").disabled=!a.checked;$("next-button").title=a.checked?"":tr("nextFirst","en");bi($("next-button"),state.current===5?"finish":"next");renderPills();feedback(a.messageKey||messageKey)}
+    function check(){const s=SCENARIOS[state.current],a=state.answers[state.current];if(!a.wind||!a.warm||a.reason.trim().split(/\s+/).filter(Boolean).length<3){a.checked=false;a.correct=false;a.messageKey="incomplete"}else{a.checked=true;a.correct=a.wind===s.wind&&a.warm===s.warm;a.messageKey=a.correct?"correct":a.warm!==s.warm?"wrongWarm":"wrongWind"}messageKey="ready";renderPractice();save()}
+    function resultCard(s,i){const a=state.answers[i],el=document.createElement("article");el.className="summary-card";el.style.marginBottom="8px";const h=document.createElement("h3");pair(h,`Scenario ${i+1}: ${a.correct?tr("correctWord","en"):tr("notYet","en")}`,`${tr("scenario")} ${i+1}: ${a.correct?tr("correctWord"):tr("notYet")}`);el.append(h);for(const [label,value,translation] of [["time",s.time,(s[state.lang]||[])[0]||s.time],["wind",a.wind?tr(a.wind,"en"):tr("noAnswer","en"),a.wind?tr(a.wind):tr("noAnswer")],["warmer",a.warm?tr(a.warm,"en"):tr("noAnswer","en"),a.warm?tr(a.warm):tr("noAnswer")],["explanation",a.reason||tr("noExplanation","en"),a.reason||tr("noExplanation")]]){const p=document.createElement("p");pair(p,`${tr(label,"en")}: ${value}`,`${tr(label)}: ${translation}`);el.append(p)}return el}
+    function recordText(){let out=`SEA BREEZE / LAND BREEZE LAB\nName: ${state.name.trim()}\nClass hour: ${state.hour.trim()}\nScore: ${state.answers.filter(a=>a.correct).length}/6 correct\n\n`;SCENARIOS.forEach((s,i)=>{const a=state.answers[i];out+=`SCENARIO ${i+1}: ${a.correct?"✓ Correct":"✗ Not yet"}\nTime: ${s.time}\nWind direction: ${a.wind||"(no answer)"}\nWarmer surface: ${a.warm||"(no answer)"}\nReasoning: ${a.reason||"(no explanation)"}\n\n`});return out}
+    function renderTurnIn(){if($("student-name").value!==state.name)$("student-name").value=state.name;if($("class-hour").value!==state.hour)$("class-hour").value=state.hour;const sum=$("score-summary");sum.replaceChildren();for(const [value,key] of [[state.answers.filter(a=>a.correct).length,"scored"],[state.answers.filter(a=>a.checked).length,"checkTotal"]]){const card=document.createElement("div");card.className="summary-card";const h=document.createElement("h3");h.textContent=value+"/6";const p=document.createElement("p");bi(p,key);card.append(h,p);sum.append(card)}$("result-list").replaceChildren(...SCENARIOS.map(resultCard));$("record-output").value=recordText()}
+    function setText(){document.documentElement.classList.toggle("ml-on",isML());document.querySelectorAll("[data-l2]").forEach(el=>{el.lang=state.lang;if(state.lang==="ar")el.dir="rtl";else el.removeAttribute("dir")});$("lab-title").textContent="Sea Breeze / Land Breeze Lab";$("lab-subtitle").textContent="Explore coastal winds from day to night";for(const [id,key] of [["learn-tab","learn"],["practice-tab","practice"],["turnin-tab","turnin"],["support-toggle","support"],["theme-toggle","theme"],["language-label","language"],["day-button","day"],["night-button","night"],["check-button","check"],["previous-button","previous"],["pdf-button","pdf"],["copy-button","copy"],["score-title","score"],["results-heading","results"],["record-label","record"],["name-label","name"],["hour-label","hour"],["reason-label","reasonLabel"],["diagram-instruction","diagramInstruction"]])bi($(id),key);bi($("reset-button"),state.resetArmed?"resetConfirm":"reset");$("support-toggle").setAttribute("aria-pressed",String(state.supports));bi($("learn-heading"),"heading");$("learn-intro").textContent=tr("learnIntro","en");$("turnin-instructions").textContent=tr("turninInstructions","en");for(const key of ["learnIntro","turninInstructions","vocabHeading"])document.querySelector(`[data-l2="${key}"]`).textContent=isML()?tr(key):"";bi($("vocabulary-heading"),"vocabHeading");bi($("turnin-heading"),"turnin","Turn in your work");renderVocab();renderLearn();renderPractice();renderTurnIn()}
+    function switchTab(tab){state.tab=tab;for(const id of ["learn","practice","turnin"]){$(id+"-screen").classList.toggle("hidden",id!==tab);const b=document.querySelector(`[data-tab="${id}"]`);b.classList.toggle("active",id===tab);b.setAttribute("aria-current",id===tab?"page":"false")}if(tab==="turnin")renderTurnIn();save()}
+    document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$("language-select").onchange=e=>{state.lang=validLang(e.target.value);if(state.lang!=="en")state.supports=true;setText();save()};$("support-toggle").onclick=()=>{state.supports=!state.supports;setText();save()};$("theme-toggle").onclick=()=>{document.documentElement.dataset.theme=(document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&window.matchMedia?.("(prefers-color-scheme: dark)").matches))?"light":"dark"};$("day-button").onclick=()=>{state.mode="day";renderLearn();save()};$("night-button").onclick=()=>{state.mode="night";renderLearn();save()};$("check-button").onclick=check;$("previous-button").onclick=()=>{if(state.current){state.current--;messageKey="ready";renderPractice();save()}};$("next-button").onclick=()=>{if(!state.answers[state.current].checked){messageKey="nextFirst";renderPractice();return}if(state.current<5){state.current++;messageKey="ready";renderPractice();save()}else switchTab("turnin")};$("hint-button").onclick=()=>{$("hint-box").classList.toggle("hidden");$("hint-say").classList.toggle("hidden");bi($("hint-button"),$("hint-box").classList.contains("hidden")?"showHint":"hideHint")};$("hint-say").onclick=()=>speakKey("hint");$("frame-say").onclick=()=>speakKey("frame");$("turnin-say").onclick=()=>speak($("turnin-message").firstChild?.textContent||"",$("turnin-message").querySelector(".l2")?.textContent||"");$("diagram-say").onclick=()=>speakKey("diagramInstruction");$("feedback-say").onclick=()=>speakKey(state.answers[state.current].messageKey||messageKey);$("reasoning-box").oninput=e=>{const a=state.answers[state.current];a.reason=e.target.value;a.checked=false;a.correct=false;a.messageKey="";messageKey="ready";$("next-button").disabled=true;renderPills();feedback("ready");save()};$("student-name").oninput=e=>{state.name=e.target.value;$("record-output").value=recordText();save()};$("class-hour").oninput=e=>{state.hour=e.target.value;$("record-output").value=recordText();save()};function validTurnIn(){if(!state.name.trim()||!state.hour.trim()){const key=!state.name.trim()?"needName":"needHour";pair($("turnin-message"),tr(key,"en"),tr(key));$("turnin-say").classList.remove("hidden");$(state.name.trim()?"class-hour":"student-name").focus();return false}return true}$("copy-button").onclick=async()=>{if(!validTurnIn())return;try{await navigator.clipboard.writeText(recordText());pair($("turnin-message"),tr("copied","en"),tr("copied"));$("turnin-say").classList.remove("hidden")}catch(e){$("record-output").focus();$("record-output").select();pair($("turnin-message"),tr("copyFallback","en"),tr("copyFallback"));$("turnin-say").classList.remove("hidden")}};$("pdf-button").onclick=()=>{if(!validTurnIn())return;const old=document.title;document.title="Sea Breeze Land Breeze Lab - "+state.name.trim();window.print();document.title=old;pair($("turnin-message"),tr("pdfMessage","en"),tr("pdfMessage"));$("turnin-say").classList.remove("hidden")};$("reset-button").onclick=()=>{if(!state.resetArmed){state.resetArmed=true;bi($("reset-button"),"resetConfirm");return}try{localStorage.removeItem(STORE)}catch(e){}state=fresh();$("language-select").value="en";$("turnin-message").textContent="";$("turnin-say").classList.add("hidden");setText();switchTab("learn")};document.querySelectorAll("[data-speak]").forEach(b=>b.onclick=()=>speakKey(b.dataset.speak));
+    safeLoad();$("language-select").value=state.lang;setText();switchTab(state.tab);if("speechSynthesis" in window)speechSynthesis.getVoices();
+
+  </script>
+ <script>/* added by site/build.py: the way back to the unit room */
+(function(){var d=document,a=d.createElement('a');a.href="../../unit-3/index.html";a.textContent="Back to Unit 3";a.id='site-back';
+a.style.cssText='display:block;box-sizing:border-box;margin:0;background:#111;color:#fff;font:600 17px/1.3 Verdana,sans-serif;padding:8px 18px;text-decoration:underline;position:static;text-align:left';
+d.documentElement.insertBefore(a,d.body);var s=d.createElement('style');s.textContent='@media print{#site-back{display:none!important}}';d.head.appendChild(s)})();</script></body>
+</html>

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weather Lab: Warm Front (ML edition)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Noto+Sans+Arabic:wght@400;700&display=swap">
+<style>
+:root{--bg:#EDF1F5;--surface:#fff;--surface-2:#F4F7FA;--ink:#14202D;--muted:#4F5F70;--line:#C9D3DE;--accent:#4A3BC4;--accent-ink:#fff;--accent-soft:#E7E4FA;--l2c:#7A4A12;--good:#1D7A4B;--good-soft:#E2F2E9;--bad:#B0301F;--bad-soft:#FBE6E2;--focus:#2563EB;
+--land:#E3E8E0;--land-edge:#8E9C94;--grid:#B9C4BC;--sky:#DCE8F3;--cold:#2F74C0;--warm:#D0561F;--hi:#1F5AA6;--lo:#9A2E6E;--map-ink:#1C2A38;--halo:#fff;--coldair:#9CC3EA;--warmair:#F6C9A5;
+--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;--arabic:"Noto Sans Arabic","Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0B1219;--surface:#121C27;--surface-2:#182432;--ink:#E6EDF5;--muted:#9EAFC1;--line:#2B3A4B;--accent:#AAB4FF;--accent-ink:#12173A;--accent-soft:#252B5E;--l2c:#E8C07A;--good:#5CCB8E;--good-soft:#10301F;--bad:#F08A76;--bad-soft:#3A1712;--focus:#6FB2F2;--land:#26303A;--land-edge:#56657A;--grid:#3A4856;--sky:#15212E;--cold:#7DB6F0;--warm:#F29058;--hi:#8DB8F2;--lo:#E58CC0;--map-ink:#E6EDF5;--halo:#0B1219;--coldair:#27496e;--warmair:#6b4226}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0B1219;--surface:#121C27;--surface-2:#182432;--ink:#E6EDF5;--muted:#9EAFC1;--line:#2B3A4B;--accent:#AAB4FF;--accent-ink:#12173A;--accent-soft:#252B5E;--l2c:#E8C07A;--good:#5CCB8E;--good-soft:#10301F;--bad:#F08A76;--bad-soft:#3A1712;--focus:#6FB2F2;--land:#26303A;--land-edge:#56657A;--grid:#3A4856;--sky:#15212E;--cold:#7DB6F0;--warm:#F29058;--hi:#8DB8F2;--lo:#E58CC0;--map-ink:#E6EDF5;--halo:#0B1219;--coldair:#27496e;--warmair:#6b4226}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 var(--body)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 14px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font:800 1.3rem/1.2 var(--display);margin:0;flex:1 1 240px}
+header label{font-size:.9rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+select,input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:6px 10px;min-height:46px}
+textarea{width:100%;min-height:60px}
+.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:8px 16px;min-height:48px;cursor:pointer}
+.btn.big{min-height:56px;font-size:1.05rem}.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+nav#st{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+nav#st button{flex:0 0 auto;font:inherit;font-weight:700;font-size:.95rem;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:4px 14px;min-height:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+nav#st button small{font-weight:400;font-size:.78rem;color:var(--l2c)}
+nav#st button[aria-current=step]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}nav#st button[aria-current=step] small{color:var(--accent-ink)}
+.ck{color:var(--good)}nav#st button[aria-current=step] .ck{color:var(--accent-ink)}
+main{max-width:1000px;margin:0 auto;padding:12px 14px 60px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+h2{font:800 1.4rem/1.2 var(--display);margin:0 0 6px}h3{font:800 1.1rem/1.2 var(--display);margin:0 0 4px}
+.en{display:block}.l2{display:block;font-size:.8em;color:var(--l2c);line-height:1.35;margin-top:1px}
+[lang=ar]{font-family:var(--arabic)}
+.txt{display:flex;gap:10px;align-items:flex-start;margin:4px 0}.txt>div,.txt>p{flex:1;margin:0}
+.note{color:var(--muted)}.note.small,.small{font-size:.85rem}
+.say{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:1rem}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.lbl{font-weight:700;margin:10px 0 2px}.ic{font-size:1.4rem;margin-right:4px}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-3px;margin-right:4px}.dot.red{background:var(--warm)}.dot.blue{background:var(--cold)}
+.bgrid{display:grid;grid-template-columns:200px 1fr;gap:16px}@media (max-width:640px){.bgrid{grid-template-columns:1fr}}
+.prev{width:200px;height:auto;background:var(--sky);border-radius:12px;border:1px solid var(--line)}
+svg.map{width:100%;height:auto;display:block;border-radius:10px}svg.fig{max-height:230px}.sico{width:30px;height:30px;vertical-align:-8px;margin-right:4px}
+.maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media (max-width:760px){.maps{grid-template-columns:1fr}}
+.mapcard{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.dstrip{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding-top:4px;font-size:.95rem}.dstrip .big{font-size:1.6rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.tile{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}.tile .ti{font-size:1.8rem;line-height:1.2;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700}
+.therm{display:inline-block;width:12px;height:60px;border:2px solid var(--ink);border-radius:6px;position:relative;background:var(--surface)}.therm i{position:absolute;left:0;right:0;bottom:0;background:var(--warm);border-radius:0 0 4px 4px}
+.ctrl{display:flex;gap:12px;align-items:center;margin:8px 0}.ctrl input[type=range]{flex:1;height:40px;accent-color:var(--accent)}
+.chal{list-style:none;padding:0;margin:8px 0}.chal li{display:flex;gap:10px;padding:4px 0}.chal .mk{font-weight:800;color:var(--muted)}.chal li.done .mk{color:var(--good)}
+.gate{background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:8px;padding:6px 10px;margin:8px 0}
+.fb{border-radius:10px;padding:8px 12px;margin:8px 0;border:2px solid}.fb.ok{background:var(--good-soft);border-color:var(--good)}.fb.no{background:var(--bad-soft);border-color:var(--bad)}.tag{font-weight:800}
+.btn.num{min-width:60px;font-size:1.3rem}.q{margin-bottom:14px}.crow{border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}.crow.bad{border-color:var(--bad);background:var(--bad-soft)}.xmk{font-weight:800;color:var(--bad);font-size:1.4rem}
+.thu{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}@media (max-width:760px){.thu{grid-template-columns:1fr}}
+.boxat{font-weight:800}#Lhandle{cursor:grab}#thuMap{touch-action:none}
+.navrow{justify-content:space-between}
+.cerex .xr{border-left:6px solid var(--accent);padding:4px 10px;margin:6px 0;background:var(--surface-2);border-radius:0 8px 8px 0}.cerex .xr.e,.cerc.c2{--cc:var(--good)}.cerex .xr.e{border-color:var(--good)}.cerex .xr.r{border-color:var(--warm)}.cerex .xr b{display:block;font-size:.85rem}
+.cerc{border-left:8px solid var(--cc,var(--accent));background:var(--surface-2);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}.cerc.c1{--cc:var(--accent)}.cerc.c3{--cc:var(--warm)}
+.sent{margin:8px 0 4px;font-weight:700}.blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--muted);padding:0 6px;text-align:center}.blank.on{border-color:var(--good);background:var(--good-soft);border-radius:6px}
+.pk{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:52px}.pk .l2{font-size:.75em}
+.fld{display:flex;flex-direction:column;gap:3px;font-weight:700}
+.sum{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}.sum li{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.95rem}.sum li.ok{border-color:var(--good);background:var(--good-soft)}
+pre#rec{white-space:pre-wrap;word-break:break-word;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13px/1.45 ui-monospace,Menlo,monospace;max-height:360px;overflow:auto}
+#fbT.ok{color:var(--good);font-weight:700}#fbT.no{color:var(--bad);font-weight:700}
+#vnote{max-width:1000px;margin:0 auto;padding:0 14px;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><label><span id="lgLbl"></span><select id="lang"></select></label><button class="btn" id="themeBtn" type="button" aria-pressed="false"></button></header>
+<nav id="st" aria-label="Steps"></nav>
+<p id="vnote" aria-live="polite"></p>
+<main id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script>
+const LG=['en','es','fr','ht','ar'];
+const LN={en:'English',es:'Español',fr:'Français',ht:'Kreyòl ayisyen',ar:'العربية'};
+const D={
+c_title:["Cold front or warm front?", "¿Frente frío o frente cálido?", "Front froid ou front chaud ?", "Fwon frèt oswa fwon cho?", "جبهة باردة أم جبهة دافئة؟"],
+c_tip:["Tap the front that fits each clue.", "Toca el frente que va con cada pista.", "Touche le front qui va avec chaque indice.", "Peze sou fwon ki koresponn ak chak endis.", "اضغط على الجبهة التي تناسب كل دليل."],
+c_cold:["Cold front", "Frente frío", "Front froid", "Fwon frèt", "جبهة باردة"],
+c_warm:["Warm front", "Frente cálido", "Front chaud", "Fwon cho", "جبهة دافئة"],
+k1:["Blue triangles", "Triángulos azules", "Triangles bleus", "Triyang ble", "مثلثات زرقاء"],
+k2:["Red half-circles", "Semicírculos rojos", "Demi-cercles rouges", "Demi-sèk wouj", "أنصاف دوائر حمراء"],
+k3:["The air gets cooler after it passes.", "El aire se enfría después de que pasa.", "L'air devient plus frais après son passage.", "Lè a vin pi frèt apre fwon an pase.", "يصبح الهواء أبرد بعد مروره."],
+k4:["Light rain for many hours.", "Lluvia ligera por muchas horas.", "Pluie légère pendant de longues heures.", "Lapli lejè pandan plizyè èdtan.", "مطر خفيف لساعات طويلة."],
+k5:["A short, strong storm. Then clear sky.", "Una tormenta corta y fuerte. Luego cielo despejado.", "Un orage court et fort. Puis ciel dégagé.", "Yon tanpèt kout ak fò. Apre sa syèl la klè.", "عاصفة قصيرة وقوية. ثم سماء صافية."],
+k6:["Data: 62°F, then 46°F. Wind: south, then northwest.", "Datos: 62°F y luego 46°F. Viento: del sur y luego del noroeste.", "Données : 62°F, puis 46°F. Vent : du sud, puis du nord-ouest.", "Done: 62°F, answit 46°F. Van: sid, answit nòdwès.", "البيانات: 62°F ثم 46°F. الرياح: جنوبية ثم شمالية غربية."],
+k7:["Data: 50°F, then 60°F. Wind: east, then south.", "Datos: 50°F y luego 60°F. Viento: del este y luego del sur.", "Données : 50°F, puis 60°F. Vent : de l'est, puis du sud.", "Done: 50°F, answit 60°F. Van: lès, answit sid.", "البيانات: 50°F ثم 60°F. الرياح: شرقية ثم جنوبية."],
+cmp_ok:["Yes! Cold front: blue triangles, cooler air, short strong storm. Warm front: red half-circles, warmer air, long light rain.", "¡Sí! Frente frío: triángulos azules, aire más frío, tormenta corta y fuerte. Frente cálido: semicírculos rojos, aire más cálido, lluvia ligera y larga.", "Oui ! Front froid : triangles bleus, air plus frais, orage court et fort. Front chaud : demi-cercles rouges, air plus chaud, pluie légère et longue.", "Wi! Fwon frèt: triyang ble, lè pi frèt, tanpèt kout ak fò. Fwon cho: demi-sèk wouj, lè pi cho, lapli lejè ki dire lontan.", "نعم! الجبهة الباردة: مثلثات زرقاء، هواء أبرد، عاصفة قصيرة وقوية. الجبهة الدافئة: أنصاف دوائر حمراء، هواء أدفأ، مطر خفيف طويل."],
+cmp_no:["Some are not right. Look at the ✗ marks.", "Algunas no están bien. Mira las marcas ✗.", "Certaines ne sont pas justes. Regarde les marques ✗.", "Gen kèk ki pa kòrèk. Gade mak ✗ yo.", "بعضها غير صحيح. انظر إلى علامات ✗."],
+q3:["Which day has the lowest pressure?", "¿Qué día tiene la presión más baja?", "Quel jour a la pression la plus basse ?", "Ki jou ki gen presyon ki pi ba a?", "أي يوم له أقل ضغط؟"],
+q4:["How many degrees warmer is Wednesday than Monday?", "¿Cuántos grados más cálido es el miércoles que el lunes?", "De combien de degrés mercredi est-il plus chaud que lundi ?", "Konbyen degre mèkredi pi cho pase lendi?", "كم درجة أدفأ يوم الأربعاء من يوم الاثنين؟"],
+pickDay:["Pick a day first.", "Elige primero un día.", "Choisis d'abord un jour.", "Chwazi yon jou anvan.", "اختر يومًا أولًا."],
+okLow:["Yes! Wednesday has the lowest number: 1011 mb.", "¡Sí! El miércoles tiene el número más bajo: 1011 mb.", "Oui ! Mercredi a le nombre le plus bas : 1011 mb.", "Wi! Mèkredi gen nimewo ki pi ba a: 1011 mb.", "نعم! الأربعاء له أقل رقم: 1011 mb."],
+noLow:["Look at the pressure number on each map. The lowest number wins.", "Mira el número de presión en cada mapa. Gana el número más bajo.", "Regarde le nombre de pression sur chaque carte. Le plus bas gagne.", "Gade nimewo presyon sou chak kat. Nimewo ki pi ba a genyen.", "انظر إلى رقم الضغط على كل خريطة. الرقم الأقل هو الفائز."],
+okDeg:["Yes! 56 − 52 = 4 degrees warmer.", "¡Sí! 56 − 52 = 4 grados más cálido.", "Oui ! 56 − 52 = 4 degrés de plus.", "Wi! 56 − 52 = 4 degre pi cho.", "نعم! 56 − 52 = 4 درجات أدفأ."],
+noDeg:["Take the Wednesday temperature. Subtract the Monday temperature.", "Toma la temperatura del miércoles. Réstale la del lunes.", "Prends la température de mercredi. Soustrais celle de lundi.", "Pran tanperati mèkredi a. Retire tanperati lendi a ladan l.", "خذ درجة حرارة الأربعاء. اطرح منها درجة حرارة الاثنين."],
+ev3:["The temperature went ___ from Monday to Wednesday.", "La temperatura ___ de lunes a miércoles.", "La température a ___ de lundi à mercredi.", "Tanperati a ___ depi lendi rive mèkredi.", "درجة الحرارة ___ من الاثنين إلى الأربعاء."],
+title:["Weather Lab: Warm Front","Laboratorio del clima: frente cálido","Labo météo : front chaud","Laboratwa move tan: fwon cho","مختبر الطقس: الجبهة الدافئة"],
+lang:["Second language","Segundo idioma","Deuxième langue","Dezyèm lang","اللغة الثانية"],
+dark:["Dark","Oscuro","Sombre","Nwa","داكن"],light:["Light","Claro","Clair","Klè","فاتح"],
+s1:["1. Warm front","1. Frente cálido","1. Front chaud","1. Fwon cho","1. الجبهة الدافئة"],
+s2:["2. Track the low","2. Sigue la baja","2. Suis la basse","2. Swiv presyon ba a","2. تتبّع المنخفض"],
+s3:["3. My forecast","3. Mi pronóstico","3. Ma prévision","3. Previzyon mwen","3. توقعي"],
+s4:["4. Turn in","4. Entregar","4. Rendre","4. Remèt","4. تسليم"],
+next:["Next","Siguiente","Suivant","Pwochen","التالي"],back:["Back","Atrás","Retour","Retounen","رجوع"],check:["Check","Revisar","Vérifier","Verifye","تحقّق"],
+okTag:["✓","✓","✓","✓","✓"],tryTag:["Try again.","Intenta otra vez.","Essaie encore.","Eseye ankò.","حاول مرة أخرى."],
+locked:["Finish this part first.","Termina esta parte primero.","Finis d'abord cette partie.","Fini pati sa a anvan.","أنهِ هذا الجزء أولًا."],
+read:["Read aloud","Leer en voz alta","Lire à voix haute","Li byen fò","قراءة بصوت عالٍ"],
+noVoice:["No voice for this language here. Reading English only.","No hay voz para este idioma aquí. Solo se lee inglés.","Pas de voix pour cette langue ici. Lecture en anglais seulement.","Pa gen vwa pou lang sa a isit la. Se anglè sèlman m ap li.","لا يوجد صوت لهذه اللغة هنا. القراءة بالإنجليزية فقط."],
+b_title:["Build a warm front","Construye un frente cálido","Construis un front chaud","Konstwi yon fwon cho","ابنِ جبهة دافئة"],
+b_tip:["Pick the shape and the color.","Elige la forma y el color.","Choisis la forme et la couleur.","Chwazi fòm nan ak koulè a.","اختر الشكل واللون."],
+b_shape:["Shape","Forma","Forme","Fòm","الشكل"],b_tri:["Triangle","Triángulo","Triangle","Triyang","مثلث"],b_semi:["Half-circle","Semicírculo","Demi-cercle","Demi-sèk","نصف دائرة"],
+b_color:["Color","Color","Couleur","Koulè","اللون"],b_blue:["Blue","Azul","Bleu","Ble","أزرق"],b_red:["Red","Rojo","Rouge","Wouj","أحمر"],
+b_wrongShape:["Triangles are for a cold front. Try the half-circle.","Los triángulos son para un frente frío. Prueba el semicírculo.","Les triangles sont pour un front froid. Essaie le demi-cercle.","Triyang yo se pou fwon frèt. Eseye demi-sèk la.","المثلثات للجبهة الباردة. جرّب نصف الدائرة."],
+b_wrongColor:["Warm air is red. Try red.","El aire cálido es rojo. Prueba el rojo.","L'air chaud est rouge. Essaie le rouge.","Lè cho a se wouj. Eseye wouj.","الهواء الدافئ أحمر. جرّب الأحمر."],
+b_ok:["Yes! This is a warm front. The half-circles point the way it moves.","¡Sí! Este es un frente cálido. Los semicírculos señalan hacia dónde se mueve.","Oui ! C'est un front chaud. Les demi-cercles montrent où il va.","Wi! Sa a se yon fwon cho. Demi-sèk yo montre ki bò l ap deplase.","نعم! هذه جبهة دافئة. أنصاف الدوائر تشير إلى اتجاه حركتها."],
+moves:["moves","se mueve","avance","deplase","يتحرك"],
+m_title:["Move the front","Mueve el frente","Déplace le front","Deplase fwon an","حرّك الجبهة"],
+m_tip:["Drag the front, or press Play. Watch the town.","Arrastra el frente o pulsa Reproducir. Mira el pueblo.","Fais glisser le front ou appuie sur Lecture. Regarde la ville.","Rale fwon an oswa peze Jwe. Gade vil la.","اسحب الجبهة أو اضغط تشغيل. شاهد البلدة."],
+m_play:["Play","Reproducir","Lecture","Jwe","تشغيل"],m_pause:["Pause","Pausa","Pause","Poz","إيقاف مؤقت"],m_replay:["Replay","Repetir","Rejouer","Jwe ankò","إعادة"],
+m_t1:["Move the front to the town.","Mueve el frente hasta el pueblo.","Amène le front jusqu'à la ville.","Mennen fwon an jouk nan vil la.","حرّك الجبهة إلى البلدة."],
+m_t2:["Move the front past the town.","Mueve el frente más allá del pueblo.","Fais passer le front après la ville.","Pase fwon an depase vil la.","حرّك الجبهة إلى ما بعد البلدة."],
+m_done:["Great! Now tell what changed.","¡Muy bien! Ahora cuenta qué cambió.","Bravo ! Dis maintenant ce qui a changé.","Bon travay! Kounye a di sa ki chanje.","أحسنت! الآن قل ما الذي تغيّر."],
+town:["Town","Pueblo","Ville","Vil","البلدة"],temp:["Temperature","Temperatura","Température","Tanperati","درجة الحرارة"],rain:["Rain","Lluvia","Pluie","Lapli","المطر"],noRain:["No rain","Sin lluvia","Pas de pluie","Pa gen lapli","لا مطر"],
+sky_sunny:["sunny","soleado","ensoleillé","solèy","مشمس"],sky_partly:["partly cloudy","parcialmente nublado","partiellement nuageux","yon ti nwaj","غائم جزئيًا"],sky_cloudy:["cloudy","nublado","nuageux","nwaje","غائم"],sky_rain:["rain","lluvia","pluie","lapli","مطر"],sky_storm:["storm","tormenta","orage","tanpèt","عاصفة"],
+w_title:["What changed in town?","¿Qué cambió en el pueblo?","Qu'est-ce qui a changé en ville ?","Ki sa ki chanje nan vil la?","ما الذي تغيّر في البلدة؟"],
+w_tip:["Tap all that happened.","Toca todo lo que pasó.","Touche tout ce qui s'est passé.","Peze tout sa ki pase.","اضغط على كل ما حدث."],
+w_cloud:["More clouds","Más nubes","Plus de nuages","Plis nwaj","مزيد من الغيوم"],w_rain:["Rain","Lluvia","Pluie","Lapli","مطر"],w_warm:["Warmer air","Aire más cálido","Air plus chaud","Lè ki pi cho","هواء أدفأ"],w_cool:["Cooler air","Aire más fresco","Air plus frais","Lè ki pi fre","هواء أبرد"],w_sun:["Clear sky all day","Cielo despejado todo el día","Ciel clair toute la journée","Syèl klè tout jounen","سماء صافية طوال اليوم"],
+w_ok:["Yes! Clouds and rain came first. Then the air got warmer.","¡Sí! Primero vinieron nubes y lluvia. Luego el aire se calentó.","Oui ! Les nuages et la pluie sont venus d'abord. Puis l'air s'est réchauffé.","Wi! Nwaj ak lapli te vini anvan. Apre sa lè a vin pi cho.","نعم! جاءت الغيوم والمطر أولًا. ثم أصبح الهواء أدفأ."],
+w_no:["Not yet. Move the front again. Watch the town.","Todavía no. Mueve el frente otra vez. Mira el pueblo.","Pas encore. Déplace le front encore. Regarde la ville.","Poko. Deplase fwon an ankò. Gade vil la.","ليس بعد. حرّك الجبهة مرة أخرى. شاهد البلدة."],
+t_title:["Track the low","Sigue la baja","Suis la basse","Swiv presyon ba a","تتبّع المنخفض"],
+t_tip:["L is the low-pressure center. The red line is the warm front.","L es el centro de baja presión. La línea roja es el frente cálido.","L est le centre de basse pression. La ligne rouge est le front chaud.","L se sant presyon ba a. Liy wouj la se fwon cho a.","L هو مركز الضغط المنخفض. الخط الأحمر هو الجبهة الدافئة."],
+t_note:["Each map shows noon. Count the squares. Each square is 1 box.","Cada mapa muestra el mediodía. Cuenta los cuadros. Cada cuadro es 1 caja.","Chaque carte montre midi. Compte les carrés. Chaque carré est 1 case.","Chak kat montre midi. Konte kare yo. Chak kare se 1 kare.","كل خريطة تُظهر الظهيرة. عُدّ المربعات. كل مربع هو 1."],
+mon:["Monday","Lunes","Lundi","Lendi","الاثنين"],tue:["Tuesday","Martes","Mardi","Madi","الثلاثاء"],wed:["Wednesday","Miércoles","Mercredi","Mèkredi","الأربعاء"],thu:["Thursday","Jueves","Jeudi","Jedi","الخميس"],
+pressure:["Pressure","Presión","Pression","Presyon","الضغط"],
+q1:["How many boxes did the L move? Monday to Tuesday.","¿Cuántas cajas se movió la L? De lunes a martes.","De combien de cases le L a-t-il bougé ? De lundi à mardi.","Konbyen kare L la deplase? Lendi rive madi.","كم مربعًا تحرك L؟ من الاثنين إلى الثلاثاء."],
+q2:["How many boxes did the L move? Tuesday to Wednesday.","¿Cuántas cajas se movió la L? De martes a miércoles.","De combien de cases le L a-t-il bougé ? De mardi à mercredi.","Konbyen kare L la deplase? Madi rive mèkredi.","كم مربعًا تحرك L؟ من الثلاثاء إلى الأربعاء."],
+fbFew:["Too few. Count the boxes between the two L's.","Muy pocas. Cuenta las cajas entre las dos L.","Trop peu. Compte les cases entre les deux L.","Twò piti. Konte kare ki ant de L yo.","قليل جدًا. عُدّ المربعات بين الحرفين L."],
+fbMany:["Too many. Count the boxes between the two L's.","Demasiadas. Cuenta las cajas entre las dos L.","Trop. Compte les cases entre les deux L.","Twòp. Konte kare ki ant de L yo.","كثير جدًا. عُدّ المربعات بين الحرفين L."],
+fbZero:["The L did move. Compare the two maps.","La L sí se movió. Compara los dos mapas.","Le L a bougé. Compare les deux cartes.","L la te deplase. Konpare de kat yo.","لقد تحرك L. قارن الخريطتين."],
+okBoxes:["Yes! The L moves {n} boxes each day.","¡Sí! La L se mueve {n} cajas cada día.","Oui ! Le L avance de {n} cases par jour.","Wi! L la deplase {n} kare chak jou.","نعم! يتحرك L {n} مربعات كل يوم."],
+pick:["Pick a number first.","Elige primero un número.","Choisis d'abord un nombre.","Chwazi yon nimewo anvan.","اختر رقمًا أولًا."],
+showMe:["Here is the answer. Press Check.","Aquí está la respuesta. Pulsa Revisar.","Voici la réponse. Appuie sur Vérifier.","Men repons lan. Peze Verifye.","هذه هي الإجابة. اضغط تحقّق."],
+f_title:["Make your forecast","Haz tu pronóstico","Fais ta prévision","Fè previzyon ou","اصنع توقعك"],
+f_thu:["Where is the L on Thursday? Drag it, or use the buttons.","¿Dónde está la L el jueves? Arrástrala o usa los botones.","Où est le L jeudi ? Fais-le glisser ou utilise les boutons.","Ki kote L la ye jedi? Rale li oswa sèvi ak bouton yo.","أين L يوم الخميس؟ اسحبه أو استخدم الأزرار."],
+left:["◀ Left","◀ Izquierda","◀ Gauche","◀ Goch","◀ يسار"],right:["Right ▶","Derecha ▶","Droite ▶","Dwat ▶","يمين ▶"],
+boxAt:["L is at box {n}","La L está en la caja {n}","Le L est à la case {n}","L la nan kare {n}","L عند المربع {n}"],
+f_sky:["What is the sky in Lakeview on Thursday?","¿Cómo está el cielo en Lakeview el jueves?","Quel est le ciel à Lakeview jeudi ?","Ki sa syèl la ap fè nan Lakeview jedi?","كيف ستكون السماء في ليكفيو يوم الخميس؟"],
+fbPosOk:["Yes! Box 7 is over Lakeview. The warm front is here.","¡Sí! La caja 7 está sobre Lakeview. El frente cálido llega.","Oui ! La case 7 est au-dessus de Lakeview. Le front chaud arrive.","Wi! Kare 7 la sou Lakeview. Fwon cho a rive.","نعم! المربع 7 فوق ليكفيو. وصلت الجبهة الدافئة."],
+fbPosNo:["Not yet. The L moves 2 boxes each day. Look at the dotted line.","Todavía no. La L se mueve 2 cajas cada día. Mira la línea de puntos.","Pas encore. Le L avance de 2 cases par jour. Regarde la ligne pointillée.","Poko. L la deplase 2 kare chak jou. Gade liy pwenti a.","ليس بعد. يتحرك L مربعين كل يوم. انظر إلى الخط المنقّط."],
+fbSkyOk:["Yes! The warm front brings clouds and rain.","¡Sí! El frente cálido trae nubes y lluvia.","Oui ! Le front chaud apporte des nuages et de la pluie.","Wi! Fwon cho a pote nwaj ak lapli.","نعم! الجبهة الدافئة تجلب الغيوم والمطر."],
+fbSkyNo:["Not yet. The pressure went down. Clouds and rain come.","Todavía no. La presión bajó. Vienen nubes y lluvia.","Pas encore. La pression a baissé. Des nuages et de la pluie arrivent.","Poko. Presyon an desann. Nwaj ak lapli ap vini.","ليس بعد. انخفض الضغط. تأتي الغيوم والمطر."],
+ex_title:["Example: Wednesday","Ejemplo: miércoles","Exemple : mercredi","Egzanp: mèkredi","مثال: الأربعاء"],
+ex_c:["I think it will be cloudy in Lakeview on Wednesday at noon.","Creo que estará nublado en Lakeview el miércoles al mediodía.","Je pense qu'il y aura des nuages à Lakeview mercredi à midi.","Mwen panse l ap gen nwaj nan Lakeview mèkredi a midi.","أعتقد أن الجو سيكون غائمًا في ليكفيو يوم الأربعاء عند الظهر."],
+ex_e:["I know because the pressure was 1011 mb and the L was at box 5.","Lo sé porque la presión era 1011 mb y la L estaba en el cuadro 5.","Je le sais parce que la pression était de 1011 mb et le L était à la case 5.","Mwen konnen paske presyon an te 1011 mb epi L la te nan kare 5.","أعرف لأن الضغط كان 1011 مب وكان L عند المربع 5."],
+ex_r:["That's because the warm front is coming. It lifts warm air up and makes clouds.","Eso es porque el frente cálido se acerca. Sube el aire cálido y se forman nubes.","C'est parce que le front chaud arrive. Il fait monter l'air chaud et des nuages se forment.","Sa a se paske fwon cho a ap vini. Li fè lè cho a monte epi nwaj fòme.","وذلك لأن الجبهة الدافئة قادمة. إنها ترفع الهواء الدافئ فتتكوّن الغيوم."],
+cer_title:["My forecast: Claim, Evidence, Reasoning","Mi pronóstico: Afirmación, Evidencia, Razonamiento","Ma prévision : Affirmation, Preuves, Raisonnement","Previzyon mwen: Deklarasyon, Prèv, Rezònman","توقعي: الادعاء والدليل والتعليل"],
+cer_tip:["Tap words to fill each sentence.","Toca palabras para completar cada oración.","Touche des mots pour compléter chaque phrase.","Peze mo yo pou ranpli chak fraz.","اضغط على الكلمات لإكمال كل جملة."],
+claim:["Claim","Afirmación","Affirmation","Deklarasyon","الادعاء"],evidence:["Evidence","Evidencia","Preuves","Prèv","الدليل"],reasoning:["Reasoning","Razonamiento","Raisonnement","Rezònman","التعليل"],
+claim_h:["What will happen?","¿Qué pasará?","Que va-t-il se passer ?","Ki sa ki pral rive?","ماذا سيحدث؟"],evid_h:["What numbers or facts show it?","¿Qué números o datos lo muestran?","Quels nombres ou faits le montrent ?","Ki nimewo oswa fè ki montre sa?","ما الأرقام أو الحقائق التي تدل على ذلك؟"],reas_h:["Why does it happen?","¿Por qué pasa?","Pourquoi cela arrive-t-il ?","Poukisa sa rive?","لماذا يحدث؟"],
+cl1:["I think it will ___ in Lakeview on Thursday at noon.","Creo que ___ en Lakeview el jueves al mediodía.","Je pense que ___ à Lakeview jeudi à midi.","Mwen panse ___ nan Lakeview jedi a midi.","أعتقد أن ___ في ليكفيو يوم الخميس عند الظهر."],
+ev1:["I know because the pressure went ___.","Lo sé porque la presión ___.","Je le sais parce que la pression ___.","Mwen konnen paske presyon an ___.","أعرف لأن الضغط ___."],
+ev2:["The L is at box ___ on Thursday.","La L está en la caja ___ el jueves.","Le L est à la case ___ jeudi.","L la nan kare ___ jedi.","L عند المربع ___ يوم الخميس."],
+rs1:["That's because the ___ is coming.","Eso es porque el ___ se acerca.","C'est parce que le ___ arrive.","Sa a se paske ___ ap vini.","وذلك لأن ___ قادمة."],
+rs2:["It lifts ___ up.","Eleva ___.","Il fait monter ___.","Li fè ___ monte.","إنها ترفع ___ إلى أعلى."],
+rs3:["This makes ___.","Esto produce ___.","Cela produit ___.","Sa fè ___ fòme.","هذا يُكوّن ___."],
+chk:["Check my forecast","Revisar mi pronóstico","Vérifier ma prévision","Verifye previzyon mwen","تحقّق من توقعي"],
+cer_ok:["Great forecast! Claim, Evidence, and Reasoning are all right.","¡Gran pronóstico! La afirmación, la evidencia y el razonamiento están bien.","Super prévision ! L'affirmation, les preuves et le raisonnement sont justes.","Bèl previzyon! Deklarasyon an, prèv la ak rezònman an kòrèk.","توقع رائع! الادعاء والدليل والتعليل صحيحة."],
+cer_cNo:["Claim: look at your Thursday sky.","Afirmación: mira tu cielo del jueves.","Affirmation : regarde ton ciel de jeudi.","Deklarasyon: gade syèl jedi ou a.","الادعاء: انظر إلى سماء الخميس."],
+cer_eNo:["Evidence: look at the pressure and the L.","Evidencia: mira la presión y la L.","Preuves : regarde la pression et le L.","Prèv: gade presyon an ak L la.","الدليل: انظر إلى الضغط وL."],
+cer_rNo:["Reasoning: a warm front lifts warm air. That makes clouds and rain.","Razonamiento: un frente cálido eleva el aire cálido. Eso crea nubes y lluvia.","Raisonnement : un front chaud fait monter l'air chaud. Cela crée des nuages et de la pluie.","Rezònman: yon fwon cho fè lè cho a monte. Sa fè nwaj ak lapli.","التعليل: الجبهة الدافئة ترفع الهواء الدافئ. هذا يصنع غيومًا ومطرًا."],
+cer_pickAll:["Fill every blank first.","Completa primero todos los espacios.","Remplis d'abord tous les blancs.","Ranpli tout espas yo anvan.","املأ كل الفراغات أولًا."],
+own:["Add your own idea (optional)","Añade tu propia idea (opcional)","Ajoute ton idée (facultatif)","Ajoute pwòp lide ou (opsyonèl)","أضف فكرتك (اختياري)"],
+ti_title:["Turn in your work","Entrega tu trabajo","Rends ton travail","Remèt travay ou","سلّم عملك"],
+name:["Name","Nombre","Nom","Non","الاسم"],hour:["Hour","Hora","Heure","Lè","الحصة"],
+pdf:["Download PDF","Descargar PDF","Télécharger le PDF","Telechaje PDF","تنزيل PDF"],copy:["Copy as text","Copiar como texto","Copier le texte","Kopye tèks la","نسخ كنص"],
+needName:["Please type your name and hour first.","Escribe primero tu nombre y hora.","Écris d'abord ton nom et ton heure.","Tanpri ekri non ou ak lè ou anvan.","اكتب اسمك والحصة أولًا."],
+copied:["Copied. Paste it into Google Classroom.","Copiado. Pégalo en Google Classroom.","Copié. Colle-le dans Google Classroom.","Kopye. Kole l nan Google Classroom.","تم النسخ. الصقه في Google Classroom."],
+copyFail:["Could not copy. Select the text below and copy it.","No se pudo copiar. Selecciona el texto de abajo y cópialo.","Copie impossible. Sélectionne le texte ci-dessous et copie-le.","Pa t kapab kopye. Chwazi tèks la anba a epi kopye l.","تعذّر النسخ. حدّد النص أدناه وانسخه."],
+pdfOk:["PDF saved. Upload it to Google Classroom.","PDF guardado. Súbelo a Google Classroom.","PDF enregistré. Dépose-le dans Google Classroom.","PDF sove. Voye l nan Google Classroom.","تم حفظ PDF. ارفعه إلى Google Classroom."],
+pdfFail:["PDF tool did not load. Use Copy as text instead.","No cargó la herramienta de PDF. Usa Copiar como texto.","L'outil PDF ne s'est pas chargé. Utilise Copier le texte.","Zouti PDF a pa chaje. Itilize Kopye tèks la.","لم تُحمَّل أداة PDF. استخدم نسخ كنص."],
+su1:["Warm front: built, moved, watched, and compared with a cold front", "Frente cálido: construido, movido, observado y comparado con un frente frío", "Front chaud : construit, déplacé, observé et comparé à un front froid", "Fwon cho: konstwi, deplase, gade epi konpare ak yon fwon frèt", "الجبهة الدافئة: بُنيت وحُرّكت وشوهدت وقورنت بالجبهة الباردة"],
+su2:["Track the low: all four answers right", "Sigue la baja: las cuatro respuestas correctas", "Suis la basse : les quatre réponses justes", "Swiv presyon ba a: kat repons yo kòrèk", "تتبّع المنخفض: الإجابات الأربع صحيحة"],
+su3:["My forecast: Claim, Evidence, Reasoning","Mi pronóstico: Afirmación, Evidencia, Razonamiento","Ma prévision : Affirmation, Preuves, Raisonnement","Previzyon mwen: Deklarasyon, Prèv, Rezònman","توقعي: الادعاء والدليل والتعليل"],
+rec:["Your record","Tu registro","Ton relevé","Dosye ou","سجلّك"]
+};
+const OPT={
+ev3:[['up','up',["up","subió","a monté","monte","ارتفعت"]],['down','down',["down","bajó","a baissé","desann","انخفضت"]]],
+cl:[['rain','rain',["rain","va a llover","il va pleuvoir","l ap fè lapli","الجو سيمطر"]],['storm','storm',["storm","habrá tormenta","il y aura un orage","ap gen tanpèt","ستكون هناك عاصفة"]],['sunny','be sunny',["be sunny","hará sol","il fera beau","l ap fè solèy","الجو سيكون مشمسًا"]],['cloudy','be cloudy',["be cloudy","estará nublado","il y aura des nuages","l ap gen nwaj","الجو سيكون غائمًا"]]],
+ev1:[['down','down',["down","bajó","a baissé","desann","انخفض"]],['up','up',["up","subió","a monté","monte","ارتفع"]]],
+ev2:[['3','3',["3","3","3","3","3"]],['5','5',["5","5","5","5","5"]],['7','7',["7","7","7","7","7"]],['9','9',["9","9","9","9","9"]]],
+rs1:[['warm','warm front',["warm front","frente cálido","front chaud","fwon cho a","الجبهة الدافئة"]],['cold','cold front',["cold front","frente frío","front froid","fwon frèt la","الجبهة الباردة"]]],
+rs2:[['warm','warm air',["warm air","el aire cálido","l'air chaud","lè cho a","الهواء الدافئ"]],['cold','cold air',["cold air","el aire frío","l'air froid","lè frèt la","الهواء البارد"]]],
+rs3:[['rain','clouds and rain',["clouds and rain","nubes y lluvia","des nuages et de la pluie","nwaj ak lapli","غيومًا ومطرًا"]],['clear','clear sky',["clear sky","cielo despejado","un ciel clair","yon syèl klè","سماء صافية"]]]
+};
+const CORRECT={ev3:'up',ev1:'down',ev2:'7',rs1:'warm',rs2:'warm',rs3:'rain'};
+
+/* ===== state ===== */
+const KEY='weather-ml-v2';
+const fresh=()=>({lang:'en',theme:null,name:'',hour:'',step:1,
+ b:{shape:null,color:null,ok:false},m:{a:false,b:false,t:0},w:{sel:[],ok:false},
+ q:{mt:{sel:null,att:0,ok:false},tw:{sel:null,att:0,ok:false},lp:{sel:null,att:0,ok:false},dg:{sel:null,att:0,ok:false}},cmp:{a:{},bad:[],att:0,ok:false},
+ thu:{box:3,att:0,ok:false},sky:{c:null,att:0,ok:false},
+ c:{cl:null,ev1:null,ev2:null,ev3:null,rs1:null,rs2:null,rs3:null,ok:false,att:0,fb:[]},own:''});
+let S=fresh();
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.v===1)S=Object.assign(fresh(),v.s)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:1,s:S}))}catch(e){}}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const li=()=>Math.max(0,LG.indexOf(S.lang));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fill(s,v){return v?s.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m):s}
+function raw(k,l,v){const e=D[k];if(!e)return k;return fill(e[l]!=null?e[l]:e[0],v)}
+function ltr(s){return s.replace(/(\d[\d.,]*)/g,'<bdi dir="ltr">$1</bdi>')}
+function B(k,v){const en='<span class="en">'+esc(raw(k,0,v))+'</span>';if(S.lang==='en')return en;const t=raw(k,li(),v);return en+'<span class="l2" lang="'+S.lang+'"'+(S.lang==='ar'?' dir="rtl"':'')+'>'+(S.lang==='ar'?ltr(esc(t)):esc(t))+'</span>'}
+function txt(k,v,cls){return '<div class="txt"><p class="'+(cls||'')+'">'+B(k,v)+'</p><button type="button" class="say" data-say="'+k+'" data-v=\''+(v?esc(JSON.stringify(v)):'')+'\' aria-label="'+esc(raw('read',0))+'">🔊</button></div>'}
+/* read aloud */
+const VC={en:'en-US',es:'es',fr:'fr',ht:'ht',ar:'ar'};
+function voiceFor(l){if(!('speechSynthesis' in window))return null;const vs=speechSynthesis.getVoices(),c=VC[l].toLowerCase();return vs.find(v=>v.lang.toLowerCase()===c)||vs.find(v=>v.lang.toLowerCase().startsWith(c.split('-')[0]))||null}
+function speak(parts){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();let miss=false;
+ parts.forEach(([t,l])=>{const v=voiceFor(l);if(l!=='en'&&!v){miss=true;return}const u=new SpeechSynthesisUtterance(t.replace(/_{2,}/g,'blank'));u.lang=VC[l];if(v)u.voice=v;speechSynthesis.speak(u)});
+ $('#vnote').textContent=miss?raw('noVoice',0)+' / '+raw('noVoice',li()):''}
+function sayKey(k,v){const p=[[raw(k,0,v),'en']];if(S.lang!=='en')p.push([raw(k,li(),v),S.lang]);speak(p)}
+/* ===== maps (same model as the forecast tracker) ===== */
+const CELL=60,W=600,H=360;
+const STORY={town:{x:420,y:230},days:[{k:'mon',lx:60,ly:70,p:1022,t:52,sky:'sunny'},{k:'tue',lx:180,ly:70,p:1017,t:54,sky:'partly'},{k:'wed',lx:300,ly:70,p:1011,t:56,sky:'cloudy'},{k:'thu',lx:420,ly:70,p:1004,t:59,sky:'rain'}]};
+const EMO={sunny:'☀️',partly:'⛅',cloudy:'☁️',rain:'🌧️',storm:'⛈️'};
+function warmSyms(x0,y0,x1,y1,every=36){const L_=Math.hypot(x1-x0,y1-y0),dx=(x1-x0)/L_,dy=(y1-y0)/L_;let nx=-dy,ny=dx;if(nx<0){nx=-nx;ny=-ny}
+ let o='<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y1+'" stroke="var(--warm)" stroke-width="3.6" stroke-linecap="round"/>';const sw=(dx*ny-dy*nx)<0?1:0;
+ for(let k=every*.9;k<L_-8;k+=every){const px=x0+dx*k,py=y0+dy*k,r=14;o+='<path d="M'+(px-dx*r).toFixed(1)+' '+(py-dy*r).toFixed(1)+' A'+r+' '+r+' 0 0 '+sw+' '+(px+dx*r).toFixed(1)+' '+(py+dy*r).toFixed(1)+' Z" fill="var(--warm)"/>'}return o}
+function lCircle(x,y,r,drag){return '<g '+(drag?'id="Lhandle" ':'')+'><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="var(--surface)" stroke="var(--lo)" stroke-width="'+(drag?5:3.5)+'"/><text x="'+x+'" y="'+(y+r*.45)+'" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="'+(r*1.3)+'" fill="var(--lo)">L</text></g>'}
+function mbase(){let b='<rect width="'+W+'" height="'+H+'" fill="var(--land)" stroke="var(--land-edge)" stroke-width="2"/>';
+ for(let x=CELL;x<W;x+=CELL)b+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'" stroke="var(--grid)"/>';for(let y=CELL;y<H;y+=CELL)b+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'" stroke="var(--grid)"/>';
+ for(let i=0;i<10;i++)b+='<text x="'+(i*CELL+CELL/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="20" font-weight="700" font-family="Arial" fill="var(--map-ink)">'+(i+1)+'</text>';
+ const t=STORY.town;b+='<g transform="translate('+t.x+','+t.y+') scale(1.7)"><rect x="-9" y="-9" width="18" height="14" fill="#C9884B" stroke="#14202D"/><polygon points="-12,-9 0,-19 12,-9" fill="#8A4B2A" stroke="#14202D"/><rect x="-3" y="-3" width="6" height="8" fill="#fff" stroke="#14202D"/></g>';
+ b+='<text x="'+t.x+'" y="'+(t.y+38)+'" text-anchor="middle" font-size="24" font-weight="800" font-family="Arial" fill="var(--map-ink)" stroke="var(--halo)" stroke-width="4" paint-order="stroke">Lakeview</text>';return b}
+function mapSVG(i,o){o=o||{};const d=STORY.days[i];let b=mbase();
+ if(o.ghost!=null){const g=STORY.days[o.ghost];b+='<circle cx="'+g.lx+'" cy="'+g.ly+'" r="20" fill="none" stroke="var(--lo)" stroke-width="3" stroke-dasharray="5 4" opacity=".5"/><line x1="'+(g.lx+22)+'" y1="'+g.ly+'" x2="'+(d.lx-24)+'" y2="'+d.ly+'" stroke="var(--map-ink)" stroke-width="3" stroke-dasharray="6 5"/>'}
+ if(o.trail)for(const j of o.trail){const g=STORY.days[j];b+='<circle cx="'+g.lx+'" cy="'+g.ly+'" r="7" fill="var(--map-ink)" opacity=".7"/>'}
+ const lx=o.lx!=null?o.lx:d.lx;b+=warmSyms(lx+14,d.ly+14,lx+90,338)+lCircle(lx,d.ly,20,o.drag);
+ return '<svg class="map" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+raw(d.k,0)+': L at box '+(lx/CELL)+'"><title>'+raw(d.k,0)+'</title>'+b+'</svg>'}
+function strip(i){const d=STORY.days[i],up=d.p>=1013;return '<div class="dstrip"><span><b>'+B('pressure')+'</b> <bdi dir="ltr">'+d.p+' mb '+(up?'↑':'↓')+'</bdi></span><span class="big">'+EMO[d.sky]+'</span><span>'+d.t+'°F</span></div>'}
+function dayCard(i,o){return '<div class="mapcard"><h3>'+B(STORY.days[i].k)+'</h3>'+mapSVG(i,o)+strip(i)+'</div>'}
+/* ===== front model for Move it (one model drives the picture AND the town tiles) ===== */
+const TOWN=430,GR=215;
+const fxOf=t=>40+t*5.2;
+function town(t){const x=fxOf(t),d=TOWN-x;
+ const sky=d>380?'sunny':d>200?'cloudy':d>0?'rain':'partly';
+ const temp=Math.round(50+16/(1+Math.exp((d+10)/22)));
+ const rain=d>0&&d<=200?(d<90?'heavy':'light'):null;return{x,d,sky,temp,rain}}
+function crossSVG(t){const s=town(t),x=s.x;
+ let o='<rect width="600" height="260" fill="var(--sky)"/>';
+ o+='<polygon points="'+x+','+GR+' '+(x+330)+',40 600,40 600,'+GR+'" fill="var(--coldair)" opacity=".85"/>';
+ o+='<polygon points="0,40 '+(x+330)+',40 '+x+','+GR+' 0,'+GR+'" fill="var(--warmair)" opacity=".6"/>';
+ for(let k=0;k<5;k++){const cx=x+40+k*58,cy=GR-24-k*34;o+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(34+k*3)+'" ry="17" fill="#8d97a3" opacity=".9"/><ellipse cx="'+(cx-14)+'" cy="'+(cy-8)+'" rx="22" ry="12" fill="#a9b2bd"/>'}
+ if(s.d>0&&s.d<=230){for(let k=0;k<9;k++){const rx=x+18+k*22;if(rx>600)continue;const top=GR-20-(rx-x)*0.52+14;o+='<line x1="'+rx+'" y1="'+Math.max(top,50)+'" x2="'+(rx-5)+'" y2="'+(GR-4)+'" stroke="var(--hi)" stroke-width="3" stroke-dasharray="7 6" opacity=".8"/>'}}
+ o+='<rect y="'+GR+'" width="600" height="45" fill="var(--land)"/><line x1="0" y1="'+GR+'" x2="600" y2="'+GR+'" stroke="var(--land-edge)" stroke-width="3"/>';
+ o+='<line x1="'+x+'" y1="'+(GR-26)+'" x2="'+x+'" y2="'+GR+'" stroke="var(--warm)" stroke-width="4"/>';
+ for(let k=0;k<3;k++)o+='<path d="M'+(x+4)+' '+(GR-26+k*8)+' a4 4 0 0 1 0 8 z" fill="var(--warm)"/>';
+ o+='<g transform="translate('+TOWN+','+(GR-3)+') scale(1.6)"><rect x="-9" y="-14" width="18" height="14" fill="#C9884B" stroke="#14202D"/><polygon points="-12,-14 0,-24 12,-14" fill="#8A4B2A" stroke="#14202D"/><rect x="-3" y="-8" width="6" height="8" fill="#fff" stroke="#14202D"/></g>';
+ o+='<text x="'+TOWN+'" y="'+(GR+34)+'" text-anchor="middle" font-size="19" font-weight="800" font-family="Arial" fill="var(--map-ink)">'+esc(raw('town',0))+'</text>';
+ o+='<text x="14" y="30" font-size="18" font-weight="800" font-family="Arial" fill="var(--warm)">'+esc(raw('b_red',0).toLowerCase()==='red'?'warm air':'warm air')+'</text><text x="560" y="30" text-anchor="end" font-size="18" font-weight="800" font-family="Arial" fill="var(--cold)">cold air</text>';
+ return '<svg class="map fig" viewBox="0 0 600 260" role="img" aria-label="Side view of a warm front moving over the town">'+o+'</svg>'}
+function tilesHTML(t){const s=town(t);const th=Math.max(4,Math.min(60,(s.temp-40)/30*60));
+ return '<div class="tiles"><div class="tile"><div class="ti">'+({sunny:'☀️',partly:'⛅',cloudy:'☁️',rain:'🌧️'})[s.sky]+'</div><div>'+B('sky_'+s.sky)+'</div></div>'+
+ '<div class="tile"><div class="ti"><span class="therm"><i style="height:'+th+'px"></i></span> '+s.temp+'°F</div><div>'+B('temp')+'</div></div>'+
+ '<div class="tile"><div class="ti">'+(s.rain?(s.rain==='heavy'?'💧💧💧':'💧'):'—')+'</div><div>'+B(s.rain?'rain':'noRain')+'</div></div></div>'}
+/* ===== render ===== */
+const SKYK={sunny:'sky_sunny',cloudy:'sky_cloudy',rain:'sky_rain',storm:'sky_storm'};
+function fbBox(id,ok,key,v){return '<div class="fb '+(ok?'ok':'no')+'" id="'+id+'" aria-live="polite"><div class="txt"><div><span class="tag">'+B(ok?'okTag':'tryTag')+'</span> '+B(key,v)+'</div><button type="button" class="say" data-say="'+key+'" data-v=\''+(v?esc(JSON.stringify(v)):'')+'\' aria-label="read">🔊</button></div></div>'}
+let FB={};
+function fbHtml(id){const f=FB[id];return f?fbBox(id,f.ok,f.key,f.v):''}
+function setFb(id,ok,key,v){FB[id]={ok,key,v}}
+function stepDone(n){return n===1?(S.b.ok&&S.m.a&&S.m.b&&S.w.ok&&S.cmp.ok):n===2?(S.q.mt.ok&&S.q.tw.ok&&S.q.lp.ok&&S.q.dg.ok):n===3?S.c.ok:false}
+
+const CMP=[['k1','cold'],['k2','warm'],['k3','cold'],['k4','warm'],['k5','cold'],['k6','cold'],['k7','warm']];
+function cmpHTML(){return '<section class="panel"><h2>'+B('c_title')+'</h2>'+txt('c_tip',null,'note')+CMP.map(([k,ans])=>{const v=S.cmp.a[k],bad=S.cmp.bad.indexOf(k)>=0;
+ return '<div class="crow'+(bad?' bad':'')+'">'+txt(k)+'<div class="opts">'+['cold','warm'].map(f=>'<button type="button" class="btn" data-act="cmp" data-k="'+k+'" data-v="'+f+'" aria-pressed="'+(v===f)+'">'+B('c_'+f)+'</button>').join('')+(bad?'<span class="xmk" aria-hidden="true">✗</span>':'')+'</div></div>'}).join('')+
+ '<div class="row"><button type="button" class="btn primary" data-act="cmpcheck">'+B('check')+'</button></div><div id="fbCmp">'+fbHtml('fbCmp')+'</div></section>'}
+function r1(){
+ const sh=[['tri','b_tri'],['semi','b_semi']],co=[['blue','b_blue'],['red','b_red']];
+ const sym=(s,c)=>{const col=c==='red'?'var(--warm)':c==='blue'?'var(--cold)':'var(--muted)';let o='<line x1="40" y1="14" x2="40" y2="146" stroke="'+col+'" stroke-width="5" stroke-linecap="round"/>';
+  if(s)for(let k=0;k<3;k++){const y=34+k*40;o+=s==='tri'?'<polygon points="42,'+(y-14)+' 42,'+(y+14)+' 72,'+y+'" fill="'+col+'"/>':'<path d="M42 '+(y-14)+' A14 14 0 0 1 42 '+(y+14)+' Z" fill="'+col+'"/>'}
+  o+='<path d="M110 80 H160" stroke="var(--ink)" stroke-width="4" marker-end="url(#ah)"/><text x="135" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">'+esc(raw('moves',0))+'</text>';
+  return '<svg viewBox="0 0 180 160" class="prev" role="img" aria-label="Front symbol preview"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--ink)"/></marker></defs>'+o+'</svg>'};
+ let h='<section class="panel"><h2>'+B('b_title')+'</h2>'+txt('b_tip',null,'note')+'<div class="bgrid"><div>'+sym(S.b.shape,S.b.color)+'</div><div>'+
+  '<p class="lbl">'+B('b_shape')+'</p><div class="opts">'+sh.map(([v,k])=>'<button type="button" class="btn big" data-act="bshape" data-v="'+v+'" aria-pressed="'+(S.b.shape===v)+'"><svg class="sico" viewBox="0 0 30 30" aria-hidden="true">'+(v==='tri'?'<polygon points="4,26 26,26 15,5" fill="currentColor"/>':'<path d="M4 26 A11 11 0 0 1 26 26 Z" fill="currentColor"/>')+'</svg> '+B(k)+'</button>').join('')+'</div>'+
+  '<p class="lbl">'+B('b_color')+'</p><div class="opts">'+co.map(([v,k])=>'<button type="button" class="btn big" data-act="bcolor" data-v="'+v+'" aria-pressed="'+(S.b.color===v)+'"><span class="dot '+v+'"></span> '+B(k)+'</button>').join('')+'</div>'+
+  '<div id="fbB">'+fbHtml('fbB')+'</div></div></div></section>';
+ if(S.b.ok){
+  h+='<section class="panel"><h2>'+B('m_title')+'</h2>'+txt('m_tip',null,'note')+'<div class="ctrl"><button type="button" class="btn primary big" id="playBtn" data-act="play">'+B(playing?'m_pause':(S.m.t>=100?'m_replay':'m_play'))+'</button><input type="range" id="simT" min="0" max="100" step="0.5" value="'+S.m.t+'" aria-label="Time"></div>'+
+   '<div id="simX">'+crossSVG(S.m.t)+'</div><div id="simTiles">'+tilesHTML(S.m.t)+'</div>'+
+   '<ul class="chal"><li class="'+(S.m.a?'done':'')+'"><span class="mk">'+(S.m.a?'✓':'○')+'</span><div>'+B('m_t1')+'</div></li><li class="'+(S.m.b?'done':'')+'"><span class="mk">'+(S.m.b?'✓':'○')+'</span><div>'+B('m_t2')+'</div></li></ul>'+(S.m.a&&S.m.b?'<div class="gate">'+txt('m_done')+'</div>':'')+'</section>';
+ }
+ if(S.m.a&&S.m.b){
+  const ws=[['cloud','w_cloud','☁️'],['rain','w_rain','🌧️'],['warm','w_warm','🌡️⬆️'],['cool','w_cool','🌡️⬇️'],['sun','w_sun','☀️']];
+  h+='<section class="panel"><h2>'+B('w_title')+'</h2>'+txt('w_tip',null,'note')+'<div class="opts">'+ws.map(([v,k,ic])=>'<button type="button" class="btn big" data-act="wsel" data-v="'+v+'" aria-pressed="'+(S.w.sel.indexOf(v)>=0)+'"><span class="ic">'+ic+'</span> '+B(k)+'</button>').join('')+'</div>'+
+   '<div class="row"><button type="button" class="btn primary" data-act="wcheck">'+B('check')+'</button></div><div id="fbW">'+fbHtml('fbW')+'</div></section>'}
+ if(S.w.ok)h+=cmpHTML();
+ return h+nav(1)}
+function nav(n){const ok=stepDone(n);return '<div class="row navrow">'+(n>1?'<button type="button" class="btn big" data-act="go" data-v="'+(n-1)+'">'+B('back')+'</button>':'')+'<button type="button" class="btn primary big" data-act="go" data-v="'+(n+1)+'"'+(ok?'':' disabled')+'>'+B('next')+'</button></div>'+(ok?'':'<p class="note small">'+B('locked')+'</p>')}
+function nums(q){let o='<div class="opts" role="group">';for(let n=0;n<=5;n++)o+='<button type="button" class="btn big num" data-act="num" data-q="'+q+'" data-v="'+n+'" aria-pressed="'+(S.q[q].sel===n)+'">'+n+'</button>';return o+'</div>'}
+function r2(){
+ return '<section class="panel"><h2>'+B('t_title')+'</h2>'+txt('t_tip',null,'note')+txt('t_note',null,'note')+'<div class="maps">'+dayCard(0)+dayCard(1,{ghost:0})+dayCard(2,{ghost:1})+'</div></section>'+
+ '<section class="panel"><div class="q">'+txt('q1')+nums('mt')+'<div class="row"><button type="button" class="btn primary" data-act="qcheck" data-q="mt">'+B('check')+'</button></div><div id="fbmt">'+fbHtml('fbmt')+'</div></div>'+
+ '<div class="q">'+txt('q2')+nums('tw')+'<div class="row"><button type="button" class="btn primary" data-act="qcheck" data-q="tw">'+B('check')+'</button></div><div id="fbtw">'+fbHtml('fbtw')+'</div></div>'+
+ '<div class="q">'+txt('q3')+dayPick()+'<div class="row"><button type="button" class="btn primary" data-act="qcheck" data-q="lp">'+B('check')+'</button></div><div id="fblp">'+fbHtml('fblp')+'</div></div>'+
+ '<div class="q">'+txt('q4')+nums('dg')+'<div class="row"><button type="button" class="btn primary" data-act="qcheck" data-q="dg">'+B('check')+'</button></div><div id="fbdg">'+fbHtml('fbdg')+'</div></div></section>'+nav(2)}
+function dayPick(){return '<div class="opts" role="group">'+['mon','tue','wed'].map(k=>'<button type="button" class="btn big" data-act="lpick" data-v="'+k+'" aria-pressed="'+(S.q.lp.sel===k)+'">'+B(k)+'</button>').join('')+'</div>'}
+function sentence(key,val,grp){const en=D[key][0].split('___'),l=D[key][li()].split('___');const o=(OPT[grp]||[]).find(x=>x[0]===val);
+ const e=o?o[2][0]:null,t=o?o[2][li()]:null;
+ let h='<p class="sent"><span class="en">'+esc(en[0])+'<span class="blank'+(e?' on':'')+'">'+(e?esc(e):'&nbsp;&nbsp;&nbsp;&nbsp;')+'</span>'+esc(en[1]||'')+'</span>';
+ if(S.lang!=='en')h+='<span class="l2" lang="'+S.lang+'"'+(S.lang==='ar'?' dir="rtl"':'')+'>'+esc(l[0])+'<span class="blank'+(t?' on':'')+'">'+(t?esc(t):'&nbsp;&nbsp;&nbsp;')+'</span>'+esc(l[1]||'')+'</span>';
+ return h+'</p>'}
+function picks(key,grp){return '<div class="opts">'+OPT[grp].map(([v,en,all])=>'<button type="button" class="btn pk" data-act="cpick" data-g="'+grp+'" data-v="'+v+'" aria-pressed="'+(S.c[grp]===v)+'"><span class="en">'+esc(all[0])+'</span>'+(S.lang==='en'?'':'<span class="l2" lang="'+S.lang+'"'+(S.lang==='ar'?' dir="rtl"':'')+'>'+esc(all[li()])+'</span>')+'</button>').join('')+'</div>'}
+function cerCard(cls,hk,sub,parts){return '<div class="cerc '+cls+'"><h3>'+B(hk)+'</h3><p class="note small">'+B(sub)+'</p>'+parts+'</div>'}
+function r3(){
+ let h='<section class="panel"><h2>'+B('f_title')+'</h2>'+txt('f_thu',null,'note')+'<div class="thu"><div class="mapcard"><div id="thuMap">'+mapSVG(3,{lx:S.thu.box*CELL,drag:true,ghost:null,trail:[0,1,2]}).replace('</svg>','<circle cx="300" cy="70" r="20" fill="none" stroke="var(--lo)" stroke-width="3" stroke-dasharray="5 4" opacity=".5"/></svg>')+'</div>'+
+  '<div class="row"><button type="button" class="btn big" data-act="mv" data-v="-1">'+B('left')+'</button><button type="button" class="btn big" data-act="mv" data-v="1">'+B('right')+'</button><span id="boxAt" class="boxat">'+B('boxAt',{n:S.thu.box})+'</span></div></div>'+
+  '<div><p class="lbl">'+B('f_sky')+'</p><div class="opts">'+['sunny','cloudy','rain','storm'].map(c=>'<button type="button" class="btn big" data-act="sky" data-v="'+c+'" aria-pressed="'+(S.sky.c===c)+'"><span class="ic">'+EMO[c]+'</span> '+B(SKYK[c])+'</button>').join('')+'</div>'+
+  '<div class="row"><button type="button" class="btn primary" data-act="thucheck">'+B('check')+'</button></div><div id="fbThu">'+fbHtml('fbPos')+fbHtml('fbSky')+'</div></div></div></section>';
+ if(S.thu.ok&&S.sky.ok){
+  h+='<section class="panel cerex"><h3>'+B('ex_title')+'</h3><div class="xr"><b>'+B('claim')+'</b>'+B('ex_c')+'</div><div class="xr e"><b>'+B('evidence')+'</b>'+B('ex_e')+'</div><div class="xr r"><b>'+B('reasoning')+'</b>'+B('ex_r')+'</div></section>';
+  h+='<section class="panel"><h2>'+B('cer_title')+'</h2>'+txt('cer_tip',null,'note')+
+   cerCard('c1','claim','claim_h',sentence('cl1',S.c.cl,'cl')+picks('cl1','cl'))+
+   cerCard('c2','evidence','evid_h',sentence('ev1',S.c.ev1,'ev1')+picks('ev1','ev1')+sentence('ev2',S.c.ev2,'ev2')+picks('ev2','ev2')+sentence('ev3',S.c.ev3,'ev3')+picks('ev3','ev3'))+
+   cerCard('c3','reasoning','reas_h',sentence('rs1',S.c.rs1,'rs1')+picks('rs1','rs1')+sentence('rs2',S.c.rs2,'rs2')+picks('rs2','rs2')+sentence('rs3',S.c.rs3,'rs3')+picks('rs3','rs3'))+
+   '<label class="lbl" for="own">'+B('own')+'</label><textarea id="own" rows="2">'+esc(S.own)+'</textarea>'+
+   '<div class="row"><button type="button" class="btn primary big" data-act="ccheck">'+B('chk')+'</button></div><div id="fbC">'+(S.c.ok?fbBox('fbC',true,'cer_ok'):(S.c.fb.length?S.c.fb.map(k=>fbBox('fbC'+k,k==='cer_pickAll'?false:false,k)).join(''):''))+'</div></section>'}
+ return h+nav(3)}
+function r4(){
+ const d=[stepDone(1),stepDone(2),stepDone(3)];
+ return '<section class="panel"><h2>'+B('ti_title')+'</h2><div class="row"><label class="fld" style="min-width:220px"><span>'+B('name')+'</span><input type="text" id="nameIn" autocomplete="off" value="'+esc(S.name)+'"></label><label class="fld" style="min-width:120px"><span>'+B('hour')+'</span><input type="text" id="hourIn" autocomplete="off" value="'+esc(S.hour)+'" style="max-width:130px"></label></div>'+
+  '<ul class="sum">'+d.map((x,i)=>'<li class="'+(x?'ok':'')+'">'+(x?'✓ ':'○ ')+B('su'+(i+1))+'</li>').join('')+'</ul>'+
+  '<div class="row"><button type="button" class="btn primary big" data-act="pdf">'+B('pdf')+'</button><button type="button" class="btn big" data-act="copy">'+B('copy')+'</button><button type="button" class="btn big" data-act="go" data-v="3">'+B('back')+'</button></div><div id="fbT" role="status" aria-live="polite"></div></section>'+
+  '<section class="panel"><h2>'+B('rec')+'</h2><pre id="rec">'+esc(record())+'</pre></section>'}
+function chosen(g,v){const o=(OPT[g]||[]).find(x=>x[0]===v);return o?o[2][0]:'___'}
+function record(){const c=S.c,L=['WEATHER LAB: WARM FRONT','Name: '+(S.name||'______')+'    Hour: '+(S.hour||'____'),'',
+ 'PART 1: WARM FRONT','Symbol built: '+(S.b.shape==='semi'?'half-circles':S.b.shape||'none')+', '+(S.b.color||'no color')+' ('+(S.b.ok?'correct':'not yet')+')',
+ 'Cold or warm front sort: '+(S.cmp.ok?'all correct':'not yet'),'Moved the front to the town and past it: '+(S.m.a&&S.m.b?'yes':'not yet'),'What changed in town: '+(S.w.sel.length?S.w.sel.map(k=>({cloud:'more clouds',rain:'rain',warm:'warmer air',cool:'cooler air',sun:'clear sky all day'})[k]).join(', '):'not answered')+' ('+(S.w.ok?'correct':'not yet')+')','',
+ 'PART 2: TRACK THE LOW','Lowest pressure day: '+(S.q.lp.sel||'not answered')+' ('+(S.q.lp.ok?'correct':'not yet')+')','Wednesday vs Monday temperature: '+(S.q.dg.sel==null?'not answered':S.q.dg.sel+' degrees warmer')+' ('+(S.q.dg.ok?'correct':'not yet')+')','Monday to Tuesday: '+(S.q.mt.sel==null?'not answered':S.q.mt.sel+' boxes')+' ('+(S.q.mt.ok?'correct':'not yet')+')','Tuesday to Wednesday: '+(S.q.tw.sel==null?'not answered':S.q.tw.sel+' boxes')+' ('+(S.q.tw.ok?'correct':'not yet')+')','',
+ 'PART 3: MY FORECAST','Thursday L position: box '+S.thu.box+' ('+(S.thu.ok?'correct':'not yet')+')','Thursday sky: '+(S.sky.c||'none')+' ('+(S.sky.ok?'correct':'not yet')+')','',
+ 'Claim: I think it will '+chosen('cl',c.cl)+' in Lakeview on Thursday at noon.',
+ 'Evidence: I know because the pressure went '+chosen('ev1',c.ev1)+'. The L is at box '+chosen('ev2',c.ev2)+' on Thursday. The temperature went '+chosen('ev3',c.ev3)+' from Monday to Wednesday.',
+ "Reasoning: That's because the "+chosen('rs1',c.rs1)+' is coming. It lifts '+chosen('rs2',c.rs2)+' up. This makes '+chosen('rs3',c.rs3)+'.'];
+ if(S.own.trim())L.push('My own idea: '+S.own.trim());return L.join('\n')}
+/* ===== shell ===== */
+let playing=false,raf=0,lastTs=0;
+function stepper(){const n=$('#st');n.innerHTML='';for(let i=1;i<=4;i++){const b=document.createElement('button');b.type='button';const ok=i<4&&stepDone(i);const lock=i>1&&!stepDone(i-1)&&i>S.step;
+  b.innerHTML=(ok?'<span class="ck">✓ </span>':'')+(lock?'🔒 ':'')+esc(raw('s'+i,0))+(S.lang==='en'?'':'<small lang="'+S.lang+'"'+(S.lang==='ar'?' dir="rtl"':'')+'>'+esc(raw('s'+i,li()))+'</small>');
+  if(i===S.step)b.setAttribute('aria-current','step');b.onclick=()=>go(i);n.appendChild(b)}}
+function go(i){if(i<1||i>4)return;if(i>1&&!stepDone(i-1)){$('#vnote').textContent=raw('locked',0)+' / '+raw('locked',li());return}$('#vnote').textContent='';stopPlay();S.step=i;save();render(true)}
+function render(top){const y=window.scrollY;$('#ttl').innerHTML=B('title');$('#lgLbl').textContent=raw('lang',0);
+ $('#themeBtn').textContent=(effDark()?raw('light',0):raw('dark',0));$('#themeBtn').setAttribute('aria-pressed',effDark());
+ $('#app').innerHTML=[r1,r2,r3,r4][S.step-1]();stepper();document.documentElement.lang=S.lang;
+ if(S.step===3)initDrag();window.scrollTo(0,top?0:y)}
+const effDark=()=>S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+function applyTheme(){if(S.theme)document.documentElement.dataset.theme=S.theme}
+/* sim */
+function stopPlay(){playing=false;cancelAnimationFrame(raf)}
+function drawSim(){const x=$('#simX');if(!x)return;x.innerHTML=crossSVG(S.m.t);$('#simTiles').innerHTML=tilesHTML(S.m.t);const sl=$('#simT');if(sl&&document.activeElement!==sl)sl.value=S.m.t;
+ const s=town(S.m.t);let ch=false;if(Math.abs(s.d)<30&&!S.m.a){S.m.a=true;ch=true}if(S.m.a&&s.d<-90&&!S.m.b){S.m.b=true;ch=true}
+ if(ch){save();const ul=$('.chal');if(ul){render()}}}
+function tick(ts){if(!playing)return;if(!lastTs)lastTs=ts;const dt=(ts-lastTs)/1000;lastTs=ts;S.m.t=Math.min(100,S.m.t+dt*12);drawSim();if(S.m.t>=100){playing=false;save();render();return}raf=requestAnimationFrame(tick)}
+/* drag L */
+function initDrag(){const w=$('#thuMap');if(!w)return;let drag=false;
+ const toBox=e=>{const svg=w.querySelector('svg'),r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;return Math.max(1,Math.min(9,Math.round(x/CELL)))};
+ const draw=()=>{w.innerHTML=mapSVG(3,{lx:S.thu.box*CELL,drag:true,trail:[0,1,2]}).replace('</svg>','<circle cx="300" cy="70" r="20" fill="none" stroke="var(--lo)" stroke-width="3" stroke-dasharray="5 4" opacity=".5"/></svg>');$('#boxAt').innerHTML=B('boxAt',{n:S.thu.box})};
+ w._draw=draw;
+ w.onpointerdown=e=>{if(S.thu.ok)return;drag=true;w.setPointerCapture(e.pointerId);S.thu.box=toBox(e);draw()};
+ w.onpointermove=e=>{if(!drag)return;const b=toBox(e);if(b!==S.thu.box){S.thu.box=b;draw()}};w.onpointerup=w.onpointercancel=()=>{drag=false;save()}}
+/* events */
+document.addEventListener('click',e=>{
+ const say=e.target.closest('.say');if(say){let v=null;try{v=say.dataset.v?JSON.parse(say.dataset.v):null}catch(x){}sayKey(say.dataset.say,v);return}
+ const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const a=t.dataset.act,v=t.dataset.v;
+ switch(a){
+  case 'go':go(+v);return;
+  case 'bshape':S.b.shape=v;bcheck();break;
+  case 'bcolor':S.b.color=v;bcheck();break;
+  case 'play':if(playing){stopPlay();render();return}if(S.m.t>=100)S.m.t=0;playing=true;lastTs=0;raf=requestAnimationFrame(tick);$('#playBtn').innerHTML=B('m_pause');return;
+  case 'wsel':{const i=S.w.sel.indexOf(v);if(i>=0)S.w.sel.splice(i,1);else S.w.sel.push(v);delete FB.fbW;S.w.ok=false;break}
+  case 'wcheck':{const s=S.w.sel.slice().sort().join(),ok=s==='cloud,rain,warm';S.w.ok=ok;setFb('fbW',ok,ok?'w_ok':'w_no');break}
+  case 'num':S.q[t.dataset.q].sel=+v;break;
+  case 'qcheck':{const q=t.dataset.q,o=S.q[q];if(o.sel==null){setFb('fb'+q,false,q==='lp'?'pickDay':'pick');break}if(o.ok)break;o.att++;
+   const tr=q==='lp'?'wed':q==='dg'?4:2;
+   if(o.sel===tr){o.ok=true;setFb('fb'+q,true,q==='lp'?'okLow':q==='dg'?'okDeg':'okBoxes',{n:tr})}
+   else{setFb('fb'+q,false,q==='lp'?'noLow':q==='dg'?'noDeg':(o.sel===0?'fbZero':o.sel<tr?'fbFew':'fbMany'));if(o.att>=3){o.sel=tr;setFb('fb'+q,false,'showMe')}}break}
+  case 'lpick':S.q.lp.sel=v;break;
+  case 'cmp':S.cmp.a[t.dataset.k]=v;S.cmp.ok=false;S.cmp.bad=[];delete FB.fbCmp;break;
+  case 'cmpcheck':{const c=S.cmp;if(CMP.some(([k])=>!c.a[k])){setFb('fbCmp',false,'pick');break}
+   c.bad=CMP.filter(([k,ans])=>c.a[k]!==ans).map(r=>r[0]);c.att++;
+   if(!c.bad.length){c.ok=true;setFb('fbCmp',true,'cmp_ok')}else if(c.att>=3){CMP.forEach(([k,ans])=>c.a[k]=ans);c.bad=[];setFb('fbCmp',false,'showMe')}else setFb('fbCmp',false,'cmp_no');break}
+  case 'mv':if(!S.thu.ok){S.thu.box=Math.max(1,Math.min(9,S.thu.box+(+v)));const w=$('#thuMap');if(w&&w._draw){w._draw();save();return}}break;
+  case 'sky':if(!S.sky.ok){S.sky.c=v}break;
+  case 'thucheck':{if(!S.thu.ok){S.thu.att++;if(S.thu.box===7){S.thu.ok=true;setFb('fbPos',true,'fbPosOk')}else{setFb('fbPos',false,'fbPosNo');if(S.thu.att>=3){S.thu.box=7;setFb('fbPos',false,'showMe')}}}
+   if(!S.sky.ok&&S.sky.c){S.sky.att++;if(S.sky.c==='rain'||S.sky.c==='storm'){S.sky.ok=true;setFb('fbSky',true,'fbSkyOk')}else{setFb('fbSky',false,'fbSkyNo');if(S.sky.att>=3){S.sky.c='rain';setFb('fbSky',false,'showMe')}}}break}
+  case 'cpick':S.c[t.dataset.g]=v;S.c.ok=false;S.c.fb=[];break;
+  case 'ccheck':{const c=S.c,need=['cl','ev1','ev2','ev3','rs1','rs2','rs3'];c.fb=[];
+   if(need.some(k=>!c[k])){c.fb=['cer_pickAll'];break}
+   if(c.cl!==S.sky.c)c.fb.push('cer_cNo');if(c.ev1!==CORRECT.ev1||c.ev2!==CORRECT.ev2||c.ev3!==CORRECT.ev3)c.fb.push('cer_eNo');if(c.rs1!==CORRECT.rs1||c.rs2!==CORRECT.rs2||c.rs3!==CORRECT.rs3)c.fb.push('cer_rNo');
+   c.ok=!c.fb.length;break}
+  case 'copy':{if(!needName())return;navigator.clipboard.writeText(record()).then(()=>msg('copied',true)).catch(()=>{msg('copyFail',false);const g=document.createRange();g.selectNodeContents($('#rec'));const s=getSelection();s.removeAllRanges();s.addRange(g)});return}
+  case 'pdf':{if(!needName())return;pdf();return}
+  default:return}
+ save();render()});
+function bcheck(){delete FB.fbB;S.b.ok=false;if(!S.b.shape||!S.b.color)return;
+ if(S.b.shape!=='semi'){setFb('fbB',false,'b_wrongShape');return}if(S.b.color!=='red'){setFb('fbB',false,'b_wrongColor');return}S.b.ok=true;setFb('fbB',true,'b_ok')}
+function msg(k,ok){const e=$('#fbT');e.textContent=raw(k,0)+(S.lang==='en'?'':' / '+raw(k,li()));e.className=ok?'ok':'no'}
+function needName(){if(!S.name.trim()||!S.hour.trim()){msg('needName',false);return false}return true}
+function fixTxt(s){return String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/[^\x09\x0A\x20-\x7E¡-ÿ]/g,'?')}
+function pdf(){const J=window.jspdf&&window.jspdf.jsPDF;if(!J){msg('pdfFail',false);return}const doc=new J({unit:'pt',format:'letter'}),Wd=doc.internal.pageSize.getWidth(),Ht=doc.internal.pageSize.getHeight(),m=54;doc.setFont('courier','normal');doc.setFontSize(11);let y=m;
+ fixTxt(record()).split('\n').forEach(line=>{doc.splitTextToSize(line||' ',Wd-2*m).forEach(w=>{if(y>Ht-m){doc.addPage();y=m}doc.text(w,m,y);y+=14})});
+ doc.save('weather-lab-warm-front-'+fixTxt(S.name||'student').trim().replace(/\s+/g,'-')+'.pdf');msg('pdfOk',true)}
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='simT'){stopPlay();S.m.t=+t.value;drawSim();const pb=$('#playBtn');if(pb)pb.innerHTML=B('m_play');save();return}
+ if(t.id==='nameIn'){S.name=t.value;save();$('#rec')&&($('#rec').textContent=record())}
+ if(t.id==='hourIn'){S.hour=t.value;save();$('#rec')&&($('#rec').textContent=record())}
+ if(t.id==='own'){S.own=t.value;save()}});
+$('#lang').onchange=e=>{S.lang=e.target.value;save();render()};
+$('#themeBtn').onclick=()=>{S.theme=effDark()?'light':'dark';save();applyTheme();render()};
+$('#lang').innerHTML=LG.map(l=>'<option value="'+l+'">'+LN[l]+'</option>').join('');$('#lang').value=S.lang;
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+applyTheme();if(S.step>1&&!stepDone(S.step-1))S.step=1;render(true);
+
+</script>
+<script>/* added by site/build.py: the way back to the unit room */
+(function(){var d=document,a=d.createElement('a');a.href="../../unit-3/index.html";a.textContent="Back to Unit 3";a.id='site-back';
+a.style.cssText='display:block;box-sizing:border-box;margin:0;background:#111;color:#fff;font:600 17px/1.3 Verdana,sans-serif;padding:8px 18px;text-decoration:underline;position:static;text-align:left';
+d.documentElement.insertBefore(a,d.body);var s=d.createElement('style');s.textContent='@media print{#site-back{display:none!important}}';d.head.appendChild(s)})();</script></body>
+</html>

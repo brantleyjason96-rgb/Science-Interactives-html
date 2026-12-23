@@ -1,4 +1,951 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unit 3 Study Guide</title><meta http-equiv="refresh" content="0;url=https://sites.google.com/ccscards.org/mrbrantleysscienceclassroom/unit-3-weather/study-guide"><link rel="stylesheet" href="../../assets/site.css"></head><body>
-<main class="wrap"><h1>Unit 3 Study Guide</h1><p><a class="btn" href="https://sites.google.com/ccscards.org/mrbrantleysscienceclassroom/unit-3-weather/study-guide">Open Unit 3 Study Guide</a></p></main></body></html>
+<title>Weather Map Study Guide</title>
+<style>
+:root{--ink:#1d2433;--mut:#5b6577;--bg:#f3f6fb;--card:#fff;--line:#d8dfeb;--blue:#2563eb;--red:#d6402f;--grn:#188a4a;--amb:#b7791f;--pur:#7c3aed;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:linear-gradient(135deg,#1e3a8a,#2563eb 60%,#0ea5e9);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:1.7rem}
+header p{margin:4px 0;opacity:.95}
+.name{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.name input{padding:6px 10px;border-radius:8px;border:0;font-size:1rem;min-width:200px}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:6px 8px;overflow-x:auto;white-space:nowrap}
+nav a{display:inline-block;padding:5px 10px;margin:2px;border-radius:99px;background:#eef2fb;color:var(--ink);text-decoration:none;font-size:.85rem;font-weight:600}
+nav a:hover{background:#dbe5fb}
+#prog{max-width:900px;margin:10px auto 0;padding:0 16px;color:var(--mut);font-size:.9rem;display:flex;gap:14px;flex-wrap:wrap}
+#prog b{color:var(--ink)}
+main{max-width:900px;margin:0 auto;padding:12px 16px 80px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;margin:18px 0;box-shadow:0 1px 3px rgba(20,30,60,.06)}
+h2{margin:0 0 8px;font-size:1.4rem;display:flex;gap:10px;align-items:center}
+h2 .n{background:var(--blue);color:#fff;border-radius:10px;min-width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:1rem}
+h3{margin:22px 0 6px;font-size:1.05rem}
+.big{background:#eef4ff;border-left:5px solid var(--blue);padding:10px 14px;border-radius:8px;margin:8px 0}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.chain span{background:#f1f5ff;border:1px solid #c9d6f5;border-radius:8px;padding:3px 9px;font-size:.9rem}
+.chain i{font-style:normal;color:var(--mut)}
+details{margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:#fafbfe}
+summary{cursor:pointer;font-weight:700}
+dl{margin:6px 0}dt{font-weight:700;margin-top:6px}dd{margin:0 0 0 14px;color:#2d3748}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:99px;color:#fff;margin-right:6px;vertical-align:1px}
+.t-predict{background:#b7791f}.t-play{background:#7c3aed}.t-draw{background:#d6402f}.t-explain{background:#0e7490}.t-check{background:#188a4a}
+.step{margin:20px 0 6px;font-weight:700}
+.step+p,.hint{color:var(--mut);margin:2px 0 8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;color:var(--ink)}
+button:hover:not(:disabled){background:#eef2fb}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}button.pri:hover:not(:disabled){background:#1d4ed8}
+button.on{background:#dbe5fb;border-color:var(--blue);font-weight:700}
+.lab,.sk,.qz,.ex,.sortg{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fcfdff}
+.lab svg,.sk svg{width:100%;height:auto;display:block}
+.stage{position:relative;aspect-ratio:700/400;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;touch-action:none}
+.stage>.base,.stage>.model,.stage>canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage>.model{pointer-events:none;display:none}.stage.rev>.model{display:block}
+.stage>canvas{cursor:crosshair}
+.stage input.lbl{position:absolute;transform:translate(-50%,-50%);font:700 15px system-ui;border:2px solid var(--blue);border-radius:6px;padding:2px 6px;width:150px;z-index:3}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.tools .sw{width:26px;height:26px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.tools .sw.on{box-shadow:0 0 0 3px var(--ink)}
+.tools .chip{font-size:.85rem;padding:3px 9px;border-radius:99px;background:#fff7e6;border-color:#f1d9a6}
+.tools .chip.on{background:#ffe3a3}
+.sep{width:1px;height:22px;background:var(--line);margin:0 2px}
+.checks label{display:block;margin:2px 0;font-size:.95rem}
+.prompt{margin:0 0 6px;font-weight:600}
+.modelnote{display:none;background:#eaf8ef;border:1px solid #b6e2c6;border-radius:8px;padding:6px 10px;margin:8px 0;font-size:.92rem}
+.stage.rev~.modelnote{display:block}
+.qitem{margin:14px 0;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.qitem:last-child{border-bottom:0}
+.qitem .q{font-weight:600}
+.qitem .fig{margin:6px 0;max-width:460px}
+.qitem .fig svg{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.opts{display:grid;gap:6px;margin:8px 0}
+.opts button{text-align:left;padding:8px 12px}
+.opts button.right{background:#dff5e6;border-color:#59b97a}
+.opts button.wrong{background:#fde4e0;border-color:#e08a7e}
+.fb{margin:6px 0;padding:8px 12px;border-radius:8px;font-size:.95rem;display:none}
+.fb.ok{display:block;background:#eaf8ef;border:1px solid #b6e2c6}
+.fb.no{display:block;background:#fff1ee;border:1px solid #f1b9b0}
+textarea{width:100%;min-height:90px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+.rate{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+table.dt{border-collapse:collapse;margin:6px 0;font-size:.95rem}
+table.dt td,table.dt th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+table.dt th{background:#eef2fb}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.row input[type=range]{flex:1;min-width:160px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.readout div{background:#f1f5ff;border-radius:8px;padding:6px 10px;font-size:.9rem}
+.readout b{display:block;font-size:1.15rem}
+.msg{margin:8px 0;padding:8px 12px;border-radius:8px;background:#f1f5ff}
+.msg.good{background:#eaf8ef}.msg.bad{background:#fff1ee}
+.sortrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}
+.sortrow .s{flex:1;min-width:220px}
+.sortrow .f{width:100%;font-size:.88rem;color:var(--mut)}
+.cm{position:relative;height:460px;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:none;overflow:hidden}
+.cm svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cm .nd{position:absolute;transform:translate(-50%,-50%);background:#fff7e6;border:2px solid #e0b252;border-radius:10px;padding:4px 9px;font-size:.85rem;font-weight:700;cursor:grab;user-select:none;white-space:nowrap}
+.cm .nd.sel{background:#ffe3a3;border-color:var(--blue)}
+.cm select{position:absolute;transform:translate(-50%,-50%);font-size:.85rem;z-index:4}
+.foot{color:var(--mut);font-size:.85rem;text-align:center;margin:30px 0}
+.how{border:2px solid #f1d9a6;background:#fffaf0;border-radius:10px;padding:6px 14px;margin:10px 0}
+.how summary{color:#8a5a00}
+.how ol,.todo{margin:6px 0 6px 20px;padding:0}.how li,.todo li{margin:2px 0}
+.how .done,.todo+.steps{margin:4px 0 6px}.how .done{color:var(--grn);font-weight:700}
+.todo{background:#fffaf0;border-radius:8px;padding:6px 10px 6px 30px;border:1px solid #f1d9a6;font-size:.95rem}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;font-size:.8rem}
+.steps span{padding:2px 10px;border-radius:99px;background:#eef1f6;color:#778}
+.steps .now{background:#ffe3a3;color:#5a3b00;font-weight:800}
+.steps .done{background:#dff5e6;color:#0f6b36}.steps .done::before{content:'✓ '}
+.stage .ph{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;pointer-events:none;color:#8a93a5;font-weight:700;font-size:.95rem;text-shadow:0 0 4px #fff}
+.stnw{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;align-items:start}
+.srow{display:grid;grid-template-columns:82px 1fr 84px;gap:6px;align-items:center;margin:6px 0}
+.bd{margin-left:auto;font-size:.75rem;font-weight:800;background:#eef1f6;color:#667;border-radius:99px;padding:2px 10px}
+.bd.ok{background:#dff5e6;color:#0f6b36}
+nav a.ok::after{content:' ✓';color:#188a4a}
+.tooling{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 14px;font-size:.93rem}
+@media(max-width:560px){.cm{height:560px}.tools button{padding:5px 8px;font-size:.88rem}.cm .nd{font-size:.78rem;padding:3px 6px;white-space:normal;max-width:30%;text-align:center}}
+@media(max-width:560px){h2{font-size:1.2rem}header h1{font-size:1.4rem}}
+@media print{nav,#prog,.tools,.row button,.qitem .opts,.no-print,button{display:none!important}
+ body{background:#fff}section.card{break-inside:auto;box-shadow:none}.stage{break-inside:avoid}.stage .model{display:none!important}}
+</style></head><body>
+<header class="top"><div class="wrap">
+<h1>🌦️ Weather Map Study Guide</h1>
+<p>High &amp; Low pressure · fronts · windward &amp; leeward · land &amp; sea breeze · ocean currents · air masses · weather vs climate</p>
+<p><b>Test: next Friday.</b> This guide is not a list to memorize. You will predict, play with, draw and explain each idea until you could teach it.</p>
+<div class="name">Name: <input id="who" placeholder="type your name" aria-label="Your name"> <button onclick="print()">🖨️ Print / save PDF</button> <button id="rst" onclick="resetAll()">Start over</button></div>
+</div></header>
+<nav id="nav"></nav>
+<div id="prog"></div>
+<main>
+
+<section class="card" id="how"><h2>How to use this guide</h2>
+<p>Every section follows the same loop. The loop is what makes it stick:</p>
+<p><span class="tag t-predict">Predict</span> guess before you read &nbsp; <span class="tag t-play">Play</span> change something and watch &nbsp; <span class="tag t-draw">Draw</span> sketch it yourself &nbsp; <span class="tag t-explain">Explain</span> say it in your own words &nbsp; <span class="tag t-check">Check</span> practice questions that tell you <i>why</i></p>
+<div class="big"><b>Rules that make it work:</b>
+<ol style="margin:6px 0 0"><li><b>Draw first, then compare.</b> You get much more out of "Show model answer" after you have tried it yourself. Then use a <i>different color</i> to fix what you missed.</li>
+<li><b>Wrong answers are good.</b> Read the "why" box. If you can't say why the other choices are wrong, you don't know it yet.</li>
+<li><b>Go in any order.</b> Nothing is locked. Use the menu at the top to jump to any section. Section numbers and headings match your <b>paper packet</b>.</li>
+<li><b>Ask "because?"</b> every time. Every test idea is a cause-and-effect chain, and the chain is the thing to learn.</li></ol></div>
+<details class="how" open><summary>🖊️ Drawing tools: how they work</summary><div class="tooling">
+<div>✏️ <b>Pen</b>: press and drag to draw.</div><div>➡️ <b>Arrow</b>: press at the tail, drag to the tip, let go.</div>
+<div>🔤 <b>Label</b>: tap the picture, type, press Enter.</div><div>🏷️ <b>Stamps</b> (yellow chips): pick one, then tap the picture to place it.</div>
+<div>🧽 <b>Erase</b> · ↶ <b>Undo</b> · 🗑 <b>Clear</b></div><div>⚫🔴🔵🟢 <b>Colors</b>: use a new color to fix mistakes after you see the model.</div></div>
+<p class="hint">On a phone or tablet, draw with your finger. To scroll, drag in the white space <i>outside</i> the picture. Every drawing has a yellow <b>How to do this</b> checklist and a progress bar: <b>1 Draw → 2 Compare → 3 Fix → 4 Check the boxes</b>.</p></details>
+<div id="weak"></div>
+</section>
+
+<!-- 1 PRESSURE -->
+<section class="card" id="s1"><h2><span class="n">1</span> High and Low Pressure</h2>
+<p class="big"><b>Big idea:</b> Air flows from high pressure toward low pressure, and Earth's spin twists that flow. Whether air <b>rises</b> or <b>sinks</b> decides the weather.</p>
+<div class="chain"><span><b>LOW</b></span><i>→</i><span>air rises</span><i>→</i><span>expands &amp; cools</span><i>→</i><span>vapor condenses</span><i>→</i><span>☁️ clouds, rain/snow</span></div>
+<div class="chain"><span><b>HIGH</b></span><i>→</i><span>air sinks</span><i>→</i><span>squeezed &amp; warms</span><i>→</i><span>clouds evaporate</span><i>→</i><span>☀️ clear, calm</span></div>
+<details><summary>Words to own</summary><dl>
+<dt>Pressure (hPa)</dt><dd>The weight of the air above you. Average at sea level is about 1013 hPa (hectopascals; also called millibars).</dd>
+<dt>Isobar</dt><dd>A map line connecting places with the <i>same</i> pressure. The number on it is the pressure in hPa.</dd>
+<dt>High (H) / Low (L)</dt><dd>A center of pressure higher / lower than the air around it.</dd></dl></details>
+
+<div class="step"><span class="tag t-play">Play</span> Turn the arrows</div>
+<p>Tap an arrow to turn it. Point every arrow the way the wind blows in the <b>Northern Hemisphere</b>, then press Check.</p>
+<div data-c="spin" data-mode="low"></div>
+<div data-c="spin" data-mode="high"></div>
+
+<div class="step"><span class="tag t-draw">Draw</span> Three diagrams</div>
+<div data-c="sk" data-id="low"></div>
+<div data-c="sk" data-id="high"></div>
+<div data-c="sk" data-id="side"></div>
+
+<div class="step"><span class="tag t-explain">Explain</span></div>
+<div data-c="ex" data-id="press"></div>
+<div class="step"><span class="tag t-check">Check</span></div>
+<div data-c="qz" data-id="press"></div>
+</section>
+
+<!-- 2 WIND -->
+<section class="card" id="s2"><h2><span class="n">2</span> Wind and Isobars</h2>
+<p class="big"><b>Big idea:</b> Wind speed depends on how <i>fast pressure changes over a distance</i>, not on how high the pressure is. <b>Isobars close together → strong wind. Isobars far apart → light wind.</b></p>
+<div class="step"><span class="tag t-predict">Predict</span> then <span class="tag t-play">Play</span></div>
+<div data-c="grad"></div>
+<div class="step"><span class="tag t-draw">Draw</span></div>
+<div data-c="sk" data-id="isob"></div>
+<div data-c="sk" data-id="mapread"></div>
+<div class="step"><span class="tag t-explain">Explain</span></div>
+<div data-c="ex" data-id="wind"></div>
+<div class="step"><span class="tag t-check">Check</span> Map reading</div>
+<div data-c="qz" data-id="wind"></div>
+</section>
+
+<!-- 3 STATION -->
+<section class="card" id="s3"><h2><span class="n">3</span> Station Clues: Reading the Evidence</h2>
+<p class="big"><b>Big idea:</b> You can tell a High is arriving or a Low is coming without seeing a map. Use <b>pressure trend, sky cover, and the gap between temperature and dew point</b>.</p>
+<details><summary>Words to own</summary><dl>
+<dt>Dew point</dt><dd>The temperature at which the air is full of water vapor and clouds/fog start to form.</dd>
+<dt>Temp–dew point gap</dt><dd><b>Small gap</b> (0–4°) = moist air, clouds, fog or rain likely. <b>Big gap</b> (15°+) = dry air, clear skies.</dd>
+<dt>Pressure trend</dt><dd><b>Rising</b> = a High is coming (clearing). <b>Falling</b> = a Low or front is coming (clouds, rain).</dd></dl></details>
+<div class="step"><span class="tag t-play">Play</span> Build a weather station</div>
+<p>Move the sliders. The "forecaster's note" updates. Try to build a station where a <b>High is moving in</b>, then one where a <b>Low is coming</b>.</p>
+<div data-c="stn"></div>
+<div class="step"><span class="tag t-explain">Explain</span></div>
+<div data-c="ex" data-id="stn"></div>
+<div class="step"><span class="tag t-check">Check</span></div>
+<div data-c="qz" data-id="stn"></div>
+</section>
+
+<!-- 4 AIR MASSES -->
+<section class="card" id="s4"><h2><span class="n">4</span> Air Masses</h2>
+<p class="big"><b>Big idea:</b> An air mass is a huge body of air with about the same <b>temperature</b> and <b>moisture</b> all through it. It takes on the character of the surface where it forms. Moving air masses are what meet at fronts.</p>
+<details open><summary>Decode the letters</summary><p class="hint">First letter = moisture. Second letter = temperature. Click to build a name.</p><div data-c="decode"></div></details>
+<div class="step"><span class="tag t-play">Play</span> Where do they form?</div>
+<p>Pick an air mass, then tap the map where it forms. Think about <i>land or ocean?</i> and <i>north or south?</i></p>
+<div data-c="amap"></div>
+<div class="step"><span class="tag t-draw">Draw</span></div>
+<div data-c="sk" data-id="mod"></div>
+<div class="step"><span class="tag t-explain">Explain</span></div>
+<div data-c="ex" data-id="air"></div>
+<div class="step"><span class="tag t-check">Check</span></div>
+<div data-c="qz" data-id="air"></div>
+</section>
+
+<!-- 5 FRONTS -->
+<section class="card" id="s5"><h2><span class="n">5</span> Fronts</h2>
+<p class="big"><b>Big idea:</b> A front is the boundary where two different air masses meet. Cold air is <b>dense</b>, so it stays low and wedges <b>under</b> warm air, forcing the warm, lighter air to rise. Rising air makes clouds. The slope of the front sets how stormy it is.</p>
+<details><summary>Words to own</summary><dl>
+<dt>Cold front (blue triangles ▲)</dt><dd>Cold air pushes in fast and steep. Narrow band of sudden, strong storms, then cooler, clearer weather.</dd>
+<dt>Warm front (red half-circles ◗)</dt><dd>Warm air slides gently up over cold air. Wide area of light, steady rain, then warmer weather.</dd>
+<dt>Stationary front</dt><dd>Neither air mass wins; the front barely moves. Cloudy, damp, little change for days.</dd>
+<dt>Occluded front</dt><dd>A faster cold front catches up to a warm front. <b>Symbols point the direction the front moves.</b></dd></dl></details>
+<div class="step"><span class="tag t-draw">Draw</span> Draw the symbols</div>
+<p>Draw a line with your finger or mouse, pick the front type, and make the symbols face the way the front is moving.</p>
+<div data-c="fdraw"></div>
+<div class="step"><span class="tag t-predict">Predict</span> What will a town feel?</div>
+<p>Before the simulator, sketch how <b>temperature</b> and <b>pressure</b> change as a front passes.</p>
+<div data-c="sk" data-id="fgcold"></div>
+<div data-c="sk" data-id="fgwarm"></div>
+<div class="step"><span class="tag t-play">Play</span> Slide time past a front</div>
+<div data-c="fslide"></div>
+<div class="step"><span class="tag t-draw">Draw</span> Side views</div>
+<div data-c="sk" data-id="coldx"></div>
+<div data-c="sk" data-id="warmx"></div>
+<div class="step"><span class="tag t-explain">Explain</span></div>
+<div data-c="ex" data-id="front"></div>
+<div class="step"><span class="tag t-check">Check</span></div>
+<div data-c="qz" data-id="front"></div>
+</section>
+
+<!-- 6 MOUNTAINS -->
+<section class="card" id="s6"><h2><span class="n">6</span> Windward and Leeward (Mountains)</h2>
+<p class="big"><b>Big idea:</b> Mountains force air up. Rising air cools and drops its water on the <b>windward</b> side (facing the wind). The air then sinks, warms and dries on the <b>leeward</b> side: a <b>rain shadow</b>.</p>
+<div class="step"><span class="tag t-predict">Predict</span></div>
+<div data-c="qz" data-id="mtnp"></div>
+<div class="step"><span class="tag t-play">Play</span> Ride the air parcel</div>
+<div data-c="mtn"></div>
+<div class="step"><span class="tag t-draw">Draw</span></div>
+<div data-c="sk" data-id="mtn"></div>
+<div class="step"><span class="tag t-explain">Explain</span></div>
+<div data-c="ex" data-id="mtn"></div>
+<div class="step"><span class="tag t-check">Check</span></div>
+<div data-c="qz" data-id="mtn"></div>
+</section>
+
+<!-- 7 BREEZE -->
+<section class="card" id="s7"><h2><span class="n">7</span> Land and Sea Breeze</h2>
+<p class="big"><b>Big idea:</b> Land heats and cools <i>faster</i> than water. Whichever is warmer has rising air and <b>lower pressure</b>; air flows toward it. The breeze is named for where it <b>comes from</b>.</p>
+<div class="chain"><span>Day: land warmer</span><i>→</i><span>air rises over land (L)</span><i>→</i><span>wind blows sea → land</span><i>→</i><span><b>sea breeze</b></span></div>
+<div class="chain"><span>Night: sea warmer</span><i>→</i><span>air rises over sea (L)</span><i>→</i><span>wind blows land → sea</span><i>→</i><span><b>land breeze</b></span></div>
+<div class="step"><span class="tag t-draw">Draw</span> The 24-hour chart</div>
+<div data-c="sk" data-id="brzchart"></div>
+<div class="step"><span class="tag t-play">Play</span> Run the clock</div>
+<div data-c="brz"></div>
+<div class="step"><span class="tag t-draw">Draw</span> Day and night cross-sections</div>
+<div data-c="sk" data-id="brzday"></div>
+<div data-c="sk" data-id="brznight"></div>
+<div class="step"><span class="tag t-explain">Explain</span></div>
+<div data-c="ex" data-id="brz"></div>
+<div class="step"><span class="tag t-check">Check</span></div>
+<div data-c="qz" data-id="brz"></div>
+</section>
+
+<!-- 8 CURRENTS -->
+<section class="card" id="s8"><h2><span class="n">8</span> Ocean Currents</h2>
+<p class="big"><b>Big idea:</b> Currents move heat. <b>Warm currents</b> carry tropical water toward the poles and make the coast warmer and wetter. <b>Cold currents</b> cool the air above them, which makes coasts cool, foggy and dry. The cooled air is dense and sinks, which builds High pressure.</p>
+<div class="step"><span class="tag t-play">Play</span> Warm or cold?</div>
+<div data-c="sort" data-id="curr"></div>
+<div class="step"><span class="tag t-draw">Draw</span> Map the currents</div>
+<p class="hint">Use red for warm and blue for cold. Pick a name chip, then tap where that current flows.</p>
+<div data-c="sk" data-id="curr"></div>
+<div class="step"><span class="tag t-explain">Explain</span></div>
+<div data-c="ex" data-id="curr"></div>
+<div class="step"><span class="tag t-check">Check</span></div>
+<div data-c="qz" data-id="curr"></div>
+</section>
+
+<!-- 9 WEATHER VS CLIMATE -->
+<section class="card" id="s9"><h2><span class="n">9</span> Weather vs Climate</h2>
+<p class="big"><b>Big idea:</b> <b>Weather</b> is what the atmosphere is doing at a certain time and place (hours to days). <b>Climate</b> is the usual pattern over many years (30+). Clue words: <i>today, last night, this week</i> → weather. <i>Usually, average, all year, typically</i> → climate.</p>
+<div data-c="sort" data-id="wxclim"></div>
+<div class="step"><span class="tag t-draw">Draw</span></div>
+<div data-c="sk" data-id="time"></div>
+<div class="step"><span class="tag t-explain">Explain</span></div>
+<div data-c="ex" data-id="wxclim"></div>
+</section>
+
+<!-- 10 CONNECT -->
+<section class="card" id="s10"><h2><span class="n">10</span> Connect It: Concept Map</h2>
+<p class="big">You know the pieces. Now show how they connect. <b>Drag</b> the boxes. Press <b>Link</b>, tap two boxes, then choose a connecting word. Aim for the key connections. The map tells you how many you found.</p>
+<div data-c="cmap"></div>
+<div data-c="ex" data-id="final"></div>
+</section>
+
+<p class="foot">Made for 8th grade Earth Science. Your drawings and answers may not save on some school accounts, so also keep your work on the paper packet. Diagrams are simplified. The practice questions are new, so they test whether you understand the ideas rather than whether you remember a page.</p>
+</main>
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const H=s=>{const t=document.createElement('template');t.innerHTML=s.trim();return t.content.firstChild};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+let D={};try{D=JSON.parse(localStorage.getItem('wxg2')||'{}')}catch(e){}
+const get=(k,d)=>k in D?D[k]:d;
+const set=(k,v)=>{D[k]=v;try{localStorage.setItem('wxg2',JSON.stringify(D))}catch(e){}stats()};
+const REG={sk:0,q:0,ex:0};
+const TRK=[];const track=(host,f)=>{const e=host.closest('section');TRK.push([e&&e.id,f])};
+function sure(b,fn){if(b.dataset.s){clearTimeout(b._t);b.textContent=b.dataset.s;delete b.dataset.s;fn();return}b.dataset.s=b.textContent;b.textContent='Sure? Click again';b._t=setTimeout(()=>{if(b.dataset.s){b.textContent=b.dataset.s;delete b.dataset.s}},3000)}
+function resetAll(){sure($('#rst'),()=>{try{localStorage.removeItem('wxg2')}catch(e){}location.reload()})}
+function stats(){
+ const p=$('#prog');if(!p)return;
+ const keys=Object.keys(D);
+ const sk=keys.filter(k=>k.startsWith('sk_')&&D[k].length).length;
+ const qs=keys.filter(k=>k.startsWith('q_')),ok=qs.filter(k=>D[k].ok).length;
+ const ex=keys.filter(k=>k.startsWith('ex_')&&(D[k].t||'').length>=25).length;
+ p.innerHTML=`<span>✏️ Diagrams drawn: <b>${sk}/${REG.sk}</b></span><span>✅ Right on first try: <b>${ok}/${REG.q}</b></span><span>💬 Explanations written: <b>${ex}/${REG.ex}</b></span>`;
+ weak();
+ const by={};TRK.forEach(([id,f])=>{if(!id)return;(by[id]=by[id]||[0,0])[1]++;if(f())by[id][0]++});
+ Object.entries(by).forEach(([id,[a,b]])=>{const h=$('#'+id+' h2 .bd');if(h){h.textContent=a===b?'✓ done':a+'/'+b;h.className='bd'+(a===b?' ok':'')}const n=$('nav a[href="#'+id+'"]');if(n)n.classList.toggle('ok',a===b)});
+}
+const TOP={PRESS:['High & Low','#s1'],WIND:['Wind & isobars','#s2'],STN:['Station clues','#s3'],AIR:['Air masses','#s4'],FRONT:['Fronts','#s5'],WL:['Windward/leeward','#s6'],BREEZE:['Land/sea breeze','#s7'],CURR:['Ocean currents','#s8'],WXCLIM:['Weather/climate','#s9']};
+function weak(){
+ const w=$('#weak');if(!w)return;const t={};
+ Object.keys(D).filter(k=>k.startsWith('q_')).forEach(k=>{const v=D[k];(t[v.t]=t[v.t]||[0,0])[1]++;if(v.ok)t[v.t][0]++});
+ const rows=Object.entries(t).filter(([k])=>TOP[k]).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]);
+ w.innerHTML=rows.length?`<h3>Your weak spots so far</h3>`+rows.map(([k,[a,b]])=>`<div class="row"><a href="${TOP[k][1]}" style="min-width:150px">${TOP[k][0]}</a><progress value="${a}" max="${b}" style="flex:1"></progress><span>${a}/${b}</span></div>`).join(''):'';
+}
+
+/* ---------- svg helpers ---------- */
+const COL={grn:'#188a4a',blk:'#1d2433',red:'#d6402f',blu:'#2563eb',gry:'#8a93a5'};
+const svg=(i,vb='0 0 700 400')=>`<svg viewBox="${vb}" font-family="system-ui,sans-serif" font-size="15">${i}</svg>`;
+const TXM={v:14};
+const tx=(x,y,s,c='#555',z=15,a='middle',w='600')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${Math.max(z,TXM.v)}" text-anchor="${a}" font-weight="${w}">${s}</text>`;
+const ar=(x1,y1,x2,y2,c='grn',w=3)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${COL[c]}" stroke-width="${w}" stroke-linecap="round" marker-end="url(#m-${c})"/>`;
+const ln=(x1,y1,x2,y2,c='#999',w=2,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
+const cloud=(x,y,s=1,c='#cfd8e6')=>`<g transform="translate(${x},${y}) scale(${s})" fill="${c}" stroke="#9aa7bd"><ellipse cx="0" cy="0" rx="42" ry="17"/><circle cx="-16" cy="-12" r="16"/><circle cx="10" cy="-17" r="20"/></g>`;
+const rain=(x,y,w,h,c='#3b82f6')=>{let o='';for(let i=0;i<w;i+=14)for(let j=0;j<h;j+=22)o+=`<line x1="${x+i+(j%44?6:0)}" y1="${y+j}" x2="${x+i+(j%44?2:-4)}" y2="${y+j+12}" stroke="${c}" stroke-width="2"/>`;return o};
+const swirl=(cx,cy,rx,ry,low,len=46,c='grn',n=8)=>{let o='';for(let k=0;k<n;k++){const th=k*2*Math.PI/n+.3,x=cx+rx*Math.cos(th),y=cy+ry*Math.sin(th);
+ const s=low?1:-1;let dx=s*Math.sin(th)-s*Math.cos(th),dy=-s*Math.cos(th)-s*Math.sin(th);const m=Math.hypot(dx,dy);dx=dx/m*len;dy=dy/m*len;o+=ar(x-dx/2,y-dy/2,x+dx/2,y+dy/2,c)}return o};
+const ring=(cx,cy,rx,ry,lab,lx=0,ly=-1)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#9aa7bd" stroke-width="2"/>`+(lab?`<rect x="${cx+lx*rx-17}" y="${cy+ly*ry-9}" width="34" height="17" fill="#fff"/>`+tx(cx+lx*rx,cy+ly*ry+5,lab,'#667',12):'');
+
+/* ---------- drawing pad ---------- */
+const MARK=`<svg width="0" height="0" style="position:absolute"><defs>${Object.entries(COL).map(([k,c])=>`<marker id="m-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs></svg>`;
+document.body.insertAdjacentHTML('afterbegin',MARK);
+function sketch(host,id,o){
+ REG.sk++;
+ const cols=['#1d2433','#d6402f','#2563eb','#188a4a'];
+ const el=H(`<div class="sk"><p class="prompt">${o.prompt}</p>
+ ${o.todo?`<ol class="todo">${o.todo.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}
+ <div class="steps"><span data-n="1">1 Draw</span><span data-n="2">2 Compare</span><span data-n="3">3 Fix in a new color</span><span data-n="4">4 Check the boxes</span></div>
+ <div class="tools"><button data-t="pen" class="on" title="Draw freehand">✏️ Pen</button><button data-t="arrow" title="Drag from tail to tip">➡️ Arrow</button><button data-t="label" title="Tap, type, Enter">🔤 Label</button><button data-t="erase" title="Erase">🧽 Erase</button>
+ <span class="sep"></span>${cols.map((c,i)=>`<button class="sw${i?'':' on'}" data-c="${c}" style="background:${c}" aria-label="color ${i+1}"></button>`).join('')}
+ <span class="sep"></span><button data-a="undo">↶ Undo</button><button data-a="clear">🗑 Clear</button></div>
+ <div class="hint" data-tip style="margin:0 0 6px"></div>
+ ${o.chips?`<div class="tools"><span class="hint">Stamps (pick one, then tap):</span>${o.chips.map(c=>`<button class="chip" data-s="${c}">${c}</button>`).join('')}</div>`:''}
+ <div class="stage"><div class="base">${o.base}</div><canvas width="1400" height="800"></canvas><div class="ph">✏️ Draw right on the picture</div><div class="model">${o.model}</div></div>
+ <div class="modelnote"><b>Green = model.</b> Compare with yours. Switch to another color and add or fix anything you missed.</div>
+ <div class="row"><button class="pri" data-a="rev" title="Draw something first">👀 Show model answer</button><span class="hint" data-r>Try it yourself first. You learn more that way.</span></div>
+ <div class="checks"><b>My drawing has…</b>${o.checks.map((c,i)=>`<label><input type="checkbox" data-k="${i}"> ${c}</label>`).join('')}</div></div>`);
+ track(host,()=>get('sk_'+id,[]).length>0);
+ host.replaceWith(el);
+ const st=$('.stage',el),cv=$('canvas',el),cx=cv.getContext('2d');cx.scale(2,2);cx.lineCap=cx.lineJoin='round';
+ let tool='pen',col=cols[0],stamp=null,ops=get('sk_'+id,[]),cur=null;
+ const rb=$('[data-a=rev]',el);
+ const draw1=p=>{cx.save();cx.globalCompositeOperation=p.t==='erase'?'destination-out':'source-over';cx.strokeStyle=cx.fillStyle=p.c||'#000';
+  if(p.t==='pen'||p.t==='erase'){cx.lineWidth=p.t==='erase'?22:3;cx.beginPath();p.p.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));if(p.p.length===1)cx.lineTo(p.p[0][0]+.1,p.p[0][1]);cx.stroke()}
+  else if(p.t==='arrow'){const[a,b]=[p.a,p.b],g=Math.atan2(b[1]-a[1],b[0]-a[0]);cx.lineWidth=3;cx.beginPath();cx.moveTo(...a);cx.lineTo(...b);cx.stroke();
+   cx.beginPath();cx.moveTo(...b);cx.lineTo(b[0]-14*Math.cos(g-.45),b[1]-14*Math.sin(g-.45));cx.lineTo(b[0]-14*Math.cos(g+.45),b[1]-14*Math.sin(g+.45));cx.closePath();cx.fill()}
+  else{cx.font='bold 17px system-ui';cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=4;cx.strokeStyle='#fff';cx.strokeText(p.s,p.x,p.y);cx.fillText(p.s,p.x,p.y)}
+  cx.restore()};
+ const redraw=()=>{cx.clearRect(0,0,700,400);ops.forEach(draw1);if(cur)draw1(cur)};
+ const TIPS={pen:'✏️ <b>Pen:</b> press and drag to draw freehand.',arrow:'➡️ <b>Arrow:</b> press where the arrow starts, drag to where it points, let go.',label:'🔤 <b>Label:</b> tap the picture, type a word, press Enter. (Or pick a stamp below, then just tap.)',erase:'🧽 <b>Eraser:</b> drag over what you want to remove.'};
+ let revealed=get('rv_'+id,0);
+ const tip=()=>{$('[data-tip]',el).innerHTML=TIPS[tool]+(stamp?` Stamp <b>“${stamp}”</b> is selected: tap where it goes.`:'')};
+ const stepUp=()=>{const ck=Object.values(get('ck_'+id,{})).some(Boolean);const n=!ops.length?1:!revealed?2:!ck?3:5;$$('.steps span',el).forEach(x=>{const k=+x.dataset.n;x.className=k<n?'done':k===n?'now':''});$('.ph',el).style.display=ops.length?'none':'flex'};
+ const save=()=>{set('sk_'+id,ops);stepUp()};
+ const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*700/r.width,(e.clientY-r.top)*400/r.height]};
+ cv.addEventListener('pointerdown',e=>{
+  const p=pt(e);
+  if(tool==='label'){
+   if(stamp){ops.push({t:'text',c:col,x:p[0],y:p[1],s:stamp});save();redraw();return}
+   const i=H(`<input class="lbl" placeholder="type, press Enter" maxlength="30">`);i.style.left=p[0]/7+'%';i.style.top=p[1]/4+'%';st.append(i);setTimeout(()=>i.focus(),0);
+   let done=0;const fin=ok=>{if(done)return;done=1;if(ok&&i.value.trim()){ops.push({t:'text',c:col,x:p[0],y:p[1],s:i.value.trim()});save();redraw()}i.remove()};
+   i.onkeydown=ev=>{if(ev.key==='Enter')fin(1);if(ev.key==='Escape')fin(0)};i.onblur=()=>fin(1);e.preventDefault();return}
+  cv.setPointerCapture(e.pointerId);
+  cur=tool==='arrow'?{t:'arrow',c:col,a:p,b:p}:{t:tool,c:col,p:[p]};redraw()});
+ cv.addEventListener('pointermove',e=>{if(!cur)return;const p=pt(e);if(cur.t==='arrow')cur.b=p;else cur.p.push(p);redraw()});
+ const up=()=>{if(!cur)return;if(cur.t==='arrow'&&Math.hypot(cur.b[0]-cur.a[0],cur.b[1]-cur.a[1])<8)cur=null;if(cur){if(cur.p)cur.p=cur.p.map(q=>[+q[0].toFixed(1),+q[1].toFixed(1)]);ops.push(cur)}cur=null;save();redraw()};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){tool=b.dataset.t;stamp=null;$$('[data-t],[data-s]',el).forEach(x=>x.classList.toggle('on',x===b));tip()}
+  if(b.dataset.s){tool='label';stamp=b.dataset.s;$$('[data-t],[data-s]',el).forEach(x=>x.classList.toggle('on',x===b));tip()}
+  if(b.dataset.c){col=b.dataset.c;$$('.sw',el).forEach(x=>x.classList.toggle('on',x===b))}
+  if(b.dataset.a==='undo'){ops.pop();save();redraw()}
+  if(b.dataset.a==='clear'&&ops.length)sure(b,()=>{ops=[];save();redraw()})
+  if(b.dataset.a==='rev'){st.classList.toggle('rev');if(st.classList.contains('rev')){revealed=1;set('rv_'+id,1);stepUp()}b.textContent=st.classList.contains('rev')?'🙈 Hide model':'👀 Show model answer';$('[data-r]',el).textContent=st.classList.contains('rev')?'Now fix or add in a new color.':''}});
+ const ck=get('ck_'+id,{});$$('[data-k]',el).forEach(c=>{c.checked=!!ck[c.dataset.k];c.onchange=()=>{ck[c.dataset.k]=c.checked;set('ck_'+id,ck);stepUp()}});
+ redraw();tip();stepUp();
+}
+
+/* ---------- quiz ---------- */
+function quizItem(it,key,test,onAns){
+ if(!test)REG.q++;
+ const opts=shuffle(it.o.map((t,i)=>({t,ok:i===0})));
+ const el=H(`<div class="qitem"><div class="q">${it.q}</div>${it.f?`<div class="fig">${typeof it.f==='function'?it.f():it.f}</div>`:''}<div class="opts"></div><div class="fb"></div></div>`);
+ const box=$('.opts',el),fb=$('.fb',el);let first=null,sel=null;
+ opts.forEach(o=>{const b=H(`<button>${o.t}</button>`);box.append(b);b.onclick=()=>{
+  if(test){sel=o;$$('button',box).forEach(x=>x.classList.toggle('on',x===b));onAns&&onAns();return}
+  if(first===null){first=o.ok;set('q_'+key,{t:it.t,ok:o.ok})}
+  b.classList.add(o.ok?'right':'wrong');
+  fb.className='fb '+(o.ok?'ok':'no');fb.innerHTML=(o.ok?'✅ <b>Yes.</b> ':'❌ <b>Not quite.</b> Try another. ')+(o.ok?it.w:'<span class="hint">Hint: think about the cause-and-effect chain.</span>');
+  if(o.ok)$$('button',box).forEach(x=>x.disabled=true)}});
+ el.grade=()=>{const ok=sel&&sel.ok;fb.className='fb '+(ok?'ok':'no');fb.innerHTML=(ok?'✅ ':'❌ ')+(sel?'':'No answer. ')+'<b>Answer: '+opts.find(o=>o.ok).t+'</b><br>'+it.w;
+  $$('button',box).forEach(x=>{x.disabled=true;x.classList.toggle('right',x.textContent===opts.find(o=>o.ok).t);if(sel&&x.textContent===sel.t&&!sel.ok)x.classList.add('wrong')});return!!ok};
+ return el;
+}
+function quiz(host,id,items){
+ const el=H(`<div class="qz"><p class="hint" style="margin:0 0 4px">Tap an answer. Wrong? Read the hint and try another. When it turns green, read the “why”, which is the part that teaches you.</p></div>`);
+ items.forEach((it,i)=>track(host,()=>('q_'+id+'.'+i) in D));host.replaceWith(el);
+ items.forEach((it,i)=>el.append(quizItem(it,id+'.'+i,false)));
+}
+function mock(host,items){
+ const el=H(`<div class="qz"></div>`);host.replaceWith(el);
+ const els=items.map(it=>{const e=quizItem(it,'m',true,()=>upd());el.append(e);return e});
+ const bar=H(`<div class="row"><button class="pri">Submit practice test</button><span class="hint" id="cnt"></span></div>`);el.append(bar);
+ const res=H(`<div id="mres"></div>`);el.append(res);
+ const upd=()=>{$('#cnt').textContent=els.filter(e=>$('button.on',e)).length+' of '+els.length+' answered'};upd();
+ $('button',bar).onclick=()=>{
+  const t={};let s=0;els.forEach((e,i)=>{const ok=e.grade();const k=items[i].t;(t[k]=t[k]||[0,0])[1]++;if(ok){s++;t[k][0]++}});
+  const pc=Math.round(s/items.length*100);
+  res.innerHTML=`<div class="msg ${pc>=80?'good':'bad'}"><b>Score: ${s}/${items.length} (${pc}%).</b> ${pc>=80?'Strong. Keep drawing the ones you missed.':'Not there yet, which is useful to know now. Go back to the sections below, redo their drawings, then retake.'}
+  <ul>${Object.entries(t).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,[a,b]])=>`<li><a href="${TOP[k][1]}">${TOP[k][0]}</a>: ${a}/${b}${a<b?' ← review this':''}</li>`).join('')}</ul>
+  <button onclick="location.hash='#s11';location.reload()">Retake (reshuffled)</button></div>`;
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+  els[0].scrollIntoView&&0};
+}
+
+/* ---------- explain ---------- */
+function explain(host,id,o){
+ REG.ex++;
+ const v=get('ex_'+id,{t:'',r:''});
+ const el=H(`<div class="ex"><p class="prompt">💬 ${o.p}</p><textarea placeholder="Write in your own words. Aim for 2–4 sentences with a because."></textarea>
+ <div class="row"><button data-m>Compare with a model explanation</button><span class="hint" data-h>Try writing your own first.</span></div>
+ <div class="modelnote" data-b><b>Model:</b> ${o.m}<div class="rate">Did yours match? ${['Got it','Partly','Not yet'].map(r=>`<button data-r="${r}">${r}</button>`).join('')}</div></div></div>`);
+ track(host,()=>(get('ex_'+id,{t:''}).t||'').length>=25);host.replaceWith(el);const ta=$('textarea',el),mb=$('[data-m]',el),b=$('[data-b]',el);
+ ta.value=v.t;
+ const up=()=>{set('ex_'+id,{t:ta.value,r:v.r})};ta.oninput=up;
+ mb.onclick=()=>b.style.display=b.style.display==='block'?'none':'block';
+ $$('[data-r]',el).forEach(x=>{x.classList.toggle('on',x.dataset.r===v.r);x.onclick=()=>{v.r=x.dataset.r;v.t=ta.value;set('ex_'+id,v);$$('[data-r]',el).forEach(y=>y.classList.toggle('on',y===x))}});
+}
+
+/* ---------- sort game ---------- */
+function sortGame(host,id,o){
+ const el=H(`<div class="sortg"><p class="prompt">${o.p}</p></div>`);o.items.forEach((_,i)=>track(host,()=>(`q_${id}.${i}`) in D));host.replaceWith(el);
+ o.items.forEach((it,i)=>{
+  REG.q++;
+  const r=H(`<div class="sortrow"><div class="s">${it.s}</div>${o.b.map((b,j)=>`<button data-j="${j}">${b}</button>`).join('')}<div class="f"></div></div>`);el.append(r);
+  let first=null;
+  $$('button',r).forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===it.a;if(first===null){first=ok;set('q_'+id+'.'+i,{t:o.t,ok})}
+   b.classList.add(ok?'right':'wrong');b.style.background=ok?'#dff5e6':'#fde4e0';$('.f',r).innerHTML=(ok?'✅ ':'❌ Try the other. ')+(ok?it.w:'');if(ok)$$('button',r).forEach(x=>x.disabled=true)})});
+}
+/* ================= shared figures & data ================= */
+const cx0=(h)=>h; // placeholder to keep hour helpers readable
+const F={
+ cold:{T:t=>24-10*sm((t+1)/4),P:t=>t<0?1012-8*sm((t+24)/24):1004+10*sm(t/14),R:t=>100*Math.exp(-(((t-.2)/1.8)**2)),
+  wind:t=>t<0?'from the south (S)':'from the northwest (NW)',
+  sky:t=>t<-10?['⛅','partly cloudy, warm']:t<-2.5?['☁️','clouds building, air feels muggy']:t<2.5?['⛈️','storm: heavy rain, thunder, gusts']:t<8?['🌤️','clearing fast']:['☀️','clear, dry and cooler']},
+ warm:{T:t=>10+3*sm((t+24)/24)+7*sm(t/6),P:t=>1014-10*sm((t+24)/24)+3*sm(t/10),R:t=>55*sm((t+16)/10)*(1-sm((t+1)/3)),
+  wind:t=>t<0?'from the southeast (SE)':'from the southwest (SW)',
+  sky:t=>t<-18?['🌤️','high, thin wispy clouds'] :t<-10?['☁️','clouds thickening and graying']:t<0?['🌧️','steady drizzle or rain, all day']:t<8?['⛅','drying out, warmer']:['🌥️','warm, hazy and humid']}};
+const curve=(fn,ym,c)=>{let d='';for(let t=-24;t<=24;t+=.5)d+=(t===-24?'M':'L')+(60+(t+24)/48*600).toFixed(1)+' '+ym(fn(t)).toFixed(1);return`<path d="${d}" fill="none" stroke="${c}" stroke-width="3.5"/>`};
+const yT=T=>170-(T-8)/18*140,yP=P=>370-(P-1000)/16*160;
+const frontGraphBase=()=>`${ln(60,30,60,170,'#999')}${ln(60,170,660,170,'#999')}${ln(60,210,60,370,'#999')}${ln(60,370,660,370,'#999')}
+ ${ln(360,20,360,380,'#b7791f',2,'6 5')}${tx(360,16,'FRONT PASSES HERE (0 h)','#b7791f',13)}
+ ${tx(30,100,'Temp','#555',13)}${tx(30,290,'Pressure','#555',13)}${tx(60,392,'24 h before',  '#777',12)}${tx(660,392,'24 h after','#777',12,'end')}${tx(60,25,'warmer ↑','#777',12,'start')}${tx(60,225,'higher ↑','#777',12,'start')}`;
+const chartFig=(c1,c2)=>{let d='';const L2=24-(c2-c1);for(let h=0;h<=24;h+=.25){const u=(h-c2+48)%24;const v=h>=c1&&h<=c2?80*Math.sin(Math.PI*(h-c1)/(c2-c1)):-50*Math.sin(Math.PI*((h-c2+24)%24)/L2);
+  d+=(h?'L':'M')+(50+h*25).toFixed(1)+' '+(130-v).toFixed(1)}
+ return svg(`<rect width="700" height="260" fill="#fff"/>${ln(50,130,650,130,'#2563eb',2,'6 5')}${tx(655,125,'sea 55°F','#2563eb',14,'end')}<path d="${d}" fill="none" stroke="#d6402f" stroke-width="4"/>${tx(80,60,'land','#d6402f',16)}
+  ${[0,6,12,18,24].map(h=>ln(50+h*25,215,50+h*25,222,'#777')+tx(50+h*25,240,['12 AM','6 AM','noon','6 PM','12 AM'][h/6],'#555',13)).join('')}${ln(50,222,650,222,'#777')}`,'0 0 700 260')};
+const mapBase=(lab)=>`<rect width="700" height="400" fill="#f4f7fc"/>
+ ${ring(480,170,30,30,'996')}${ring(480,170,50,50,'1000')}${ring(480,170,70,70,'1004')}${ring(480,170,90,90,'1008')}
+ ${ring(140,250,40,40,'1028')}${ring(140,250,80,80,'1024')}${ring(140,250,120,120,'1020')}
+ ${tx(480,182,'L','#d6402f',34,'middle','800')}${tx(140,262,'H','#2563eb',34,'middle','800')}${tx(480,200,'992','#d6402f',13)}${tx(140,282,'1032','#2563eb',13)}
+ ${lab?[['A',420,150],['B',300,340],['C',140,205],['D',480,225]].map(([l,x,y])=>`<circle cx="${x}" cy="${y}" r="15" fill="#ffe14d" stroke="#000"/>${tx(x,y+6,l,'#000',17,'middle','800')}`).join(''):''}`;
+const mapFig=()=>svg(mapBase(true));
+const sw=(cx,cy,st,sr,len=34)=>{let o='';for(let k=0;k<8;k++){const th=k*Math.PI/4+.3,x=cx+55*Math.cos(th),y=cy+55*Math.sin(th);let dx=st*Math.sin(th)+sr*Math.cos(th),dy=-st*Math.cos(th)+sr*Math.sin(th);const m=Math.hypot(dx,dy);dx=dx/m*len;dy=dy/m*len;o+=ar(x-dx/2,y-dy/2,x+dx/2,y+dy/2,'blk',2.5)}return o};
+const swirlFig=()=>svg([['A',1,1,'ccw out'],['B',1,-1,''],['C',-1,-1,''],['D',-1,1,'']].map(([l,st,sr],i)=>{const cx=95+(i%2)*210,cy=85+(i>>1)*160;return`<circle cx="${cx}" cy="${cy}" r="70" fill="#f4f7fc" stroke="#ccd"/>${sw(cx,cy,st,sr)}${tx(cx-84,cy-62,l,'#000',20,'middle','800')}`}).join(''),'0 0 420 330');
+const stnTable=(rows)=>`<table class="dt"><tr><th>City</th><th>Temp °F</th><th>Dew pt °F</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>`;
+const dir8=a=>['N','NE','E','SE','S','SW','W','NW'][Math.round(a/45)%8];
+function stn(T,Td,sky,p,tr,dir){
+ TXM.v=0;const r_=stn0(T,Td,sky,p,tr,dir);TXM.v=14;return r_}
+function stn0(T,Td,sky,p,tr,dir){
+ const cx=100,cy=92,r=19;let s='';
+ if(sky>=8)s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#445"/>`;else if(sky>0){const a=sky/8*2*Math.PI,x=cx+r*Math.sin(a),y=cy-r*Math.cos(a);s=`<path d="M${cx} ${cy}L${cx} ${cy-r}A${r} ${r} 0 ${a>Math.PI?1:0} 1 ${x} ${y}Z" fill="#445"/>`}
+ const wr=dir*Math.PI/180,wx=cx+Math.sin(wr)*52,wy=cy-Math.cos(wr)*52;
+ return svg(`<rect width="260" height="190" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#223" stroke-width="2.5"/>${s}
+ <line x1="${cx+Math.sin(wr)*r}" y1="${cy-Math.cos(wr)*r}" x2="${wx}" y2="${wy}" stroke="#223" stroke-width="3"/>
+ ${tx(cx-26,cy-26,T+'°','#d6402f',18,'end','800')}${tx(cx-26,cy+34,Td+'°','#188a4a',18,'end','800')}
+ ${tx(cx+30,cy-26,p+' hPa','#223',15,'start','700')}${tx(cx+30,cy+34,tr==='rising'?'▲ rising':tr==='falling'?'▼ falling':'■ steady',tr==='rising'?'#188a4a':tr==='falling'?'#d6402f':'#667',14,'start','700')}
+ ${tx(130,178,'wind from '+dir8(dir)+' · sky '+sky+'/8 covered','#667',12)}${tx(cx-26,cy-44,'temp','#d6402f',10,'end')}${tx(cx-26,cy+50,'dew pt','#188a4a',10,'end')}`,'0 0 260 190');
+}
+
+/* ================= drawing pad definitions ================= */
+const SK={};
+const ocean='#e8f1fb';
+SK.low={prompt:'<b>Draw a LOW.</b> Add wind arrows around the L in the Northern Hemisphere, and stamp what the air and weather are doing at the center.',chips:['rising air','clouds & rain'],
+ base:svg(`<rect width="700" height="400" fill="#f4f7fc"/>${[[50,35,996],[100,70,1000],[150,105,1004],[200,140,1008]].map(([a,b,l])=>ring(350,200,a,b,l)).join('')}${tx(350,215,'L','#d6402f',44,'middle','800')}${tx(350,236,'992','#d6402f',14)}`),
+ model:svg(`${swirl(350,200,175,122,true,50)}${tx(350,262,'rising air','#188a4a',15)}${tx(350,282,'clouds, rain / snow','#188a4a',15)}${tx(120,380,'counterclockwise + inward','#188a4a',16)}`),
+ checks:['Arrows spin <b>counterclockwise</b> around the L','Arrows also point <b>inward</b> toward the L','I noted rising air and clouds/rain at the center']};
+SK.high={prompt:'<b>Draw a HIGH.</b> Same job: arrows around the H, plus what the air does.',chips:['sinking air','clear & calm'],
+ base:svg(`<rect width="700" height="400" fill="#f4f7fc"/>${[[50,35,1034],[100,70,1030],[150,105,1026],[200,140,1022]].map(([a,b,l])=>ring(350,200,a,b,l)).join('')}${tx(350,215,'H','#2563eb',44,'middle','800')}${tx(350,236,'1038','#2563eb',14)}`),
+ model:svg(`${swirl(350,200,175,122,false,50)}${tx(350,262,'sinking air','#188a4a',15)}${tx(350,282,'clear skies, calm','#188a4a',15)}${tx(150,380,'clockwise + outward','#188a4a',16)}`),
+ checks:['Arrows spin <b>clockwise</b>','Arrows point <b>outward</b> away from the H','I noted sinking air and clear skies']};
+SK.side={prompt:'<b>Side view.</b> Draw arrows for air movement above the ground at the Low and the High, and the surface wind between them. Add clouds where they belong.',chips:['clouds','clear'],
+ base:svg(`<rect width="700" height="400" fill="#eef5ff"/><rect y="330" width="700" height="70" fill="#c9b58a"/>${tx(200,365,'LOW','#d6402f',24,'middle','800')}${tx(500,365,'HIGH','#2563eb',24,'middle','800')}${tx(350,60,'(air high above the ground)','#889',13)}`),
+ model:svg(`${ar(200,320,200,150,'grn',4)}${ar(500,150,500,320,'grn',4)}${ar(470,318,240,318,'grn',4)}${cloud(200,110,1.4)}${rain(170,135,60,30)}${tx(500,100,'clear','#188a4a',16)}${ar(240,100,460,100,'grn',2)}${tx(350,86,'air aloft flows back','#188a4a',12)}${tx(350,300,'surface: High → Low','#188a4a',14)}`),
+ checks:['Air goes <b>up</b> over the Low and <b>down</b> over the High','Surface wind goes from the <b>High toward the Low</b>','Clouds over the Low, none over the High']};
+SK.isob={prompt:'<b>Wind speed from isobars.</b> The numbers are hPa. Draw a wind arrow in each gap. Make the <b>length = speed</b>.',chips:['strong','light'],
+ base:svg(`<rect width="700" height="400" fill="#f4f7fc"/>${[[60,996],[100,1000],[140,1004],[180,1008],[320,1012],[460,1016],[600,1020]].map(([x,l])=>`<path d="M${x} 20 Q${x+14} 200 ${x} 380" stroke="#9aa7bd" stroke-width="2.5" fill="none"/>${tx(x,16,l,'#667',13)}`).join('')}`),
+ model:svg(`${[80,120,160].map(x=>ar(x,300,x,120,'grn',4)).join('')}${[250,390,530].map(x=>ar(x,240,x,190,'grn',3)).join('')}${tx(120,110,'STRONG','#188a4a',16)}${tx(390,170,'light','#188a4a',16)}`),
+ checks:['Long/strong arrows where isobars are <b>close</b>','Short/light arrows where isobars are <b>far apart</b>','Same pressure drop (4 hPa) each gap, but different distance']};
+SK.mapread={prompt:'<b>Read a map.</b> Stamp what weather you expect at the H and the L, and mark where the wind is strongest and lightest.',chips:['clear','clouds/rain','strong wind','light wind'],
+ base:svg(mapBase(false)),
+ model:svg(`${tx(140,330,'clear','#188a4a',17)}${tx(480,285,'clouds/rain','#188a4a',17)}${tx(420,110,'strong wind','#188a4a',17)}${tx(300,340,'light wind','#188a4a',17)}<rect x="360" y="115" width="120" height="110" fill="none" stroke="#188a4a" stroke-width="3" stroke-dasharray="6 5"/>`),
+ checks:['H = clear, L = clouds/rain','Strong wind where the lines are <b>packed tight</b> (near the L)','Light wind where there are <b>no or few</b> isobars']};
+SK.mod={prompt:'<b>Air mass modification.</b> A cold, dry air mass moves from the left over a warm lake. Draw and label what happens to the air as it crosses.',chips:['warmer','more moisture','modified'],
+ base:svg(`<rect width="700" height="400" fill="#f4f7fc"/><rect x="0" y="250" width="230" height="150" fill="#d9e2ef"/><rect x="230" y="250" width="270" height="150" fill="#7fc3d9"/><rect x="500" y="250" width="200" height="150" fill="#d9e2ef"/>${tx(115,380,'cold, snowy land','#556',14)}${tx(365,380,'WARM LAKE','#0b5a74',15)}${ar(40,200,180,200,'gry',5)}${tx(110,180,'cold, dry air (cP)','#556',14)}`),
+ model:svg(`${ar(250,200,660,200,'grn',5)}${tx(480,175,'air picks up heat + water vapor','#188a4a',15)}${[300,380,460].map(x=>cloud(x,110,.8)).join('')}${tx(580,240,'warmer, moister = modified','#188a4a',15)}`),
+ checks:['Air arrow continues <b>over the lake</b>','Air gets <b>warmer and moister</b> as it goes','Labeled it "modified": an air mass takes on the surface below it']};
+const gcold=()=>frontGraphBase()+tx(360,205,'','');
+SK.fgcold={prompt:'<b>COLD front.</b> Sketch your prediction: draw the temperature line (top) and pressure line (bottom) from 24 hours before to 24 hours after the front.',
+ base:svg(frontGraphBase()),model:svg(curve(F.cold.T,yT,'#188a4a')+curve(F.cold.P,yP,'#188a4a')+tx(520,60,'temp: sharp drop','#188a4a',14)+tx(520,250,'pressure: falls, then rises','#188a4a',14)),
+ checks:['Temperature <b>drops fast</b> at the front','Pressure <b>falls</b> before and <b>rises</b> after','The change is sharp, not slow']};
+SK.fgwarm={prompt:'<b>WARM front.</b> Same graphs, new front. How does this one differ from the cold front?',
+ base:svg(frontGraphBase()),model:svg(curve(F.warm.T,yT,'#188a4a')+curve(F.warm.P,yP,'#188a4a')+tx(520,60,'temp: slow rise','#188a4a',14)+tx(520,250,'pressure: falls, levels off','#188a4a',14)),
+ checks:['Temperature rises <b>gradually</b>','Pressure <b>falls</b> as it approaches, then <b>levels off</b>','Changes are slower than the cold front']};
+SK.coldx={prompt:'<b>Cold front, side view.</b> Show the cold air, the warm air being lifted, clouds and rain. The front moves to the right.',chips:['cold, dense','warm, light','storm clouds','heavy rain'],
+ base:svg(`<rect width="700" height="400" fill="#f7f9fd"/><rect y="320" width="700" height="80" fill="#c9b58a"/>${ar(100,360,300,360,'blk',4)}${tx(200,385,'front moves →','#333',14)}`),
+ model:svg(`<polygon points="40,320 420,320 395,255 360,180 40,180" fill="#2563eb" opacity=".25"/>${tx(180,260,'COLD, dense air','#1d4ed8',16)}${tx(580,260,'WARM, light air','#c2410c',16)}${ar(470,300,400,170,'grn',4)}${cloud(380,110,1.6)}${cloud(430,90,1.2)}${rain(430,130,70,90)}${tx(560,160,'narrow band:','#188a4a',14)}${tx(560,178,'heavy rain, storms','#188a4a',14)}${tx(560,120,'STEEP front','#188a4a',14)}`),
+ checks:['Cold air is a <b>steep wedge underneath</b>','Warm air is <b>pushed up</b> over it','Tall storm clouds and rain in a <b>narrow</b> band']};
+SK.warmx={prompt:'<b>Warm front, side view.</b> Warm air moves right over a wedge of cold air. Show the gentle slope, cloud layers and the wide rain area.',chips:['cold, dense','warm, light','layered clouds','steady rain'],
+ base:svg(`<rect width="700" height="400" fill="#f7f9fd"/><rect y="320" width="700" height="80" fill="#c9b58a"/>${ar(100,360,300,360,'blk',4)}${tx(200,385,'front moves →','#333',14)}`),
+ model:svg(`<polygon points="120,320 700,320 700,170" fill="#2563eb" opacity=".25"/>${tx(500,300,'COLD air ahead','#1d4ed8',16)}${tx(240,200,'WARM air','#c2410c',16)}${ar(160,300,400,160,'grn',3)}${cloud(620,80,.8,'#e8edf5')}${cloud(520,125,1,'#d4dbe7')}${cloud(400,170,1.2)}${rain(340,200,200,100)}${tx(440,100,'GENTLE slope','#188a4a',14)}${tx(440,345,'wide area of steady rain','#188a4a',14)}`),
+ checks:['Gentle slope, much flatter than the cold front','Clouds in <b>layers</b>, thickening toward the front','Rain over a <b>wide</b> area, long-lasting']};
+const mtnPoly='190,340 360,120 540,340';
+SK.mtn={prompt:'<b>Mountain cross-section.</b> Wind blows from the ocean on the left. Show the air path, then stamp: windward, leeward, rain shadow, where clouds/rain form and where air sinks.',chips:['windward','leeward','rain shadow','rising','sinking','clouds & rain'],
+ base:svg(`<rect width="700" height="400" fill="#f0f6ff"/><rect x="0" y="300" width="200" height="100" fill="#7fc3d9"/><polygon points="${mtnPoly}" fill="#8a7f6a"/><rect x="540" y="340" width="160" height="60" fill="#c9b58a"/>${ar(30,200,120,200,'gry',5)}${tx(80,180,'wind','#556',14)}`),
+ model:svg(`${ar(120,300,340,130,'grn',4)}${ar(380,130,520,310,'grn',4)}${cloud(300,110,1.3)}${rain(240,140,70,110)}${tx(250,300,'WINDWARD: rising, cools, rain','#188a4a',13)}${tx(560,260,'LEEWARD','#188a4a',14)}${tx(580,290,'sinking, warms, dries','#188a4a',13)}${tx(610,325,'RAIN SHADOW','#188a4a',14)}`),
+ checks:['Windward = side <b>facing</b> the wind; air <b>rises</b> there','Clouds and rain on the windward side','Leeward: air <b>sinks and warms</b>; <b>dry</b> (rain shadow)']};
+const bx=h=>50+h*25;
+SK.brzchart={prompt:'<b>24-hour chart.</b> The dashed blue line is the sea temperature. Draw the land temperature curve (land swings up and down much more). Then shade when a <b>sea breeze</b> blows.',
+ base:svg(`<rect width="700" height="400" fill="#fff"/>${ln(50,200,650,200,'#2563eb',2,'6 5')}${tx(655,195,'sea 55°F','#2563eb',14,'end')}${ln(50,60,50,330,'#999')}${ln(50,330,650,330,'#999')}${[0,6,12,18,24].map(h=>ln(bx(h),330,bx(h),338,'#777')+tx(bx(h),356,['12 AM','6 AM','noon','6 PM','12 AM'][h/6],'#555',13)).join('')}${tx(30,200,'°F','#555',13)}`),
+ model:svg((()=>{let d='';for(let h=0;h<=24;h+=.5)d+=(h?'L':'M')+bx(h)+' '+(200-100*Math.sin(2*Math.PI*(h-9)/24)).toFixed(1);return`<rect x="${bx(9)}" y="60" width="${12*25}" height="270" fill="#188a4a" opacity=".12"/><path d="${d}" fill="none" stroke="#188a4a" stroke-width="4"/>${tx(bx(15),90,'sea breeze (land warmer)','#188a4a',14)}${tx(bx(2),290,'land breeze','#188a4a',13)}${tx(bx(22),290,'land breeze','#188a4a',13)}`})()),
+ checks:['Land curve crosses above the sea line mid-morning, peaks mid-afternoon','Land curve is <b>below</b> the sea line at night','Shaded the daytime window as the sea-breeze time']};
+const beachBase=(sun)=>svg(`<rect width="700" height="400" fill="${sun?'#eaf5ff':'#1c2a4a'}"/><rect y="300" width="350" height="100" fill="#4a9fc0"/><rect x="350" y="300" width="350" height="100" fill="#c9b58a"/>${tx(175,370,'SEA','#fff',18,'middle','800')}${tx(525,370,'LAND','#4b3b1d',18,'middle','800')}${sun?'<circle cx="600" cy="60" r="30" fill="#ffd23f"/>':'<circle cx="600" cy="60" r="24" fill="#f4f1c6"/>'}${tx(175,330,sun?'cooler':'warmer','#fff',14)}${tx(525,330,sun?'warmer':'cooler','#4b3b1d',14)}`);
+SK.brzday={prompt:'<b>DAYTIME.</b> Draw the full loop: rising air, sinking air, the surface wind, and the upper return flow. Stamp L and H.',chips:['L','H','sea breeze'],base:beachBase(1),
+ model:svg(`${ar(480,290,480,140,'grn',4)}${ar(480,120,220,120,'grn',3)}${ar(190,140,190,285,'grn',4)}${ar(220,280,440,280,'grn',4)}${tx(520,230,'L','#d6402f',30,'middle','800')}${tx(120,230,'H','#2563eb',30,'middle','800')}${tx(330,262,'SEA BREEZE (sea → land)','#188a4a',14)}`),
+ checks:['Air <b>rises over the warm land</b> (L)','Air <b>sinks over the cooler sea</b> (H)','Surface wind blows <b>sea → land</b>; upper air returns land → sea']};
+SK.brznight={prompt:'<b>NIGHT.</b> The land has cooled. Draw the loop again. What reversed?',chips:['L','H','land breeze'],base:beachBase(0),
+ model:svg(`${ar(190,290,190,140,'grn',4)}${ar(190,120,480,120,'grn',3)}${ar(480,140,480,285,'grn',4)}${ar(440,280,220,280,'grn',4)}${tx(120,230,'L','#d6402f',30,'middle','800')}${tx(520,230,'H','#2563eb',30,'middle','800')}${tx(330,262,'LAND BREEZE (land → sea)','#188a4a',14)}`),
+ checks:['Air <b>rises over the warmer sea</b> (L)','Air sinks over the cooler land (H)','Surface wind blows <b>land → sea</b>']};
+const land=(pts,f='#d9cfae')=>`<polygon points="${pts}" fill="${f}" stroke="#a09470"/>`;
+const LAND="M573.5,113.6L582.1,114.4L576.8,115.7L572.6,114.6L573.5,113.6ZM273.7,66.2L264.3,63.4L270,64L273.7,66.2ZM663.4,281.5L666.4,292.7L665.6,293.9L663.8,292.3L664.4,295.7L662.8,302.2L655.1,324.8L647.9,327.4L644.1,325.5L641.4,316.3L645.4,307.7L643.9,298.9L645.7,294.8L652.4,293.7L655.7,289.7L656.2,290.5L657.9,289.4L657.8,285.8L660.8,284.4L660.8,281.6L662.2,280.3L663.4,281.5ZM203.6,156.9L210.6,157.9L230.5,167.4L218,168.5L219.7,165.7L216.6,165.3L214.5,162.4L203.5,160.3L203.6,158.6L200.4,158.6L193.1,161.6L195.8,158.7L203.6,156.9ZM544.5,104.2L542.9,109.6L533.5,105.6L534.6,104.4L544.5,104.2ZM305.4,-6.8L308.3,-5.6L302.5,-4.4L297.8,-6L299.9,-6.8L298.1,-7.5L299.7,-8.1L305.4,-6.8ZM44.8,60.8L50.8,61.9L58.5,68.4L53,67.7L52,67.2L53.2,65.8L50.8,66.7L47.1,65L48.5,64.1L42.5,62.6L43.9,61L40.9,60.2L44.8,60.8ZM238.2,169L245.2,169.1L247.7,170.5L246.3,171.1L250.7,173.1L249.6,174.2L241.4,174L240,176.3L237.8,174.2L231.4,174.9L229.6,172.8L236.8,172.8L235.5,170L233.1,168.7L238.2,169ZM479.1,33.2L475.5,36.5L483.8,36.8L480.9,40L478.4,40.7L480.6,41.1L476.7,41.7L484.2,43.5L485.7,46.5L489.7,48.6L490.4,50.4L487.7,50L490.9,51.3L490.2,52.8L495.8,53.4L495.6,55.6L491.5,57.9L494.9,58.9L470.3,62.8L475.3,58.8L479,58.8L481.5,56.9L478.5,58.1L471.9,56.9L476.1,54.1L475.6,52.8L473.6,53.2L475.1,52L480.4,51.4L479.3,50.7L480,48.5L477.4,47L479.4,45.7L472.4,46.3L474,42.2L471.7,42.4L472.2,41.3L469.9,44.3L471.8,39.3L468.5,39.5L469.9,39L469.9,36.2L471.9,35.4L471.1,34.8L472.4,33L479.1,33.2ZM464.9,45.3L468.5,44.7L470.9,47.2L467.8,49L468.9,52.8L467.9,55.1L457.5,57.8L454.6,57.4L456.4,56.4L453.8,56.7L455.3,55.6L453.8,55.3L459.3,53.6L455.3,54L458.7,51.8L454.7,51.1L456.5,49.7L454.8,48.1L460.1,48.2L461.5,46.8L459.3,46.6L461,45L463.2,44.6L463.2,45.6L464.4,44.2L465.6,44.7L464.9,45.3ZM435.6,6.2L438.9,5.7L437.1,6.6L439.3,8.5L442.3,8.7L442.4,10.4L438.8,12.5L424.7,16.1L416.1,14.2L410.7,14.6L414.9,12.7L412.8,12.9L414.4,11.8L405.9,11L413.4,10.3L411.2,9.8L413.5,8.9L404.3,8.7L408.5,7.9L406.6,7.5L407.9,6.4L411.5,7.3L409.9,5.5L415.1,6.9L414.2,8L416,9.6L419.3,6.6L421.8,7.8L424,6.4L426.5,7.9L426,6.4L428.6,7.1L433.1,5.2L435.6,6.2ZM186.9,-10.5L193.1,-10.6L193.6,-12.7L189.3,-14L195,-14.2L190.2,-16.5L195.1,-16.8L190.9,-17.9L204.4,-19.9L209,-16.7L205.7,-15.1L207.9,-15.6L206.8,-13.7L210.6,-15.6L215,-13.6L214.6,-15.2L218.7,-14.6L215.5,-16L220.9,-16.5L227.1,-15.3L224.3,-13L230.1,-14.1L226.8,-13L228.5,-12.9L227.5,-11.3L231.5,-13.2L230.3,-11.9L233.9,-11.5L234.8,-12.9L239.3,-12.3L240.7,-11.3L235.8,-9.9L242.6,-10.7L238.4,-8.5L240.5,-8.8L240,-7.4L243,-9.6L247.9,-9.7L250.7,-8.7L244.8,-7.1L249.3,-7.7L248.5,-6.9L249.4,-6.8L251.8,-8.1L254.9,-6.3L247.6,-5.3L256.6,-4.5L248.4,-3.8L252.6,-3.7L252.4,-2.7L247.4,-3L256.4,-1.6L255.8,-0.2L258.3,-1L257.4,0.6L259.2,-0.2L261.1,1.1L262.8,-0.1L262.4,0.7L266.5,1.5L263.6,2.3L269.4,2.7L267,4.1L272.6,3.3L275.5,4.7L271.1,5.6L273,6.9L270.8,6.9L271.7,7.6L270.7,8.3L267.9,7.5L267.4,10.8L261.1,7.8L264.4,5.9L259.6,7L260.2,6.3L255.5,4.8L254.7,5.9L252.4,5.4L254.3,7.2L249.4,6.3L255.1,9L256.6,11.1L261,11.5L262.2,12.5L260.5,13L264.6,15L263.7,16.6L261.8,14.8L263.6,17.8L261.9,17.7L262.1,18.8L252.4,14.9L252.8,16L248.8,15L259.1,20.3L257.9,21.5L240.3,17.3L238,16L240.2,15.5L236.3,14.6L232.9,12.6L233.6,12L230.8,12.5L228.6,11.1L228.6,12.3L221,13.2L216.8,12.3L216.7,10.7L219.4,8.9L225.9,11.1L224.7,9.5L232.6,8.8L229.5,6.4L237.2,2.6L231.6,-2.4L227.9,-2.8L228.5,-3.7L222,-2.4L222,-3.5L225.2,-4.2L222.4,-5.1L223.2,-5.8L220.2,-5.7L213.3,-9.1L212.1,-8.4L214.1,-7L204.5,-7.4L206.8,-6.1L179,-8.8L176.9,-10.7L185,-10.5L175.5,-12.2L175.5,-15.4L177.7,-17.9L183,-20L192.5,-20.2L186.7,-16.7L188.2,-13.6L192.4,-11.7L186.9,-10.5ZM159.9,-13.2L164.4,-11.7L164.6,-10L169.5,-7.6L166.9,-7.8L168.1,-7.1L164.9,-5.8L173.5,-5.1L170.7,-4.5L173.3,-3.1L174.1,-0.9L177.5,-4.4L181.9,-2.8L182.6,-1L180.8,-1L180.9,0.2L184.2,2.9L187,1.8L190.1,-2.3L193,-2.7L190.7,-6.5L201.7,-5.7L200.4,-5.2L205.2,-4.1L203.1,-3.1L205.6,-2.6L201.1,-1.6L205.5,1.8L204.9,3.3L198.1,5.7L192.1,3.8L196.5,6.3L186.5,5.2L189.1,6.6L183.9,9.3L170.1,7.1L185.4,9.8L181.6,13.4L174.9,13.5L174.5,15.1L172.2,15.5L162.1,13.5L172.5,16.4L172.3,17.6L166.7,18.1L168.2,18.9L166.1,19.1L166.2,20.4L163.8,19.7L164.8,20.2L162.5,21.2L163.4,21.8L158.3,26.3L157.6,31.3L160,32.5L159.8,34L160.6,32.4L163.9,32.5L166.5,37.4L165.2,38.8L172.9,37.7L190.1,43.4L191.7,44.3L191.2,45.2L201.6,45.3L202,52.4L204.4,54.5L203.6,55.2L207.7,56.8L208.4,58.1L207,59.1L209.6,58.5L212.3,60.3L211.1,58.3L212.5,57.3L213.8,58.8L213.6,56.8L215.4,55.1L213.5,49L211,46.6L217.8,44.5L222.1,40.3L220.9,35.8L215.2,32.7L219.5,27.9L218.4,25.1L216.4,25.1L218.7,22.6L216.5,20L219.2,19L228.8,20.6L232,19.3L239.3,22.3L238.5,23L240,23.9L246.8,24.5L246.1,27.7L242.7,27.9L245.9,28.3L246.1,30.3L247.3,30.4L244.5,32.3L250.7,32.4L250.8,34.4L248.4,35.3L251.9,33.3L253.1,35L257.7,32.2L259,33.5L258.8,32.1L261.2,31.3L260.1,30.8L260.8,29.9L262.4,30.1L261,28.8L264.3,27.1L263.3,28L265,27.8L268,30.8L266.1,31.3L269.9,32.6L267.6,33.8L270.9,33.3L268.6,34.9L273.1,35.3L271.3,36.8L275.3,38.5L275.2,39.6L271.3,39.2L275,40.7L274,41.2L274.9,42L278.8,42.8L277.8,45.3L280.8,44.4L282,44.9L280.6,46.2L282.6,44.8L289.1,46.9L278.6,50.2L279.6,50.8L278.8,51.6L287.2,48.7L285.9,48.3L289,48.4L289.3,50.9L292.2,49.8L294.1,50.9L294.7,53.7L292.9,54.1L295.1,55.3L290.6,57.9L285.2,58.5L279.7,62.1L257.3,62.3L254.2,65.3L251,65.8L246.1,69.3L241.4,68.4L245.5,69.4L245,70.9L240.6,74.2L229.9,78.6L231.1,79.3L228.5,80.5L232.5,79L233.9,77L243.2,73.4L251.2,67.8L260.7,65.6L265.1,66.8L264.8,68.5L256.5,69.9L263.5,71L261.4,73.1L263.1,73.3L264.1,76.2L270.4,78.2L273.2,77.5L276.4,79.5L265,82.1L260.8,85.7L258.6,84.7L258.7,82.2L264.4,79.3L265.5,80.4L268.2,79.2L262.9,79.3L264.9,77.6L263.8,77.2L259.4,79.7L255.1,79.9L255.5,81.1L251.8,82.7L249.3,82L247.7,84L244.4,84.8L241.3,89.8L243.5,91.8L244.6,90.7L245.2,92.1L240.9,92.8L240.1,91.7L239.7,93.2L231,95.4L231.1,93.6L230.7,98.7L227.8,101.7L225.7,99.8L227.2,98.1L225.9,98.8L227.4,103.5L224.2,108L225.2,105.2L222.8,102.5L224.4,99.7L222,100.6L222.8,104.7L219.7,103.6L220.4,101.9L219.4,103.6L223.1,105.4L222.3,106.1L220.1,104.4L222.9,106.5L222.4,107.5L221.3,106.7L223,108.3L219.6,107.3L224,108.8L225.6,112.6L224.2,109.7L224.6,111.6L221.4,111.2L223.7,113.1L224.8,112.5L223.4,114.3L220.4,113.7L222.2,114.6L220.6,115.4L222.5,116L219.1,116.4L217.3,119.2L207.2,124.4L204.9,129.1L209.8,144.2L208.3,149.7L206.1,150L203,143.6L200.5,141.8L201.6,140.6L200,140.5L200.7,136.9L195.8,132.6L191.4,134.1L190.4,132L184.8,131.8L185.5,131L182,132.2L182,130.6L181.5,131.7L173.8,132L177.1,132.8L176,134.3L178,136.4L174.4,134.6L174.5,136L172.4,136L168.4,133.6L167.1,134.6L161.6,133.1L158.3,135.2L159.2,134.6L157.4,134L157.9,135.2L154.5,137.8L151.8,137.5L152.5,138.4L150,139.5L149,142.4L147.8,141.9L150,146.9L147.5,158.8L149.8,165.5L154.3,172.1L159.4,174.4L166.5,172.6L169.6,173.4L172.4,170.3L173.8,164.5L185.4,162.4L186.1,164.5L183.1,169.3L184,169.5L182.5,174.1L181.9,172.1L180.8,173.7L181.7,174.2L180.9,179.8L178.9,182.4L192.6,182L198.2,184.7L198.8,187.8L196.5,198.4L202.7,206.7L206.3,207.2L213.1,204.6L217.6,206.3L221.2,210.2L220.8,208L225.3,204.9L225,202.5L226.6,200.3L228,199.1L229.6,200.3L230.5,198.4L233.4,198.5L239.4,194.5L241,195.8L238.2,197.5L239.4,200.7L237.6,203.6L239.3,206.3L241.3,204L239.9,199.6L245.7,197.8L244,196.4L245,195.4L246.3,197.8L250.6,198.9L251.5,201.3L258.1,200.8L262,202.8L266.9,201.2L265,200.8L273.4,200.4L269.8,201.1L270.4,202.8L277.2,205.2L274.3,207.9L275.4,208.6L279.4,207.8L284.2,210.9L285.3,212.4L284.6,215.6L285.5,214L287.1,214.2L289.7,216.4L289.9,218.6L290.6,217L294.4,218.1L299.8,217.3L300.5,219.2L301.5,217.8L304.9,219L308,222.8L308.6,221.8L309.2,223.8L310.7,223.7L312.5,230.5L315.2,232.2L315.4,233.9L310.5,238.3L308.1,242.8L305.7,243.4L308.2,243.6L311.9,241.3L313.6,245.1L317.4,244.1L316.3,247.3L317.8,244.7L320.8,243.2L321.6,240.6L324.1,240.2L333.7,244.1L333.4,245.9L334.7,246.3L333.5,249.2L335.2,246.6L335.3,247.8L338.2,246.3L344.8,248.2L350.1,248L359.9,255.2L365.8,256.1L368.1,262.6L366.3,270.3L359.2,277.4L356.2,283L354,282.8L353,300L351.2,301.9L350.8,306.5L346.7,312.3L346.5,315L342.9,318.3L339,317.5L333.8,318.7L321.3,327L319.4,326.8L320.6,327.6L319.2,338L307.9,350.4L313,344.5L310.5,343.1L310.5,345.6L308.1,347.8L305.7,354L300.4,359.3L293.3,360.2L287.6,358.7L285.5,356L286.3,351.7L285.2,358L289.9,361.8L289.2,363.7L291.5,365.4L291.5,367.4L286.4,372.5L276.1,374.5L271.8,373.8L272.8,375.8L271.6,381.1L267.3,382.1L262.3,380.8L262.5,385.4L264.5,386.5L266.7,385.4L267.3,387.4L262.6,387.3L264.9,388.4L261.6,390.5L260.3,395.5L255.7,396.4L253.4,399.2L256.3,402.5L259.5,403L259.8,404.5L258.2,405.4L259.7,405.8L253.9,409.3L252.3,412.9L248.6,413L250.5,413.6L247.2,416.6L248.3,418.4L246.9,418.5L250.6,421.1L247.7,420.7L242.2,422.7L240.5,426.6L236.6,424.7L238.7,425.2L240.7,422.8L236.1,425.1L234.3,424.4L235.5,422.7L239.7,422.1L235.5,421.9L234.1,423.8L232.2,422.9L234.1,421.7L230.9,422.2L230.1,420.4L235.2,419.8L236.2,420.9L236.1,419L233.9,418.1L235.9,419.3L232.7,420.1L230.3,418.9L231.2,417.4L227.2,415.4L228.7,414.3L231.7,416.3L232.2,414.7L231.1,415.9L228.8,413.7L231.1,413L230,411.6L231.6,411.6L231.2,409.6L229.7,410.9L229.8,408.1L231,407.7L229.3,407.6L229,406L233.1,406.5L232,404.8L230.2,405.9L228.7,405L230.5,404.6L229.3,404L229.9,401.8L225,401.5L227.8,399.6L227.3,398.6L231.1,396.9L229.6,399.8L231.9,398.3L231.5,401L231.9,397.2L234.7,397.1L233.1,395.9L235.6,394.1L233.6,392.6L235.3,385.9L236.6,386.4L235.1,384.7L236.9,383.2L232.3,384.2L231.1,381.9L233.7,375.3L232.2,368.7L233.7,368.1L237.2,360.8L239.9,352.3L239.7,339.2L242.7,330.2L242.9,319.4L244.7,313.2L243.7,302.4L239.6,298.5L224.2,289.2L222.7,286.5L223.2,284.8L218.3,277.5L214.3,268.2L210,261.7L206,259.2L206.9,257.7L205.3,254.3L210.9,247L210.6,245.2L209,247.5L206.6,245.7L209.7,235.3L213.9,233.8L214.9,229.8L217.7,228.5L220.2,224.3L218.7,223.3L219.2,215L215.5,209.8L216.5,208.6L217.8,209.5L212,206.5L208.4,209.3L210,211.7L207,212.7L206.3,210.4L205.6,211.3L204,209.5L199.9,209.8L198.5,207.7L197.4,208.3L196.9,206L191.7,202.2L192.2,204.4L190.3,203.3L189.9,199.2L183.2,192.8L184.3,192.7L183.8,191.3L180.2,191.9L170.2,189L159.7,181L161,181.9L157.8,180.5L152.2,183.2L128,173.9L120.8,168.1L121.8,162.8L119.7,158.8L111.8,150.3L108.4,148.8L108.9,147.9L107.4,148.3L107.5,145.1L99.1,138.4L95.4,133.1L94.3,128.9L91.8,127.5L87.7,126.3L88.8,132.5L99.5,144.5L102.7,152.8L107,155.8L105,157.9L103.7,155.4L97.7,151.1L96.7,146.3L87.5,140.9L90.8,141.1L90.8,138.5L85.1,133.9L78.9,121.5L75.2,118.9L67.7,117L67.7,115.1L61.3,106.6L61.4,105.7L62.8,106.8L61.9,105L64.7,104.8L59.5,105L57,101.8L54.8,96.7L55.7,92.9L54.1,88.2L56,76.2L58.7,76.5L55.7,76L56.5,73.6L55.5,73.7L53.5,68.7L60.3,69.5L59,72.3L61.1,70.3L61,72.5L59.4,73L60.8,73L62.2,70L58.8,66L59.9,65.1L56.2,64.6L57.5,64.1L56.4,62.4L55.5,63.7L53.5,63.1L52.3,61.5L53,59.9L52.3,61.2L48.7,61.3L47.4,60.9L49.3,60.5L47.2,60.6L47.2,59.3L43,59L44,57.4L46.6,57L42.5,57.1L44,54.8L46.5,55.8L44.8,54.4L45.5,53.1L41.6,56.7L40.7,55.4L41.8,52.8L37.9,50.6L42.3,51.5L39.6,50.6L40.1,49.5L36.5,51.6L33.8,50L36.3,48.2L33.5,47.5L36.5,43.9L34.8,45.3L34.9,42.4L33.1,46.4L31.3,44.9L32.4,44.4L31.4,41.7L27.6,43.5L29.6,41.3L22.9,37.9L22.2,36.3L24.1,36.5L22.6,35.6L23.8,35.4L20.9,34.7L21.4,33.2L18.7,33.7L16.2,30L17.2,34.1L14.4,33.6L13.5,31.3L13.2,32.3L10.5,31.4L13.8,33.4L11.9,34.1L0.8,29.7L1.7,28.2L2.5,29.4L3.5,28.6L2,28L-1.5,29L-4.9,27.6L-14.5,27.9L-17.2,26.8L-16.4,25.7L-20.6,26.3L-23,25.4L-22,24.1L-27.6,24.9L-27.1,23.7L-29.9,25.1L-28.9,25.6L-30.2,26.3L-27.9,26.3L-29.5,28L-32.9,27.6L-40,30.8L-38.7,28.8L-40,29.2L-39.7,25.5L-31.7,24.9L-35.2,23.9L-32.7,22.8L-37.1,23.4L-40,24.5L-40,46.1L-40,-11.9L-40,-8.6L-11.3,-7.4L16.6,-2.4L14.3,-3.9L19.6,-5.9L21.4,-5.3L20.4,-4.4L36.3,-7.6L25.6,-4.4L23,-3L24,-2.6L28.7,-5L31.6,-4.2L34.6,-6L39,-6.1L43.1,-7.9L42,-9L50.7,-4.7L54.1,-7.5L55.6,-5.9L54.8,-4.8L62.8,-6.4L87.5,-3L91.1,-1.4L87.1,-0.5L86,0.3L87,0.6L104.7,0L112,2.6L110.3,3.2L114.6,5.6L112.9,3.6L115,3.9L112.1,0.6L119.9,-2.1L109.5,-1L118.4,-3.2L124.3,-0.2L131.9,0.9L143.8,1L145.6,0.7L144.8,-0.3L148.9,1.3L149.8,0.5L146.3,0.3L144.7,-1.3L154.1,-0.9L152.7,1.7L156,3.5L152.5,3.3L154.7,4.8L153.9,3.7L156.6,2.6L155.9,-0.1L162.9,-2.2L161.5,-3.5L158.9,-2.8L160.1,-4.6L163,-4.8L153.8,-6.4L152.1,-8.1L154.4,-9.4L152.7,-9.4L152.2,-10.9L155.5,-11.7L154.4,-12.5L156.8,-13.7L159.9,-13.2ZM192.8,9.6L194.2,8.9L202.8,11.7L203.4,13.9L209.1,14.7L206.3,15.9L198.4,13.5L191.1,17.1L189.8,15L185,15.5L188.1,13.5L189.7,7.6L191.7,7.7L192.8,9.6ZM149,-5.7L156.6,-2.9L151.9,-1.6L142,-3.2L145.1,-5.5L146.9,-5.1L146.3,-6.3L149,-5.7ZM89.2,-16.1L95.4,-17.5L100.6,-16.5L99.1,-15.1L104.3,-16.3L102.7,-17.5L105,-17.4L109.4,-15.9L112.7,-12.7L114.4,-13.6L111.2,-18L117.3,-18.2L121,-16.8L124.6,-12.5L124.2,-10.7L136.8,-6.3L128,-5.8L129.1,-4.2L132.5,-5.2L133.7,-4.1L129.9,-2.9L122.1,-3.2L116.7,-5L106.8,-2.4L94.1,-1.7L92.1,-4.2L82.2,-5L79.8,-7.2L99.3,-8.1L91.8,-9.4L78.4,-9.2L76.1,-10.6L86.4,-12.2L77.2,-11.9L76.2,-12.1L77.9,-12.8L73.5,-13.2L76.3,-14.9L75.7,-15.9L82,-17.7L89.9,-18.7L90.8,-17.4L89.2,-16.1ZM295.9,57.6L293.9,58.4L294.7,59.4L291.1,64.4L293.4,62.6L295.7,63.1L293.5,64.3L296.7,64.7L296.3,66.2L299.2,64.7L302.3,65.4L300.6,68.6L304.4,67.8L301.5,69.9L302.1,71.2L305,69.6L303.9,71.7L305.7,71.6L304.3,74.6L302.4,74.8L302.4,73L300.4,73.9L301.5,72L300.3,70.5L294.7,74L298.3,71.2L282.6,71.3L282.3,70.2L285.8,68.2L282.9,68L287,66.5L286.3,65.1L287.7,64.8L290.4,59.5L295.9,57.6ZM385.2,-40L450,-40L419.3,-40L423.5,-39.1L416,-37.3L413.9,-34L421.8,-34L418.4,-33.1L425.5,-32.4L425.8,-31.2L410.9,-30.4L420.5,-28.4L421.7,-25.1L412.2,-24.9L416.5,-24.8L417,-23.2L420.1,-24.4L422.5,-22.2L416,-21.4L413.2,-21.9L413.1,-23L411.8,-21.2L418.7,-20.5L417.8,-19.1L411.8,-18.4L400.7,-20.5L403.2,-19.3L393.5,-18L405.5,-18.9L412.9,-17.2L412,-14.4L405.8,-15.7L403.8,-17.6L396.7,-16.5L403.2,-17.2L403.7,-16L402.1,-15.2L413.1,-13.1L411.3,-11.8L413.9,-12.2L414.7,-8.8L411.7,-8.6L411.5,-10L410.6,-8.5L408.4,-8.6L404,-11.3L395.2,-12.7L399.9,-11.1L390.6,-10.5L391.8,-9.4L388.2,-8.6L396.8,-8.6L394.2,-7L400.6,-8.2L412,-7.1L397.3,-2.4L381.6,-0.2L376.9,-1.5L377.4,0L368.8,5.5L364.5,5.5L365.3,6.5L357.9,8.4L357,8L359.5,5.9L356.5,5.7L357.9,6.1L355.2,7L356.3,8L349.4,8.6L351.2,9.5L346.2,10.4L349.4,12.3L344.5,13L347.8,13.5L348.1,15L345.1,17.3L342.4,16.8L344.3,17.6L343.3,18.4L339.7,18.5L342.5,19L342.6,21.5L341,22L341.8,22.3L339.3,26.2L336.3,25.9L339.1,27.8L336.3,28.6L334.6,28.3L335.2,27L331.2,27.3L333.4,25.7L328.8,25.8L329.5,23.7L321.4,25.3L322.8,24.5L317.5,22.4L317.2,21.4L319.1,20.7L316.3,21L313.9,19.3L315.7,17.3L313.6,18.1L309.6,14L314.1,13.3L309,13.3L312.6,11.6L315,12.4L314.6,11.5L311.6,9.8L312.5,11.2L308.3,13.2L306.1,9.3L311.2,7.8L306.1,8.9L303.8,8.4L303.1,6.8L310.7,3.9L302.3,6.5L303,4.7L306.6,3.9L302.1,3.5L301.7,2L306.2,0.8L312.9,1.7L306.8,0.6L301.9,1.6L304,-0.7L310.8,-1.1L303.2,-1L304.4,-2.1L311,-2.1L312.2,-2.8L310.6,-2.6L311.2,-3.9L314,-4.1L311.2,-4.2L313.9,-7.1L307.1,-7.2L299.1,-9.4L312.6,-8.4L308.8,-10.5L311.4,-10.5L304.5,-11.1L308.8,-12.9L303,-12.5L304,-13.3L302.2,-15.3L301.3,-15.1L302.9,-13.6L301.1,-12.1L295.4,-12.4L298.1,-15.2L295.5,-14.6L296.5,-15.2L295.4,-15.6L298.4,-17.1L295.2,-17.5L296.5,-18.6L293.6,-19.5L294.6,-20.2L293.2,-21.5L289.7,-21.4L293.1,-22.8L285,-25.7L286.1,-26.3L285.2,-26.9L268.5,-29.2L250.9,-28.3L246.8,-29.4L251.6,-30.3L241,-31.8L257.6,-32.5L257.9,-33.5L247.3,-33.1L235.1,-35.7L239.2,-37.2L265.4,-40L254.8,-40L385.2,-40ZM552.9,30.3L555,30.1L554,31.1L546.7,32.8L549.2,33.3L546,41.2L541.5,41.5L539.6,44.1L535.1,44.1L533.6,41L535.1,39.8L529.4,33.7L529.9,31.3L527.9,30.9L527.1,28.8L525.6,31.5L523.5,31.1L518.6,34.5L513.6,34.8L509.6,32.8L509.6,31.5L512.3,31.5L510.6,31.2L512.5,29.6L508.1,30.9L508.3,29.5L514.5,26.2L508,29.3L508.2,27.7L509.9,27.6L508,26.4L509.8,25.6L507.9,25.8L507.5,24.4L516.6,23.8L508.6,24.1L507.3,21.4L513.6,21.5L508,20.4L518.3,18.4L513.6,18.5L516.5,17.2L520.2,18L518.6,16.9L520,15.4L525.1,16.1L529.8,14.7L525.2,15.7L523.7,14.7L530.2,10.6L534.6,9.7L532.4,9.2L535.6,7.2L534.7,6.6L539.1,6L535.9,6.2L536.2,4.8L544,2.8L540.5,2.6L542.4,1.5L544.6,2.3L541.8,0.7L546,-0.8L547.1,0.4L546.7,-1.1L551.4,-1.5L547.8,-1.9L553.9,-5.1L556,-4.6L555.2,-5.2L558.9,-6.3L558.7,-5L561.1,-6.8L560.4,-4.7L562.6,-5.3L562.2,-6.7L566.9,-6.4L564.7,-7.8L569.4,-8.3L571.7,-6.9L576.3,-10.5L580.2,-10L577.7,-7.4L582.8,-10.2L583,-8.4L586.4,-9.8L585.7,-10.5L588.5,-10.7L589.3,-10L587.6,-9.4L589,-9.3L588.7,-7.9L590.9,-10L598.2,-8.4L590.7,-7.5L593.9,-6.1L601.9,-6.8L605.5,-6L603.3,-5.2L607.1,-5L606,-3.7L615.5,-4.2L633.4,1L634.8,2.8L634.2,4.1L625.3,6.8L601.6,2.9L611.4,7.2L610.4,9.1L612.6,12.5L621,14.7L623.2,13.7L618,11.2L619.1,9.9L629.2,12L631.6,11.3L629.4,8.4L637.7,5.2L644.4,7L645.5,3.7L643.2,2.6L644.7,-0.9L641.7,-2.4L650.6,-1.7L653.4,0.5L647.2,2.1L652.7,4.2L656.8,3.6L657.6,1.5L660.6,0.4L673.4,-1.2L678.3,-3.5L680.7,-3.5L678.3,-3.2L678.8,-1.5L676.4,-0.9L682,-0.7L696.7,-3.5L697.8,-2.6L696.8,-1.6L699,-1.2L703.3,-3.5L700.6,-5.6L703.2,-6.5L714.7,-5.4L729.8,-1.2L732,-3.3L724.1,-5.4L725.5,-9.6L723.2,-10.8L728.9,-12.9L732.9,-17.3L740,-17.2L740,4.6L731.5,4.2L740,6.1L740,-34.1L740,233.3L740,155.4L740,209.7L740,160L739.9,165L736.7,165.1L731.4,160L735.6,159L736.7,157.2L733.8,158.3L730.9,157.3L729.5,155.5L730.7,154.5L728.8,155.4L726.5,154.4L722.5,148.5L704.9,150.1L692.3,148.2L690.7,147.7L688.5,143.1L681.3,145.2L670.6,140.5L665.3,132.3L663.4,132.9L661.5,131.2L660.9,132.9L657.9,133L658.5,134.5L657,135.1L660.8,141L665.5,144.7L665.1,146.6L667.5,151L668.5,147.1L670.4,147.3L669.6,152.8L672.4,154.1L679.5,153.4L687.4,145.8L688.2,152.4L690.3,154.3L695.7,155.7L699.4,159.9L694.7,166.6L692.5,167.1L692.3,171.4L688.9,172.4L687.3,175L684.2,175.5L682.7,178.4L674,180.4L672.8,183.2L660.3,188.8L643.8,193.8L641.3,191.6L639.3,184.7L639.8,180.4L638,177L632.7,168.9L627.5,164.6L624.6,155L621.4,153L613.1,139.9L611.2,139.8L612.4,134.6L609.8,140.8L603.7,133.3L604.3,136.8L615.2,154.2L614.3,154.8L614.9,157.7L619,160.9L621.1,172.1L625,174.7L628.3,183.6L634.1,186.8L641.7,194.7L638.9,197.7L641.1,197.5L645,201.3L647.3,201.5L665.4,197.6L667.8,196.1L669.4,196.6L668.6,201.4L669.8,201.6L668.3,201.8L667.9,205L657.9,222.3L631,247.2L627.3,254.3L625.8,259.2L628.4,262.6L627.6,267.6L629,273L632.1,275.3L631.5,283.4L632.9,289.8L629.5,295.5L621.3,299.5L617.4,303.7L611.3,307L614.4,316.1L614,322.6L604.8,327.8L605.1,331.9L603.3,337.7L594.9,347.6L587.5,353.7L579.5,357.1L568.9,357L560.1,359.8L554.2,357.7L552.5,352.9L554.1,351.8L553.7,349.1L542.4,330.1L540.6,316.6L531.2,301L531.1,293.4L533.9,285L537.9,280.4L538.5,276.7L535.5,269.7L536.8,267.3L533,259.4L535.7,258.5L532.8,258.3L531.2,254L523.7,246.3L521.6,242.6L523.3,243.4L520.5,240.1L522.5,239.2L522.7,236.8L525,237.3L522.6,236.1L523.7,236L522.9,234L524.8,227.2L523.9,223.8L521.5,223.7L518.9,220.8L519,222L514.8,221.5L514.2,222.6L513.7,221.5L514,222.7L511.3,223L509.2,221.1L509.4,218.8L508.2,218.6L509.1,218.4L505.5,215.8L502.1,215.5L503,214.9L494.6,216.5L483,221.3L478.8,219.3L471.5,219.8L463.6,222.8L461.1,221.9L446.3,212.1L443.5,208.5L444.9,207.8L443.9,208L442.1,203.3L436.1,198.7L437.2,197.4L435.7,196.8L437.2,196.1L434.2,196.7L431.3,194.3L432.4,193.9L431.3,193.8L431.4,191L436,190.9L432.5,191.3L431.8,188.9L428.6,186.4L432,182.9L433.7,176.6L432.2,170.2L433.3,167.2L430.9,164.2L430.2,165L434.4,154.5L437.8,151.5L439.4,146.4L442.5,144.4L444.7,140.3L449.6,138.9L454.3,135.2L456.2,132.6L455.7,128L457.6,124L465.8,119.1L469.3,112.7L471.5,112.3L473.8,114.8L479.6,114.1L483.3,115.2L494.4,110.2L503.2,108.9L508.5,109.7L512.7,108.2L517.7,109L523.9,107.3L526.4,109.4L528.9,108.9L526.7,111.1L528.9,114.7L525.2,118.3L526.1,120L533,123L543.1,124.6L545,128L556.3,132L560,130.2L560.4,125.2L565.7,122.7L577.1,126.1L578.3,127.6L591.8,130.1L598.8,127.4L604.1,129.3L610.7,127.4L615.9,117.1L615.3,110.9L616.6,109.2L611.5,109.1L604.8,111.9L599.3,109.1L597.3,109L596.6,111.1L593.9,111.5L591.4,109.5L586.4,109.6L588.8,108.4L585.4,108.6L586.4,107.9L584.7,106.2L585.3,105.1L582,104L582.5,102.8L585,103.4L583.7,102.5L584.1,99.6L581.4,99.9L581.6,98L583.6,96.6L591.5,96.6L594.5,95.3L592,93.7L599.4,94.1L606.8,90.9L612.5,90.8L617.4,93.5L624.3,94.8L630.9,94.6L635,93L636.2,91.1L635,88.4L618.2,80L621.8,79.2L622.8,77L624.7,76.7L622.2,74.8L624.8,74.7L627.2,72.6L615.4,74.8L612.7,76.6L613.3,75.5L612,76.3L612.6,78L614.1,79.4L618,79.1L617.4,80.3L614.2,80.2L608.7,82.6L607.1,82.1L607.4,80.2L603.8,79.1L607.6,76.7L601.4,76L600.4,75.1L604,74.8L602.2,74.8L601.2,72.8L601.6,74.7L597.8,75.1L593.7,78L593.5,81L591.3,80.6L590,85.7L586.2,89.4L591.3,94.5L586.2,94.6L581.7,97.7L583.8,95.8L577.9,94.5L573.2,95.4L575.2,97.5L573,96.8L573.8,98.1L569.2,96.3L571.6,100.9L570.2,100.4L570.7,101.4L569,102L574.1,104.5L574.1,106.1L572.3,104.9L570.6,105.4L572.2,107L569.5,106.6L571.1,110.4L569.5,109.2L568.5,110.3L567.3,108.4L566.6,109.4L563.9,105.4L566.4,103.9L571,104.4L564.1,103.8L562.7,101.9L563.9,101.4L557.9,97L558.5,91.7L549.2,86.1L545.9,85.7L540.9,79.5L538.5,81.1L537.7,77.8L533,78.9L533.4,83.2L537.5,85.5L540.9,90.1L546.6,91.4L545.7,92.7L554.6,97.2L554.2,98.6L549.2,96.4L547.8,98.9L550.1,101.5L546.2,105.2L544.8,104.9L546.7,101.7L544.9,98L529,89.6L525.7,84.2L520.7,82.5L511.4,87.2L504.2,85.4L501.4,86.8L501.4,91.2L492.5,95.1L488.9,99.7L490.7,102.3L482.6,109.3L474.7,109.5L470.3,111.9L466,107.5L458.5,108.4L459.7,103.5L457.6,102.7L459.2,101.2L456.8,102.2L459.6,95.4L459.6,90L457.9,86.9L463.1,84.8L483,86.3L484.8,85.5L486.2,78.6L488.1,80.5L485.8,78L486,75.9L482.7,74L482.5,72.7L483.9,72.7L474.9,70.6L473.6,69.9L475.2,68.9L473.5,68.1L485.2,67.7L483.5,64.1L491.5,64.9L490.7,64L494.9,62.7L496.2,59.7L504.8,58.1L502.1,57.6L505,57.8L504.1,56.3L506.7,52.7L509.4,51.6L515.2,51.5L515.2,50.2L516.7,50.1L519.7,51.1L520.2,49.4L524.2,50.6L520.3,48L521.4,47.1L520.2,44L518.5,43.4L518.6,39.9L522.2,39.5L521.9,38.3L518.9,39.4L520.2,38.1L527.1,35.9L526,39.8L528.2,40.4L523.6,43.8L524.5,47.3L528.5,47.7L528,49L529.9,49.2L535.6,47.6L541,50.3L538.4,48.6L540.3,49.3L553.3,46.1L557.9,47.6L563.9,43.3L562.1,45.6L564.2,45.7L563.6,39.8L566.1,36.5L568.9,36L572.8,38.6L575.3,37.6L575.9,33.8L573.2,33.7L572.2,30.8L595.4,28.4L589.8,25.6L570.6,28.6L570.2,27.3L568.6,27.9L569,26.7L565,25.9L565.6,22.4L563.9,18.8L565.4,16.8L578.8,10.5L578.7,8.8L576.2,7.5L568.4,7.5L564.9,9.4L564,11.2L565.3,12.4L562.7,14.5L550.8,19.4L551.7,20.2L550,22.5L550.4,25.5L556.5,28.6L552.9,30.3Z";
+const PJ=(lo,la)=>[(lo+140)*3.5,(68-la)*3.5];
+const cur=(pts,c)=>{const p=pts.map(q=>PJ(...q));let d=`M${p[0][0]},${p[0][1]}`;for(let i=0;i<p.length-1;i++){const p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2;d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}
+ return`<path d="${d}" fill="none" stroke="${COL[c]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-${c})"/>`};
+const clab=(lo,la,n,k,c,an='middle')=>{const[x,y]=PJ(lo,la);return`<text x="${x}" y="${y}" text-anchor="${an}" font-size="14" font-weight="700" fill="${COL[c]}" stroke="#fff" stroke-width="4" paint-order="stroke">${n}${k?`<tspan x="${x}" dy="16" font-weight="600">(${k})</tspan>`:''}</text>`};
+const CUR={gs:[[-79,25],[-77,31],[-71,36],[-62,40.5]],nad:[[-55,43],[-42,48],[-28,53],[-14,57]],can:[[-13,43],[-15,33],[-19,23],[-22,14]],neq:[[-20,12],[-35,12],[-50,12],[-62,12]],bra:[[-33,-8],[-35,-17],[-41,-26],[-48,-35]],cal:[[-128,48],[-127,40],[-123,32],[-116,23]],per:[[-78,-40],[-80,-30],[-81,-18],[-83,-8],[-89,-2]],neqp:[[-100,6],[-115,6],[-130,6],[-139,6]]};
+SK.curr={prompt:'<b>Currents of the Atlantic and east Pacific.</b> Draw an arrow for each current (red = warm, blue = cold) and stamp its name where it flows.',chips:['Gulf Stream','N. Atlantic Drift','Canary','Brazil','California','N. Equatorial','Peru'],
+ base:svg(`<rect width="700" height="400" fill="#d6e9f7"/><path d="${LAND}" fill="#e2d8b6" stroke="#a09470" stroke-width="1.2" stroke-linejoin="round"/>${ln(0,PJ(0,0)[1],700,PJ(0,0)[1],'#5a7a96',1.5,'5 5')}${tx(8,PJ(0,0)[1]-5,'equator','#456',13,'start')}${[['N. America',-100,45],['S. America',-60,-15],['Europe',14,50],['Africa',20,5]].map(([n,lo,la])=>tx(...PJ(lo,la),n,'#7a6f4c',14)).join('')}${tx(...PJ(-118,-30),'PACIFIC','#5a7a96',16)}${tx(...PJ(-25,-40),'ATLANTIC','#5a7a96',16)}${tx(350,396,'(simplified outlines)','#678',11)}`),
+ model:svg(cur(CUR.gs,'red')+cur(CUR.nad,'red')+cur(CUR.can,'blu')+cur(CUR.neq,'red')+cur(CUR.bra,'red')+cur(CUR.cal,'blu')+cur(CUR.per,'blu')+cur(CUR.neqp,'red')+
+  clab(-66,28,'Gulf Stream','warm','red','start')+clab(-36,39,'N. Atlantic Drift','warm','red')+clab(-24,29,'Canary','cold','blu','end')+clab(-40,20,'N. Equatorial','warm','red')+clab(-27,-20,'Brazil','warm','red','start')+clab(-128,17,'California','cold','blu')+clab(-120,-6,'N. Equatorial','warm','red')+clab(-86,-24,'Peru','cold','blu','end')),
+ checks:['Warm currents (red) go from the <b>tropics toward the poles</b>: Gulf Stream, N. Atlantic Drift, Brazil, N. Equatorial','Cold currents (blue) go toward the equator: Canary, California, Peru','The Atlantic loop in the north turns <b>clockwise</b>']};
+SK.time={prompt:'<b>Time scales.</b> Mark which part of this timeline is <b>weather</b> and which is <b>climate</b>. Add one example of each.',chips:['weather','climate'],
+ base:svg(`<rect width="700" height="400" fill="#fff"/>${ar(40,200,670,200,'blk',4)}${[[80,'1 hour'],[200,'1 day'],[320,'1 week'],[470,'1 year'],[620,'30+ years']].map(([x,l])=>ln(x,188,x,212,'#333',3)+tx(x,236,l,'#333',14)).join('')}`),
+ model:svg(`<path d="M80 170 L80 150 L320 150 L320 170" fill="none" stroke="#188a4a" stroke-width="4"/>${tx(200,135,'WEATHER: conditions right now (hours to days)','#188a4a',14)}<path d="M470 170 L470 150 L640 150 L640 170" fill="none" stroke="#188a4a" stroke-width="4"/>${tx(555,135,'CLIMATE: the usual pattern','#188a4a',14)}${tx(200,290,'"It rained 2 in. last night"','#188a4a',14)}${tx(555,290,'"Hilo is wet all year"','#188a4a',14)}`),
+ checks:['Weather covers <b>short</b> times (hours, days)','Climate is a <b>long-term average</b> (30+ years)','Gave a real example for each']};
+
+/* ================= quizzes ================= */
+const QZ={};
+QZ.press=[
+ {t:'PRESS',q:'Air is slowly sinking over a large region. Which weather fits best?',o:['Clear, calm skies','Thunderstorms','Steady drizzle','Rain and snow showers'],w:'Sinking air is squeezed and warms, so clouds evaporate. Sinking air means a High, which means fair weather.'},
+ {t:'PRESS',q:'Which pressure is most likely at the center of a Low? (Average sea-level pressure is about 1013 hPa.)',o:['984 hPa','1013 hPa','1030 hPa','1045 hPa'],w:'A Low is lower than the air around it, so its center reads below average. A High reads above average.'},
+ {t:'PRESS',q:'In the Northern Hemisphere, winds around a High blow…',o:['clockwise and outward','counterclockwise and inward','clockwise and inward','counterclockwise and outward'],w:'Highs spin clockwise and spread OUT as air sinks and flows away. Lows spin counterclockwise and spiral IN, then rise.'},
+ {t:'PRESS',q:'The forecaster says a Low will move over your town tomorrow. What should you expect?',o:['Clouds and rain or snow','Clear, dry weather','No change in the sky','Only fog'],w:'Low = rising air → cools → vapor condenses → clouds and precipitation.'},
+ {t:'PRESS',q:'Why do clouds form where air rises?',o:['Rising air expands and cools, so water vapor condenses','Rising air gets heavier and sinks','Rising air is heated by the ground','Wind pushes clouds up from the ocean'],w:'Pressure is lower higher up, so the air expands; expanding air cools; cool air holds less vapor, so the vapor condenses into cloud droplets.'},
+ {t:'PRESS',q:'At the surface, air moves…',o:['from High pressure toward Low pressure','from Low pressure toward High pressure','only north to south','only up and down'],w:'Air flows "downhill" from high to low pressure, like water. Earth’s spin bends it, which makes the spiral.'}];
+QZ.wind=[
+ {t:'WIND',f:mapFig,q:'Which letter marks where the wind is likely STRONGEST?',o:['A','B','C','D'],w:'A sits where isobars are packed close together. Pressure changes quickly over a short distance, so wind is strong.'},
+ {t:'WIND',f:mapFig,q:'Why is the wind probably weaker at B than at A?',o:['The isobars are far apart near B','B is farther north','B is over land','B is nearer the Low'],w:'Few, widely spaced isobars means pressure changes slowly with distance, so the wind is light.'},
+ {t:'WIND',f:mapFig,q:'What weather is most likely at C (the High)?',o:['Fair, with clear skies','Heavy rain','Thunderstorms along a front','Fog from a cold current'],w:'High pressure means sinking air, and sinking air clears clouds.'},
+ {t:'WIND',q:'What do all points along ONE isobar have in common?',o:['The same air pressure','The same temperature','The same wind speed','The same elevation'],w:'Iso = equal, bar = pressure. An isobar connects equal pressure.'},
+ {t:'WIND',q:'In a time-lapse, the isobars around a Low squeeze closer and closer together. What happens to the wind?',o:['It speeds up','It slows down','It stays the same','It stops'],w:'Closer isobars = steeper pressure change = stronger wind.'},
+ {t:'WIND',q:'Map 1 has an 8 hPa drop over 100 km. Map 2 has an 8 hPa drop over 400 km. Which map has the stronger wind?',o:['Map 1','Map 2','They are the same','You can’t tell'],w:'Same pressure drop in a shorter distance is a steeper gradient, so it has the stronger wind. The distance matters.'}];
+QZ.stn=[
+ {t:'STN',f:()=>stn(61,59,8,1004,'falling',135),q:'This station reads 61°F with a dew point of 59°F and a fully covered sky. What is most likely right now?',o:['Fog, drizzle or rain: the air is nearly saturated','Clear and very dry','Hot, sunny and dry','A dust storm'],w:'A 2° gap means the air is almost full of moisture. Small gap + overcast + falling pressure points to wet weather.'},
+ {t:'STN',f:()=>stnTable([['Las Vegas',97,41],['New Orleans',80,75],['Seattle',51,50],['Salt Lake City',64,28]]),q:'Which city has the BIGGEST gap between temperature and dew point, and what does that say?',o:['Las Vegas: very dry air','Seattle: very dry air','New Orleans: very dry air','Salt Lake City: the most humid air'],w:'Subtract in each row. Las Vegas = 56°, Salt Lake City = 36°, New Orleans = 5°, Seattle = 1°. A big gap means dry air, and a tiny gap means the air is nearly saturated.'},
+ {t:'STN',f:()=>stn(52,30,0,1026,'rising',315),q:'Pressure rising, clear sky, big temp–dew point gap, NW wind. What is moving in?',o:['A High-pressure system','A Low-pressure system','A warm front','A hurricane'],w:'Rising pressure + clear + dry = a High arriving. All three clues point the same way, and that is why they make good evidence.'},
+ {t:'STN',f:()=>stn(48,45,7,1002,'falling',135),q:'Pressure falling, clouds thickening, gap shrinking. What is coming?',o:['A Low or front with rain','A strong High with clear skies','Dry, sinking air','No change'],w:'Falling pressure means a Low or front is approaching. Shrinking gap means the air is getting moister.'},
+ {t:'STN',q:'A strip of High pressure sits just off a coast with a cold ocean current. What is the best explanation?',o:['Cold water cools the air above it; the cool, dense air sinks, making High pressure','Cold water makes the air rise quickly, making High pressure','City heat makes the air rise','Mountains force air to sink'],w:'Surface cools air → dense air sinks → High. This is why the coasts of Peru and Chile (cold Peru Current) are dry and foggy, not rainy.'},
+ {t:'STN',q:'A station’s pressure has fallen steadily for six hours. What does that suggest?',o:['A Low or front is approaching','A High is approaching','The Sun is setting','Nothing; pressure never changes'],w:'Pressure falling means lighter, rising air is on the way. Think Low → clouds → rain.'}];
+QZ.air=[
+ {t:'AIR',q:'A "cT" air mass is…',o:['hot and dry (continental tropical)','cold and moist','warm and moist','cold and dry'],w:'c = continental (land, dry). T = tropical (warm). So cT is warm + dry, like the desert Southwest.'},
+ {t:'AIR',q:'Meteorologists classify an air mass by its…',o:['temperature and moisture','pressure and wind','latitude and elevation','sky cover and rainfall'],w:'The two letters carry exactly those two ideas: moisture (c/m) and temperature (P/T).'},
+ {t:'AIR',q:'The "m" in mT and mP stands for…',o:['maritime (formed over the ocean)','mild','mountain','moving'],w:'Maritime = ocean, so moist. Continental = land, so dry. "c" means continental, NOT cloudy.'},
+ {t:'AIR',q:'A cold, dry air mass slides south over a warm lake and becomes warmer and more humid. This is called…',o:['air mass modification','a rain shadow','a sea breeze','a warm front'],w:'Air masses take on the characteristics of the surface beneath them.'},
+ {t:'AIR',q:'Where would a cold, moist (mP) air mass form?',o:['Over the northern Pacific Ocean in winter','Over the Sahara Desert','Over the Gulf of Mexico','Over central Canada in winter'],w:'Cold (polar) + ocean (maritime). The Gulf of Mexico is warm and moist (mT). Central Canada is cold and dry (cP).'},
+ {t:'AIR',q:'Where two different air masses meet, you get…',o:['a front','a High','an isobar','a rain shadow'],w:'A front is the boundary between two air masses of different temperature or moisture.'}];
+QZ.front=[
+ {t:'FRONT',q:'On a weather map, the triangles on a cold front point toward the east. What does this tell you?',o:['The front is moving east','The front is moving west','The front is not moving','The air behind it is warmer'],w:'Front symbols point the way the front travels.'},
+ {t:'FRONT',q:'After a cold front passes your town, what is most likely?',o:['Temperature falls, pressure rises, skies clear','Temperature rises, pressure falls, fog forms','Temperature stays the same and winds stop','Temperatures rise and drizzle lasts for days'],w:'Cold, dense air replaced the warm air, so temperature falls and pressure rises. The wind shifts and the sky clears.'},
+ {t:'FRONT',q:'Which front forms when a faster cold front overtakes a slower warm front?',o:['Occluded front','Stationary front','Warm front','Cold front'],w:'Overtaking = occluded. A stationary front is one that stalls.'},
+ {t:'FRONT',q:'A front stalls over your region and neither air mass is winning. Which forecast fits best?',o:['Cloudy and damp, with little change day to day','A sudden big drop in temperature tomorrow','A short burst of storms, then clear','Sunny for a week'],w:'Nothing is replacing anything, so the same conditions linger.'},
+ {t:'FRONT',q:'Why does warm air rise where it meets a cold air mass?',o:['It is less dense (lighter) than the cold air','It is heavier than the cold air','Clouds attract it','The cold air pulls it up'],w:'Cold air is dense and slides under. The lighter warm air gets pushed up, cools, and makes clouds.'},
+ {t:'FRONT',q:'At 3 PM, Town X is 84°F. Town Y, 50 miles away, is 58°F, and the wind direction shifts between them. Best explanation?',o:['A front lies between them','A High sits over both','A sea breeze','A rain shadow'],w:'A sudden change in temperature and wind direction over a short distance is the signature of a boundary between two air masses.'},
+ {t:'FRONT',q:'Which front is MOST likely to bring a narrow line of sudden, intense thunderstorms?',o:['Cold front','Warm front','Stationary front','High-pressure front'],w:'Cold fronts are fast and steep, so warm air is forced up quickly, giving tall storm clouds and heavy rain in a narrow band.'},
+ {t:'FRONT',q:'High wispy clouds thicken into gray layers, then steady drizzle falls for many hours. Which front is arriving?',o:['Warm front','Cold front','Occluded front','None; it is a High'],w:'The gentle slope of a warm front gives layered clouds and long, steady precipitation, then warmer weather.'},
+ {t:'FRONT',q:'Which statement is TRUE?',o:['A stationary front barely moves; an occluded front forms when a cold front overtakes a warm front','A stationary front forms when a cold front catches a warm front','An occluded front is one that doesn’t move','A cold front is where warm air pushes cold air away'],w:'Do not mix these two up. Stationary = stalled. Occluded = caught up.'}];
+QZ.mtnp=[{t:'WL',q:'<b>Predict.</b> Air at sea level starts at 24°C on the ocean side of a 3 km mountain, rises up and over, then sinks to sea level on the other side. How warm will it be at the bottom of the far side?',o:['About 33°C, warmer than where it started','About 24°C, the same','About 15°C, cooler','About 0°C'],w:'The air cools slowly while it rains (clouds release heat as they form), but it warms faster while sinking, with no cloud to slow it. It arrives warmer <b>and drier</b>. Try the simulator below to see the numbers.'}];
+const wlTable=()=>`<p class="hint" style="margin:0">Wind blows from the west. Sample data.</p><table class="dt"><tr><th>Pair</th><th>West side (inches/yr)</th><th>East side (inches/yr)</th></tr><tr><td>1</td><td>85</td><td>20</td></tr><tr><td>2</td><td>70</td><td>14</td></tr><tr><td>3</td><td>55</td><td>12</td></tr></table>`;
+QZ.mtn=[
+ {t:'WL',q:'Air must rise to cross a mountain. What happens to the rising air?',o:['It cools, vapor condenses, and clouds and rain can form','It warms and the clouds disappear','It stops moving','It reverses direction'],w:'Rising air expands and cools. Once it cools to its dew point, the vapor condenses.'},
+ {t:'WL',q:'Wind blows from the ocean in the west over a mountain range. Which place is most likely the RAINIEST?',o:['The west slope (windward)','The east slope (leeward)','A desert 200 km east','The center of a High'],w:'The windward slope is where the air is forced up.'},
+ {t:'WL',q:'Which describes the LEEWARD side of a mountain?',o:['Sheltered side where air sinks, warms and dries','Side facing the wind where air rises','Side with a sea breeze','Side that always gets the most rain'],w:'Leeward = away from the wind. The air has already lost its moisture and then sinks.'},
+ {t:'WL',q:'What causes a rain-shadow desert?',o:['Air loses its moisture on the windward side, then sinks and warms','A warm ocean current','Sinking air at a Low','A cold front that stalled'],w:'The mountain "uses up" the moisture. What is left is dry, and the sinking air warms, which makes it even drier.'},
+ {t:'WL',f:wlTable,q:'Which statement does the data support?',o:['In each pair, the west-side (windward) place gets more rain','Places close together get about the same rain','The east side of a range always gets more rain','The west side is wetter because it is closer to the Sun'],w:'Look for the pattern in every pair. The windward side is wetter in all three. The other choices are not shown by the data. Never pick an answer just because it sounds true; ask "what in the data shows that?"'},
+ {t:'WL',q:'City P is just west of a mountain range and is humid. City K, 150 miles east on the other side, is dry. Wind blows from the west. Why?',o:['P is on the windward side and K is on the leeward side','P is on the leeward side and K is on the windward side','K is in a valley','There was a flood in P'],w:'Windward = wet. Leeward = dry. Match each place to the wind direction.'}];
+QZ.brz=[
+ {t:'BREEZE',q:'During the day the land warms faster than the sea and the air above it rises. Pressure at the surface over land becomes…',o:['lower than over the sea','higher than over the sea','exactly the same','impossible to tell'],w:'Rising air leaves less air pressing down at the surface, so there is lower pressure.'},
+ {t:'BREEZE',q:'A breeze at the beach at 2 PM blows…',o:['from the sea toward the land (a sea breeze)','from the land toward the sea (a land breeze)','straight up','in a circle'],w:'The land is warmer then and has lower pressure, so air flows toward it. A sea breeze is named for the place it comes from.'},
+ {t:'BREEZE',q:'At 4 AM the land has cooled below the sea temperature. Which breeze?',o:['Land breeze, from land to sea','Sea breeze, from sea to land','No breeze is possible','A cold front'],w:'Now the sea is warmer, so it has rising air and lower pressure. Air flows from land toward the sea.'},
+ {t:'BREEZE',q:'Why does the breeze reverse between day and night?',o:['Land heats and cools faster than water, so which is warmer changes','The Sun moves closer','The tide changes','Wind is random'],w:'Water has a high heat capacity, so it changes slowly. Land swings up and down.'},
+ {t:'BREEZE',f:()=>chartFig(10,20),q:'This chart shows land warmer than the sea only from about 10 AM to 8 PM. Could a sea breeze be blowing at 3 PM?',o:['Yes, the land is warmer than the sea then','No, the land is cooler then','No, sea breezes only happen at night','Yes, but only at noon'],w:'Find 3 PM on the axis, then see which line is higher. Land above sea = sea breeze.'},
+ {t:'BREEZE',q:'Which condition makes a sea breeze LESS likely?',o:['A strong wind blowing from somewhere else','A sunny, hot day','Being near the coast','A large temperature difference between land and sea'],w:'A strong background wind overpowers the small local pressure difference.'}];
+QZ.curr=[
+ {t:'CURR',q:'A warm current flows along a coast. The coast will likely be…',o:['warmer and wetter than other places at that latitude','cool, foggy and dry','a desert','colder than inland areas'],w:'Warm water warms the air and adds moisture to it.'},
+ {t:'CURR',q:'A cold current flows along a coast. The weather there is most likely…',o:['cool, foggy and dry','hot and very rainy','hurricane-prone','warm and humid'],w:'Cold water cools the air, so the air sinks (High pressure). Fog forms when moist air chills, but sinking air gives little rain.'},
+ {t:'CURR',q:'Why are winters in northwest Europe milder than in places at the same latitude in Canada?',o:['The Gulf Stream and North Atlantic Drift carry warm water there','Europe is closer to the Sun','Europe has no wind','Europe is higher up'],w:'A warm current is a conveyor belt of heat from the tropics.'},
+ {t:'CURR',q:'The Atacama Desert on the coast of Chile and Peru is one of the driest places on Earth. Which type of current runs along that coast?',o:['A cold current (the Peru/Humboldt Current)','A warm current','No current','The Gulf Stream'],w:'Cold current → cold surface → sinking air (High) → dry. Same pattern as the High pressure along South America’s west coast.'},
+ {t:'CURR',q:'Which statement is correct?',o:['The Gulf Stream and North Atlantic Drift are warm; the Canary Current is cold','The Gulf Stream is cold and the Canary Current is warm','All Atlantic currents are warm','Ocean currents do not affect weather'],w:'Warm currents flow from the tropics poleward on the west side of an ocean. Cold currents flow toward the equator on the east side.'},
+ {t:'CURR',q:'Where does a warm current such as the Gulf Stream come from?',o:['The tropics, carrying warm water toward higher latitudes','The poles, carrying cold water toward the equator','The deep ocean only','Rivers'],w:'Warm = from the tropics.'}];
+
+/* sort games */
+const SORT={
+ curr:{t:'CURR',p:'Is each current <b>warm</b> or <b>cold</b>? Click to answer, and read the reason.',b:['Warm','Cold'],items:[
+  {s:'Gulf Stream',a:0,w:'Flows from the tropics up the U.S. east coast.'},{s:'North Atlantic Drift',a:0,w:'The Gulf Stream’s continuation to northwest Europe.'},{s:'Canary Current',a:1,w:'Flows south from cooler latitudes along Africa’s northwest coast.'},
+  {s:'Brazil Current',a:0,w:'Carries tropical water south along South America’s east coast.'},{s:'California Current',a:1,w:'Cold water from the north along the U.S. west coast, which means cool, foggy summers.'},{s:'North Equatorial Current',a:0,w:'It sits in the tropics and the water is warm.'},{s:'Peru (Humboldt) Current',a:1,w:'Cold water along South America’s west coast, making the coast dry.'}]},
+ wxclim:{t:'WXCLIM',p:'<b>Weather</b> or <b>climate</b>? Click your answer.',b:['Weather','Climate'],items:[
+  {s:'It snowed six inches in Denver last night.',a:0,w:'"Last night" is a specific time.'},{s:'Phoenix has hot, dry summers.',a:1,w:'A usual pattern.'},{s:'A thunderstorm knocked out power this afternoon.',a:0,w:'One event, one afternoon.'},
+  {s:'The Pacific Northwest has mild, wet winters.',a:1,w:'A pattern that repeats every year.'},{s:'Today’s high will be 85°F with a light breeze.',a:0,w:'One day.'},{s:'Florida is warm and humid most of the year.',a:1,w:'"Most of the year" = climate.'},
+  {s:'There was fog at the airport this morning.',a:0,w:'This morning.'},{s:'The Sahara averages under 10 inches of rain a year.',a:1,w:'An average over many years.'},{s:'The average July temperature in Boston over the last 30 years is 74°F.',a:1,w:'A 30-year average.'},{s:'A cold front passed through on Tuesday.',a:0,w:'A single event.'}]}};
+
+/* ================= explain prompts ================= */
+const EX={
+ press:{p:'Teach a friend: why does a <b>Low</b> usually bring clouds and rain while a <b>High</b> brings clear skies? Use the words <i>rising, cools, condenses, sinking</i>.',m:'In a Low the air rises. As it rises it expands and cools, and water vapor condenses into clouds, so rain or snow can follow. In a High the air sinks, which squeezes and warms it, so clouds evaporate and the sky stays clear.'},
+ wind:{p:'A friend says, “Wind is strongest where the pressure is highest.” Use isobars to explain what is wrong.',m:'Wind depends on how quickly pressure changes over a distance, not on how high the pressure is. Where isobars are packed close together the pressure changes quickly across a short distance and the wind is strong. Where they are far apart it is light.'},
+ stn:{p:'Write a 2-sentence forecaster’s note for a station with rising pressure, no clouds, a northwest wind and a big gap between temperature and dew point.',m:'A High-pressure system is moving in: pressure is rising and the air is sinking and dry (the large gap), so skies are clear. Expect fair weather.'},
+ air:{p:'What is <b>air mass modification</b>? Give an example and say what changes.',m:'It is when an air mass takes on the temperature and moisture of the surface it moves over. For example, cold dry air moving over a warm lake picks up heat and water vapor and becomes warmer and moister.'},
+ front:{p:'Describe what a town feels as a <b>cold front</b> passes (before, during, after). Then explain why a cold front’s weather is shorter and stronger than a warm front’s.',m:'Before: warm, muggy, falling pressure. During: a short burst of heavy rain or storms and a wind shift. After: cooler, clearer, rising pressure. A cold front is steep and fast, so the warm air is forced up quickly into a narrow band of tall storm clouds. A warm front slopes gently, so the rain is light and steady over a wide area for a long time.'},
+ mtn:{p:'Explain why one side of a mountain range can be a rainforest and the other a desert. Use <i>windward, rising, condenses, leeward, sinking</i>.',m:'On the windward side, air is forced up the mountain, cools and the vapor condenses, so clouds and rain form. By the time the air crosses the top it has lost most of its moisture. On the leeward side it sinks and warms, so clouds evaporate and it is dry, creating a rain shadow.'},
+ brz:{p:'Explain why a sea breeze changes into a land breeze at night. Use <i>warmer, lower pressure</i> and <i>land heats and cools faster</i>.',m:'Land heats and cools faster than water. In the day the land is warmer, so air rises there, giving lower pressure, and air flows from the sea to the land (sea breeze). At night the land cools below the sea temperature, so the sea is the warmer place with lower pressure, and the wind flows from land to sea (land breeze).'},
+ curr:{p:'Explain why northwest Europe has mild winters for its latitude, and why a coast with a cold current is cool, foggy and dry.',m:'Warm Gulf Stream and North Atlantic Drift water carries heat from the tropics, warming the air over northwest Europe. A cold current chills the air above it; the cool, dense air sinks (High pressure) so there is fog but little rain.'},
+ wxclim:{p:'Rewrite “It was a cold, rainy day in Seattle yesterday” as a <b>climate</b> statement. What did you change?',m:'“Seattle has cool, rainy winters.” I changed one time (yesterday) into a long-term pattern. Climate describes what is typical across many years.'},
+ final:{p:'Pick the idea you are <b>least sure about</b>. Explain it as if teaching it, then draw it in a sketch above.',m:'Look at your weak spots list at the top of the guide and the practice-test results. If you can explain the cause-and-effect chain without looking, you know it.'}};
+
+/* ================= mock test ================= */
+const MOCK=[
+ {t:'PRESS',f:swirlFig,q:'Which diagram shows surface winds around a LOW in the Northern Hemisphere?',o:['B','A','C','D'],w:'Low = counterclockwise and inward. A is counterclockwise outward, C is clockwise inward, D is clockwise outward. Panel B is correct.'},
+ {t:'PRESS',q:'Air pressure at the center of a High, compared with the surrounding air, is…',o:['higher','lower','the same','changing every second'],w:'A High is a center of higher pressure.'},
+ {t:'WIND',f:mapFig,q:'Which letter has the LOWEST pressure?',o:['D','A','B','C'],w:'D is at the center of the Low (992 hPa). Pressure rises as you move outward from a Low.'},
+ {t:'WIND',q:'Isobars are 25 km apart near Town P and 200 km apart near Town Q (same pressure drop). Which town is windier?',o:['P','Q','Same','Can’t tell'],w:'Closer isobars = stronger wind.'},
+ {t:'STN',f:()=>stn(45,25,1,1031,'rising',0),q:'What do the station clues indicate?',o:['A High is arriving: fair, dry weather','A Low is arriving: rain','A warm front is arriving','A hurricane is arriving'],w:'Rising pressure, nearly clear sky and a large gap means dry, sinking air.'},
+ {t:'STN',f:()=>stnTable([['Reno',90,30],['Houston',85,80],['Portland',55,53],['Denver',60,20]]),q:'Which city likely has the clearest, driest air?',o:['Reno','Houston','Portland','Denver'],w:'Reno has a 60° gap, Denver 40°, Houston 5°, Portland 2°.'},
+ {t:'AIR',q:'Which description fits a maritime polar (mP) air mass?',o:['Cool and moist','Hot and dry','Warm and moist','Cold and dry'],w:'Maritime = moist, Polar = cold. The mP air is cool/cold and moist.'},
+ {t:'AIR',q:'True or false: The “c” in cT stands for “continental,” meaning the air mass formed over land.',o:['True','False'],w:'Correct. It never means “cloudy.” The c means continental.'},
+ {t:'FRONT',q:'A line of tall thunderstorms passes, the temperature drops 15°F in an hour, and the wind shifts to the northwest. Which front passed?',o:['Cold front','Warm front','Stationary front','Occluded front only'],w:'Sudden storms plus a sharp temperature drop is the cold-front signature.'},
+ {t:'FRONT',q:'Which forecast best fits a stationary front over your town?',o:['Clouds and damp weather lasting for days','A sudden storm then clear skies','A heat wave','A sudden big temperature drop tomorrow'],w:'A stalled boundary means nothing is changing.'},
+ {t:'FRONT',q:'The triangles on a front point south. The front is moving…',o:['south','north','nowhere','up'],w:'Symbols point in the direction of movement.'},
+ {t:'FRONT',q:'Why does warm air get lifted at a front?',o:['It is less dense than the cold air','It is denser than the cold air','The Sun pulls it up','Clouds pull it up'],w:'Cold air is denser, so it wedges under the lighter warm air.'},
+ {t:'WL',q:'Wind blows from the ocean toward a mountain. The side facing the ocean is the…',o:['windward side','leeward side','rain shadow','front'],w:'Windward = the side that faces the wind.'},
+ {t:'WL',q:'Why is the leeward side of a mountain usually dry?',o:['The air already lost its moisture and is sinking and warming','The air is rising and cooling','The air is moving toward the Low','The leeward side has no wind'],w:'Sinking air warms and dries.'},
+ {t:'BREEZE',f:()=>chartFig(9,21),q:'Using this chart, is a land breeze reasonable at 3 AM?',o:['Yes, the land is cooler than the sea then','No, the land is warmer than the sea then','No, land breezes only happen at noon','Yes, but only if the sea is cooler'],w:'At 3 AM the red land line is below the blue sea line, so the sea is warmer and the wind goes land → sea.'},
+ {t:'BREEZE',q:'A breeze blows from the sea toward the land. It is called a…',o:['sea breeze','land breeze','front','trough'],w:'Breezes are named for where they come from.'},
+ {t:'CURR',q:'Which of these is a WARM current?',o:['Brazil Current','Canary Current','California Current','Peru Current'],w:'Brazil is warm. Canary, California and Peru are cold.'},
+ {t:'CURR',q:'A cold current along a coast most likely brings…',o:['cool, foggy, dry weather','hot, heavy rain','hurricanes','mild, wet winters'],w:'Cold water chills the air, which sinks (High), so it is foggy and dry.'},
+ {t:'WXCLIM',q:'Which statement describes climate?',o:['Winters in Minnesota are cold and snowy.','Snow fell last night in Minneapolis.','It is windy this afternoon.','Fog covered the lake this morning.'],w:'"Winters ... are" is a pattern.'},
+ {t:'WXCLIM',q:'Which statement describes weather?',o:['A tornado warning was issued at 4 PM.','Deserts get little rain.','Alaska is cold.','Hawaii is warm all year.'],w:'One event at one time.'}];
+
+const TODO={"low": ["Pick the ✏️ Pen or ➡️ Arrow tool.", "Draw <b>8 arrows</b> around the L. Ask: which way does the air spin, and does it go in or out?", "Pick the stamps “rising air” and “clouds & rain”, then tap near the center.", "Press <b>Show model answer</b>, compare, and fix in a different color."], "high": ["Pick the ➡️ Arrow tool.", "Draw <b>8 arrows</b> around the H. Which way does it spin, and in or out?", "Stamp “sinking air” and “clear & calm”.", "Show the model, compare, fix in a new color."], "side": ["Use ➡️ Arrow: draw arrows <b>up or down</b> over each column (LOW and HIGH).", "Draw the wind <b>along the ground</b> from one column to the other.", "Stamp “clouds” or “clear” on the correct column.", "Compare with the model."], "isob": ["Look: where are the lines <b>packed close</b>? Where are they <b>far apart</b>?", "Draw an arrow in each gap. <b>Longer arrow = stronger wind.</b>", "Stamp “strong” and “light”.", "Compare."], "mapread": ["Stamp “clear” or “clouds/rain” near the H and the L.", "Stamp “strong wind” where lines are packed together.", "Stamp “light wind” where there are almost no lines.", "Compare."], "mod": ["Use ➡️ Arrow to draw the air <b>continuing across the lake</b>.", "Stamp what happens to it: “warmer”, “more moisture”.", "Stamp “modified” at the right-hand end.", "Compare."], "fgcold": ["The dashed line is the moment the front passes.", "Use ✏️ Pen: draw the <b>temperature</b> line across the top box, left to right.", "Draw the <b>pressure</b> line across the bottom box.", "Compare with the model, then try the simulator below."], "fgwarm": ["Same graphs, but now a <b>warm</b> front.", "Draw temperature (top) and pressure (bottom). How is it different from the cold front?", "Compare."], "coldx": ["Outline the cold air as a <b>steep wedge</b> under the warm air.", "Draw ➡️ arrows showing the warm air being pushed up.", "Draw clouds and rain, and stamp labels.", "Compare."], "warmx": ["Outline the cold air as a <b>thin, gentle wedge</b>.", "Draw ➡️ arrows of warm air sliding up over it.", "Draw layered clouds and a wide area of rain; stamp labels.", "Compare."], "mtn": ["Use ➡️ Arrow: draw the air's path from the ocean <b>up and over</b> the mountain.", "Stamp “windward” and “leeward” on the correct sides.", "Stamp “clouds & rain” where air rises and “sinking” / “rain shadow” on the far side.", "Compare."], "brzchart": ["The dashed line is the <b>sea</b> temperature. It barely changes.", "Use ✏️ Pen: draw the <b>land</b> temperature as one smooth wave through the day. When is it warmest? Coolest?", "Scribble over the hours when land is <b>warmer</b> than the sea.", "Compare."], "brzday": ["Draw an arrow <b>up</b> over the warmer side.", "Add the arrow along the ground, the one aloft, and one <b>down</b> over the cooler side.", "Stamp L and H.", "Compare."], "brznight": ["Which side is warmer now? Draw the <b>up</b> arrow there.", "Complete the loop: ground, aloft, down.", "Stamp L and H.", "Compare."], "curr": ["Pick <b>red</b> for warm currents or <b>blue</b> for cold.", "Draw an arrow along each current's path.", "Pick a name stamp and tap beside its arrow.", "Compare."], "time": ["Use ✏️ Pen: draw a bracket over the part of the line that is <b>weather</b>.", "Draw another bracket for <b>climate</b>.", "Stamp the words and add one example of each.", "Compare."]};Object.keys(TODO).forEach(k=>SK[k].todo=TODO[k]);
+
+const NAP="M534.3,95.5L525.1,94.5L514.4,89.6L526.4,91L534.2,94.1L534.3,95.5ZM539.4,118.8L541.2,118.5L539.8,120.6L542.1,120.2L544.2,118.6L542.2,118.7L545.4,116.1L548.6,117.2L548.9,118.7L542.6,121.4L536.9,120.5L537.2,117.1L544,110.9L545.1,112.7L543.9,116.4L539.4,118.8ZM419.9,322.2L426.6,324.5L427.6,326.2L422.9,325.8L420.3,327.7L416.1,326.5L412,323L415.3,321.7L419.9,322.2ZM502.2,322.3L505.9,322.8L503.4,325.8L494.3,325.6L494.6,321.9L502.2,322.3ZM3.2,41.9L5.9,42L13.5,48.2L10.1,48.3L15,50.3L14.6,53.8L6.5,49.4L7.7,48.9L7.2,47.4L2.4,46L5.6,45L1.9,44.7L3.2,41.9ZM-7.2,34.4L-4.6,39.1L-5,42.8L-7.3,40.6L-6.5,39.4L-9.8,38.3L-8.9,36.8L-10.8,35.2L-13.4,36.9L-13.5,34.9L-10.7,33L-7.2,34.4ZM-5,28.4L-1.8,28.5L1.3,32.3L-2.3,29.3L0.7,34.3L-3.2,36.6L-4.5,36L-3.6,33.4L-6.9,27.2L-5,28.4ZM9.9,58.3L13.6,59.5L10.8,61.8L13.4,61.5L13.8,58.9L17.3,58.2L14.7,64.6L9.3,64.3L11.6,64L8.5,62.8L6.7,59.2L7,58L9.9,58.3ZM16.6,65.2L17.5,67.2L15,67.5L18.8,68.8L17.8,69.7L21.1,71.8L20.6,72.9L13.6,68.2L13.7,66.6L10.8,65.6L16.6,65.2ZM519.4,114.9L532.6,115.3L528.9,116.9L528.9,118.6L525.2,117.9L525.6,116.1L523.8,117.2L520.7,116.7L515.1,113.7L518,110.5L517.3,112.7L519.4,114.9ZM455,155.5L459.5,155L450,158L443.8,158.1L447.2,156L456.8,154.3L455,155.5ZM386,287.4L400.9,289.4L405,293L409.3,293.3L417.1,297.5L418.1,296.9L420.7,298.6L419.1,298.9L419.9,299.8L421.1,299L422.8,301L431.3,302.6L432.2,303.4L431.2,305.5L437.5,306L442.9,309.6L435.7,311.5L416.5,311.9L421,307.8L420.1,306L413.5,305.2L410.8,303L409,299L404.4,299.1L396,295.1L391.9,295.5L390.8,294L390.1,295.2L385.9,294.4L384.2,293.1L386.9,292.3L386,291L379.3,290.9L374.6,294.3L370.7,294.7L369.8,296.4L363.8,297.3L367.6,295.5L367.3,293.2L369.7,291.1L386,287.4ZM50.3,84.1L63,86.5L67.9,92.3L74,94.5L79.3,100.2L77.2,101.2L67.6,98.8L65.6,97.7L68,94.6L67.1,96.1L63,96.7L60.5,95.5L61.8,94.8L59.6,94.4L59.7,93.2L55.1,93.1L55.2,91.8L58.2,91.2L51,89.7L50,87.8L45.4,87.9L45.1,85.5L48.2,85.8L48.4,84.5L44,85.1L42.2,82.9L50.3,84.1ZM459.1,312.9L466.5,311.4L473.9,313.2L475.5,316L479.3,316.2L476.4,317.3L483.3,318.9L485.7,321.6L483.3,324L479,322.3L466,323.6L463,328.3L458.4,323.9L447.6,323.8L444.9,325.3L440.6,322.7L441.1,321L453,322.4L456.2,321L452.8,317.7L453.6,314.9L448.5,313.3L448.4,312.2L452.3,311.3L459.1,312.9ZM350.8,-40L519.1,-40L512.8,-39.6L525.1,-38.7L520.2,-35.7L531.9,-37.3L538,-34.4L531.9,-34.4L535.9,-32.7L533.8,-31.9L528.7,-32.6L529.8,-31.9L528.9,-31.3L532.9,-29.9L528.2,-29.7L530,-28.4L527.9,-26.9L522,-28.5L522.3,-27.4L520.6,-27.1L522.9,-26.8L522.7,-23.9L520.9,-21.7L515.4,-23.5L516,-25.2L513.9,-23.1L507.6,-27.9L514.7,-31.9L504.5,-29.6L505.7,-31.1L502.7,-30.6L495.9,-34.2L493.5,-33.8L494.1,-31.9L489.3,-33.1L494.4,-29.9L493.2,-29.1L482.9,-31.1L486.8,-30.2L487,-28.6L489.4,-27.9L488.9,-26.4L491.6,-27L494.9,-25.5L493.3,-24.8L498,-20.8L498.5,-22.2L501.6,-20.1L503.7,-21.4L507.4,-20.2L508.6,-19.5L506.7,-18.5L510,-18L506.3,-17L509.3,-15L513,-15L512.1,-14.2L515,-12.6L513.8,-12.4L514.2,-9.4L513.1,-9.2L509.2,-13.1L510.1,-9.3L513,-6.8L509.4,-6.9L509.8,-4.6L501.5,-8.2L500.1,-7.6L498.4,-9.4L498,-7.9L489.2,-12.8L490.2,-10.5L481.7,-12.6L487.4,-8.7L503.3,-1.5L502.8,0.6L500.8,1L483.7,-2.1L476.5,-5.7L465.4,-7.4L466.6,-8.3L463.6,-7.9L458.9,-10.5L463.4,-11.7L456.7,-12.8L457.5,-14L455.1,-13.5L448,-17.8L449.4,-19.1L443.5,-17.9L439,-20.9L437.2,-20.5L438.9,-18.5L431.3,-18.7L422.9,-16.6L414.1,-18.5L412.9,-19.7L413.7,-21.8L419.1,-23.7L419.4,-25.6L430.5,-23.9L433.3,-21L434,-22.3L430.7,-24.4L447.3,-25.8L440.8,-30.6L456.1,-38L457.1,-39.1L454.5,-40L350.8,-40ZM293.7,-40L341.8,-40L337.7,-40L344.1,-39.6L345.4,-38.3L349.7,-40L390.3,-40L380.7,-40L390.2,-40L388.9,-37.7L374.4,-32.3L366,-36.8L362.3,-36.7L368.3,-34.7L371,-31.2L365.4,-31.1L358.1,-33.8L350,-33.5L350.1,-32.3L355.5,-30.5L345.6,-24.8L340.6,-24.8L327.5,-29.1L315.2,-29.3L326.2,-28L333.2,-24.8L347.8,-23L339.6,-16.2L334.3,-14.7L331.5,-15.6L332,-14.6L325.3,-15.8L326.7,-14.5L324.4,-14.6L325.5,-13.4L323.8,-12.2L308.3,-13.2L298.2,-15.9L299.3,-13.8L309.6,-12.5L307.4,-11.5L312,-12.6L318.4,-10.7L320.3,-9.6L320.4,-7.9L314.9,-5.9L308.1,-6.1L311.3,-4.4L306.7,-4L305.1,-2.8L306.9,-1.2L301.9,-2.7L304.1,-1.6L299.1,0.4L301.1,1.7L296.6,3.8L290.4,11.1L290.2,20.2L288.9,21.7L293.9,24.3L293.5,27.4L295.1,24.1L302.1,24.2L307.6,34.6L304.9,37.6L321.2,35.3L334.3,38.4L344.2,44.2L357.6,47.4L361,49.2L359.9,51.2L362.1,49.7L370.7,49.5L381.9,51.3L383.2,53.2L381.7,57.4L383.8,60.5L382.6,66.4L387.8,70.8L386.1,72.3L388.8,72.5L395.2,76.5L396.3,78.5L393.3,80.5L398.8,79.3L404.4,83.2L401.5,80L404.5,76.8L407.7,79.9L409,77.7L407.1,75.7L411.1,72.1L406.3,61.7L407,59.2L401.7,54.2L416.1,49.6L423.6,44.4L425.2,41.7L425,35.7L422.6,31.4L410.6,24.6L416.2,19.4L416.4,17.2L419.2,17.9L418.2,17.1L419.7,14.6L417.5,14.1L418.4,13.7L416.8,11.6L418.1,10.8L415.9,10.1L417.4,8.8L413.1,8.7L418,3.3L414.2,1.2L413.4,-2.1L419,-4.2L430.6,-2.3L431.6,-1.8L430.8,-1.3L434.1,-2.3L439.3,-0.9L446.2,-3.5L453.7,-0.9L453.1,1.2L457.1,1.2L458.5,2.4L457.2,3.1L461.5,2.8L459.9,4.1L463.1,6.2L471.5,6.9L473.7,8.5L477.3,7.1L478,8.5L475.4,11.2L476,14.2L468.8,14.6L475.6,15.4L476.7,17.2L476,19.7L478.5,20L477.1,23.2L475.2,22.5L472.5,24L483.2,22.9L485.6,24.1L486.7,26L485.8,28.4L480.7,30.3L485.3,29.2L488.2,26L489.2,27.4L487.9,28.6L490.2,26.6L490.8,29.7L491.6,28L500.5,23.7L503.2,26.4L502.9,23.5L507.8,21.8L505.4,20.6L507.6,19.9L507.1,18.7L510.3,19.3L507.6,18.2L507.4,16.5L510.4,16.5L509.3,15.5L512,12.4L514.3,12.8L514.9,13.5L512.3,14.7L515.9,14.3L516.3,16.7L517.6,16.1L519.8,18.4L518.4,19.4L522.3,20.8L518.2,21.8L523.6,21.7L523.3,23.2L526.3,24.6L521.4,27.2L528.4,26.1L523.5,29.5L529.2,28.5L533.1,30.3L533,32.5L529.1,33.4L533.4,33.9L533,35.2L537.7,36.9L537.4,39.4L529.1,38.5L534.7,40.5L533.2,41.3L537.1,41.7L534.9,42.7L537.5,42.8L536.9,44.4L545.1,46L546.2,48.2L543,51.4L549.4,49.5L551.8,50.5L548.8,53.2L553.1,50.3L556.6,53L562.7,52.7L566.8,54.8L557.7,58.8L544.7,61.8L546.9,63L545.2,64.6L557.6,59.4L562.9,58.5L560.1,57.7L566.7,58L568.8,60.7L565.9,62.1L567.3,63.1L573.3,60.9L577.5,63.1L578.7,69.2L574.8,70L579.1,70.5L577.1,71.1L579.6,72.6L570,78L558.6,79.2L547,86.9L534.8,88L527.5,86.6L499.5,87.2L496.2,88.8L493,93.6L486.3,94.7L476,102.1L466.1,100.2L474.6,102.3L473.6,105.5L464.2,112.5L457.3,114.3L451.5,116.8L447.9,120.3L441.7,121.9L444.2,123.2L438.8,125.8L447.3,122.7L450.2,118.3L459.5,113.7L469.8,110.8L477.5,103.8L486.6,99L506.7,94.2L516.1,96.8L516.5,97.6L514.2,97.4L516.2,98.5L515.4,100.5L508.7,103.4L503.7,102.2L498,103.4L504.3,104.3L506.1,106L510.6,104.7L512.8,105.6L508.2,110.3L511.8,110.6L511.3,111.8L514,116.6L518.6,117.2L517.6,118.2L520.2,119.5L527.2,121L533.1,119.4L537.6,121.6L538.1,122.5L536.8,123.1L540,123.6L520.9,128.1L520.9,129.6L518,128.4L515.9,129.1L516,130.7L507,136.8L502.3,134.6L501.8,132.1L504.2,129L502.5,129.5L514.7,123.3L517,125.6L517.3,124.2L522.7,123.1L511.5,123.2L515.7,119.6L513.3,118.8L512.2,121.1L504.1,124.2L502.4,123.5L503,122.7L499.9,125.1L494.9,124.5L495.9,127.1L488,130.4L485.1,129.4L484.5,131.3L482.4,130.7L482.8,129L479.3,133.3L472.3,134.9L467.5,141.9L469.1,143.4L465.9,145.5L468.1,146.3L470.4,149.8L473.6,149.3L472.8,147.4L474,150.4L468.7,151.4L468.4,150.1L465,151.8L465.1,149.9L463.3,149.5L462.3,152.6L452,153.3L444.1,157.2L444.2,153.6L444.5,156L442,158.9L444.2,159.8L443.4,164.4L443.3,163L437.2,170.6L437.4,169.1L432.7,166.6L433.5,164.4L436.1,162.9L433.2,164.4L432.4,166.7L436.3,174.4L429.7,183.9L431.7,177.9L430.3,177.8L430.2,174.9L427.2,174.4L427.2,173.2L429.1,173L426.7,172.3L428,171.3L426.8,170.9L428.2,169.6L427.5,168.8L430.1,166.4L425,168.2L426.3,174.9L424.3,173.6L426.7,177L420.1,174.6L421.6,171L419.5,174.7L427.2,178.4L425.6,180L421,176.4L426.9,180.8L427.3,182.4L425.8,183L423.6,181.3L427.1,184.6L419.9,182.6L424.2,183.7L425.6,185.8L429.2,185.6L432.6,193.7L429.6,187.5L430.5,191.6L428.1,190.3L425.1,192.3L423.8,190.7L423.8,192.7L428.7,192.6L428.6,194.7L430.3,192.7L431,193.6L427.9,197.2L421.5,195.9L425.4,197.8L423.4,199.9L421.3,198.7L422,199.6L425.8,199.9L425.9,201L419.6,202.7L418.7,201.8L419,203.3L414.9,207.6L414.7,205.9L414.3,207.9L408.2,209.2L405,213.6L400,217.1L394.9,218.2L396.1,218.9L395.3,219.9L393.7,218.7L394.5,220.4L391.4,222.9L388.8,228.5L390.4,238.3L395.7,248L396.2,252.3L395.1,247.7L394.5,249L393.4,246L394.1,248.8L399.2,260.4L398.7,267.6L396,272.1L391.4,272.8L391.2,271.5L392.6,271.8L389.5,267.7L386.9,266.5L385.1,262.8L386.1,261.3L384.5,262.3L384.7,259.3L382.7,260L379.5,255.3L381.8,252.8L380.1,251.7L379.9,253.7L378.6,252.7L380,245L369.7,236L360.2,239.2L357.6,235.9L358.1,234.7L356.7,235.5L351.8,233.8L354.3,233.8L353.3,233.2L346.3,234.3L347.8,232.6L345.7,234.3L340.4,235.1L342,234.6L340.3,231.7L339.4,234.1L333.7,233.7L328.6,235.6L323.1,234.7L322.5,235.8L324.3,236.6L327.5,235.5L327,236.7L328.3,237.5L330,236.5L330.4,238.1L327.7,239.6L332.9,242.7L331.8,244.1L330.2,244.3L329.7,242.8L324.4,240.2L324.6,243.2L321.9,242L320,243.2L316.1,242.1L317.1,241.8L316.4,240L311.6,238L308.9,240.1L302.1,238.4L297.3,238.8L297.2,236.9L296.8,239.1L290.4,241.4L292.1,240.1L290.2,240.1L290.5,238.7L288.4,239L289.4,241.5L282.3,246.9L279.5,248L281.1,246.9L276.5,246.4L278.1,248.2L272.6,250.5L273.3,251.7L270.6,252.8L271.7,254L270.6,256.6L268.1,255.6L270.2,257.2L270.6,262.8L272.8,266.2L268.9,278.3L267.5,291.4L268.2,295.2L271.5,299.2L270.8,301.4L271,299.2L268.2,295.8L272.4,305.5L277.8,311.8L281.8,319.5L287.3,320.4L292.6,324.4L307.5,320.6L311,320.3L311.4,321.7L314.2,322.2L316.2,321L315,319L320.1,315.6L323,303.3L336.9,299.2L345.9,300.1L345.1,299.2L347.5,299L349.1,300.3L349.2,303.4L342.7,313.5L344.7,313.9L342.9,315.6L344.1,316.1L341.5,323.6L340.2,319.4L337.8,322.9L339.8,323.9L338.1,335.7L333.8,341.2L335.9,342.1L336,340.8L339.4,342.6L342.6,341.1L348.5,342.2L352.6,342L355.3,340.2L362.8,340.5L368.1,341.7L371.7,344.6L369.3,344.8L371.8,346.2L373.7,346.2L372.6,345.1L374.7,346L376.2,347.9L374.3,349.1L376,352.7L373.7,357.1L373.6,367L373,364.7L371.8,366.3L372.4,369.8L371.3,371L372.6,372.6L371,375.2L374.8,382.5L384.2,392.7L386.4,392.5L385.6,391.2L388.2,393.5L391.7,393.6L402.7,387.8L406.2,388.2L415.7,391.7L423.4,400.1L422.4,395.4L429,389.5L431.9,388.9L432.6,383.3L431.4,383.7L434.8,379L437.8,376.6L441.6,377.4L440.2,378.4L441,379.1L442.9,375L449.1,375.2L456.8,370.8L457.8,368.6L462.5,366.8L465.2,369.7L459.1,373.2L461.8,379.9L458,386.2L461.1,391.7L465.6,389.6L465.6,386L462.4,380.2L462.7,377.7L472.9,373.6L475,373.9L475,372.4L472.2,372.8L471.5,370.8L473.6,368.7L476.3,373.8L482.3,374.2L485.5,376.2L487.4,381.2L501.4,380.1L504.3,382.9L509.6,384.3L520,381.1L515.8,380.1L533.7,379.3L526,380.9L527.7,382.7L527.3,384.4L528.7,383.3L530.4,386.4L532.2,385L534.8,387.5L535.8,385.6L541.7,389.5L538.4,395.2L535.6,395.2L538,396.6L546.4,395L556.4,401.6L558.9,404.6L557.4,411.5L559.3,408.1L562.5,408.6L568.1,413.1L568.5,417.9L570,414.5L578,416.6L578.5,414.7L589.4,415.1L591.6,415.8L590.8,419.1L593.1,416L600.1,418.7L604.7,422.2L604.4,423.5L606.4,423.9L606.8,426.6L608.1,424.5L609.4,428.7L610.2,426.9L611.8,427.5L615.8,440L622.5,440L601.9,440L734,440L389.7,440L414.2,440L419.2,434L421.2,429.8L419.8,430L419.7,428.8L419.1,429.6L417.9,427.6L419.7,423.9L417.8,417.8L420,416L418.3,413.1L419.1,410.1L411.6,400.3L413.3,396.7L416.2,398.6L413.7,395.9L411.4,395.9L411.4,397L407.3,392.7L403.7,392.2L401.4,395.2L396.2,398L399.5,403.3L393.3,405.4L391.7,400.3L390.2,402.4L386.8,398.6L379.8,397.2L378.3,399.1L375.3,394.7L373.9,394.4L375.2,396.6L372.9,396L371.9,391.1L365.7,388L364.7,385.5L360.9,383L363.4,386.1L362,387.7L358,385.5L356.3,382.6L357.7,380.1L355.9,378.2L357.1,376.7L342.9,363.3L343.5,362.3L345.3,363L344.2,360L341.8,359.6L340.2,361.4L335.3,360.5L336.6,361.2L322.1,355.9L315.4,355.3L293.2,338.3L296,340.3L289.3,337.3L288.4,338.3L290.1,338.8L277.4,343L268.2,340.6L260.8,336.4L245.3,331.5L237.4,325.9L226.1,323.2L222.6,319.5L215.1,315.9L211,311L209.6,307.9L212.7,306.5L210.8,304.8L212.8,302.5L213.1,299.8L209.8,296.1L208.7,291.4L200.3,282.1L194.1,277.7L195.9,278.5L196,277.6L192.8,276.6L190.3,273.2L192,273.3L186.6,269.8L184.8,270.2L185.8,268.4L183.5,269.4L182.2,268.4L181.9,266.2L184.1,264.5L183,262.4L174.1,256.6L173.7,252.6L169.3,251.8L161.6,244.1L155,232L154.8,227.9L141.1,222.7L143.3,235.6L156.4,248.5L157.4,252.9L160.4,255.1L163.8,261.4L165,262.1L164.3,259.9L166,261.2L168,268L172.5,274.8L172.7,278.7L174.9,280.5L175.4,278.7L177.4,279.9L181.9,285L181.6,287L177.6,289.4L174.9,284.1L162.3,275L162.3,269.6L160,264.8L155.2,262.1L154.2,259.4L151,261.1L140.6,253.6L145.8,252.5L147.5,254L146,252.1L147.6,248.4L141.1,241.6L135.6,238.6L132.7,230.8L128.3,225.2L128.6,223.1L124,217.1L123.4,213.9L117.8,209.3L115.4,209.1L114.7,207.1L98.8,202.9L98.7,198.9L89.7,190L90.2,186.1L85.9,183.5L85.1,181L85.5,179.1L88.3,181.5L86.5,177.5L92.3,177.2L85.9,176.5L84.9,178.9L81.4,177.7L82.1,176.1L76.2,170.9L75.2,164.5L71.6,160.9L73.5,152L70,142L72.9,135.5L74.1,116.8L79.8,117.3L73.5,116.3L74.8,113.5L73.2,112L75.2,111.3L73,111.3L68.7,100.8L83,102.6L83.9,104.5L80.4,108.4L84.9,104.2L84.5,108.8L82.7,108.5L81.2,110L84.2,109.9L86.2,108.3L87,103.5L83.9,100.3L85.1,99.9L84.8,98L79.9,95.1L82.3,93.2L79.4,93.7L80,91.2L77.5,93.3L74.4,92.2L74.1,90.8L75.4,91.9L77.1,91.2L74.9,90.7L74.9,87.5L73,90.3L68.8,89.1L66.2,85.7L67.6,82.3L66.2,85L63.1,85.1L62.6,84L61.9,85.4L58.5,85.1L55.9,84.5L59.9,83.6L55.4,83.8L56.4,82.6L55.4,81L51.4,82.4L46.6,80.3L48.7,76.9L54.1,76.2L49.3,76.2L46.9,77.9L45.5,76.4L45.9,72.6L48.6,71.4L53.9,73.6L50.4,70.6L51.7,67.8L45.6,72.1L43.6,75.6L41.8,72.8L44.8,70L42.4,71.3L44,67.3L41.7,67.9L40.5,65.6L35.7,62.7L38.1,61.4L37.7,62.5L44.9,64.6L39.4,62.5L38.7,61.1L40.5,60.3L37.3,60.4L32.8,64.7L27.1,61.2L29.3,58.2L32.4,57.5L29,57.9L26.4,56.1L32.9,48.4L31.1,47.7L29.2,51.4L29.4,45.2L29.3,49.6L25.6,53.7L23.3,53.2L21.8,50.6L24.1,49.4L21.3,44.7L22,43.7L16.4,45.3L15.2,47.7L13.9,47.6L13.3,46.2L16,43.2L18.1,42.9L13.5,41.3L8.7,36.6L4,35.7L2.6,32.2L6.5,32.8L3.4,30.8L6,30.5L2.1,30.8L-0.2,29.1L0.9,25.8L-1.5,27.9L-5.7,26.2L-10.1,19.1L-11.1,20.7L-8.4,27.9L-14,26.6L-15.1,23.5L-13.5,23L-15.9,21.8L-16.5,23.9L-22.2,22L-22.6,23.1L-15.3,26.2L-19.3,27.8L-33.4,21L-39.5,19.4L-40,15.1L-39.1,17.7L-38.6,16.1L-36.9,16L-40,14.7L-40,16.9L-40,5.8L-40,20.8L-40,3.7L-40,53L-40,-40L189.8,-40L193.1,-38.2L188.7,-37.7L197.9,-32.5L194.3,-36.7L198.6,-36.1L197.7,-37.8L195.1,-40L192.6,-40L209,-40L187.1,-40L281.4,-40L278.5,-40L283.3,-39.3L282.8,-38.4L285.5,-38.2L285.5,-37.1L278.1,-37.3L282.7,-34.2L280.9,-36.5L285.6,-36.6L286.7,-38.9L283.8,-40L300.2,-40L277.1,-40L293.7,-40ZM394.2,68.5L384.5,66.2L391.2,65.1L394.2,68.5ZM384.8,-7.1L384,-4.8L377.3,-1.6L372.2,-1.2L370.6,-3.1L374.6,-6.7L384.8,-7.1ZM581.2,77.4L577,79L578.7,81.2L571.8,88.7L571.1,91.7L575.9,87.9L576,89.2L580.9,88.9L576.2,91.6L578.2,91.2L576.6,92.9L582.1,93.4L582.9,92.4L582,95.6L588.3,92.3L588.7,93.8L594.8,93.8L595.2,95.2L590.8,97.8L594.2,98.7L591.2,100.7L599.2,98.9L598.4,100.6L593,103.5L594.7,103.5L593,105.2L594.4,106.2L600.4,102.8L598.1,107.2L601,105.3L602,106.9L598.9,113.4L595,113.7L595,109.9L590.7,111.9L593.1,107.7L590.6,104.6L588.4,108L588.5,107L585.7,108.2L582.3,111.7L578.8,112L577.8,110.9L586.2,106.1L581.9,106.1L580.3,107.6L576.3,107.3L578.2,106.6L578.3,104.9L571.5,106.8L559.9,105.6L553.1,106.3L552.5,104.1L560,99.7L553.8,99.5L556.2,98.1L557.1,99.2L559.4,95.6L562.5,96.3L562.5,94.5L560.8,93.3L563.9,92.6L562.9,91L569.5,81.3L577,77.2L581.2,77.4ZM740,-40L738.5,-34.4L731.2,-31.5L726.2,-32.9L727.9,-30.6L722.4,-28.3L721.3,-29.7L720.3,-28L717.3,-28.6L710.7,-26.9L712,-29.4L715.7,-31.9L709.2,-32.5L712.2,-31.5L709.4,-28.9L706.5,-29.7L708.9,-27.5L694.3,-26.3L698.7,-24.7L696.1,-23.2L687.6,-22.9L688.5,-21.2L690.7,-21.6L694.3,-18.4L689.8,-16.4L683.9,-17L691,-15.8L691.5,-12.8L687.8,-11.2L685.3,-7.9L679.5,-8.9L683.5,-7.2L681.5,-5.5L673.8,-5.3L679.7,-4.2L678.4,-1.1L680,1.1L676.5,2.1L678.2,2.8L675.5,9.1L673.1,10.9L666.6,10.4L671.8,11.9L672.5,14.3L671,15.3L666.3,14.6L668.5,15.8L666.7,16.2L662.9,15.4L664.3,12.8L661.5,14.7L655.8,13.3L655.9,12L660.4,9.9L655.8,11.5L650.9,10.2L650.1,9.1L652.2,5.8L644.7,8.8L634.6,8.8L638.1,7.4L633.5,7.4L633.2,6L629.6,5.3L626.9,3L626.2,0.8L630.3,-0.6L624.4,0L624.9,-1.7L619.2,-3.5L619.4,-5.3L623.1,-7.7L618.7,-6.1L610.2,-13L610.1,-14.8L619.7,-16.4L609.9,-15.6L609,-16.3L611.2,-18.2L618,-19.9L621.5,-18.1L620.7,-20L617.8,-20.5L614.5,-23.7L615.8,-20.3L612.6,-19.5L612.3,-20.4L608,-16.5L606.3,-17.4L604.9,-23.3L602.8,-24.6L613.5,-27.9L604.2,-25.6L597.9,-26.6L598.6,-29.4L596.8,-30.1L612.5,-36.1L599.1,-31.1L594.9,-30.7L596.3,-34.4L603.9,-36.1L594.3,-36.9L592.9,-38L593.5,-40L619.4,-40L452.7,-40L740,-40Z";
+const PJ2=(lo,la)=>[(lo+134)*7.4,(62-la)*7.4];
+const naBase=()=>`<rect width="700" height="400" fill="#d6e9f7"/><path d="${NAP}" fill="#e2d8b6" stroke="#a09470" stroke-width="1.3" stroke-linejoin="round"/>${[['CANADA',-103,54,'#8a7f6a'],['UNITED STATES',-98,40,'#8a7f6a'],['MEXICO',-102,23.5,'#8a7f6a'],['Pacific Ocean',-128,32,'#5a7a96'],['Atlantic Ocean',-52,38,'#5a7a96'],['Gulf of Mexico',-90,24.8,'#5a7a96']].map(([n,lo,la,col])=>tx(...PJ2(lo,la),n,col,14)).join('')}`;
+const NAZ={cP:[[...PJ2(-105,56),62]],cT:[[...PJ2(-108,29),36]],mP:[[...PJ2(-128,48),46],[...PJ2(-50,53),46]],mT:[[...PJ2(-90,26.5),34],[...PJ2(-68,26),44]]};
+/* ================= interactive labs ================= */
+function spin(host,mode){
+ const low=mode==='low',cx=200,cy=170,deg=k=>{const th=k*Math.PI/4,st=low?1:-1,sr=low?-1:1;return(Math.round(Math.atan2(-st*Math.cos(th)+sr*Math.sin(th),st*Math.sin(th)+sr*Math.cos(th))*180/Math.PI/45)*45+360)%360};
+ const ang=[...Array(8)].map((_,k)=>{let a;do a=(Math.random()*8|0)*45;while(a===deg(k));return a});
+ const el=H(`<div class="lab"><p class="prompt">${low?'🌀 A <b>LOW</b>':'☀️ A <b>HIGH</b>'}: tap each arrow until it shows the wind direction.</p><svg viewBox="0 0 400 340"></svg><div class="row"><button class="pri">Check</button><button data-r>Shuffle</button><span class="msg" style="margin:0"></span></div></div>`);
+ host.replaceWith(el);const s=$('svg',el),m=$('.msg',el);let res=[];
+ const dr=()=>{s.innerHTML=[60,100,140].map(r=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#dbe2ee" stroke-width="2"/>`).join('')+tx(cx,cy+14,low?'L':'H',low?'#d6402f':'#2563eb',44,'middle','800')+ang.map((a,k)=>{const th=k*Math.PI/4,x=cx+125*Math.cos(th),y=cy+125*Math.sin(th),c=res[k]===undefined?'#1d2433':res[k]?'#188a4a':'#d6402f';
+  return`<g data-k="${k}" transform="translate(${x},${y}) rotate(${a})" style="cursor:pointer"><circle r="26" fill="#fff" fill-opacity=".01"/><line x1="-20" x2="12" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M8 -11L26 0L8 11z" fill="${c}"/></g>`}).join('')};
+ dr();
+ s.onclick=e=>{const g=e.target.closest('[data-k]');if(!g)return;const k=+g.dataset.k;ang[k]=(ang[k]+45)%360;res=[];m.textContent='';dr()};
+ $('.pri',el).onclick=()=>{res=ang.map((a,k)=>a===deg(k));const n=res.filter(Boolean).length;dr();
+  m.className='msg '+(n===8?'good':'bad');m.innerHTML=n===8?`✅ All 8. Say it out loud: <b>${low?'counterclockwise and inward, then the air rises':'clockwise and outward, with air sinking from above'}</b>.`:`${n}/8 right. Hint: the arrows should go ${low?'around counterclockwise AND point toward the L':'around clockwise AND point away from the H'}. Fix the red ones.`};
+ $('[data-r]',el).onclick=()=>{ang.forEach((_,k)=>{let a;do a=(Math.random()*8|0)*45;while(a===deg(k));ang[k]=a});res=[];m.textContent='';dr()};
+}
+
+function grad(host){
+ const el=H(`<div class="lab"><p class="prompt">Isobars (each 4 hPa apart) get squeezed closer. <b>Predict:</b> what happens to the wind?</p>
+ <div class="row" data-p><button>Stronger</button><button>Weaker</button><button>No change</button></div><div class="msg" data-pm style="display:none"></div>
+ <svg viewBox="0 0 700 240"></svg><div class="row">Squeeze: <input type="range" min="0" max="100" value="0"><span data-o></span></div></div>`);
+ host.replaceWith(el);const s=$('svg',el),r=$('input',el),o=$('[data-o]',el);
+ const dr=()=>{const v=+r.value,gap=150-v*1.1;let h='';
+  for(let i=-2;i<=2;i++){const x=350+i*gap;h+=`<path d="M${x} 10 Q${x+10} 120 ${x} 230" stroke="#9aa7bd" stroke-width="3" fill="none"/>${tx(x,8,1000+i*4+8,'#667',12)}`}
+  const len=Math.min(130,3600/gap);for(let i=-2;i<2;i++){const x=350+(i+.5)*gap;h+=ar(x-len/2,120,x+len/2,120,'blu',5)}
+  s.innerHTML=h;o.innerHTML=`gap between isobars ≈ <b>${Math.round(gap*2)} km</b> · wind: <b>${len<40?'light':len<80?'moderate':'STRONG'}</b>`};
+ r.oninput=dr;dr();
+ $$('[data-p] button',el).forEach(b=>b.onclick=()=>{const ok=b.textContent==='Stronger';const m=$('[data-pm]',el);m.style.display='block';m.className='msg '+(ok?'good':'bad');m.innerHTML=ok?'✅ Yes. Now drag the slider and watch the arrows. The same 4 hPa drop across a shorter distance means a steeper pressure change, and the air accelerates.':'Not quite. Drag the slider and see what the arrows do, then change your answer.'});
+}
+
+function stnLab(host){
+ const el=H(`<div class="lab"><div class="stnw"><div data-f></div><div>
+ <div class="srow"><span>Temp</span> <input type="range" id="a" min="20" max="100" value="62"><b data-a></b></div>
+ <div class="row">Dew pt <input type="range" id="b" min="0" max="100" value="50"><b data-b></b></div>
+ <div class="srow"><span>Sky cover</span> <input type="range" id="c" min="0" max="8" value="4"><b data-c></b></div>
+ <div class="srow"><span>Pressure</span> <input type="range" id="d" min="990" max="1040" value="1012"><b data-d></b></div>
+ <div class="row">Trend <select id="e"><option>rising</option><option selected>steady</option><option>falling</option></select> Wind from <select id="g">${['N','NE','E','SE','S','SW','W','NW'].map((x,i)=>`<option value="${i*45}">${x}</option>`).join('')}</select></div></div></div>
+ <div class="msg" data-n></div></div>`);
+ host.replaceWith(el);
+ const v=i=>$('#'+i,el),up=()=>{let T=+v('a').value,Td=Math.min(+v('b').value,T);const sky=+v('c').value,p=+v('d').value,tr=v('e').value,dir=+v('g').value,gap=T-Td;
+  $('[data-a]',el).textContent=T+'°';$('[data-b]',el).textContent=Td+'° (gap '+gap+'°)';$('[data-c]',el).textContent=sky+'/8';$('[data-d]',el).textContent=p;
+  $('[data-f]',el).innerHTML=stn(T,Td,sky,p,tr,dir);
+  const n=[];n.push(gap<=4?'💧 Small gap: the air is nearly saturated, so clouds, fog or rain are likely.':gap>=15?'🏜️ Big gap: the air is dry, so the sky should be clear.':'Medium gap: moderate moisture.');
+  n.push(p>=1020?'Pressure is in the High range.':p<=1005?'Pressure is in the Low range.':'Pressure is near average.');
+  n.push(tr==='rising'?'⬆️ Rising: a High (or clearing) is moving in.':tr==='falling'?'⬇️ Falling: a Low or front is approaching.':'Steady: no change coming yet.');
+  let vd='Mixed evidence. Check the trend over the next few hours.';
+  if(tr==='rising'&&sky<=2&&gap>=8)vd='<b>Verdict: a HIGH is moving in.</b> Fair, dry weather.';
+  else if(tr==='falling'&&sky>=6&&gap<=5)vd='<b>Verdict: a LOW or front is approaching.</b> Rain is likely.';
+  $('[data-n]',el).innerHTML='<b>Forecaster’s note</b><ul style="margin:4px 0">'+n.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+vd};
+ $$('input,select',el).forEach(i=>i.oninput=up);up();
+}
+
+function fdraw(host){
+ const SC=[
+  {txt:'Cold, dense air is moving <b>EAST</b> and pushing under warmer air.',ty:'cold',m:[1,0]},
+  {txt:'Warm air is moving <b>NORTH</b> and sliding up over cooler air.',ty:'warm',m:[0,-1]},
+  {txt:'Cold air is moving toward the <b>SOUTHWEST</b>, fast and steep.',ty:'cold',m:[-.7,.7]},
+  {txt:'Cold air and warm air meet along a line, but <b>neither is moving</b>.',ty:'stationary',m:null},
+  {txt:'A fast cold front has caught a slow warm front and the whole thing moves <b>EAST</b>.',ty:'occluded',m:[1,0]}];
+ let i=get('fd_i',0)%SC.length,pts=[],ty=null,side=1,drawing=false,done=get('fd_d',0);
+ const el=H(`<div class="lab"><p class="prompt" data-s></p><svg viewBox="0 0 700 330" style="background:#f4f7fc;border-radius:10px;touch-action:none;cursor:crosshair"></svg>
+ <div class="row"><b>Type:</b> ${['cold','warm','stationary','occluded'].map(t=>`<button data-t="${t}">${t}</button>`).join('')}<button data-f>↔ Flip side</button><button data-x>Clear line</button><button class="pri" data-ck>Check</button></div><div class="msg" data-m>Draw a line anywhere, pick a type, then check.</div></div>`);
+ host.replaceWith(el);const s=$('svg',el),m=$('[data-m]',el);
+ const COLS={cold:'#2563eb',warm:'#d6402f',stationary:'#2563eb',occluded:'#7c3aed'};
+ const norm=(p,k)=>{const a=p[Math.max(0,k-1)],b=p[Math.min(p.length-1,k+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]};
+ const rs=()=>{const pp=[];let acc=0;for(let k=1;k<pts.length;k++){acc+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);if(acc>=30){pp.push(k);acc=0}}return pp};
+ const dr=()=>{let h='';const sc=SC[i];if(sc.m)h+=ar(60,300,60+sc.m[0]*70,300+sc.m[1]*70-(sc.m[1]?0:0),'gry',6)+tx(60,322,'motion','#889',12);
+  if(pts.length>1){h+=`<polyline fill="none" stroke="${COLS[ty]||'#333'}" stroke-width="4" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+   if(ty){rs().forEach((k,j)=>{const p=pts[k],t=norm(pts,k),n=[-t[1],t[0]];let sd=side,shape=ty==='warm'?'semi':'tri',c=COLS[ty];
+    if(ty==='stationary'&&j%2){sd=-side;shape='semi';c='#d6402f'}if(ty==='occluded'&&j%2){shape='semi'}
+    const nn=[n[0]*sd,n[1]*sd];
+    if(shape==='tri')h+=`<polygon fill="${c}" points="${p[0]-t[0]*9},${p[1]-t[1]*9} ${p[0]+t[0]*9},${p[1]+t[1]*9} ${p[0]+nn[0]*16},${p[1]+nn[1]*16}"/>`;
+    else{let q='';for(let a=0;a<=Math.PI+.01;a+=Math.PI/6)q+=`${p[0]-t[0]*9*Math.cos(a)+nn[0]*9*Math.sin(a)},${p[1]-t[1]*9*Math.cos(a)+nn[1]*9*Math.sin(a)} `;h+=`<polygon fill="${c}" points="${q}"/>`}})}}
+  s.innerHTML=h;$('[data-s]',el).innerHTML=`<b>Scenario ${i+1} of ${SC.length}:</b> ${SC[i].txt}`;
+  $$('[data-t]',el).forEach(b=>b.classList.toggle('on',b.dataset.t===ty))};
+ const P=e=>{const r=s.getBoundingClientRect();return[Math.round((e.clientX-r.left)*700/r.width),Math.round((e.clientY-r.top)*330/r.height)]};
+ s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);drawing=true;pts=[P(e)];dr()};
+ s.onpointermove=e=>{if(!drawing)return;const p=P(e),l=pts[pts.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>4){pts.push(p);dr()}};
+ s.onpointerup=()=>drawing=false;
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){ty=b.dataset.t;dr()}
+  if(b.dataset.f!==undefined){side=-side;dr()}
+  if(b.dataset.x!==undefined){pts=[];dr()}
+  if(b.dataset.ck!==undefined){const sc=SC[i];let msg,ok=false;
+   if(pts.length<8)msg='Draw a longer line first.';
+   else if(!ty)msg='Pick a front type.';
+   else if(ty!==sc.ty)msg=`Not the right type. Re-read the scenario: which air is winning? (Cold ▲ / warm ◗ / stalled / caught up.)`;
+   else if(!sc.m){ok=true;msg='✅ Stationary: triangles and half-circles on <b>opposite sides</b>, because nothing is advancing.'}
+   else{let d=0,n=0;rs().forEach(k=>{const t=norm(pts,k),nn=[-t[1]*side,t[0]*side];d+=nn[0]*sc.m[0]+nn[1]*sc.m[1];n++});
+    if(!n)msg='Draw a longer line.';else if(d/n>.5){ok=true;msg='✅ The symbols point the way the front is moving. That is the rule you need on the test.'}else msg='Right type, but the symbols face the wrong way. <b>Symbols point in the direction the front moves</b>, so press Flip side.'}
+   m.className='msg '+(ok?'good':'bad');m.innerHTML=msg;
+   if(ok){const nx=document.createElement('button');nx.textContent='Next scenario →';nx.className='pri';nx.onclick=()=>{i=(i+1)%SC.length;set('fd_i',i);pts=[];ty=null;side=1;m.className='msg';m.textContent='Draw a line, pick a type, then check.';dr()};m.append(' ',nx)}}};
+ dr();
+}
+
+function fslide(host){
+ let ty='cold',t=-24,timer=null;
+ const el=H(`<div class="lab"><div class="row"><button data-k="cold" class="on">Cold front</button><button data-k="warm">Warm front</button><span class="hint">A town sits in the middle. The front passes at 0 h.</span></div>
+ <svg viewBox="0 0 700 210" data-x></svg><div class="row"><button data-p>▶ Play</button><input type="range" min="-24" max="24" step=".5" value="-24"><b data-c style="min-width:110px"></b></div>
+ <div class="readout" data-r></div><svg viewBox="0 0 700 150" data-g></svg></div>`);
+ host.replaceWith(el);const sl=$('input',el);
+ const dr=()=>{const f=F[ty],fx=350+t*14;let h=`<rect width="700" height="210" fill="#f7f9fd"/>`;
+  if(ty==='cold')h+=`<polygon points="0,170 ${fx},170 ${fx+22},60 0,60" fill="#bcd5ff"/><polygon points="${fx},170 700,170 700,60 ${fx+22},60" fill="#ffd9b8"/>`;
+  else h+=`<polygon points="0,170 ${fx},170 ${fx},60 0,60" fill="#ffd9b8"/><polygon points="${fx},170 700,170 700,70" fill="#bcd5ff"/><polygon points="${fx},60 700,60 700,70 ${fx},170" fill="#ffd9b8"/>`;
+  h+=`<rect y="170" width="700" height="40" fill="#c9b58a"/><text x="350" y="166" font-size="30" text-anchor="middle">🏠</text>`;
+  h+=tx(10,22,ty==='cold'?'cold air (blue) pushes in from the left':'warm air (orange) slides over cold air','#666',13,'start');
+  const sk=f.sky(t);h+=`<text x="350" y="50" font-size="30" text-anchor="middle">${sk[0]}</text>`;if(f.R(t)>30)h+=rain(320,60,60,60);
+  h+=tx(10,200,'front →','#b7791f',13,'start');
+  $('[data-x]',el).innerHTML=h;
+  const g=(x0,fn,ym,lab,c,u)=>{let d='';for(let q=-24;q<=24;q+=.5)d+=(q===-24?'M':'L')+(x0+(q+24)/48*200).toFixed(1)+' '+ym(fn(q)).toFixed(1);return`<path d="${d}" fill="none" stroke="${c}" stroke-width="3"/><line x1="${x0+(t+24)/48*200}" x2="${x0+(t+24)/48*200}" y1="20" y2="110" stroke="#b7791f" stroke-width="2"/>${tx(x0+100,12,lab,'#444',13)}${ln(x0,110,x0+200,110,'#bbb')}`};
+  $('[data-g]',el).innerHTML=g(20,f.T,T=>110-(T-8)/18*90,'Temperature','#d6402f')+g(250,f.P,P=>110-(P-1000)/16*90,'Pressure','#2563eb')+g(480,f.R,R=>110-R/100*90,'Rain intensity','#0e7490')+tx(120,135,'−24 h … +24 h','#888',11)+tx(350,135,'−24 h … +24 h','#888',11)+tx(580,135,'−24 h … +24 h','#888',11);
+  $('[data-c]',el).textContent=(t>0?'+':'')+t+' h';
+  $('[data-r]',el).innerHTML=`<div>Temperature<b>${f.T(t).toFixed(0)}°C</b></div><div>Pressure<b>${f.P(t).toFixed(0)} hPa</b></div><div>Wind<b style="font-size:.95rem">${f.wind(t)}</b></div><div>Sky<b style="font-size:.95rem">${sk[0]} ${sk[1]}</b></div>`};
+ sl.oninput=()=>{t=+sl.value;dr()};
+ $$('[data-k]',el).forEach(b=>b.onclick=()=>{ty=b.dataset.k;$$('[data-k]',el).forEach(x=>x.classList.toggle('on',x===b));dr()});
+ $('[data-p]',el).onclick=function(){if(timer){clearInterval(timer);timer=null;this.textContent='▶ Play';return}if(t>=24)t=-24;this.textContent='⏸ Pause';timer=setInterval(()=>{t+=.5;if(t>=24){clearInterval(timer);timer=null;$('[data-p]',el).textContent='▶ Play'}sl.value=t;dr()},90)};
+ dr();
+}
+
+function mtn(host){
+ const z=x=>x<150?0:x<350?3*(x-150)/200:x<560?3*(1-(x-350)/210):0,Y=zz=>300-zz*75,LCL=1.25,Z0=3;
+ const st=x=>{const zz=z(x);let T,Td,note,wind=x<=350;
+  if(wind){if(zz<=LCL){T=24-10*zz;Td=14-2*zz}else{T=24-10*LCL-5*(zz-LCL);Td=T}}
+  else{const Tp=24-10*LCL-5*(Z0-LCL);T=Tp+10*(Z0-zz);Td=Tp+2*(Z0-zz)}
+  const rh=Math.min(100,100*Math.exp(17.625*Td/(243.04+Td))/Math.exp(17.625*T/(243.04+T)));
+  note=x<150?'Moving over the warm ocean, air picks up water vapor.':wind?(zz<=LCL?'Forced upward: it expands and cools (about 10°C per km).':zz<2?'Cooled to its dew point: vapor condenses into <b>cloud</b>.':'Condensing and raining: <b>windward side</b> loses its water.'):zz>0.05?'Sinking: it is squeezed and <b>warms</b>, so clouds evaporate. <b>Leeward</b> side.':'Warm and dry: the <b>rain shadow</b>.';
+  return{zz,T,rh,note,wind}};
+ const el=H(`<div class="lab"><svg viewBox="0 0 700 330"></svg><div class="row"><span>🌬️ Move the air parcel:</span><input type="range" min="20" max="680" value="20"></div><div class="readout" data-r></div><div class="msg" data-n></div></div>`);
+ host.replaceWith(el);const s=$('svg',el),r=$('input',el);
+ const dr=()=>{const x=+r.value,q=st(x);let pts='0,300';for(let a=0;a<=700;a+=10)pts+=` ${a},${Y(z(a))}`;pts+=' 700,300';
+  let h=`<rect width="700" height="330" fill="#f0f6ff"/><rect x="0" y="300" width="150" height="30" fill="#7fc3d9"/><polygon points="${pts}" fill="#8a7f6a"/><rect x="560" y="300" width="140" height="30" fill="#c9b58a"/>${ln(0,Y(LCL),700,Y(LCL),'#9bb',1.5,'5 5')}${tx(8,Y(LCL)-5,'cloud base (1.25 km)','#789',11,'start')}${tx(80,320,'ocean','#fff',12)}${tx(250,325,'WINDWARD','#555',12)}${tx(460,325,'LEEWARD','#555',12)}`;
+  if(q.wind&&q.zz>LCL){h+=cloud(x,Y(q.zz)-24,1.1);if(q.zz>1.8)h+=rain(x-35,Y(q.zz)-6,60,Math.max(20,Y(0)-Y(q.zz)-30>0?50:0))}
+  h+=`<circle cx="${x}" cy="${Y(q.zz)-8}" r="9" fill="#d6402f" stroke="#fff" stroke-width="2"/>`;s.innerHTML=h;
+  $('[data-r]',el).innerHTML=`<div>Height<b>${q.zz.toFixed(1)} km</b></div><div>Air temp<b>${q.T.toFixed(0)}°C</b></div><div>Humidity<b>${q.rh.toFixed(0)}%</b></div><div>Cloud?<b>${q.wind&&q.zz>LCL?'yes ☁️':'no'}</b></div>`;
+  $('[data-n]',el).innerHTML=q.note};
+ r.oninput=dr;dr();
+}
+
+function brz(host){
+ const L=h=>55+14*Math.sin(2*Math.PI*(h-9)/24),clock=h=>{const hh=Math.floor(h),m=h%1?'30':'00',ap=hh%24<12?'AM':'PM';return`${hh%12||12}:${m} ${ap}`};
+ let h=6,quizOn=false,ans=null;
+ const el=H(`<div class="lab"><svg viewBox="0 0 700 330" data-s></svg><div class="row"><span>🕐</span><input type="range" min="0" max="23.5" step=".5" value="6"><b data-c style="min-width:90px"></b><button data-q>🎯 Quiz me</button></div>
+ <div class="readout" data-r></div><div class="msg" data-n></div><svg viewBox="0 0 700 170" data-g></svg></div>`);
+ host.replaceWith(el);const sl=$('input',el);
+ const wx=h=>{const d=L(h)-55;return d>2?'sea':d<-2?'land':'none'};
+ const dr=()=>{const d=L(h)-55,a=Math.min(1,Math.abs(d)/8),lw=d>0;let s=`<rect width="700" height="330" fill="${h>=7&&h<=19?'#eaf5ff':'#1c2a4a'}"/><rect y="250" width="350" height="80" fill="#4a9fc0"/><rect x="350" y="250" width="350" height="80" fill="#c9b58a"/>`;
+  s+=tx(175,300,'SEA','#fff',18,'middle','800')+tx(525,300,'LAND','#4b3b1d',18,'middle','800')+`<text x="620" y="50" font-size="32">${h>=7&&h<=19?'☀️':'🌙'}</text>`;
+  if(!quizOn){const W=h>=7&&h<=19?'#000':'#fff';
+   if(a>.1){const ax=lw?525:175,bx=lw?175:525;
+    s+=`<g opacity="${a}">${ar(ax,235,ax,110,'red',4)}${ar(ax,95,bx,95,'gry',3)}${ar(bx,110,bx,235,'blu',4)}${ar(bx,225,ax,225,'blk',5)}</g>`;
+    s+=tx(ax,170,'L','#d6402f',30,'middle','800')+tx(bx,170,'H','#7aaaff',30,'middle','800')}
+   s+=tx(175,235,'sea '+55+'°F',W,14)+tx(525,235,'land '+L(h).toFixed(0)+'°F',W,14)}
+  $('[data-s]',el).innerHTML=s;
+  $('[data-c]',el).textContent=clock(h);
+  const w=wx(h);
+  $('[data-r]',el).innerHTML=quizOn?'':`<div>Warmer<b>${d>2?'LAND':d<-2?'SEA':'about equal'}</b></div><div>Lower pressure over<b>${d>2?'land':d<-2?'sea':'neither'}</b></div><div>Breeze<b>${w==='sea'?'SEA breeze (sea → land)':w==='land'?'LAND breeze (land → sea)':'calm, switching'}</b></div>`;
+  let g='';for(let q=0;q<=24;q+=.5)g+=(q?'L':'M')+(40+q*25)+' '+(80-(L(q)-55)*3.5).toFixed(1);
+  $('[data-g]',el).innerHTML=`${ln(40,80,640,80,'#2563eb',2,'6 5')}<path d="${g}" fill="none" stroke="#d6402f" stroke-width="3"/><line x1="${40+h*25}" x2="${40+h*25}" y1="10" y2="140" stroke="#b7791f" stroke-width="2"/>${tx(40,160,'12 AM','#666',12)}${tx(340,160,'noon','#666',12)}${tx(640,160,'12 AM','#666',12)}${tx(650,75,'sea','#2563eb',12,'end')}${tx(60,25,'land','#d6402f',12,'start')}`;
+  if(!quizOn)$('[data-n]',el).innerHTML=w==='sea'?'Land is warmer → air rises over land → pressure is lower over land → air flows from sea to land. That is a <b>sea breeze</b>.':w==='land'?'Land has cooled below the sea → air rises over the sea → pressure is lower over the sea → air flows from land to sea. That is a <b>land breeze</b>.':'Land and sea are about the same temperature, so the breeze is dying and about to reverse.'};
+ sl.oninput=()=>{h=+sl.value;dr()};
+ $('[data-q]',el).onclick=()=>{quizOn=true;do h=Math.floor(Math.random()*48)/2;while(wx(h)==='none');sl.value=h;sl.disabled=true;dr();
+  const n=$('[data-n]',el);n.className='msg';n.innerHTML=`It is <b>${clock(h)}</b>. Using the chart below, what breeze blows? `+['sea','land'].map(k=>`<button data-a="${k}">${k} breeze</button>`).join(' ');
+  $$('[data-a]',n).forEach(b=>b.onclick=()=>{const ok=b.dataset.a===wx(h);quizOn=false;sl.disabled=false;dr();n.className='msg '+(ok?'good':'bad');n.innerHTML=(ok?'✅ ':'❌ ')+`At ${clock(h)} the land is ${wx(h)==='sea'?'warmer':'cooler'} than the sea, so it is a <b>${wx(h)} breeze</b>. `+n.innerHTML.slice(0,0)})};
+ dr();
+}
+
+function decode(host){
+ let a='c',b='P';
+ const D1={c:['continental','formed over land','DRY'],m:['maritime','formed over the ocean','MOIST']},D2={P:['polar','high latitudes','COLD'],T:['tropical','low latitudes','WARM']};
+ const el=H(`<div class="lab"><div class="row"><b>1st letter:</b><button data-a="c">c</button><button data-a="m">m</button><b>2nd letter:</b><button data-b="P">P</button><button data-b="T">T</button></div><div class="msg" data-o style="font-size:1.05rem"></div></div>`);
+ host.replaceWith(el);
+ const dr=()=>{$$('[data-a]',el).forEach(x=>x.classList.toggle('on',x.dataset.a===a));$$('[data-b]',el).forEach(x=>x.classList.toggle('on',x.dataset.b===b));
+  $('[data-o]',el).innerHTML=`<b>${a}${b}</b> = <b>${D1[a][0]} ${D2[b][0]}</b>: ${D1[a][1]} (${D1[a][2]}) and ${D2[b][1]} (${D2[b][2]}).<br><b>${D1[a][2]} + ${D2[b][2]}</b>. ${a==='c'?'The c means continental, not “cloudy”.':''}`};
+ el.onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.dataset.a)a=x.dataset.a;if(x.dataset.b)b=x.dataset.b;dr()};dr();
+}
+
+function amap(host){
+ const Z=NAZ;
+ const names={cP:'cP: cold, dry',cT:'cT: hot, dry',mP:'mP: cool, moist',mT:'mT: warm, moist'};
+ let sel=null,pl=[];
+ const el=H(`<div class="lab"><div class="row">${Object.keys(Z).map(k=>`<button data-k="${k}">${names[k]}</button>`).join('')}<button data-c>Clear</button><button class="pri" data-ck>Check</button></div>
+ <svg viewBox="0 0 700 400" style="cursor:crosshair"></svg><div class="msg" data-m>Pick an air mass, then tap the map.</div></div>`);
+ host.replaceWith(el);const s=$('svg',el),m=$('[data-m]',el);
+ const inZ=(k,p)=>Z[k].some(([x,y,r])=>Math.hypot(p[0]-x,p[1]-y)<=r);
+ let shown=false;
+ const dr=()=>{let h=naBase();
+  if(shown)Object.entries(Z).forEach(([k,zs])=>zs.forEach(([x,y,r])=>h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#188a4a" fill-opacity=".18" stroke="#188a4a" stroke-dasharray="5 4"/>${tx(x,y-r-4,k,'#188a4a',13)}`));
+  pl.forEach(p=>h+=`<circle cx="${p.p[0]}" cy="${p.p[1]}" r="17" fill="#fff" stroke="${p.ok===undefined?'#333':p.ok?'#188a4a':'#d6402f'}" stroke-width="3"/>${tx(p.p[0],p.p[1]+5,p.k,'#000',13,'middle','800')}`);s.innerHTML=h};
+ s.onclick=e=>{if(!sel){m.textContent='Pick an air mass first.';return}const r=s.getBoundingClientRect();pl.push({k:sel,p:[(e.clientX-r.left)*700/r.width,(e.clientY-r.top)*400/r.height]});shown=false;pl.forEach(p=>p.ok=undefined);dr()};
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.k){sel=b.dataset.k;$$('[data-k]',el).forEach(x=>x.classList.toggle('on',x===b));m.textContent='Tap the map where '+sel+' forms.'}
+  if(b.dataset.c!==undefined){pl=[];shown=false;dr()}
+  if(b.dataset.ck!==undefined){pl.forEach(p=>p.ok=inZ(p.k,p.p));shown=true;dr();const n=pl.filter(p=>p.ok).length;m.className='msg '+(pl.length&&n===pl.length?'good':'bad');
+   m.innerHTML=(pl.length?`${n}/${pl.length} placed correctly. `:'Place at least one. ')+'Green circles show where each forms. <b>cP</b> = cold land, northern Canada. <b>cT</b> = hot desert land, Mexico and the Southwest. <b>mP</b> = cold northern oceans. <b>mT</b> = warm tropical ocean (Gulf of Mexico, tropical Atlantic).'}};
+ dr();
+}
+
+function cmap(host){
+ const N=[['lo','Low pressure',20,9],['am','Air mass',50,9],['hi','High pressure',80,9],['ri','Rising air',20,28],['oc','Cold ocean current',50,28],['si','Sinking air',80,28],['cr','Clouds & rain',20,47],['cl','Clear skies',80,47],['cf','Cold front',20,66],['wf','Warm front',50,66],['ic','Isobars close together',80,66],['wd','Windward side',20,86],['sw','Strong wind',50,86],['lw','Leeward side',80,86]];
+ const KEY=[['lo','ri'],['hi','si'],['ri','cr'],['si','cl'],['ic','sw'],['cf','am'],['wf','am'],['cf','cr'],['wf','cr'],['wd','ri'],['lw','si'],['oc','hi'],['wd','cr']];
+ const VERBS=['causes','brings','creates','forms where meet','leads to','makes','is found with','means'];
+ let pos=get('cm_p2',null)||Object.fromEntries(N.map(n=>[n[0],[n[2],n[3]]])),links=get('cm_l',[]),link=false,first=null;
+ const el=H(`<div class="lab"><div class="row"><button data-l>🔗 Link mode: off</button><button data-u>↶ Undo link</button><button data-r>Reset</button><button class="pri" data-ck>How am I doing?</button></div>
+ <div class="cm"><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div><div class="msg" data-m>Drag boxes to arrange them. Turn on Link mode, tap one box, then another.</div></div>`);
+ host.replaceWith(el);const box=$('.cm',el),s=$('svg',el),m=$('[data-m]',el);
+ const nm=Object.fromEntries(N.map(n=>[n[0],n[1]]));
+ N.forEach(n=>{const d=H(`<div class="nd" data-i="${n[0]}">${n[1]}</div>`);box.append(d);
+  let sx,sy,mv=false;
+  d.onpointerdown=e=>{d.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;mv=false;d._d=1};
+  d.onpointermove=e=>{if(!d._d)return;if(Math.hypot(e.clientX-sx,e.clientY-sy)>4)mv=true;if(mv&&!link){const r=box.getBoundingClientRect();pos[n[0]]=[Math.min(88,Math.max(12,(e.clientX-r.left)/r.width*100)),Math.min(95,Math.max(5,(e.clientY-r.top)/r.height*100))];dr()}};
+  d.onpointerup=()=>{d._d=0;if(!mv&&link){if(!first)first=n[0];else if(first!==n[0]){addLink(first,n[0]);first=null}else first=null;dr()}else if(mv)set('cm_p2',pos)}});
+ function addLink(a,b){if(links.some(l=>(l[0]===a&&l[1]===b)||(l[0]===b&&l[1]===a)))return;const L=[a,b,''];links.push(L);dr();
+  const sel=H(`<select><option value="" disabled selected>choose a word…</option>${VERBS.map(v=>`<option>${v}</option>`).join('')}</select>`);const p=[(pos[a][0]+pos[b][0])/2,(pos[a][1]+pos[b][1])/2];sel.style.left=p[0]+'%';sel.style.top=p[1]+'%';box.append(sel);
+  sel.onchange=()=>{L[2]=sel.value;sel.remove();set('cm_l',links);dr()};sel.onblur=()=>{if(!L[2]){L[2]='links to'}setTimeout(()=>{sel.remove();set('cm_l',links);dr()},150)}}
+ function dr(){s.innerHTML=links.map(l=>`<line x1="${pos[l[0]][0]}" y1="${pos[l[0]][1]}" x2="${pos[l[1]][0]}" y2="${pos[l[1]][1]}" stroke="#7c8ba8" stroke-width="2" vector-effect="non-scaling-stroke"/>`).join('');
+  $$('.nd',box).forEach(d=>{const p=pos[d.dataset.i];d.style.left=p[0]+'%';d.style.top=p[1]+'%';d.classList.toggle('sel',d.dataset.i===first)});
+  $$('.lk',box).forEach(x=>x.remove());links.forEach(l=>{if(!l[2])return;const t=H(`<div class="lk" style="position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid #cdd;border-radius:6px;padding:0 5px;font-size:.75rem;color:#445;pointer-events:none">${l[2]}</div>`);t.style.left=(pos[l[0]][0]+pos[l[1]][0])/2+'%';t.style.top=(pos[l[0]][1]+pos[l[1]][1])/2+'%';box.append(t)})}
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.l!==undefined){link=!link;first=null;b.textContent='🔗 Link mode: '+(link?'ON':'off');b.classList.toggle('on',link);dr()}
+  if(b.dataset.u!==undefined){links.pop();set('cm_l',links);dr()}
+  if(b.dataset.r!==undefined)sure(b,()=>{links=[];pos=Object.fromEntries(N.map(n=>[n[0],[n[2],n[3]]]));set('cm_l',links);set('cm_p2',pos);dr()})
+  if(b.dataset.ck!==undefined){const has=(a,c)=>links.some(l=>(l[0]===a&&l[1]===c)||(l[0]===c&&l[1]===a));const f=KEY.filter(k=>has(...k)),miss=KEY.filter(k=>!has(...k));
+   m.className='msg '+(f.length>=11?'good':'');m.innerHTML=`<b>${f.length} of ${KEY.length} key connections found.</b> ${links.length-f.length>0?`You also made ${links.length-f.length} of your own. Make sure you can explain each with a <i>because</i>. `:''}${miss.length?`<br>Still to find: ${miss.slice(0,4).map(k=>`<i>how are “${nm[k[0]]}” and “${nm[k[1]]}” connected?</i>`).join('; ')}${miss.length>4?'…':''}`:'<br>You found them all.'}`}};
+ dr();
+}
+
+/* ================= boot ================= */
+const MOUNT={
+ spin:(e)=>spin(e,e.dataset.mode),grad,stn:stnLab,fdraw,fslide,mtn,brz,decode,amap,cmap,
+ sk:e=>sketch(e,e.dataset.id,SK[e.dataset.id]),qz:e=>quiz(e,e.dataset.id,QZ[e.dataset.id]),ex:e=>explain(e,e.dataset.id,EX[e.dataset.id]),
+ sort:e=>sortGame(e,e.dataset.id,SORT[e.dataset.id]),mock:e=>mock(e,MOCK)};
+const HOW={
+ spin:[['Look at the L (or H) in the middle of the circles.','Tap an arrow once: it turns 45°. Keep tapping until it points the way the wind blows there.','Press <b>Check</b>. Green = right, red = wrong. Fix the reds and check again.'],'all 8 arrows are green and you can say the rule out loud.'],
+ grad:[['Predict first: tap Stronger, Weaker or No change.','Drag the <b>Squeeze</b> slider to push the isobars together.','Watch the arrow length and the “wind” reading. Did it match your prediction?'],'you can say why closer lines mean stronger wind.'],
+ stn:[['Drag each slider to set the station’s numbers. The station picture and the forecaster’s note update live.','Read the note and the verdict at the bottom.','<b>Challenge:</b> build a station whose verdict says “a HIGH is moving in”, then one that says “a LOW or front is approaching”.'],'you can build both verdicts and explain which clue did what.'],
+ fdraw:[['Read the scenario at the top.','Press and drag on the gray box to draw a line (any shape).','Tap a front type: cold, warm, stationary or occluded.','If the symbols face the wrong way, tap <b>Flip side</b>.','Press <b>Check</b>, then <b>Next scenario</b>.'],'you get a green ✅ on all 5 scenarios.'],
+ fslide:[['Pick <b>Cold front</b> or <b>Warm front</b>.','Drag the time slider (or press ▶ Play) and watch the town, the colored air, and the readouts.','Compare the three graphs with the lines you predicted in the drawing pads above.'],'you can describe temperature, pressure, wind and sky before, during and after BOTH fronts.'],
+ mtn:[['Drag the slider from the ocean (left) over the mountain to the far side.','Watch height, air temperature and humidity change.','Find the spot where cloud starts and where the air is driest.'],'you can explain why the far side is warm and dry.'],
+ brz:[['Drag the clock slider through all 24 hours. Watch which side is warmer and which way the arrows go.','Press <b>🎯 Quiz me</b>. The labels hide. Use the chart at the bottom to decide which breeze is blowing.'],'you can get several “Quiz me” answers right in a row.'],
+ decode:[['Tap a first letter, then a second letter.','Read what it means.','Try all four: cP, cT, mP, mT.'],'you can state all four without looking.'],
+ amap:[['Tap an air mass button.','Tap the map where it forms. Place all four (you can place two of some).','Press <b>Check</b>: green circles show where each really forms.'],'every marker has a green outline.'],
+ cmap:[['Drag boxes around so none overlap.','Press <b>🔗 Link mode</b> until it says ON.','Tap one box, then a second box, then pick a connecting word from the menu.','Press <b>How am I doing?</b> to see how many key connections you found.'],'you find at least 11 of 13 and can explain each with “because”.'],
+ mock:[['Answer all 20 questions without looking at the guide.','Press <b>Submit</b>.','Read the “why” for every miss, then go back to that section and redo its drawing.'],'you score 80% or better.'],
+ sort:[['Read the statement.','Tap your choice. Green = right. Red = try the other one.','Read the reason that appears.'],'you can say why each one goes where it does.'],
+ ex:[['Write 2 to 4 sentences in your own words. Use the word <b>because</b>.','Then press <b>Compare with a model explanation</b>.','Compare, then be honest: Got it / Partly / Not yet. “Not yet” means redo the drawing for that topic.'],'you wrote your own answer <i>before</i> peeking.']};
+const howBox=(k,b)=>HOW[k]?`<details class="how" open><summary>📋 How to do this</summary><ol>${HOW[k][0].map(x=>`<li>${x}</li>`).join('')}</ol><p class="done">✔ You are done when ${HOW[k][1]}</p></details>`:'';
+let exSeen=0;
+$$('[data-c]').forEach(e=>{const k=e.dataset.c;if(k==='ex'&&exSeen++)return;if(!(k==='spin'&&e.dataset.mode==='high')&&!(k==='sk')&&k!=='qz')e.insertAdjacentHTML('beforebegin',howBox(k));MOUNT[k](e)});
+$$('main section.card').forEach(x=>{const h=$('h2',x);if(h&&x.id!=='how')h.insertAdjacentHTML('beforeend','<span class="bd"></span>')});
+$('#nav').innerHTML=[['how','Start'],['s1','1 High/Low'],['s2','2 Wind'],['s3','3 Stations'],['s4','4 Air masses'],['s5','5 Fronts'],['s6','6 Mountains'],['s7','7 Breezes'],['s8','8 Currents'],['s9','9 Weather/Climate'],['s10','10 Concept map']].map(([i,l])=>`<a href="#${i}">${l}</a>`).join('');
+const who=$('#who');who.value=get('who','');who.oninput=()=>set('who',who.value);
+stats();
+</script><script>/* added by site/build.py: the way back to the unit room */
+(function(){var d=document,a=d.createElement('a');a.href="../../unit-3/index.html";a.textContent="Back to Unit 3";a.id='site-back';
+a.style.cssText='display:block;box-sizing:border-box;margin:0;background:#111;color:#fff;font:600 17px/1.3 Verdana,sans-serif;padding:8px 18px;text-decoration:underline;position:static;text-align:left';
+d.documentElement.insertBefore(a,d.body);var s=d.createElement('style');s.textContent='@media print{#site-back{display:none!important}}';d.head.appendChild(s)})();</script></body></html>

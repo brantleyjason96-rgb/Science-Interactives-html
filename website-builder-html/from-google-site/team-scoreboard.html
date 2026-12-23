@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team Scoreboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<!--
+  TEAM SCOREBOARD for Google Sites
+  ---------------------------------------------------------------
+  1. In your Google Sheet: File > Share > Publish to web.
+     Pick the points tab, choose "Comma-separated values (.csv)", press Publish, copy the link.
+  2. Paste that link between the quotes on the SHEET_CSV_URL line below.
+  3. In Google Sites: Insert > Embed > Embed code, paste this whole file, then Next and Insert.
+     Drag the corners of the embed to make it big. Publish the site.
+  Sheet layout (one row per day and hour):
+     Date | Hour | Parrots | Snakes | Monkeys | Jaguars | Iguanas | Barracudas | Note
+  A skipped day is one row with the date and the word Skipped in the Hour column.
+-->
+<style>
+:root{
+  --bg:#000; --fg:#fff; --muted:#aaa; --line:#555; --accent:#0ff; --warn:#f50; --track:#2a2a2a;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif; --body:'Barlow',system-ui,Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.4}
+body{padding:0 16px 32px}
+.wrap{max-width:980px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;padding:20px 0 4px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,6vw,52px);line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase}
+.sub{color:var(--muted);font-size:15px;margin:6px 0 0}
+.stamp{color:var(--muted);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 26px;margin:16px 0}
+.fgroup{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.flabel{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.chip{font:inherit;font-size:16px;font-weight:600;background:var(--bg);color:var(--fg);border:2px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:#000;border-color:var(--fg)}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.meta{color:var(--muted);font-size:14px;margin:0 0 10px}
+.board{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.team{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:6px;border:2px solid var(--line);border-radius:10px;padding:14px 18px}
+.team.lead{border-color:var(--fg)}
+.rank{font-family:var(--display);font-weight:700;font-size:40px;line-height:1;text-align:center;color:var(--muted)}
+.team.lead .rank{color:var(--accent)}
+.tname{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+.tname b{font-family:var(--display);font-weight:700;font-size:36px;line-height:1.05;letter-spacing:.02em;text-transform:uppercase;color:var(--tc)}
+.tname span{color:var(--muted);font-size:15px;font-weight:500}
+.pill{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#000 !important;border-radius:999px;padding:2px 9px}
+.pts{font-family:var(--display);font-weight:700;font-size:56px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.pts small{font-family:var(--body);font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+.barrow{grid-column:2 / 4}
+.track{height:18px;background:var(--track);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--tc);border-radius:4px;min-width:3px;transition:width .5s ease}
+h2{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin:28px 0 10px}
+.tablebox{overflow-x:auto;border:2px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-size:17px}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td.tn{color:var(--tc);font-weight:700}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--tc);margin-right:8px;vertical-align:-1px}
+.card{border:2px dashed var(--line);border-radius:10px;padding:26px 20px;text-align:center}
+.card b{display:block;font-family:var(--display);font-size:28px;letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px}
+.card p{margin:6px auto;max-width:560px;color:var(--muted)}
+.card .chip{margin-top:12px}
+.err{border-color:var(--warn)}
+@media (max-width:520px){
+  .team{grid-template-columns:34px minmax(0,1fr) auto;padding:10px 12px;column-gap:10px}
+  .rank{font-size:32px}.tname b{font-size:26px}.pts{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Team Scoreboard</h1>
+      <p class="sub" id="sub">Science</p>
+    </div>
+    <div class="stamp" id="stamp" aria-live="polite"></div>
+  </header>
+  <div class="filters" id="filters" hidden>
+    <div class="fgroup" role="group" aria-label="Date range"><span class="flabel">Range</span>
+      <button class="chip" data-range="latest">Latest day</button>
+      <button class="chip" data-range="week">This week</button>
+      <button class="chip" data-range="all">All days</button>
+    </div>
+    <div class="fgroup" role="group" aria-label="Class hour" id="hourchips"></div>
+  </div>
+  <p class="meta" id="meta"></p>
+  <ol class="board" id="board"></ol>
+  <div id="byhour"></div>
+  <div id="msg"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  /* ===== PASTE YOUR PUBLISHED SHEET LINK BETWEEN THE QUOTES ===== */
+  var SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS_zMOQWlWoH4oRK-7bG4IDJof908YyTs93-K2cYKlRXAYxeQg59Nbcmf89EX7WaSXtmdCfmrOnsla4/pub?gid=0&single=true&output=csv';
+  /* ============================================================== */
+  var REFRESH_SECONDS = 60;
+
+  var KNOWN = {
+    parrots: ['#AA55FF', 'Purple Parrots'], snakes: ['#AAAAAA', 'Silver Snakes'], monkeys: ['#55FF55', 'Green Monkeys'],
+    jaguars: ['#FF0000', 'Red Jaguars'], iguanas: ['#FF5500', 'Orange Iguanas'], barracudas: ['#55AAFF', 'Blue Barracudas']
+  };
+  var SPARE = ['#FFFF55', '#FF55AA', '#00FFFF', '#FFAA00', '#55FF55', '#AAAAAA'];
+  var SAMPLE = 'Date,Hour,Parrots,Snakes,Monkeys,Jaguars,Iguanas,Barracudas,Note\n' +
+    '2026-10-22,1,5,3,2,2,4,3,\n2026-10-22,2,3,4,2,3,2,2,\n2026-10-22,4,2,3,5,1,2,3,\n2026-10-22,5,4,2,2,3,3,1,\n' +
+    '2026-10-23,Skipped,,,,,,,Assembly\n' +
+    '2026-10-26,1,2,1,3,2,1,2,\n2026-10-26,2,3,2,1,2,2,3,\n';
+
+  var data = null;                       // { teams:[{name,full,color}], rows:[{key,hour,vals}], skipped:{key:1}, stamp }
+  var ui = { range: 'all', hour: 0, sample: false };
+  var timer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function keyOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function dateOf(k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
+  function nice(k) { var d = dateOf(k); return WD[d.getDay()] + ' ' + MO[d.getMonth()] + ' ' + d.getDate(); }
+
+  /* ---- CSV ---- */
+  function parseCsv(text) {
+    var rows = [], row = [], cell = '', q = false, i, c;
+    for (i = 0; i < text.length; i++) {
+      c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function toKey(s) {
+    s = String(s || '').trim(); var m;
+    if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1] + '-' + pad(+m[2]) + '-' + pad(+m[3]);
+    if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/))) { var y = +m[3]; if (y < 100) y += 2000; return y + '-' + pad(+m[1]) + '-' + pad(+m[2]); }
+    return '';
+  }
+  function build(text) {
+    var grid = parseCsv(text).filter(function (r) { return r.some(function (x) { return String(x).trim() !== ''; }); });
+    if (grid.length < 1) throw new Error('empty');
+    var head = grid[0].map(function (x) { return String(x).trim(); });
+    var dc = -1, hc = -1, nc = -1, teamCols = [];
+    head.forEach(function (h, i) {
+      var l = h.toLowerCase();
+      if (l === 'date') dc = i; else if (l === 'hour') hc = i; else if (l === 'note' || l === 'notes') nc = i;
+      else if (h !== '') teamCols.push(i);
+    });
+    if (dc < 0 || hc < 0 || !teamCols.length) throw new Error('header');
+    var teams = teamCols.map(function (ci, n) {
+      var nm = head[ci], k = KNOWN[nm.toLowerCase()];
+      return { name: nm, full: k ? k[1] : '', color: k ? k[0] : SPARE[n % SPARE.length] };
+    });
+    var rows = [], skipped = {};
+    grid.slice(1).forEach(function (r) {
+      var key = toKey(r[dc]); if (!key) return;
+      var hv = String(r[hc] || '').trim();
+      if (/^skip/i.test(hv)) { skipped[key] = (nc >= 0 && r[nc]) ? String(r[nc]).trim() : 1; return; }
+      var hr = parseInt(hv.replace(/[^0-9]/g, ''), 10); if (isNaN(hr)) return;
+      rows.push({ key: key, hour: hr, vals: teamCols.map(function (ci) { var v = parseFloat(String(r[ci] || '').replace(/[^0-9.\-]/g, '')); return isNaN(v) ? 0 : v; }) });
+    });
+    return { teams: teams, rows: rows, skipped: skipped };
+  }
+
+  /* ---- numbers ---- */
+  function dayKeys() {
+    var s = {}; data.rows.forEach(function (r) { s[r.key] = 1; });
+    return Object.keys(s).sort();
+  }
+  function weekStart() { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return keyOf(d); }
+  function pickKeys() {
+    var all = dayKeys();
+    if (ui.range === 'latest') return all.length ? [all[all.length - 1]] : [];
+    if (ui.range === 'week') { var w = weekStart(); return all.filter(function (k) { return k >= w; }); }
+    return all;
+  }
+  function hoursList() { var s = {}; data.rows.forEach(function (r) { s[r.hour] = 1; }); return Object.keys(s).map(Number).sort(function (a, b) { return a - b; }); }
+  function tally(keys) {
+    var n = data.teams.length, by = {}, tot = [];
+    for (var i = 0; i < n; i++) tot.push(0);
+    var set = {}; keys.forEach(function (k) { set[k] = 1; });
+    data.rows.forEach(function (r) {
+      if (!set[r.key]) return;
+      if (!by[r.hour]) { by[r.hour] = []; for (var i2 = 0; i2 < n; i2++) by[r.hour].push(0); }
+      r.vals.forEach(function (v, i3) { by[r.hour][i3] += v; tot[i3] += v; });
+    });
+    return { by: by, tot: tot };
+  }
+
+  /* ---- render ---- */
+  function render() {
+    $('msg').innerHTML = '';
+    var keys = pickKeys(), hrs = hoursList(), t = tally(keys);
+    $('filters').hidden = false;
+    document.querySelectorAll('[data-range]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.range === ui.range)); });
+    var hc = '<span class="flabel">Hour</span><button class="chip" data-hour="0" aria-pressed="' + (ui.hour === 0) + '">All hours</button>';
+    hrs.forEach(function (h) { hc += '<button class="chip" data-hour="' + h + '" aria-pressed="' + (ui.hour === h) + '">Hour ' + h + '</button>'; });
+    $('hourchips').innerHTML = hc;
+    var nDays = dayKeys().length;
+    $('sub').textContent = 'Science' + (hrs.length ? ', hour' + (hrs.length > 1 ? 's ' : ' ') + hrs.join(', ') : '') + (nDays ? ' · ' + nDays + ' day' + (nDays > 1 ? 's' : '') + ' posted' : '');
+    if (!keys.length) {
+      $('meta').textContent = ''; $('board').innerHTML = ''; $('byhour').innerHTML = '';
+      $('msg').innerHTML = '<div class="card"><b>' + (nDays ? 'Nothing posted this week' : 'No points yet') + '</b><p>' + (nDays ? 'Choose All days to see every day so far.' : 'The scores show up here as soon as they are entered.') + '</p></div>';
+      return;
+    }
+    var vals = ui.hour ? (t.by[ui.hour] || data.teams.map(function () { return 0; })) : t.tot;
+    var order = vals.map(function (_, i) { return i; }).sort(function (a, b) { return vals[b] - vals[a] || a - b; });
+    var max = Math.max.apply(null, vals.concat([1]));
+    var rangeName = ui.range === 'latest' ? nice(keys[0]) : ui.range === 'week' ? 'this week' : 'all days';
+    $('meta').textContent = (ui.hour ? 'Hour ' + ui.hour : 'All hours') + ' · ' + rangeName + ' · ' + keys.length + ' day' + (keys.length > 1 ? 's' : '') + (ui.sample ? ' · SAMPLE NUMBERS' : '');
+    var html = '', rank = 0, prev = null;
+    order.forEach(function (i, pos) {
+      if (vals[i] !== prev) { rank = pos + 1; prev = vals[i]; }
+      var lead = rank === 1 && vals[i] > 0, tm = data.teams[i];
+      html += '<li class="team' + (lead ? ' lead' : '') + '" style="--tc:' + esc(tm.color) + '"><div class="rank" aria-label="Place ' + rank + '">' + rank + '</div>' +
+        '<div class="tname"><b>' + esc(tm.name) + '</b>' + (tm.full ? '<span>' + esc(tm.full) + '</span>' : '') + (lead ? '<span class="pill">Leading</span>' : '') + '</div>' +
+        '<div class="pts">' + vals[i] + '<small>pts</small></div>' +
+        '<div class="barrow"><div class="track"><div class="fill" style="width:' + (vals[i] / max * 100).toFixed(1) + '%"></div></div></div></li>';
+    });
+    $('board').innerHTML = html;
+    if (ui.hour) { $('byhour').innerHTML = ''; return; }
+    var th = '<h2>Points by hour</h2><div class="tablebox"><table><thead><tr><th>Team</th>';
+    hrs.forEach(function (h) { th += '<th>Hour ' + h + '</th>'; });
+    th += '<th>Total</th></tr></thead><tbody>';
+    order.forEach(function (i) {
+      th += '<tr style="--tc:' + esc(data.teams[i].color) + '"><td class="tn"><span class="sw"></span>' + esc(data.teams[i].name) + '</td>';
+      hrs.forEach(function (h) { th += '<td>' + ((t.by[h] || [])[i] || 0) + '</td>'; });
+      th += '<td><b>' + t.tot[i] + '</b></td></tr>';
+    });
+    $('byhour').innerHTML = th + '</tbody></table></div>';
+  }
+
+  function setup(extra) {
+    $('filters').hidden = true; $('board').innerHTML = ''; $('byhour').innerHTML = ''; $('meta').textContent = '';
+    $('msg').innerHTML = '<div class="card' + (extra ? ' err' : '') + '"><b>' + (extra ? 'Scores will not load' : 'Connect your sheet') + '</b><p>' +
+      (extra || 'Paste your published Google Sheet link into SHEET_CSV_URL near the top of this file, then paste the file into Google Sites.') +
+      '</p><button class="chip" id="demo">Preview with sample numbers</button></div>';
+  }
+  function useText(text, sample) {
+    data = build(text); ui.sample = !!sample; render();
+    var d = new Date(); $('stamp').textContent = sample ? 'Sample data' : 'Updated ' + (d.getHours() % 12 || 12) + ':' + pad(d.getMinutes()) + (d.getHours() < 12 ? ' AM' : ' PM');
+  }
+  function fetchSheet() {
+    if (!SHEET_CSV_URL) { if (!data) setup(''); return; }
+    var url = SHEET_CSV_URL + (SHEET_CSV_URL.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now();
+    fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http'); return r.text(); })
+      .then(function (txt) { useText(txt, false); })
+      .catch(function (e) {
+        if (data) { $('stamp').textContent = 'Could not refresh, showing the last scores'; return; }
+        setup(e && e.message === 'header' ? 'The sheet needs a header row with Date, Hour, then one column per team.' :
+          'Check that the sheet is published to the web as CSV and that the link is pasted correctly.');
+      });
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'demo') { useText(SAMPLE, true); return; }
+    if (!data) return;
+    if (b.dataset.range) { ui.range = b.dataset.range; render(); }
+    else if (b.dataset.hour !== undefined) { ui.hour = parseInt(b.dataset.hour, 10); render(); }
+  });
+  fetchSheet();
+  if (SHEET_CSV_URL) timer = setInterval(fetchSheet, REFRESH_SECONDS * 1000);
+})();
+</script>
+</body>
+</html>

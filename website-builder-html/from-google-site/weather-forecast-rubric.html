@@ -1,0 +1,595 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weather Forecast Project: Rubric</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; max-width: 900px; margin: 1rem auto; padding: 0 1rem; }
+  #bar { margin-bottom: 1rem; display: flex; gap: .5rem; align-items: center; }
+  select, button { font: inherit; padding: .3rem .6rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 .3rem; }
+  .who { display: flex; gap: 2rem; margin: .8rem 0; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #888; padding: .5rem; vertical-align: top; text-align: start; }
+  th { background: #e8eef5; }
+  td:first-child { font-weight: 600; width: 20%; }
+  .tot { margin-top: 1rem; font-size: 1.1rem; }
+  h2 { font-size: 1.15rem; margin: 1.2rem 0 .4rem; }
+  h3 { font-size: 1rem; margin: .8rem 0 .2rem; }
+  .chk { list-style: none; padding: 0; }
+  .chk li { margin: .3rem 0; }
+  .pg { break-before: page; }
+  @media print { #bar { display: none; } body { margin: 0; } }
+</style>
+<div id="bar"><select id="lang"></select><button onclick="print()">Print</button></div>
+<main id="out"></main>
+<script>
+// One entry per language: [name, dir, title, name label, place label, total label, 3 level headers, 5 x [category, strong, almost, not yet]]
+const R = {
+  en: ['English', 'ltr', 'Weather Forecast Project: Rubric', 'Name', 'My place', 'Total', ['3 · Strong', '2 · Almost', '1 · Not yet'], [
+    ['Place and weather systems', 'I chose my place. I wrote notes about a High or a Low, and a front.', 'I did some of these.', 'I only chose my place.'],
+    ['Daily forecast', 'All 3 days are complete: high, low, sky, rain or snow, wind.', 'Some boxes are empty.', 'Most boxes are empty.'],
+    ['Reasoning and evidence', 'Every day has a reason. I used 3 or more kinds of evidence. I wrote what could make me wrong.', 'Some days have a reason. I used 1 or 2 kinds of evidence.', 'Few reasons and little evidence.'],
+    ['Local effects', 'I checked mountains, coast and ocean current. I explain which ones affect my place.', 'I checked some of them.', 'I did not check them.'],
+    ['Presentation', 'My slides are clear and I have a map picture. I can explain each day out loud without reading.', 'My slides are done, but I read them.', 'My slides are not finished.']]],
+  es: ['Español', 'ltr', 'Proyecto del pronóstico del tiempo: Rúbrica', 'Nombre', 'Mi lugar', 'Total', ['3 · Muy bien', '2 · Casi', '1 · Todavía no'], [
+    ['Lugar y sistemas meteorológicos', 'Elegí mi lugar. Escribí notas sobre una alta o una baja presión y sobre un frente.', 'Hice algunas de estas cosas.', 'Solo elegí mi lugar.'],
+    ['Pronóstico diario', 'Los 3 días están completos: máxima, mínima, cielo, lluvia o nieve, viento.', 'Faltan algunas casillas.', 'Faltan la mayoría de las casillas.'],
+    ['Razonamiento y evidencia', 'Cada día tiene una razón. Usé 3 o más tipos de evidencia. Escribí qué podría hacer que me equivoque.', 'Algunos días tienen una razón. Usé 1 o 2 tipos de evidencia.', 'Casi no hay razones ni evidencia.'],
+    ['Efectos locales', 'Revisé montañas, costa y corriente oceánica. Explico cuáles afectan mi lugar.', 'Revisé algunos.', 'No los revisé.'],
+    ['Presentación', 'Mis diapositivas son claras y tengo una imagen del mapa. Puedo explicar cada día en voz alta sin leer.', 'Mis diapositivas están listas, pero las leo.', 'Mis diapositivas no están terminadas.']]],
+  fr: ['Français', 'ltr', 'Projet de prévision météo : grille d’évaluation', 'Nom', 'Mon lieu', 'Total', ['3 · Très bien', '2 · Presque', '1 · Pas encore'], [
+    ['Lieu et systèmes météo', 'J’ai choisi mon lieu. J’ai écrit des notes sur une haute ou une basse pression et sur un front.', 'J’ai fait une partie de ces choses.', 'J’ai seulement choisi mon lieu.'],
+    ['Prévision jour par jour', 'Les 3 jours sont complets : maximale, minimale, ciel, pluie ou neige, vent.', 'Quelques cases sont vides.', 'La plupart des cases sont vides.'],
+    ['Raisonnement et preuves', 'Chaque jour a une raison. J’ai utilisé 3 types de preuves ou plus. J’ai écrit ce qui pourrait me donner tort.', 'Certains jours ont une raison. J’ai utilisé 1 ou 2 types de preuves.', 'Peu de raisons et peu de preuves.'],
+    ['Effets locaux', 'J’ai vérifié les montagnes, la côte et le courant océanique. J’explique lesquels touchent mon lieu.', 'J’en ai vérifié quelques-uns.', 'Je ne les ai pas vérifiés.'],
+    ['Présentation', 'Mes diapositives sont claires et j’ai une image de la carte. Je peux expliquer chaque jour à voix haute sans lire.', 'Mes diapositives sont prêtes, mais je les lis.', 'Mes diapositives ne sont pas terminées.']]],
+  ht: ['Kreyòl ayisyen', 'ltr', 'Pwojè Previzyon Move Tan: Rubrik', 'Non', 'Kote m chwazi', 'Total', ['3 · Trè byen', '2 · Prèske', '1 · Poko'], [
+    ['Kote m ye ak sistèm move tan', 'Mwen chwazi kote m. Mwen ekri nòt sou yon presyon wo oswa yon presyon ba, ak yon fwon.', 'Mwen fè kèk nan sa yo.', 'Mwen sèlman chwazi kote m.'],
+    ['Previzyon chak jou', '3 jou yo konplè: tanperati pi wo, tanperati pi ba, syèl la, lapli oswa nèj, van.', 'Gen kèk bwat vid.', 'Pifò bwat yo vid.'],
+    ['Rezònman ak prèv', 'Chak jou gen yon rezon. Mwen itilize 3 kalite prèv oswa plis. Mwen ekri sa ki ta ka fè m twonpe m.', 'Kèk jou gen yon rezon. Mwen itilize 1 oswa 2 kalite prèv.', 'Gen kèk rezon sèlman ak ti prèv.'],
+    ['Efè lokal', 'Mwen verifye mòn, kòt ak kouran oseyan. Mwen eksplike ki sa ki afekte kote m.', 'Mwen verifye kèk nan yo.', 'Mwen pa verifye yo.'],
+    ['Prezantasyon', 'Dyapozitiv mwen yo klè e mwen gen yon imaj kat la. Mwen ka eksplike chak jou byen fò san m pa li.', 'Dyapozitiv mwen yo fini, men mwen li yo.', 'Dyapozitiv mwen yo poko fini.']]],
+  pt: ['Português', 'ltr', 'Projeto de Previsão do Tempo: Rubrica', 'Nome', 'Meu local', 'Total', ['3 · Muito bom', '2 · Quase', '1 · Ainda não'], [
+    ['Local e sistemas meteorológicos', 'Escolhi meu local. Escrevi notas sobre uma alta ou baixa pressão e sobre uma frente.', 'Fiz algumas dessas coisas.', 'Só escolhi meu local.'],
+    ['Previsão diária', 'Os 3 dias estão completos: máxima, mínima, céu, chuva ou neve, vento.', 'Algumas caixas estão vazias.', 'A maioria das caixas está vazia.'],
+    ['Raciocínio e evidências', 'Cada dia tem uma razão. Usei 3 ou mais tipos de evidência. Escrevi o que poderia me fazer errar.', 'Alguns dias têm uma razão. Usei 1 ou 2 tipos de evidência.', 'Poucas razões e pouca evidência.'],
+    ['Efeitos locais', 'Verifiquei montanhas, costa e corrente oceânica. Explico quais afetam meu local.', 'Verifiquei alguns.', 'Não verifiquei.'],
+    ['Apresentação', 'Meus slides estão claros e tenho uma imagem do mapa. Consigo explicar cada dia em voz alta sem ler.', 'Meus slides estão prontos, mas eu os leio.', 'Meus slides não estão terminados.']]],
+  ar: ['العربية', 'rtl', 'مشروع توقعات الطقس: معيار التقييم', 'الاسم', 'مكاني', 'المجموع', ['3 · ممتاز', '2 · تقريبًا', '1 · ليس بعد'], [
+    ['المكان وأنظمة الطقس', 'اخترت مكاني. كتبت ملاحظات عن منطقة ضغط مرتفع أو منخفض وعن جبهة.', 'فعلت بعض هذه الأشياء.', 'اخترت مكاني فقط.'],
+    ['التنبؤ اليومي', 'الأيام الثلاثة كاملة: الحرارة العظمى والصغرى، السماء، المطر أو الثلج، الرياح.', 'بعض الخانات فارغة.', 'معظم الخانات فارغة.'],
+    ['التفسير والأدلة', 'لكل يوم سبب. استخدمت 3 أنواع من الأدلة أو أكثر. كتبت ما قد يجعل توقعي خاطئًا.', 'لبعض الأيام سبب. استخدمت نوعًا أو نوعين من الأدلة.', 'أسباب قليلة وأدلة قليلة.'],
+    ['التأثيرات المحلية', 'فحصت الجبال والساحل والتيار المحيطي. أشرح أيّها يؤثر في مكاني.', 'فحصت بعضها.', 'لم أفحصها.'],
+    ['العرض التقديمي', 'شرائحي واضحة ولدي صورة للخريطة. أستطيع شرح كل يوم بصوت عالٍ دون قراءة.', 'شرائحي جاهزة لكنني أقرأها.', 'شرائحي غير مكتملة.']]],
+};
+const C = {
+ "en": [
+  "Checklist",
+  "Look out for",
+  "These are hints, not mistakes. Check that your forecast makes sense.",
+  [
+   "I chose my place",
+   "I saved a note about a High or a Low",
+   "I saved a note about a front",
+   "All forecast boxes are filled in",
+   "Every day has a reason written",
+   "I used at least 3 kinds of evidence (map notes or picture, chart picture, my own note, my own projection)",
+   "I wrote what could make my forecast wrong",
+   "I checked mountains, coast and ocean current",
+   "I made my slide text (Notes tab, “Make my slides”)",
+   "I saved a picture of the map (📷 button on the map)"
+  ],
+  [
+   "Day X: the low is higher than the high.",
+   "Day X: snow is unlikely when the high is above 40°F (4°C).",
+   "Day X: rain or snow does not fit with a clear sky.",
+   "Day X: pressure is falling but the sky is clear. Falling pressure usually brings clouds.",
+   "All three days look the same. Will anything change as the systems move?"
+  ]
+ ],
+ "es": [
+  "Lista de verificación",
+  "Ten cuidado con",
+  "Son pistas, no errores. Revisa que tu pronóstico tenga sentido.",
+  [
+   "Elegí mi lugar",
+   "Guardé una nota sobre una Alta o una Baja",
+   "Guardé una nota sobre un frente",
+   "Todas las casillas del pronóstico están llenas",
+   "Cada día tiene una razón escrita",
+   "Usé al menos 3 tipos de evidencia (notas o imagen del mapa, imagen de gráfica, una nota mía, mi propia proyección)",
+   "Escribí qué podría hacer que mi pronóstico falle",
+   "Revisé montañas, costa y corriente oceánica",
+   "Hice el texto de mis diapositivas (pestaña Notas, “Hacer mis diapositivas”)",
+   "Guardé una imagen del mapa (botón 📷 en el mapa)"
+  ],
+  [
+   "Día X: la mínima es más alta que la máxima.",
+   "Día X: es poco probable que nieve cuando la máxima está por encima de 40°F (4°C).",
+   "Día X: la lluvia o la nieve no van con un cielo despejado.",
+   "Día X: la presión está bajando, pero el cielo está despejado. Cuando la presión baja, casi siempre llegan nubes.",
+   "Los tres días se ven iguales. ¿Cambiará algo cuando se muevan los sistemas?"
+  ]
+ ],
+ "fr": [
+  "Liste de vérification",
+  "À surveiller",
+  "Ce sont des indices, pas des erreurs. Vérifie que ta prévision est logique.",
+  [
+   "J’ai choisi mon lieu",
+   "J’ai enregistré une note sur un anticyclone ou une dépression",
+   "J’ai enregistré une note sur un front",
+   "Toutes les cases de la prévision sont remplies",
+   "Chaque jour a une raison écrite",
+   "J’ai utilisé au moins 3 types de preuves (notes ou image de la carte, image de graphique, une note à moi, ma propre projection)",
+   "J’ai écrit ce qui pourrait rendre ma prévision fausse",
+   "J’ai vérifié les montagnes, la côte et le courant océanique",
+   "J’ai fait le texte de mes diapositives (onglet Notes, « Faire mes diapositives »)",
+   "J’ai enregistré une image de la carte (bouton 📷 sur la carte)"
+  ],
+  [
+   "Jour X : la min est plus haute que la max.",
+   "Jour X : la neige est peu probable quand la max dépasse 40°F (4°C).",
+   "Jour X : la pluie ou la neige ne va pas avec un ciel dégagé.",
+   "Jour X : la pression baisse mais le ciel est dégagé. Une pression qui baisse amène souvent des nuages.",
+   "Les trois jours se ressemblent. Est-ce que quelque chose va changer quand les systèmes bougent ?"
+  ]
+ ],
+ "ht": [
+  "Lis pou tcheke",
+  "Fè atansyon ak",
+  "Sa yo se endis, se pa erè. Verifye si previzyon ou a lojik.",
+  [
+   "Mwen chwazi kote mwen",
+   "Mwen sove yon nòt sou yon Presyon Wo oswa yon Presyon Ba",
+   "Mwen sove yon nòt sou yon fwon",
+   "Tout bwat previzyon yo ranpli",
+   "Chak jou gen yon rezon ekri",
+   "Mwen itilize omwen 3 kalite prèv (nòt oswa imaj kat la, imaj grafik, yon nòt mwen menm mwen ekri, pwòp pwojeksyon mwen)",
+   "Mwen ekri kisa ki ka fè previzyon mwen an pa bon",
+   "Mwen verifye mòn, kòt ak kouran oseyan",
+   "Mwen fè tèks diapo mwen yo (onglè Nòt, “Fè diapo mwen yo”)",
+   "Mwen sove yon foto kat la (bouton 📷 sou kat la)"
+  ],
+  [
+   "Jou X: min nan pi wo pase maks la.",
+   "Jou X: nèj pa fasil tonbe lè maks la pi wo pase 40°F (4°C).",
+   "Jou X: lapli oswa nèj pa mache ak yon syèl klè.",
+   "Jou X: presyon an ap desann men syèl la klè. Presyon k ap desann souvan pote nwaj.",
+   "Twa jou yo sanble menm jan. Èske anyen pral chanje pandan sistèm yo ap deplase?"
+  ]
+ ],
+ "pt": [
+  "Lista de verificação",
+  "Fique atento a",
+  "São dicas, não erros. Confira se sua previsão faz sentido.",
+  [
+   "Escolhi meu lugar",
+   "Salvei uma nota sobre uma Alta ou uma Baixa",
+   "Salvei uma nota sobre uma frente",
+   "Todas as caixas da previsão estão preenchidas",
+   "Cada dia tem uma razão escrita",
+   "Usei pelo menos 3 tipos de evidência (notas ou imagem do mapa, imagem de gráfico, uma nota minha, minha própria projeção)",
+   "Escrevi o que poderia deixar minha previsão errada",
+   "Verifiquei montanhas, costa e corrente oceânica",
+   "Fiz o texto dos meus slides (aba Notas, “Fazer meus slides”)",
+   "Salvei uma imagem do mapa (botão 📷 no mapa)"
+  ],
+  [
+   "Dia X: a mínima está maior que a máxima.",
+   "Dia X: é pouco provável nevar quando a máxima passa de 40°F (4°C).",
+   "Dia X: chuva ou neve não combina com céu limpo.",
+   "Dia X: a pressão está caindo, mas o céu está limpo. Pressão caindo geralmente traz nuvens.",
+   "Os três dias estão iguais. Algo vai mudar quando os sistemas se moverem?"
+  ]
+ ],
+ "ar": [
+  "قائمة التحقق",
+  "انتبه إلى",
+  "هذه تلميحات وليست أخطاء. تأكد من أن توقعاتك منطقية.",
+  [
+   "اخترت مكاني",
+   "حفظت ملاحظة عن مرتفع أو منخفض",
+   "حفظت ملاحظة عن جبهة",
+   "جميع خانات التنبؤ ممتلئة",
+   "لكل يوم سبب مكتوب",
+   "استخدمت 3 أنواع على الأقل من الأدلة (ملاحظات أو صورة الخريطة، صورة رسم بياني، ملاحظة كتبتها بنفسي، توقعي الخاص)",
+   "كتبت ما قد يجعل تنبؤي خاطئًا",
+   "فحصت الجبال والساحل والتيار المحيطي",
+   "صنعت نص شرائحي (تبويب الملاحظات، «اصنع شرائحي»)",
+   "حفظت صورة للخريطة (زر 📷 على الخريطة)"
+  ],
+  [
+   "اليوم X: الصغرى أعلى من العظمى.",
+   "اليوم X: الثلج غير محتمل عندما تكون العظمى فوق 40°F (4°C).",
+   "اليوم X: المطر أو الثلج لا يتفق مع سماء صافية.",
+   "اليوم X: الضغط ينخفض لكن السماء صافية. انخفاض الضغط يجلب الغيوم عادةً.",
+   "الأيام الثلاثة كلها متشابهة. هل سيتغير شيء عندما تتحرك أنظمة الطقس؟"
+  ]
+ ]
+};
+const SL = {
+ "en": [
+  "What to include on each slide",
+  "On every slide: short bullet points (not paragraphs), one clear picture, and text big enough to read from the back of the room.",
+  [
+   [
+    "Slide 1 · Title",
+    [
+     "Title with my city",
+     "My name and the date",
+     "A map picture with my city"
+    ]
+   ],
+   [
+    "Slide 2 · My place and the weather systems near it",
+    [
+     "Latitude, longitude and elevation",
+     "Normal high and low for this time of year",
+     "Today’s temperature, wind and pressure",
+     "A note about a High or a Low",
+     "A note about a front",
+     "The map picture and my place charts"
+    ]
+   ],
+   [
+    "Slides 3–5 · Day 1, Day 2, Day 3 (one slide each)",
+    [
+     "High and low temperature",
+     "Sky",
+     "Rain or snow, and the chance of it",
+     "Wind direction and speed",
+     "Pressure: rising, steady or falling",
+     "A reason why, using the weather systems",
+     "One picture as evidence (map, chart or my projection)"
+    ]
+   ],
+   [
+    "Slide 6 · Local effects",
+    [
+     "Mountains: windward or leeward",
+     "Coast: land or sea breeze",
+     "Ocean current",
+     "If one does not apply to my place, I say so and why",
+     "A cross-section or breeze picture"
+    ]
+   ],
+   [
+    "Slide 7 · What could make my forecast wrong?",
+    [
+     "What could make my forecast wrong, in my own words"
+    ]
+   ],
+   [
+    "Slide 8 · Sources",
+    [
+     "NOAA GFS model analysis (weather data)",
+     "Open-Meteo (normals and elevation)",
+     "Esri, Natural Earth, NOAA (maps)"
+    ]
+   ]
+  ]
+ ],
+ "es": [
+  "Qué incluir en cada diapositiva",
+  "En todas las diapositivas: viñetas cortas (no párrafos), una imagen clara y letra lo bastante grande para leerse desde el fondo del salón.",
+  [
+   [
+    "Diapositiva 1 · Título",
+    [
+     "Título con mi ciudad",
+     "Mi nombre y la fecha",
+     "Una imagen del mapa con mi ciudad"
+    ]
+   ],
+   [
+    "Diapositiva 2 · Mi lugar y los sistemas meteorológicos cercanos",
+    [
+     "Latitud, longitud y elevación",
+     "Máxima y mínima normales para esta época del año",
+     "Temperatura, viento y presión de hoy",
+     "Una nota sobre una alta o una baja",
+     "Una nota sobre un frente",
+     "La imagen del mapa y mis gráficas del lugar"
+    ]
+   ],
+   [
+    "Diapositivas 3–5 · Día 1, Día 2, Día 3 (una diapositiva por día)",
+    [
+     "Temperatura máxima y mínima",
+     "Cielo",
+     "Lluvia o nieve, y la probabilidad",
+     "Dirección y velocidad del viento",
+     "Presión: subiendo, estable o bajando",
+     "Una razón, usando los sistemas meteorológicos",
+     "Una imagen como evidencia (mapa, gráfica o mi proyección)"
+    ]
+   ],
+   [
+    "Diapositiva 6 · Efectos locales",
+    [
+     "Montañas: barlovento o sotavento",
+     "Costa: brisa terrestre o marina",
+     "Corriente oceánica",
+     "Si uno no se aplica a mi lugar, lo digo y explico por qué",
+     "Una imagen del corte transversal o de la brisa"
+    ]
+   ],
+   [
+    "Diapositiva 7 · ¿Qué podría hacer que mi pronóstico falle?",
+    [
+     "Qué podría hacer que mi pronóstico falle, con mis propias palabras"
+    ]
+   ],
+   [
+    "Diapositiva 8 · Fuentes",
+    [
+     "Análisis del modelo GFS de NOAA (datos del tiempo)",
+     "Open-Meteo (normales y elevación)",
+     "Esri, Natural Earth, NOAA (mapas)"
+    ]
+   ]
+  ]
+ ],
+ "fr": [
+  "À inclure sur chaque diapositive",
+  "Sur toutes les diapositives : des puces courtes (pas de paragraphes), une image claire et un texte assez grand pour être lu du fond de la classe.",
+  [
+   [
+    "Diapositive 1 · Titre",
+    [
+     "Titre avec ma ville",
+     "Mon nom et la date",
+     "Une image de la carte avec ma ville"
+    ]
+   ],
+   [
+    "Diapositive 2 · Mon lieu et les systèmes météo proches",
+    [
+     "Latitude, longitude et altitude",
+     "Maximale et minimale normales pour cette période de l’année",
+     "Température, vent et pression d’aujourd’hui",
+     "Une note sur une haute ou une basse pression",
+     "Une note sur un front",
+     "L’image de la carte et mes graphiques du lieu"
+    ]
+   ],
+   [
+    "Diapositives 3–5 · Jour 1, Jour 2, Jour 3 (une diapositive par jour)",
+    [
+     "Température maximale et minimale",
+     "Ciel",
+     "Pluie ou neige, et sa probabilité",
+     "Direction et vitesse du vent",
+     "Pression : en hausse, stable ou en baisse",
+     "Une raison, en utilisant les systèmes météo",
+     "Une image comme preuve (carte, graphique ou ma projection)"
+    ]
+   ],
+   [
+    "Diapositive 6 · Effets locaux",
+    [
+     "Montagnes : côté au vent ou côté sous le vent",
+     "Côte : brise de terre ou de mer",
+     "Courant océanique",
+     "Si un effet ne s’applique pas à mon lieu, je le dis et j’explique pourquoi",
+     "Une image de la coupe transversale ou de la brise"
+    ]
+   ],
+   [
+    "Diapositive 7 · Qu’est-ce qui pourrait rendre ma prévision fausse ?",
+    [
+     "Ce qui pourrait rendre ma prévision fausse, avec mes propres mots"
+    ]
+   ],
+   [
+    "Diapositive 8 · Sources",
+    [
+     "Analyse du modèle GFS de la NOAA (données météo)",
+     "Open-Meteo (normales et altitude)",
+     "Esri, Natural Earth, NOAA (cartes)"
+    ]
+   ]
+  ]
+ ],
+ "ht": [
+  "Sa pou mete sou chak dyapozitiv",
+  "Sou tout dyapozitiv: ti pwen kout (pa paragraf), yon imaj klè, ak tèks ki ase gwo pou li depi dèyè sal la.",
+  [
+   [
+    "Dyapozitiv 1 · Tit",
+    [
+     "Tit la ak vil mwen",
+     "Non mwen ak dat la",
+     "Yon imaj kat la ak vil mwen"
+    ]
+   ],
+   [
+    "Dyapozitiv 2 · Kote m ye ak sistèm move tan ki toupre",
+    [
+     "Latitid, lonjitid ak wotè (elevasyon)",
+     "Tanperati pi wo ak pi ba nòmal pou epòk sa a nan ane a",
+     "Tanperati, van ak presyon jodi a",
+     "Yon nòt sou yon presyon wo oswa yon presyon ba",
+     "Yon nòt sou yon fwon",
+     "Imaj kat la ak grafik kote m yo"
+    ]
+   ],
+   [
+    "Dyapozitiv 3–5 · Jou 1, Jou 2, Jou 3 (yon dyapozitiv pou chak jou)",
+    [
+     "Tanperati pi wo ak pi ba",
+     "Syèl la",
+     "Lapli oswa nèj, ak chans pou sa rive",
+     "Direksyon ak vitès van",
+     "Presyon: ap monte, estab oswa ap bese",
+     "Yon rezon, ak sistèm move tan yo",
+     "Yon imaj kòm prèv (kat, grafik oswa pwojeksyon mwen)"
+    ]
+   ],
+   [
+    "Dyapozitiv 6 · Efè lokal",
+    [
+     "Mòn: bò kote van an frape oswa bò ki pwoteje",
+     "Kòt: briz tè oswa briz lanmè",
+     "Kouran oseyan",
+     "Si youn pa aplike pou kote m, mwen di sa e mwen di poukisa",
+     "Yon imaj koup transvèsal la oswa briz la"
+    ]
+   ],
+   [
+    "Dyapozitiv 7 · Kisa ki ta ka fè previzyon mwen an twonpe?",
+    [
+     "Sa ki ta ka fè previzyon mwen an twonpe, ak pwòp mo mwen"
+    ]
+   ],
+   [
+    "Dyapozitiv 8 · Sous",
+    [
+     "Analiz modèl GFS NOAA (done move tan)",
+     "Open-Meteo (valè nòmal ak wotè)",
+     "Esri, Natural Earth, NOAA (kat)"
+    ]
+   ]
+  ]
+ ],
+ "pt": [
+  "O que incluir em cada slide",
+  "Em todos os slides: tópicos curtos (não parágrafos), uma imagem clara e letras grandes o bastante para ler do fundo da sala.",
+  [
+   [
+    "Slide 1 · Título",
+    [
+     "Título com minha cidade",
+     "Meu nome e a data",
+     "Uma imagem do mapa com minha cidade"
+    ]
+   ],
+   [
+    "Slide 2 · Meu local e os sistemas meteorológicos próximos",
+    [
+     "Latitude, longitude e elevação",
+     "Máxima e mínima normais para esta época do ano",
+     "Temperatura, vento e pressão de hoje",
+     "Uma nota sobre uma alta ou baixa pressão",
+     "Uma nota sobre uma frente",
+     "A imagem do mapa e meus gráficos do local"
+    ]
+   ],
+   [
+    "Slides 3–5 · Dia 1, Dia 2, Dia 3 (um slide por dia)",
+    [
+     "Temperatura máxima e mínima",
+     "Céu",
+     "Chuva ou neve, e a chance",
+     "Direção e velocidade do vento",
+     "Pressão: subindo, estável ou caindo",
+     "Uma razão, usando os sistemas meteorológicos",
+     "Uma imagem como evidência (mapa, gráfico ou minha projeção)"
+    ]
+   ],
+   [
+    "Slide 6 · Efeitos locais",
+    [
+     "Montanhas: barlavento ou sotavento",
+     "Costa: brisa terrestre ou marítima",
+     "Corrente oceânica",
+     "Se um não se aplica ao meu local, eu digo e explico por quê",
+     "Uma imagem do corte transversal ou da brisa"
+    ]
+   ],
+   [
+    "Slide 7 · O que poderia fazer minha previsão errar?",
+    [
+     "O que poderia fazer minha previsão errar, com minhas próprias palavras"
+    ]
+   ],
+   [
+    "Slide 8 · Fontes",
+    [
+     "Análise do modelo GFS da NOAA (dados do tempo)",
+     "Open-Meteo (normais e elevação)",
+     "Esri, Natural Earth, NOAA (mapas)"
+    ]
+   ]
+  ]
+ ],
+ "ar": [
+  "ما الذي يجب تضمينه في كل شريحة",
+  "في كل الشرائح: نقاط قصيرة (وليست فقرات)، وصورة واضحة، وخط كبير بما يكفي ليُقرأ من آخر الصف.",
+  [
+   [
+    "الشريحة 1 · العنوان",
+    [
+     "عنوان يتضمن اسم مدينتي",
+     "اسمي والتاريخ",
+     "صورة للخريطة تظهر فيها مدينتي"
+    ]
+   ],
+   [
+    "الشريحة 2 · مكاني وأنظمة الطقس القريبة منه",
+    [
+     "خط العرض وخط الطول والارتفاع",
+     "الحرارة العظمى والصغرى المعتادة في هذا الوقت من السنة",
+     "حرارة اليوم والرياح والضغط",
+     "ملاحظة عن منطقة ضغط مرتفع أو منخفض",
+     "ملاحظة عن جبهة",
+     "صورة الخريطة والرسوم البيانية لمكاني"
+    ]
+   ],
+   [
+    "الشرائح 3–5 · اليوم 1 واليوم 2 واليوم 3 (شريحة لكل يوم)",
+    [
+     "الحرارة العظمى والصغرى",
+     "السماء",
+     "المطر أو الثلج، واحتمال حدوثه",
+     "اتجاه الرياح وسرعتها",
+     "الضغط: يرتفع أو ثابت أو ينخفض",
+     "سبب، باستخدام أنظمة الطقس",
+     "صورة واحدة كدليل (خريطة أو رسم بياني أو توقعي)"
+    ]
+   ],
+   [
+    "الشريحة 6 · التأثيرات المحلية",
+    [
+     "الجبال: الجانب المواجه للرياح أو الجانب المحجوب عنها",
+     "الساحل: نسيم البر أو نسيم البحر",
+     "التيار المحيطي",
+     "إذا كان أحدها لا ينطبق على مكاني، أقول ذلك وأذكر السبب",
+     "صورة المقطع العرضي أو النسيم"
+    ]
+   ],
+   [
+    "الشريحة 7 · ما الذي قد يجعل توقعي خاطئًا؟",
+    [
+     "ما قد يجعل توقعي خاطئًا، بكلماتي الخاصة"
+    ]
+   ],
+   [
+    "الشريحة 8 · المصادر",
+    [
+     "تحليل نموذج GFS من NOAA (بيانات الطقس)",
+     "Open-Meteo (المعدلات المعتادة والارتفاع)",
+     "Esri وNatural Earth وNOAA (الخرائط)"
+    ]
+   ]
+  ]
+ ]
+};
+const $ = id => document.getElementById(id), sel = $('lang');
+sel.innerHTML = Object.entries(R).map(([c, r]) => `<option value="${c}">${r[0]}</option>`).join('');
+function show(c) {
+  const [, dir, title, name, place, total, lv, rows] = R[c];
+  document.documentElement.lang = c; document.documentElement.dir = dir; document.title = title;
+  $('out').innerHTML = `<h1>${title}</h1><div class="who"><span>${name}: ________________</span><span>${place}: ________________</span></div>
+    <table><tr><th></th>${lv.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>
+    <p class="tot">${total}: ______ / 15</p>
+    <section class="pg"><h2>${C[c][0]}</h2><ul class="chk">${C[c][3].map(x => `<li>☐ ${x}</li>`).join('')}</ul>
+    <h2>⚠ ${C[c][1]}</h2><p>${C[c][2]}</p><ul>${C[c][4].map(x => `<li>${x}</li>`).join('')}</ul></section>
+    <section class="pg"><h2>${SL[c][0]}</h2><p>${SL[c][1]}</p>${SL[c][2].map(g => `<h3>${g[0]}</h3><ul class="chk">${g[1].map(x => `<li>☐ ${x}</li>`).join('')}</ul>`).join('')}</section>`;
+  try { localStorage.rubricLang = c; } catch {}
+}
+sel.onchange = () => show(sel.value);
+let start = 'en'; try { start = new URLSearchParams(location.search).get('lang') || localStorage.rubricLang || 'en'; } catch {}
+sel.value = R[start] ? start : 'en'; show(sel.value);
+</script>

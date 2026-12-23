@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plate Boundary Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ea;--panel:#ffffff;--ink:#1c2433;--muted:#4d5870;--line:#cfcabc;
+  --accent:#1456d1;--accent-ink:#ffffff;--l2:#7b2f9e;
+  --ok:#0b6b36;--okbg:#e2f4e9;--no:#a3241a;--nobg:#fcebe9;--focus:#ff8a00;--halo:#ffffff;
+  --sky:#dcecf7;--water:#6fb6e0;--asth:#e8944a;--lith:#8d7a68;--oceanic:#41627f;--cont:#c49a63;
+  --newcrust:#6f97bd;--magma:#d63a2c;--volc:#5e4636;--edge:rgba(20,25,35,.5);--quake:#ffd23f;
+  --stream:#1d5fb8;--road:#f4efe0;--dot:rgba(255,255,255,.3);--fold:#6b4a2a;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12161d;--panel:#1b222c;--ink:#e9edf4;--muted:#a9b4c7;--line:#33405a;
+    --accent:#6aa2ff;--accent-ink:#0b1220;--l2:#d9a6f2;
+    --ok:#6fe0a0;--okbg:#12301f;--no:#ff9a90;--nobg:#3a1815;--halo:#1b222c;
+    --sky:#1c2b3a;--water:#245777;--asth:#a85d24;--lith:#5d4e41;--oceanic:#2e4a64;--cont:#8f6e44;
+    --newcrust:#4b7096;--magma:#e5483a;--volc:#42302a;--edge:rgba(0,0,0,.6);
+    --stream:#5aa0ff;--road:#d9d2bd;--dot:rgba(255,255,255,.2);--fold:#3b2a18;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12161d;--panel:#1b222c;--ink:#e9edf4;--muted:#a9b4c7;--line:#33405a;
+  --accent:#6aa2ff;--accent-ink:#0b1220;--l2:#d9a6f2;
+  --ok:#6fe0a0;--okbg:#12301f;--no:#ff9a90;--nobg:#3a1815;--halo:#1b222c;
+  --sky:#1c2b3a;--water:#245777;--asth:#a85d24;--lith:#5d4e41;--oceanic:#2e4a64;--cont:#8f6e44;
+  --newcrust:#4b7096;--magma:#e5483a;--volc:#42302a;--edge:rgba(0,0,0,.6);
+  --stream:#5aa0ff;--road:#d9d2bd;--dot:rgba(255,255,255,.2);--fold:#3b2a18;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,Arial,sans-serif;line-height:1.45}
+.app{max-width:1040px;margin:0 auto;padding:10px 14px 28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+*:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
+h1{font:700 1.5rem 'Space Grotesk',system-ui,sans-serif;margin:0}
+h2{font:700 1.2rem 'Space Grotesk',system-ui,sans-serif;margin:.3rem 0}
+h4{font:700 1.05rem 'Space Grotesk',system-ui,sans-serif;margin:0 0 .3rem}
+.l1{display:block}
+.l2{display:block;color:var(--l2);font-size:.86em;font-weight:400;margin-top:1px}
+.l2[lang="ar"]{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;font-size:.92em}
+.sup{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:2px 10px;max-width:340px}
+.sup summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-weight:700}
+.supbox{padding:4px 0 10px;display:grid;gap:8px}
+.supbox select{font:inherit;min-height:38px;padding:4px 8px;border-radius:8px;border:2px solid var(--accent);background:var(--panel);color:var(--ink);width:100%}
+.chk{display:flex;gap:8px;align-items:flex-start;min-height:38px}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent)}
+.note{font-size:.9rem;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px;border-bottom:2px solid var(--line);padding-bottom:8px}
+.tab{font:inherit;font-weight:700;min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--accent);background:var(--panel);color:var(--accent);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.tab .l2{color:inherit;opacity:.85}
+.intro{margin:.2rem 0 .6rem;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.scene{background:var(--panel);border:2px solid var(--line);border-radius:12px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;direction:ltr}
+.svg{display:block;width:100%;height:auto}
+.slrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.slrow label{font-weight:700}
+.slrow input[type=range]{flex:1 1 160px;min-width:140px;height:34px;accent-color:var(--accent)}
+.tip{margin:.2rem 0;color:var(--muted);font-size:.92rem}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem;margin-top:6px}
+.legend span.it{display:inline-flex;gap:6px;align-items:flex-start}
+.sw{width:16px;height:16px;border-radius:4px;border:1px solid var(--edge);flex:none;margin-top:2px}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:6px 16px;border-radius:10px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:var(--panel);color:var(--accent)}
+.btn.sm{min-height:38px;padding:4px 12px}
+.btn .l2,.tog .l2{color:inherit;opacity:.9}
+.tog{font:inherit;font-weight:700;min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--accent);background:var(--panel);color:var(--accent);cursor:pointer;text-align:center}
+.tog[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.tog.sm{min-height:40px;padding:4px 10px;font-size:.92rem}
+fieldset.grp{border:2px solid var(--line);border-radius:12px;padding:8px 12px 10px;margin:0 0 10px;background:var(--panel)}
+fieldset.grp legend{font-weight:700;padding:0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row .tog{flex:1 1 130px}
+.facts{margin:.5rem 0 0;font-size:.92rem;color:var(--muted)}
+.tline{font-weight:700}
+.tname{color:var(--ink)}
+.fcard{border-left:6px solid var(--accent);background:var(--panel);border-radius:10px;border-top:2px solid var(--line);border-right:2px solid var(--line);border-bottom:2px solid var(--line);padding:10px 12px;margin-bottom:10px}
+.lbl{font-weight:700;display:block;margin-top:6px}
+.flist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.flist .tog{flex:1 1 200px;text-align:left}
+.spk{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;min-width:30px;border-radius:50%;border:2px solid var(--accent);background:var(--panel);color:var(--accent);cursor:pointer;margin-left:8px;vertical-align:middle;padding:0}
+.fb{border-radius:12px;padding:10px 12px;margin:10px 0;border:2px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink)}
+.fb.no{background:var(--nobg);border-color:var(--no);color:var(--ink)}
+.fb .fhead{font-weight:700;font-size:1.05rem}
+.fb.ok .fhead{color:var(--ok)}.fb.no .fhead{color:var(--no)}
+.fline{margin-top:4px}
+.line{margin:6px 0}
+.okt{color:var(--ink)}.okt b{color:var(--ok)}.not b{color:var(--no)}
+.hint{margin:2px 0 6px 18px;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:2px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--panel);font-size:.92rem}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (max-width:520px){.picks{grid-template-columns:minmax(0,1fr)}}
+.pick{display:flex;gap:8px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:6px 8px;min-height:44px;background:var(--panel);cursor:pointer}
+.pick input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:none}
+.tnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.goaltxt{font-size:1.1rem;font-weight:700;margin:.2rem 0}
+.mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.clue p{margin:.2rem 0}
+/* diagram */
+.arr line{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.arr line.hl0{stroke:var(--halo);stroke-width:10}
+.arr polygon{fill:var(--ink);stroke:var(--halo);stroke-width:3;paint-order:stroke}
+.flow line{stroke:var(--ink);stroke-width:3;opacity:.55;stroke-linecap:round}
+.flow polygon{fill:var(--ink);opacity:.55}
+.bline{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 6;opacity:.5}
+.qk circle{fill:var(--quake);stroke:var(--ink);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}
+.qk path{stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.stream{stroke:var(--stream);stroke-width:6;fill:none;stroke-linecap:round}
+.road{stroke:var(--road);stroke-width:6;fill:none;stroke-dasharray:14 10}
+.fault{stroke:var(--ink);stroke-width:4;fill:none;stroke-linejoin:round}
+.fz{stroke:var(--ink);stroke-width:3;stroke-dasharray:8 8;fill:none;opacity:.7}
+.ridge{stroke:var(--magma);stroke-width:10;fill:none;stroke-linecap:round}
+.bdg{cursor:pointer}
+.bdg .lead{stroke:var(--ink);stroke-width:2}
+.bdg .dot{fill:var(--ink);stroke:var(--halo);stroke-width:2}
+.bdg .bc{fill:var(--accent);stroke:var(--halo);stroke-width:3}
+.bdg .bt{font:700 17px 'Space Grotesk',sans-serif;fill:var(--accent-ink)}
+.bdg:focus-visible{outline:none}
+.bdg:focus-visible .bc{stroke:var(--focus);stroke-width:5}
+.ring{fill:none;stroke:var(--accent);stroke-width:5;transform-box:fill-box;transform-origin:center;animation:ringp 1.2s ease-in-out infinite}
+@keyframes ringp{50%{transform:scale(1.25);opacity:.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div>
+    <h1 data-i18n="title">Plate Boundary Lab</h1>
+    <div class="note" data-i18n="subtitle"></div>
+  </div>
+  <details class="sup">
+    <summary data-i18n="supports">Supports</summary>
+    <div class="supbox">
+      <label for="langSel" class="note">Language · Idioma · Lang · اللغة</label>
+      <select id="langSel">
+        <option value="en">English only</option>
+        <option value="es">Español</option>
+        <option value="ht">Kreyòl ayisyen</option>
+        <option value="ar">العربية</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="readChk"><span data-i18n="read_toggle"></span></label>
+      <div id="speechNote" class="note" aria-live="polite"></div>
+    </div>
+  </details>
+</header>
+
+<nav class="tabs" role="tablist" id="tabs">
+  <button class="tab" role="tab" id="tab-learn" aria-controls="pn-learn" data-act="tab" data-t="learn" data-i18n="tab_learn"></button>
+  <button class="tab" role="tab" id="tab-pred" aria-controls="pn-pred" data-act="tab" data-t="pred" data-i18n="tab_pred"></button>
+  <button class="tab" role="tab" id="tab-goal" aria-controls="pn-goal" data-act="tab" data-t="goal" data-i18n="tab_goal"></button>
+  <button class="tab" role="tab" id="tab-world" aria-controls="pn-world" data-act="tab" data-t="world" data-i18n="tab_world"></button>
+</nav>
+
+<section id="pn-learn" role="tabpanel" aria-labelledby="tab-learn"></section>
+<section id="pn-pred" role="tabpanel" aria-labelledby="tab-pred" hidden></section>
+<section id="pn-goal" role="tabpanel" aria-labelledby="tab-goal" hidden></section>
+<section id="pn-world" role="tabpanel" aria-labelledby="tab-world" hidden></section>
+</div>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= TRANSLATIONS: [en, es, ht, ar] =================
+   Non-English text is a first draft. Have a native speaker or MLL staff review it before students use it. */
+var LANGS={en:0,es:1,ht:2,ar:3};
+var T={
+title:["Plate Boundary Lab","Laboratorio de límites de placas","Laboratwa fwontyè plak","مختبر حدود الصفائح"],
+subtitle:["Build plate boundaries. See what forms.","Construye límites de placas. Mira qué se forma.","Bati fwontyè plak. Gade sa ki fòme.","ابنِ حدود الصفائح. وشاهد ما يتكوّن."],
+supports:["Supports","Apoyos","Sipò","الدعم"],
+read_toggle:["Show read-aloud buttons","Mostrar botones de lectura en voz alta","Montre bouton pou li byen fò","إظهار أزرار القراءة بصوت عالٍ"],
+read_aria:["Read aloud","Leer en voz alta","Li byen fò","قراءة بصوت عالٍ"],
+novoice:["This device has no voice for this language. Reading English only.","Este dispositivo no tiene voz para este idioma. Solo se leerá en inglés.","Aparèy sa a pa gen vwa pou lang sa a. L ap li an Anglè sèlman.","لا يتوفر على هذا الجهاز صوت لهذه اللغة. ستتم القراءة بالإنجليزية فقط."],
+tab_learn:["1. Build","1. Construir","1. Bati","1. ابنِ"],
+tab_pred:["2. Predict","2. Predecir","2. Prevwa","2. توقّع"],
+tab_goal:["3. Goals","3. Metas","3. Objektif","3. الأهداف"],
+tab_world:["4. Real world","4. Mundo real","4. Mond reyèl","4. العالم الحقيقي"],
+prev:["Previous","Anterior","Anvan","السابق"],
+next:["Next","Siguiente","Pwochen","التالي"],
+learn_h:["Build a boundary","Construye un límite","Bati yon fwontyè","ابنِ حدًّا"],
+learn_intro:["Pick the crust for each plate. Pick how the plates move. Then move the plates and watch what forms.","Elige la corteza de cada placa. Elige cómo se mueven las placas. Luego mueve las placas y observa qué se forma.","Chwazi kwout chak plak. Chwazi ki jan plak yo deplase. Apre sa deplase plak yo epi gade sa ki fòme.","اختر نوع القشرة لكل صفيحة. اختر كيف تتحرك الصفيحتان. ثم حرّك الصفيحتين وراقب ما يتكوّن."],
+plateA:["Left plate","Placa izquierda","Plak gòch","الصفيحة اليسرى"],
+plateB:["Right plate","Placa derecha","Plak dwat","الصفيحة اليمنى"],
+crust_label:["crust","corteza","kwout","القشرة"],
+oceanic:["Oceanic","Oceánica","Oseyanik","محيطية"],
+continental:["Continental","Continental","Kontinantal","قارية"],
+facts_O:["Thin: about <span dir='ltr'>5–10 km</span>. Heavy: about <span dir='ltr'>3.0 g/cm³</span>.","Delgada: unos <span dir='ltr'>5–10 km</span>. Pesada: unos <span dir='ltr'>3,0 g/cm³</span>.","Mens: apeprè <span dir='ltr'>5–10 km</span>. Lou: apeprè <span dir='ltr'>3.0 g/cm³</span>.","رقيقة: نحو <span dir='ltr'>5–10 km</span>. ثقيلة: نحو <span dir='ltr'>3.0 g/cm³</span>."],
+facts_C:["Thick: about <span dir='ltr'>30–70 km</span>. Lighter: about <span dir='ltr'>2.7 g/cm³</span>.","Gruesa: unos <span dir='ltr'>30–70 km</span>. Más ligera: unos <span dir='ltr'>2,7 g/cm³</span>.","Epè: apeprè <span dir='ltr'>30–70 km</span>. Pi lejè: apeprè <span dir='ltr'>2.7 g/cm³</span>.","سميكة: نحو <span dir='ltr'>30–70 km</span>. أخف: نحو <span dir='ltr'>2.7 g/cm³</span>."],
+motion_label:["How do the plates move?","¿Cómo se mueven las placas?","Ki jan plak yo deplase?","كيف تتحرك الصفيحتان؟"],
+toward:["Toward each other","Una hacia la otra","Youn pwoche lòt","نحو بعضهما"],
+apart:["Away from each other","Alejándose una de la otra","Youn ale lwen lòt","بعيدًا عن بعضهما"],
+past:["Slide past each other","Deslizándose una junto a la otra","Glise youn bò kote lòt","تنزلقان بجانب بعضهما"],
+move_label:["Move the plates","Mueve las placas","Deplase plak yo","حرّك الصفيحتين"],
+play:["Play","Reproducir","Jwe","تشغيل"],
+replay:["Play again","Reproducir otra vez","Jwe ankò","أعد التشغيل"],
+reset:["Reset","Reiniciar","Rekòmanse","إعادة ضبط"],
+drag_tip:["Tip: drag the picture left or right to move the plates.","Consejo: arrastra la imagen a la izquierda o a la derecha para mover las placas.","Konsèy: trennen foto a agòch oswa adwat pou deplase plak yo.","نصيحة: اسحب الصورة يمينًا أو يسارًا لتحريك الصفيحتين."],
+view_cross:["Side view (cross-section): you are looking at a slice through Earth.","Vista lateral (corte transversal): miras una rebanada de la Tierra.","Vi sou kote (koup transvèsal): ou ap gade yon tranch Latè.","منظر جانبي (مقطع عرضي): أنت تنظر إلى شريحة من الأرض."],
+view_map:["Top-down view: you are looking down at the ground. The blue line is a stream. The dashed line is a road.","Vista desde arriba: miras el suelo desde arriba. La línea azul es un arroyo. La línea de rayas es un camino.","Vi anlè: ou ap gade tè a depi anlè. Liy ble a se yon rivyè. Liy tirè a se yon wout.","منظر من الأعلى: أنت تنظر إلى الأرض من الأعلى. الخط الأزرق جدول. الخط المتقطع طريق."],
+view_map_oo:["Top-down view of the sea floor. The red lines are pieces of a mid-ocean ridge.","Vista desde arriba del fondo marino. Las líneas rojas son tramos de una dorsal oceánica.","Vi anlè fon lanmè a. Liy wouj yo se moso yon krèt mitan oseyan.","منظر من الأعلى لقاع البحر. الخطوط الحمراء أجزاء من حيد وسط المحيط."],
+type_is:["Boundary type:","Tipo de límite:","Kalite fwontyè:","نوع الحد:"],
+type_convergent:["Convergent boundary","Límite convergente","Fwontyè konvèjan","حد متقارب"],
+type_divergent:["Divergent boundary","Límite divergente","Fwontyè divèjan","حد متباعد"],
+type_transform:["Transform boundary","Límite transformante","Fwontyè transfòman","حد تحويلي"],
+sum_conv_OC:["The oceanic plate is denser than the continental plate. It sinks under the continent. This is subduction.","La placa oceánica es más densa que la continental. Se hunde bajo el continente. Esto es subducción.","Plak oseyanik la pi dans pase plak kontinantal la. Li desann anba kontinan an. Sa se sibdiksyon.","الصفيحة المحيطية أكثر كثافة من الصفيحة القارية. تغوص تحت القارة. هذا هو الاندساس."],
+sum_conv_OO:["Both plates are oceanic. The older, colder plate is denser, so it sinks. This is subduction.","Las dos placas son oceánicas. La placa más vieja y fría es más densa, así que se hunde. Esto es subducción.","De plak yo se oseyanik. Plak ki pi vye a, ki pi frèt la, pi dans, kidonk li desann. Sa se sibdiksyon.","كلتا الصفيحتين محيطية. الصفيحة الأقدم والأبرد أكثر كثافة، لذلك تغوص. هذا هو الاندساس."],
+sum_conv_CC:["Both plates are continental. They are thick and light, so neither can sink. The crust crumples and gets thicker.","Las dos placas son continentales. Son gruesas y ligeras, así que ninguna puede hundirse. La corteza se arruga y se hace más gruesa.","De plak yo se kontinantal. Yo epè epi yo lejè, kidonk okenn pa ka desann. Kwout la plwaye epi li vin pi epè.","كلتا الصفيحتين قارية. هما سميكتان وخفيفتان، لذلك لا تستطيع أي منهما الغوص. تتجعّد القشرة وتزداد سماكة."],
+sum_div_OO:["Two oceanic plates pull apart. Magma rises into the gap and cools. New ocean floor forms.","Dos placas oceánicas se separan. El magma sube por el espacio y se enfría. Se forma fondo oceánico nuevo.","De plak oseyanik separe. Mayma a monte nan espas la epi li refwadi. Nouvo fon oseyan fòme.","تبتعد صفيحتان محيطيتان. تصعد الصهارة إلى الفجوة وتبرد. يتكوّن قاع محيط جديد."],
+sum_div_CC:["Two continental plates pull apart. The land between them drops down. A rift valley forms. If it keeps going, it can become a new ocean.","Dos placas continentales se separan. La tierra entre ellas se hunde. Se forma un valle de rift. Si sigue, puede convertirse en un océano nuevo.","De plak kontinantal separe. Tè ki ant yo a desann. Yon vale rift fòme. Si sa kontinye, li ka vin yon nouvo oseyan.","تبتعد صفيحتان قاريتان. تهبط اليابسة بينهما. يتكوّن وادٍ صدعي. إذا استمر ذلك فقد يصبح محيطًا جديدًا."],
+sum_div_OC:["This is not a common boundary. Oceanic and continental crust next to each other are usually on the same plate. Real splits begin inside continents.","Este no es un límite común. La corteza oceánica y la continental que están juntas suelen ser parte de la misma placa. Las separaciones reales empiezan dentro de los continentes.","Sa a pa yon fwontyè komen. Kwout oseyanik ak kwout kontinantal ki kole youn ak lòt anjeneral nan menm plak la. Vrè separasyon yo kòmanse andedan kontinan yo.","هذا ليس حدًّا شائعًا. القشرة المحيطية والقارية المتجاورتان تكونان عادةً على الصفيحة نفسها. الانفصال الحقيقي يبدأ داخل القارات."],
+sum_past:["The plates slide past each other. Rock sticks, then breaks. Earthquakes happen along the crack.","Las placas se deslizan una junto a otra. La roca se atora y luego se rompe. Hay terremotos a lo largo de la grieta.","Plak yo glise youn bò kote lòt. Wòch la kole, apre sa li kase. Tranblemanntè fèt sou longè fant lan.","تنزلق الصفيحتان بجانب بعضهما. يعلق الصخر ثم ينكسر. تحدث الزلازل على طول الشق."],
+feats_label:["Features you made. Select one to learn more:","Formaciones que creaste. Selecciona una para aprender más:","Fòmasyon ou fè. Chwazi youn pou aprann plis:","المعالم التي كوّنتها. اختر واحدًا لتعرف أكثر:"],
+none_yet:["Move the plates to make features.","Mueve las placas para crear formaciones.","Deplase plak yo pou fè fòmasyon.","حرّك الصفيحتين لتكوين المعالم."],
+what_l:["What it is","Qué es","Sa li ye","ما هو"],
+why_l:["Why it forms","Por qué se forma","Poukisa li fòme","لماذا يتكوّن"],
+show_me:["Show me on the picture","Muéstramelo en la imagen","Montre m sou foto a","أرني ذلك على الصورة"],
+f_subduction_n:["Subduction zone","Zona de subducción","Zòn sibdiksyon","منطقة الاندساس"],
+f_subduction_w:["A place where one plate sinks under another plate.","Lugar donde una placa se hunde debajo de otra.","Yon kote kote yon plak ap desann anba yon lòt plak.","مكان تغوص فيه صفيحة تحت صفيحة أخرى."],
+f_subduction_y:["The denser plate sinks into the hot mantle.","La placa más densa se hunde en el manto caliente.","Plak ki pi dans lan desann nan manto cho a.","الصفيحة الأكثر كثافة تغوص في الوشاح الساخن."],
+f_trench_n:["Ocean trench","Fosa oceánica","Tranch oseyanik","الخندق المحيطي"],
+f_trench_w:["A deep, narrow valley in the sea floor.","Un valle profundo y angosto en el fondo del mar.","Yon vale pwofon ki etwat nan fon lanmè a.","وادٍ عميق وضيق في قاع البحر."],
+f_trench_y:["It forms where the sinking plate bends down.","Se forma donde la placa que se hunde se dobla hacia abajo.","Li fòme kote plak ki ap desann lan koube pou ale anba.","يتكوّن حيث تنحني الصفيحة الغائصة إلى الأسفل."],
+f_volcanic_arc_n:["Volcanic mountain chain","Cadena de montañas volcánicas","Chèn mòn vòlkanik","سلسلة جبال بركانية"],
+f_volcanic_arc_w:["A line of volcanoes on the continent.","Una línea de volcanes en el continente.","Yon liy vòlkan sou kontinan an.","صفّ من البراكين على اليابسة."],
+f_volcanic_arc_y:["The sinking plate releases water. The water helps rock melt. Magma rises.","La placa que se hunde libera agua. El agua ayuda a que la roca se derrita. El magma sube.","Plak ki ap desann lan lage dlo. Dlo a ede wòch yo fonn. Mayma a monte.","الصفيحة الغائصة تُطلق الماء. الماء يساعد الصخور على الانصهار. ثم تصعد الصهارة."],
+f_island_arc_n:["Volcanic island chain","Cadena de islas volcánicas","Chèn zile vòlkanik","سلسلة جزر بركانية"],
+f_island_arc_w:["A curved line of volcanic islands in the ocean.","Una línea curva de islas volcánicas en el océano.","Yon liy koube zile vòlkanik nan oseyan an.","صفّ منحنٍ من الجزر البركانية في المحيط."],
+f_island_arc_y:["Magma from the melting plate rises through the ocean floor and builds islands.","El magma de la placa que se derrite sube por el fondo del océano y construye islas.","Mayma ki soti nan plak ki ap fonn lan monte nan fon oseyan an epi li bati zile.","الصهارة من الصفيحة المنصهرة تصعد عبر قاع المحيط وتبني الجزر."],
+f_mountains_n:["Folded mountains","Montañas plegadas","Mòn plwaye","الجبال الالتوائية"],
+f_mountains_w:["A tall mountain range with thick crust.","Una cordillera alta con corteza gruesa.","Yon gwo chèn mòn ki gen kwout epè.","سلسلة جبال عالية ذات قشرة سميكة."],
+f_mountains_y:["Two thick plates push together. Neither can sink, so the crust crumples upward.","Dos placas gruesas se empujan. Ninguna puede hundirse, así que la corteza se arruga hacia arriba.","De plak epè pouse youn kont lòt. Okenn pa ka desann, kidonk kwout la plwaye monte anwo.","صفيحتان سميكتان تدفعان بعضهما. لا تستطيع أي منهما الغوص، فتتجعّد القشرة إلى الأعلى."],
+f_quake_deep_n:["Deep earthquakes","Terremotos profundos","Tranblemanntè pwofon","زلازل عميقة"],
+f_quake_deep_w:["Earthquakes that start far below the surface.","Terremotos que empiezan muy por debajo de la superficie.","Tranblemanntè ki kòmanse byen fon anba sifas la.","زلازل تبدأ في أعماق بعيدة تحت السطح."],
+f_quake_deep_y:["The sinking plate scrapes and breaks as it goes deeper.","La placa que se hunde roza y se rompe mientras baja.","Plak ki ap desann lan fwote epi li kase pandan l ap al pi fon.","الصفيحة الغائصة تحتك وتنكسر وهي تنزل إلى أعماق أكبر."],
+f_ridge_n:["Mid-ocean ridge","Dorsal oceánica","Krèt mitan oseyan","حيد وسط المحيط"],
+f_ridge_w:["An underwater mountain chain where new sea floor forms.","Una cadena de montañas submarina donde se forma fondo marino nuevo.","Yon chèn mòn anba lanmè kote nouvo fon lanmè fòme.","سلسلة جبال تحت الماء يتكوّن عندها قاع بحر جديد."],
+f_ridge_y:["Plates pull apart. Magma rises and cools into new oceanic crust.","Las placas se separan. El magma sube y se enfría en corteza oceánica nueva.","Plak yo separe. Mayma a monte epi li refwadi pou fè nouvo kwout oseyanik.","الصفيحتان تبتعدان. الصهارة تصعد وتبرد فتصبح قشرة محيطية جديدة."],
+f_rift_n:["Rift valley","Valle de rift","Vale rift","الوادي الصدعي"],
+f_rift_w:["A long valley where the land is pulling apart.","Un valle largo donde la tierra se separa.","Yon long vale kote tè a ap separe.","وادٍ طويل تتباعد فيه اليابسة."],
+f_rift_y:["Plates pull apart. The land between them drops down. Volcanoes can form.","Las placas se separan. La tierra entre ellas se hunde. Pueden formarse volcanes.","Plak yo separe. Tè ki ant yo a desann. Vòlkan ka fòme.","الصفيحتان تبتعدان. اليابسة بينهما تهبط. وقد تتكوّن براكين."],
+f_fault_n:["Transform fault","Falla transformante","Fay transfòman","الصدع التحويلي"],
+f_fault_w:["A crack where two plates slide past each other.","Una grieta donde dos placas se deslizan una al lado de otra.","Yon fant kote de plak glise youn bò kote lòt.","شق تنزلق عنده صفيحتان بجانب بعضهما."],
+f_fault_y:["The plates move sideways. Rock sticks, then breaks.","Las placas se mueven de lado. La roca se atora y luego se rompe.","Plak yo deplase sou kote. Wòch la kole, apre sa li kase.","الصفيحتان تتحركان جانبيًا. الصخر يعلق ثم ينكسر."],
+f_offset_n:["Offset","Desplazamiento","Dekalaj","الإزاحة"],
+f_offset_w:["Things that cross the fault, like streams, roads, or ridges, get shifted sideways.","Lo que cruza la falla, como arroyos, caminos o dorsales, se corre hacia un lado.","Sa ki travèse fay la, tankou rivyè, wout oswa krèt, ale sou kote.","ما يعبر الصدع، مثل الجداول أو الطرق أو الحيود، ينزاح إلى الجانب."],
+f_offset_y:["The plates slide in opposite directions. Everything on top is carried with them.","Las placas se deslizan en direcciones opuestas. Todo lo que está encima se mueve con ellas.","Plak yo glise nan direksyon opoze. Tout sa ki anwo yo ale avèk yo.","الصفيحتان تنزلقان في اتجاهين متعاكسين. كل ما فوقهما ينتقل معهما."],
+f_quake_shallow_n:["Shallow earthquakes","Terremotos superficiales","Tranblemanntè sou sifas","زلازل سطحية"],
+f_quake_shallow_w:["Earthquakes that start close to the surface.","Terremotos que empiezan cerca de la superficie.","Tranblemanntè ki kòmanse tou pre sifas la.","زلازل تبدأ قريبًا من السطح."],
+f_quake_shallow_y:["Rock near the surface sticks, then suddenly slips.","La roca cerca de la superficie se atora y de repente se desliza.","Wòch ki tou pre sifas la kole, apre sa li glise toudenkou.","الصخر القريب من السطح يعلق ثم ينزلق فجأة."],
+l_O:["Oceanic crust","Corteza oceánica","Kwout oseyanik","قشرة محيطية"],
+l_C:["Continental crust","Corteza continental","Kwout kontinantal","قشرة قارية"],
+l_lith:["Solid upper mantle","Manto superior sólido","Manto siperyè solid","وشاح علوي صلب"],
+l_asth:["Hot, slowly flowing mantle","Manto caliente que fluye lentamente","Manto cho ki ap koule dousman","وشاح ساخن يتدفق ببطء"],
+l_magma:["Magma","Magma","Mayma","صهارة"],
+l_water:["Water","Agua","Dlo","ماء"],
+pred_h:["Predict, then run it","Predice y luego ejecuta","Fè prediksyon, apre sa kouri li","توقّع ثم شغّل"],
+pred_intro:["Look at the setup. Predict what will form. Then press Run.","Mira la situación. Predice qué se formará. Luego presiona Ejecutar.","Gade konfigirasyon an. Fè yon prediksyon sou sa ki pral fòme. Apre sa peze Kouri.","انظر إلى الإعداد. توقّع ما الذي سيتكوّن. ثم اضغط «شغّل»."],
+scn:["Scenario {n} of {m}","Situación {n} de {m}","Sitiyasyon {n} sou {m}","الحالة {n} من {m}"],
+pred_q1:["1. What type of boundary is this?","1. ¿Qué tipo de límite es?","1. Ki kalite fwontyè sa a ye?","1. ما نوع هذا الحد؟"],
+pred_q2:["2. Which features will form? Select all you predict.","2. ¿Qué formaciones se van a formar? Selecciona todas las que predices.","2. Ki fòmasyon ki pral fòme? Chwazi tout sa ou prevwa yo.","2. ما المعالم التي ستتكوّن؟ اختر كل ما تتوقعه."],
+run:["Run it","Ejecutar","Kouri li","شغّل"],
+run_need:["Pick a boundary type first.","Primero elige un tipo de límite.","Chwazi yon kalite fwontyè dabò.","اختر نوع الحد أولًا."],
+again:["Try this one again","Intentar esta otra vez","Eseye sa a ankò","جرّب هذه مرة أخرى"],
+cmp_h:["Your prediction vs. what happened","Tu predicción y lo que pasó","Prediksyon ou ak sa ki te pase","توقعك مقابل ما حدث"],
+m_ok:["Matches","Coincide","Koresponn","مطابق"],
+m_no:["Did not form","No se formó","Pa t fòme","لم يتكوّن"],
+type_match:["Boundary type: matches.","Tipo de límite: coincide.","Kalite fwontyè: koresponn.","نوع الحد: مطابق."],
+type_nomatch:["Boundary type: does not match. Look at the arrows again.","Tipo de límite: no coincide. Mira las flechas otra vez.","Kalite fwontyè: pa koresponn. Gade flèch yo ankò.","نوع الحد: غير مطابق. انظر إلى الأسهم مرة أخرى."],
+hint_generic:["{f} did not form here. Check your crust types and the arrows. What has to happen for it to form?","«{f}» no se formó aquí. Revisa los tipos de corteza y las flechas. ¿Qué tiene que pasar para que se forme?","«{f}» pa t fòme isit la. Tcheke kalite kwout yo ak flèch yo. Kisa ki dwe pase pou l fòme?","«{f}» لم يتكوّن هنا. افحص نوعي القشرة والأسهم. ماذا يجب أن يحدث ليتكوّن؟"],
+missed_n:["{n} more feature(s) formed that you did not pick. Select the numbers on the picture to find them.","Se formaron {n} formación(es) más que no elegiste. Selecciona los números en la imagen para encontrarlas.","{n} fòmasyon anplis te fòme ke ou pa t chwazi. Chwazi nimewo yo sou foto a pou jwenn yo.","تكوّن {n} من المعالم لم تخترها. اختر الأرقام على الصورة لتجدها."],
+all_match:["Great prediction! Everything you picked formed, and nothing was missed.","¡Gran predicción! Todo lo que elegiste se formó y no faltó nada.","Bèl prediksyon! Tout sa ou te chwazi te fòme epi pa gen anyen ki manke.","توقع رائع! كل ما اخترته تكوّن ولم يفتك شيء."],
+goal_h:["Build the goal","Construye la meta","Bati objektif la","ابنِ لتحقيق الهدف"],
+goal_intro:["Read the goal. Set the crust and the motion that will make it. Then press Check.","Lee la meta. Elige la corteza y el movimiento que la producen. Luego presiona Comprobar.","Li objektif la. Chwazi kwout la ak mouvman ki pral fè li. Apre sa peze Verifye.","اقرأ الهدف. اختر القشرة والحركة اللتين تحققانه. ثم اضغط «تحقّق»."],
+goal_n:["Goal {n} of {m}","Meta {n} de {m}","Objektif {n} sou {m}","الهدف {n} من {m}"],
+check:["Check","Comprobar","Verifye","تحقّق"],
+goal_ok:["Goal met! Here is why it works:","¡Meta lograda! Esta es la razón:","Objektif la reyalize! Men poukisa li mache:","تحقّق الهدف! إليك السبب:"],
+goal_no:["Not yet.","Todavía no.","Poko.","ليس بعد."],
+made:["Your setup made: {t}.","Tu configuración formó: {t}.","Konfigirasyon ou a fè: {t}.","إعدادك كوّن: {t}."],
+type_hint:["This type of boundary ({t}) does not make {f}. What do the plates have to do to make this feature?","«{f}» no se forma con este tipo de límite ({t}). ¿Qué deben hacer las placas para formarlo?","«{f}» pa fòme ak kalite fwontyè sa a ({t}). Kisa plak yo dwe fè pou li fòme?","«{f}» لا يتكوّن عند هذا النوع من الحدود ({t}). ماذا يجب أن تفعل الصفيحتان ليتكوّن؟"],
+crust_hint:["Your motion type is right. Now check the crust types. What kind of crust does this need: thin and heavy, or thick and light?","El tipo de movimiento es correcto. Ahora revisa los tipos de corteza. ¿Qué corteza necesita esto: delgada y pesada, o gruesa y ligera?","Tip mouvman an bon. Kounye a verifye kalite kwout yo. Ki kwout sa a bezwen: mens epi lou, oswa epè epi lejè?","نوع الحركة صحيح. الآن افحص نوعي القشرة. ما القشرة المطلوبة: رقيقة وثقيلة أم سميكة وخفيفة؟"],
+extra_hint:["Your setup also made {f}, but the goal says not to. Change one thing and try again.","Tu configuración también formó «{f}», pero la meta dice que no. Cambia una cosa e inténtalo de nuevo.","Konfigirasyon ou a fè «{f}» tou, men objektif la di non. Chanje yon bagay epi eseye ankò.","إعدادك كوّن أيضًا «{f}»، لكن الهدف يطلب غير ذلك. غيّر شيئًا واحدًا وحاول مرة أخرى."],
+both_hint:["Read the goal again. What crust should each plate have?","Lee la meta otra vez. ¿Qué corteza debe tener cada placa?","Li objektif la ankò. Ki kwout chak plak dwe genyen?","اقرأ الهدف مرة أخرى. ما القشرة التي يجب أن تكون لكل صفيحة؟"],
+pick_motion:["Pick a plate motion first.","Primero elige un movimiento de placas.","Chwazi yon mouvman plak dabò.","اختر حركة الصفيحتين أولًا."],
+g1:["Build a mountain range. No volcanoes allowed.","Construye una cordillera. No se permiten volcanes.","Bati yon chèn mòn. Pa gen vòlkan.","ابنِ سلسلة جبال. بدون براكين."],
+g2:["Make new ocean floor.","Crea fondo oceánico nuevo.","Fè nouvo fon oseyan.","كوّن قاع محيط جديد."],
+g3:["Make a chain of volcanic islands.","Crea una cadena de islas volcánicas.","Fè yon chèn zile vòlkanik.","كوّن سلسلة جزر بركانية."],
+g4:["Make an ocean trench next to volcanoes on a continent.","Crea una fosa oceánica junto a volcanes en un continente.","Fè yon tranch oseyanik toupre vòlkan sou yon kontinan.","كوّن خندقًا محيطيًا بجانب براكين على قارة."],
+g5:["Make a boundary where plates slide past. Both plates must be continental.","Crea un límite donde las placas se deslicen una junto a otra. Las dos placas deben ser continentales.","Fè yon fwontyè kote plak yo glise youn bò kote lòt. De plak yo dwe kontinantal.","كوّن حدًّا تنزلق عنده الصفيحتان بجانب بعضهما. يجب أن تكونا قاريتين."],
+g6:["Make a rift valley that could become a new ocean.","Crea un valle de rift que podría convertirse en un océano nuevo.","Fè yon vale rift ki ta ka tounen yon nouvo oseyan.","كوّن وادٍ صدعيًا قد يصبح محيطًا جديدًا."],
+world_h:["Real-world missions","Misiones del mundo real","Misyon nan mond reyèl la","مهمات من العالم الحقيقي"],
+world_intro:["Pick a place. Read the clue. Set the crust and motion that explain it. Then press Check.","Elige un lugar. Lee la pista. Elige la corteza y el movimiento que lo explican. Luego presiona Comprobar.","Chwazi yon kote. Li endis la. Chwazi kwout la ak mouvman ki eksplike li. Apre sa peze Verifye.","اختر مكانًا. اقرأ التلميح. اختر القشرة والحركة اللتين تفسّرانه. ثم اضغط «تحقّق»."],
+clue_l:["Clue","Pista","Endis","تلميح"],
+plates_l:["Plates:","Placas:","Plak yo:","الصفائح:"],
+mission_ok:["Mission complete! This is the real boundary:","¡Misión cumplida! Este es el límite real:","Misyon akonpli! Men vrè fwontyè a:","اكتملت المهمة! هذا هو الحد الحقيقي:"],
+mission_motion_hint:["Reread the clue. What does it say about the land or sea floor? Which plate motion would cause that?","Lee la pista otra vez. ¿Qué dice sobre la tierra o el fondo del mar? ¿Qué movimiento de placas lo causaría?","Li endis la ankò. Kisa li di sou tè a oswa fon lanmè a? Ki mouvman plak ki ta ka lakòz sa?","أعد قراءة التلميح. ماذا يقول عن اليابسة أو قاع البحر؟ أي حركة للصفائح تسبب ذلك؟"],
+mission_crust_hint:["The motion is right. Now think about the plates in this place. Is each one under the ocean or under land?","El movimiento es correcto. Ahora piensa en las placas de este lugar. ¿Cada una está bajo el océano o bajo tierra?","Mouvman an bon. Kounye a panse ak plak yo nan kote sa a. Èske chak plak anba oseyan oswa anba tè?","الحركة صحيحة. الآن فكّر في الصفائح في هذا المكان. هل كل واحدة تحت المحيط أم تحت اليابسة؟"],
+m1_n:["Himalayas","Himalaya","Himalaya","جبال الهيمالايا"],
+m1_c:["The tallest mountains on Earth. The land is still rising a little each year. There are no active volcanoes.","Las montañas más altas de la Tierra. La tierra sigue subiendo un poco cada año. No hay volcanes activos.","Pi gwo mòn sou Latè. Tè a ap toujou monte yon ti kras chak ane. Pa gen vòlkan aktif.","أعلى جبال على الأرض. ما زالت اليابسة ترتفع قليلًا كل عام. لا توجد براكين نشطة."],
+m2_n:["Andes Mountains","Cordillera de los Andes","Mòn Ann yo","جبال الأنديز"],
+m2_c:["A long line of tall volcanic mountains on the west coast of South America. A deep ocean trench lies just offshore.","Una larga línea de montañas volcánicas altas en la costa oeste de Sudamérica. Una fosa oceánica profunda queda justo frente a la costa.","Yon long liy mòn vòlkanik wo sou kòt lwès Amerik di Sid. Yon tranch oseyanik pwofon la tou pre kòt la.","خط طويل من الجبال البركانية العالية على الساحل الغربي لأمريكا الجنوبية. ويوجد خندق محيطي عميق قبالة الساحل مباشرة."],
+m3_n:["Aleutian Islands","Islas Aleutianas","Zile Aleutyèn","جزر ألوشيان"],
+m3_c:["A curved chain of volcanic islands in the ocean near Alaska. A deep trench runs along the south side.","Una cadena curva de islas volcánicas en el océano cerca de Alaska. Una fosa profunda corre por el lado sur.","Yon chèn zile vòlkanik koube nan oseyan an toupre Alaska. Yon tranch pwofon pase sou bò sid la.","سلسلة منحنية من الجزر البركانية في المحيط قرب ألاسكا. ويمتد خندق عميق على طول الجانب الجنوبي."],
+m4_n:["Mid-Atlantic Ridge","Dorsal Mesoatlántica","Krèt Mitan Atlantik","حيد وسط الأطلسي"],
+m4_c:["An underwater mountain chain down the middle of the Atlantic Ocean. The sea floor gets younger closer to the ridge.","Una cadena de montañas submarina en el centro del océano Atlántico. El fondo marino es más joven cerca de la dorsal.","Yon chèn mòn anba dlo nan mitan Oseyan Atlantik la. Fon lanmè a pi jèn toupre krèt la.","سلسلة جبال تحت الماء في وسط المحيط الأطلسي. يصبح قاع البحر أحدث كلما اقتربنا من الحيد."],
+m5_n:["East African Rift","Gran Valle del Rift (África Oriental)","Vale Rift Lafrik Lès","وادي الصدع في شرق أفريقيا"],
+m5_c:["A long, wide valley cutting through Africa, with volcanoes and lakes. Africa is slowly splitting.","Un valle largo y ancho que atraviesa África, con volcanes y lagos. África se está dividiendo lentamente.","Yon long vale lajè ki koupe Lafrik, ak vòlkan ak lak. Lafrik ap divize dousman.","وادٍ طويل وعريض يشق أفريقيا، وفيه براكين وبحيرات. وتنقسم أفريقيا ببطء."],
+m6_n:["San Andreas Fault","Falla de San Andrés","Fay San Andreas","صدع سان أندرياس"],
+m6_c:["A long crack in California. Streams and fences along it are shifted sideways. Earthquakes happen often. There are no volcanoes along it.","Una larga grieta en California. Los arroyos y las cercas a lo largo de ella están corridos hacia un lado. Hay terremotos con frecuencia. No hay volcanes a lo largo de ella.","Yon long fant nan Kalifòni. Rivyè ak kloti ki sou li yo ale sou kote. Tranblemanntè fèt souvan. Pa gen vòlkan sou li.","شق طويل في كاليفورنيا. الجداول والأسوار على طوله منزاحة إلى الجانب. تحدث الزلازل كثيرًا. لا توجد براكين على طوله."]
+};
+
+/* ================= THE ONE MODEL =================
+   Everything on screen (picture, features, grading, hints) comes from boundaryOutcome().
+   A = left plate crust, B = right plate crust ('O' oceanic, 'C' continental), m = motion. */
+var FEATS={
+  subduction:{type:'convergent',at:.08,when:function(a,b,m){return m==='toward'&&!(a==='C'&&b==='C');}},
+  trench:{type:'convergent',at:.15,when:function(a,b,m){return m==='toward'&&!(a==='C'&&b==='C');}},
+  quake_deep:{type:'convergent',at:.35,when:function(a,b,m){return m==='toward'&&!(a==='C'&&b==='C');}},
+  volcanic_arc:{type:'convergent',at:.55,when:function(a,b,m){return m==='toward'&&a!==b;}},
+  island_arc:{type:'convergent',at:.55,when:function(a,b,m){return m==='toward'&&a==='O'&&b==='O';}},
+  mountains:{type:'convergent',at:.3,when:function(a,b,m){return m==='toward'&&a==='C'&&b==='C';}},
+  ridge:{type:'divergent',at:.1,when:function(a,b,m){return m==='apart'&&a==='O'&&b==='O';}},
+  rift:{type:'divergent',at:.15,when:function(a,b,m){return m==='apart'&&a==='C'&&b==='C';}},
+  fault:{type:'transform',at:.05,when:function(a,b,m){return m==='past';}},
+  offset:{type:'transform',at:.4,when:function(a,b,m){return m==='past';}},
+  quake_shallow:{type:null,at:.25,when:function(a,b,m){
+    if(m==='toward') return a==='C'&&b==='C';
+    if(m==='apart') return a===b;
+    return true;}}
+};
+var ORDER=['subduction','trench','quake_deep','volcanic_arc','island_arc','mountains','ridge','rift','fault','offset','quake_shallow'];
+function boundaryOutcome(a,b,m){
+  var type=m==='toward'?'convergent':(m==='apart'?'divergent':'transform');
+  var features=ORDER.filter(function(f){return FEATS[f].when(a,b,m);});
+  var cc=(a==='C'&&b==='C'), pair=(a===b)?a+a:'OC';
+  var sink=null;
+  if(m==='toward'&&!cc){ sink=(a==='C'&&b==='O')?'B':'A'; }
+  var sumKey=m==='toward'?'sum_conv_'+pair:(m==='apart'?'sum_div_'+pair:'sum_past');
+  return {type:type,features:features,sink:sink,sumKey:sumKey,view:m==='past'?'map':'cross',rare:(m==='apart'&&a!==b)};
+}
+
+/* ================= helpers ================= */
+var S={tab:'learn',lang:'en',read:false,
+  learn:{A:'O',B:'C',m:'toward',t:0,sel:null},
+  pred:{i:0,type:null,picks:[],ran:false,t:0,sel:null,cmp:false},
+  goal:{i:0,A:'O',B:'O',m:null,ran:false,t:0,sel:null,res:null},
+  world:{i:0,A:'O',B:'O',m:null,ran:false,t:0,sel:null,res:null}};
+var SC=[['O','C','toward'],['O','O','apart'],['C','C','toward'],['C','O','toward'],['C','C','past']];
+var GOALS=[
+  {k:'g1',must:['mountains'],not:['volcanic_arc','island_arc']},
+  {k:'g2',must:['ridge']},
+  {k:'g3',must:['island_arc']},
+  {k:'g4',must:['trench','volcanic_arc']},
+  {k:'g5',must:['fault'],both:'C'},
+  {k:'g6',must:['rift']}];
+var MISSIONS=[
+  {k:'m1',pair:'CC',m:'toward',plates:'Indian Plate + Eurasian Plate'},
+  {k:'m2',pair:'CO',m:'toward',plates:'Nazca Plate + South American Plate'},
+  {k:'m3',pair:'OO',m:'toward',plates:'Pacific Plate + North American Plate'},
+  {k:'m4',pair:'OO',m:'apart',plates:'North American Plate + Eurasian Plate'},
+  {k:'m5',pair:'CC',m:'apart',plates:'Nubian Plate + Somali Plate'},
+  {k:'m6',pair:'CO',m:'past',plates:'Pacific Plate + North American Plate'}];
+var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function tr(key,lang,p){
+  var e=T[key]; if(!e) return '['+key+']';
+  var s=e[LANGS[lang]]; if(s==null||s==='') s=e[0];
+  return s.replace(/\{(\w+)\}/g,function(m0,k){var v=p&&p[k]; return v==null?m0:(typeof v==='function'?v(lang):v);});
+}
+function bj(fn){
+  var h='<span class="l1">'+fn('en')+'</span>';
+  if(S.lang!=='en') h+='<span class="l2" lang="'+S.lang+'" dir="'+(S.lang==='ar'?'rtl':'ltr')+'">'+fn(S.lang)+'</span>';
+  return h;
+}
+function bi(key,p){return bj(function(l){return tr(key,l,p);});}
+function strip(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent||'';}
+var SAY={},sayN=0;
+function spkj(fn){
+  if(!S.read) return '';
+  var id='s'+(++sayN); SAY[id]=fn;
+  var lab=tr('read_aria','en')+(S.lang!=='en'?' / '+tr('read_aria',S.lang):'');
+  return '<button type="button" class="spk" data-act="say" data-id="'+id+'" aria-label="'+lab+'"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>';
+}
+function say(en,l2){
+  if(!('speechSynthesis' in window)){$('#speechNote').innerHTML=bi('novoice');return;}
+  window.speechSynthesis.cancel();
+  var q=[[strip(en),'en']]; if(S.lang!=='en') q.push([strip(l2),S.lang]);
+  var noVoice=false, vs=window.speechSynthesis.getVoices();
+  q.forEach(function(it){
+    var u=new SpeechSynthesisUtterance(it[0]);
+    var v=null; for(var i=0;i<vs.length;i++){ if(vs[i].lang.toLowerCase().indexOf(it[1])===0){v=vs[i];break;} }
+    if(v){u.voice=v;u.lang=v.lang;} else if(it[1]!=='en'){noVoice=true;return;} else {u.lang='en-US';}
+    window.speechSynthesis.speak(u);
+  });
+  $('#speechNote').innerHTML=noVoice?bi('novoice'):'';
+}
+function applyI18n(root){
+  $$('[data-i18n]',root).forEach(function(el){
+    var k=el.getAttribute('data-i18n');
+    el.innerHTML=bi(k)+(el.hasAttribute('data-speak')?spkj(function(l){return tr(k,l);}):'');
+  });
+}
+var clamp=function(x,a,b){a=a==null?0:a;b=b==null?1:b;return Math.min(b,Math.max(a,x));};
+var sm=function(t,a,b){var x=clamp((t-a)/(b-a));return x*x*(3-2*x);};
+
+/* ================= drawing ================= */
+var W=800,H=380,SLV=130,BASE=280,TOP={O:190,C:110},TC={O:28,C:70};
+function cf(c){return c==='O'?'var(--oceanic)':'var(--cont)';}
+function R(x,y,w,h,f,ex){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" '+(ex||'')+'/>';}
+function P(pts,f,ex){return '<polygon points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ')+'" fill="'+f+'" stroke="var(--edge)" stroke-width="1" '+(ex||'')+'/>';}
+function arrow(x1,x2,y){var d=x2>x1?1:-1;return '<g class="arr"><line class="hl0" x1="'+x1+'" y1="'+y+'" x2="'+(x2-d*8)+'" y2="'+y+'"/><line x1="'+x1+'" y1="'+y+'" x2="'+(x2-d*8)+'" y2="'+y+'"/><polygon points="'+x2+','+y+' '+(x2-d*14)+','+(y-9)+' '+(x2-d*14)+','+(y+9)+'"/></g>';}
+function arrowV(x,y1,y2){var d=y2>y1?1:-1;return '<g class="arr"><line class="hl0" x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+(y2-d*8)+'"/><line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+(y2-d*8)+'"/><polygon points="'+x+','+y2+' '+(x-9)+','+(y2-d*14)+' '+(x+9)+','+(y2-d*14)+'"/></g>';}
+function flow(x1,x2,y){var d=x2>x1?1:-1;return '<g class="flow"><line x1="'+x1+'" y1="'+y+'" x2="'+(x2-d*8)+'" y2="'+y+'"/><polygon points="'+x2+','+y+' '+(x2-d*11)+','+(y-7)+' '+(x2-d*11)+','+(y+7)+'"/></g>';}
+function xmark(x,y,r){r=r||6;var f=function(n){return n.toFixed(1);};return '<g class="qk"><circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+(r+5)+'"/><path d="M'+f(x-r)+' '+f(y-r)+'L'+f(x+r)+' '+f(y+r)+'M'+f(x+r)+' '+f(y-r)+'L'+f(x-r)+' '+f(y+r)+'"/></g>';}
+function cone(x,base,h,w){var cap=Math.min(h*.3,16);return P([[x-w/2,base],[x,base-h],[x+w/2,base]],'var(--volc)')+P([[x-cap*.9,base-h+cap],[x,base-h],[x+cap*.9,base-h+cap]],'var(--magma)');}
+function sceneBase(A,B,m){
+  var s=R(0,0,W,H,'var(--sky)');
+  if(A==='O'||B==='O') s+=R(0,SLV,W,H-SLV,'var(--water)');
+  s+=R(0,BASE,W,H-BASE,'var(--asth)');
+  if(m==='toward') s+=flow(100,250,338)+flow(700,550,338);
+  else if(m==='apart') s+=flow(340,200,338)+flow(460,600,338);
+  return s;
+}
+function plateRect(x0,x1,c){var top=TOP[c],tc=TC[c];return R(x0,top+tc,x1-x0,BASE-top-tc,'var(--lith)')+R(x0,top,x1-x0,tc,cf(c));}
+function plateArrows(m,t,view){
+  if(!m) return '';
+  var sh=t*40;
+  if(view==='map') return arrowV(190,300-sh,210-sh)+arrowV(610,70+sh,160+sh);
+  if(m==='toward') return arrow(90+sh,170+sh,24)+arrow(710-sh,630-sh,24);
+  return arrow(190-sh,110-sh,24)+arrow(610+sh,690+sh,24);
+}
+
+function drawSubduct(A,B,t,o,vis){
+  var flip=o.sink==='B', overC=flip?A:B;
+  var topS=190,tcS=28,tlS=62,xs=370,cs=.8192,sn=.5736,tn=.7002,L=60+t*290;
+  function off(q){var s=q*(1-cs)/sn;return [[0,topS+q],[xs-q*sn+s*cs,topS+q*cs+s*sn],[xs+L*cs-q*sn,topS+L*sn+q*cs]];}
+  function band(q1,q2){return off(q1).concat(off(q2).reverse());}
+  var topO=TOP[overC],tcO=TC[overC],yb=topO+tcO,ySE=topS+(400-xs)*tn,xd=xs+(BASE-topS)/tn;
+  function ySl(x){return topS+(x-xs)*tn;}
+  var g=R(0,topS,xd,BASE-topS,'var(--asth)');
+  g+=P([[400,topO],[800,topO],[800,BASE],[xd,BASE],[400,ySE]],'var(--lith)');
+  g+=P(yb>ySE?[[400,topO],[800,topO],[800,yb],[xs+(yb-topS)/tn,yb],[400,ySE]]:[[400,topO],[800,topO],[800,yb],[400,yb]],cf(overC));
+  g+=P(band(tcS,tcS+tlS),'var(--lith)');
+  g+=P(band(0,tcS),'var(--oceanic)');
+  var an={};
+  if(vis.indexOf('volcanic_arc')>=0||vis.indexOf('island_arc')>=0){
+    var isl=overC==='O', gr=sm(t,.5,1), h=(isl?52:20)+(isl?44:38)*gr;
+    g+=P([[472,ySl(472)],[486,ySl(486)],[486,topO],[472,topO]],'var(--magma)','opacity=".9"');
+    g+=cone(478,topO,h,isl?58:48)+cone(536,topO,h*.78,isl?50:42);
+    var key=isl?'island_arc':'volcanic_arc';
+    an[key]={tx:478,ty:topO-h,bx:478,by:Math.max(40,topO-h-28)};
+  }
+  if(vis.indexOf('quake_deep')>=0){
+    var N=9,cnt=Math.max(1,Math.ceil(sm(t,.2,1)*N)),first=null;
+    for(var k=0;k<cnt;k++){
+      var a=L*(k+.6)/N,q=(k%2)?44:14,x=xs+a*cs-q*sn,y=topS+a*sn+q*cs;
+      if(y<H-14){g+=xmark(x,y,5); if(k===Math.min(cnt-1,3)) first=[x,y];}
+    }
+    if(first) an.quake_deep={tx:first[0],ty:first[1],bx:first[0]+36,by:first[1]-20};
+  }
+  if(overC==='O') g+=R(0,SLV,800,60,'var(--water)','opacity=".35"');
+  if(vis.indexOf('subduction')>=0) an.subduction={tx:430,ty:ySl(430),bx:388,by:322};
+  if(vis.indexOf('trench')>=0) an.trench={tx:394,ty:ySl(394)-2,bx:326,by:158};
+  var out={};
+  Object.keys(an).forEach(function(k){var a=an[k];out[k]=flip?{tx:800-a.tx,ty:a.ty,bx:800-a.bx,by:a.by}:a;});
+  return {svg:flip?'<g transform="translate(800 0) scale(-1 1)">'+g+'</g>':g,anch:out};
+}
+function drawCollide(t,vis){
+  var s=sm(t,.05,1);
+  var top=[[0,110],[240,110],[320,110-48*s],[360,110-34*s],[400,110-70*s],[445,110-36*s],[480,110-52*s],[560,110],[800,110]];
+  var bot=[[800,180],[560,180],[460,180+30*s],[400,180+60*s],[340,180+30*s],[240,180],[0,180]];
+  var g=R(0,180,800,BASE-180,'var(--lith)')+P(top.concat(bot),'var(--cont)');
+  [132,152,168].forEach(function(y){var a=(12*s).toFixed(1);g+='<path d="M270 '+y+' q 32 -'+a+' 65 0 t 65 0 t 65 0" fill="none" stroke="var(--fold)" stroke-width="3" opacity=".6"/>';});
+  var an={};
+  if(vis.indexOf('mountains')>=0) an.mountains={tx:400,ty:110-70*s,bx:400,by:Math.max(40,110-70*s-30)};
+  if(vis.indexOf('quake_shallow')>=0){
+    var pts=[[345,138],[420,150],[380,168],[450,135],[320,160]],cnt=Math.max(1,Math.ceil(sm(t,.25,1)*5));
+    for(var i=0;i<cnt;i++) g+=xmark(pts[i][0],pts[i][1],5);
+    an.quake_shallow={tx:pts[0][0],ty:pts[0][1],bx:284,by:150};
+  }
+  return {svg:g,anch:an};
+}
+function drawDiverge(A,B,t,o,vis){
+  var w=24+150*t,xl=400-w/2,xr=400+w/2,g='',an={};
+  if(A==='O'&&B==='O'){
+    var bump=26;
+    g+=R(0,218,800,BASE-218,'var(--lith)');
+    g+=P([[xl-60,BASE],[xl+2,218],[xr-2,218],[xr+60,BASE]],'var(--magma)','opacity=".9"');
+    g+=R(0,190,xl,28,cf('O'))+R(xr,190,800-xr,28,cf('O'));
+    g+=P([[xl,190],[400-w/6,190-bump*.85],[400,190-bump],[400+w/6,190-bump*.85],[xr,190],[xr,218],[xl,218]],'var(--newcrust)');
+    [-1,1].forEach(function(s){g+='<line x1="'+(400+s*w/4)+'" y1="190" x2="'+(400+s*w/4)+'" y2="218" stroke="var(--ink)" stroke-width="2" opacity=".35"/>';});
+    if(vis.indexOf('quake_shallow')>=0){
+      var q=[[400-w/3,204],[400+w/3,206],[400,200],[xl+8,208],[xr-8,208]],cnt=Math.max(1,Math.ceil(sm(t,.25,1)*5));
+      for(var i=0;i<cnt;i++) g+=xmark(q[i][0],q[i][1],5);
+      an.quake_shallow={tx:q[0][0],ty:q[0][1],bx:xr+44,by:204};
+    }
+    g+=R(0,SLV,800,60,'var(--water)','opacity=".35"');
+    if(vis.indexOf('ridge')>=0) an.ridge={tx:400,ty:190-bump,bx:400,by:150};
+  } else if(A==='C'&&B==='C'){
+    var fl=114+20*t,ybc=180-30*t;
+    g+=R(0,180,800,BASE-180,'var(--lith)');
+    g+=P([[xl-70,BASE],[xl,ybc],[xr,ybc],[xr+70,BASE]],'var(--magma)','opacity=".9"');
+    g+=P([[0,110],[xl-36,110],[xl,fl],[xr,fl],[xr+36,110],[800,110],[800,180],[xr+40,180],[xr,ybc],[xl,ybc],[xl-40,180],[0,180]],'var(--cont)');
+    var ch=10+16*sm(t,.4,1);
+    if(vis.indexOf('rift')>=0){g+=cone(400-18,fl,ch,26)+cone(400+22,fl,ch*.8,22);}
+    if(t>.85) g+=R(xl+3,fl-8,w-6,8,'var(--water)','opacity=".85"');
+    if(vis.indexOf('quake_shallow')>=0){
+      var q2=[[xl+10,fl+8],[xr-12,fl+6],[400,fl+10],[xl-20,140],[xr+22,142]],c2=Math.max(1,Math.ceil(sm(t,.25,1)*5));
+      for(var j=0;j<c2;j++) g+=xmark(q2[j][0],q2[j][1],4);
+      an.quake_shallow={tx:q2[3][0],ty:q2[3][1],bx:xl-56,by:176};
+    }
+    if(vis.indexOf('rift')>=0) an.rift={tx:xl+10,ty:fl-2,bx:xl-24,by:78};
+  } else {
+    g+=plateRect(0,xl,A)+plateRect(xr,800,B)+R(xl,200,w,BASE-200,'var(--asth)');
+  }
+  return {svg:g,anch:an};
+}
+function drawMap(A,B,t,o,vis,pre){
+  var d=t*56,oo=(A==='O'&&B==='O'),g='';
+  function dots(x0){return [[60,60],[150,300],[250,190],[330,345],[300,40],[90,200]].map(function(p){return '<circle cx="'+(x0+p[0])+'" cy="'+p[1]+'" r="5" fill="var(--dot)"/>';}).join('');}
+  function lm(x0,x1){return (pre||oo)?'':'<path d="M'+x0+' 130 L'+x1+' 130" class="stream"/><path d="M'+x0+' 250 L'+x1+' 250" class="road"/>';}
+  g+='<g transform="translate(0 '+(-d)+')">'+R(0,-80,400,H+160,cf(A))+dots(0)+lm(0,400)+'</g>';
+  g+='<g transform="translate(0 '+d+')">'+R(400,-80,400,H+160,cf(B))+dots(400)+lm(400,800)+'</g>';
+  var an={};
+  if(pre){ g+='<line x1="400" y1="-10" x2="400" y2="390" class="bline"/>'; return {svg:g,anch:an}; }
+  if(oo){
+    g+='<path d="M110 140 L400 140" class="ridge"/><path d="M400 250 L690 250" class="ridge"/><path d="M400 -10 L400 140 M400 250 L400 390" class="fz"/><path d="M400 140 L400 250" class="fault"/>';
+  } else {
+    if(d>0) g+='<path d="M400 '+(130-d)+' L400 '+(130+d)+'" class="stream"/>';
+    g+='<path d="M400 -10 L397 70 L404 140 L398 210 L403 280 L400 390" class="fault"/>';
+  }
+  var ys=[70,125,185,240,305,355],xo=[-6,5,-4,6,-5,4];
+  if(vis.indexOf('quake_shallow')>=0){
+    var cnt=Math.max(1,Math.ceil(sm(t,.25,1)*6));
+    for(var i=0;i<cnt;i++) g+=xmark(400+xo[i],ys[i],5);
+    an.quake_shallow={tx:396,ty:185,bx:338,by:206};
+  }
+  if(vis.indexOf('fault')>=0) an.fault=oo?{tx:400,ty:195,bx:452,by:196}:{tx:403,ty:280,bx:452,by:300};
+  if(vis.indexOf('offset')>=0) an.offset=oo?{tx:270,ty:140,bx:270,by:96}:{tx:400,ty:130,bx:452,by:92};
+  return {svg:g,anch:an};
+}
+function buildScene(A,B,m,t,opts){
+  var pre=!!opts.pre,sel=opts.sel||null;
+  var o=m?boundaryOutcome(A,B,m):null,view=(m==='past')?'map':'cross';
+  var vis=(o&&!pre)?o.features.filter(function(f){return t>=FEATS[f].at;}):[];
+  var inner='',an={},r;
+  if(view==='map'){ r=drawMap(A,B,t,o,vis,pre); inner=r.svg; an=r.anch; }
+  else {
+    inner=sceneBase(A,B,m);
+    if(pre||!m){ inner+=plateRect(0,400,A)+plateRect(400,800,B)+'<line x1="400" y1="110" x2="400" y2="280" class="bline"/>'; }
+    else {
+      if(m==='toward') r=o.sink?drawSubduct(A,B,t,o,vis):drawCollide(t,vis); else r=drawDiverge(A,B,t,o,vis);
+      inner+=r.svg; an=r.anch;
+    }
+  }
+  inner+=plateArrows(m,pre?0:t,view);
+  var b='';
+  if(o){
+    if(sel&&an[sel]&&vis.indexOf(sel)>=0) b+='<circle class="ring" cx="'+an[sel].tx+'" cy="'+an[sel].ty+'" r="24"/>';
+    vis.forEach(function(f){
+      var a=an[f]; if(!a) return;
+      var n=o.features.indexOf(f)+1;
+      b+='<g class="bdg" data-feat="'+f+'" tabindex="0" role="button" aria-label="'+n+'. '+tr('f_'+f+'_n','en')+'"><line class="lead" x1="'+a.bx+'" y1="'+a.by+'" x2="'+a.tx+'" y2="'+a.ty+'"/><circle class="dot" cx="'+a.tx+'" cy="'+a.ty+'" r="4"/><circle class="bc" cx="'+a.bx+'" cy="'+a.by+'" r="16"/><text class="bt" x="'+a.bx+'" y="'+(a.by+6)+'" text-anchor="middle">'+n+'</text></g>';
+    });
+  }
+  var nm=function(c){return c==='O'?'oceanic':'continental';};
+  var desc=(view==='map'?'Top-down view. ':'Side view. ')+'Left plate: '+nm(A)+' crust. Right plate: '+nm(B)+' crust.'+(m?' Motion: '+(m==='toward'?'toward each other':(m==='apart'?'away from each other':'sliding past each other'))+'.':'');
+  return {html:'<svg viewBox="0 0 800 380" class="svg" role="group" aria-label="'+desc+'">'+inner+b+'</svg>',view:view,o:o,vis:vis};
+}
+
+/* ================= panels ================= */
+function legendHTML(view,oo){
+  var items=view==='map'?[['var(--oceanic)','l_O'],['var(--cont)','l_C']]:[['var(--oceanic)','l_O'],['var(--cont)','l_C'],['var(--lith)','l_lith'],['var(--asth)','l_asth'],['var(--magma)','l_magma'],['var(--water)','l_water']];
+  return items.map(function(it){return '<span class="it"><span class="sw" style="background:'+it[0]+'"></span><span>'+bi(it[1])+'</span></span>';}).join('');
+}
+function sceneBlock(p,withPlay){
+  return '<div class="scene" id="sc-'+p+'" data-p="'+p+'"></div>'+
+  '<div class="note" id="vn-'+p+'" style="margin-top:6px"></div>'+
+  '<div class="slrow" id="slr-'+p+'"'+(p==='learn'?'':' hidden')+'><label for="sl-'+p+'" data-i18n="move_label"></label><input type="range" id="sl-'+p+'" min="0" max="100" value="0" data-p="'+p+'">'+
+  (p==='learn'?'<button type="button" class="btn" data-act="play" data-p="learn" data-i18n="play"></button><button type="button" class="btn ghost" data-act="reset" data-p="learn" data-i18n="reset"></button>':'<button type="button" class="btn ghost" data-act="replay" data-p="'+p+'" data-i18n="replay"></button>')+'</div>'+
+  '<p class="tip" data-i18n="drag_tip"></p><div class="legend" id="lg-'+p+'"></div>';
+}
+function builderHTML(p){
+  function crust(side,key){return '<fieldset class="grp"><legend data-i18n="'+key+'"></legend><div class="row">'+
+   '<button type="button" class="tog" data-act="crust" data-p="'+p+'" data-side="'+side+'" data-v="O" aria-pressed="false" data-i18n="oceanic"></button>'+
+   '<button type="button" class="tog" data-act="crust" data-p="'+p+'" data-side="'+side+'" data-v="C" aria-pressed="false" data-i18n="continental"></button></div>'+
+   '<p class="facts" data-facts="'+side+'" data-p="'+p+'"></p></fieldset>';}
+  function mot(v){return '<button type="button" class="tog" data-act="motion" data-p="'+p+'" data-v="'+v+'" aria-pressed="false" data-i18n="'+v+'"></button>';}
+  return crust('A','plateA')+crust('B','plateB')+'<fieldset class="grp"><legend data-i18n="motion_label"></legend><div class="row">'+mot('toward')+mot('apart')+mot('past')+'</div></fieldset>';
+}
+function mountPanels(){
+  $('#pn-learn').innerHTML='<h2 data-i18n="learn_h"></h2><p class="intro" data-i18n="learn_intro" data-speak></p><div class="grid"><div>'+sceneBlock('learn')+'</div><div><div id="bld-learn">'+builderHTML('learn')+'</div><div id="res-learn"></div><div id="fl-learn"></div><div id="fc-learn"></div></div></div>';
+  var types=['convergent','divergent','transform'].map(function(v){return '<button type="button" class="tog" data-act="ptype" data-v="'+v+'" aria-pressed="false">'+'<span data-tn="'+v+'"></span></button>';}).join('');
+  var picks=ORDER.map(function(f){return '<label class="pick"><input type="checkbox" data-act="ppick" data-f="'+f+'"><span data-fn="'+f+'"></span></label>';}).join('');
+  $('#pn-pred').innerHTML='<h2 data-i18n="pred_h"></h2><p class="intro" data-i18n="pred_intro" data-speak></p><div class="grid"><div>'+sceneBlock('pred')+'<div id="fc-pred" style="margin-top:10px"></div></div><div>'+
+   '<div class="card"><div class="tnav"><button type="button" class="btn sm ghost" data-act="pnav" data-d="-1" data-i18n="prev"></button><strong id="pr-head"></strong><button type="button" class="btn sm ghost" data-act="pnav" data-d="1" data-i18n="next"></button></div><div class="chips" id="pr-setup"></div></div>'+
+   '<fieldset class="grp" id="pr-q1"><legend data-i18n="pred_q1"></legend><div class="row">'+types+'</div></fieldset>'+
+   '<fieldset class="grp" id="pr-q2"><legend data-i18n="pred_q2"></legend><div class="picks">'+picks+'</div></fieldset>'+
+   '<div id="pr-btns"></div><div id="pr-msg" class="fb no" role="status" hidden></div><div id="pr-cmp" aria-live="polite"></div></div></div>';
+  ['goal','world'].forEach(function(p){
+    var isW=p==='world';
+    $('#pn-'+p).innerHTML='<h2 data-i18n="'+(isW?'world_h':'goal_h')+'"></h2><p class="intro" data-i18n="'+(isW?'world_intro':'goal_intro')+'" data-speak></p><div class="grid"><div>'+sceneBlock(p)+'</div><div><div class="card" id="task-'+p+'"></div><div id="bld-'+p+'">'+builderHTML(p)+'</div><button type="button" class="btn" data-act="check" data-p="'+p+'" data-i18n="check"></button><div id="fb-'+p+'" aria-live="polite"></div><div id="fl-'+p+'"></div><div id="fc-'+p+'"></div></div></div>';
+  });
+}
+
+function stOf(p){return S[p];}
+function setupOf(p){var st=S[p];if(p==='pred'){var sc=SC[st.i];return {A:sc[0],B:sc[1],m:sc[2]};}return {A:st.A,B:st.B,m:st.m};}
+function isPre(p){var st=S[p];return p==='learn'?st.t===0:!st.ran;}
+function featCardHTML(f,p){
+  var en=function(l){return tr('f_'+f+'_n',l);};
+  var all=function(l){return tr('f_'+f+'_n',l)+'. '+tr('f_'+f+'_w',l)+' '+tr('f_'+f+'_y',l);};
+  return '<div class="fcard"><h4>'+bi('f_'+f+'_n')+spkj(all)+'</h4><span class="lbl">'+bi('what_l')+'</span><div>'+bi('f_'+f+'_w')+'</div><span class="lbl">'+bi('why_l')+'</span><div>'+bi('f_'+f+'_y')+'</div><div style="margin-top:8px"><button type="button" class="btn sm ghost" data-act="show" data-p="'+p+'">'+bi('show_me')+'</button></div></div>';
+}
+var lastSig={};
+function updateFeat(p,force){
+  var st=S[p],su=setupOf(p); if(!su.m){lastSig[p]='';return;}
+  var o=boundaryOutcome(su.A,su.B,su.m),pre=isPre(p);
+  var vis=pre?[]:o.features.filter(function(f){return st.t>=FEATS[f].at;});
+  var sig=vis.join(',')+'|'+(st.sel||'')+'|'+S.lang+'|'+S.read;
+  if(!force&&sig===lastSig[p]) return;
+  var grew=lastSig[p]!==undefined&&vis.length>(lastSig[p].split('|')[0].split(',').filter(Boolean).length);
+  lastSig[p]=sig;
+  if(p!=='pred'){
+    var fl=$('#fl-'+p),h='';
+    if(vis.length){
+      h='<div class="card"><div class="lbl" style="margin-top:0">'+bi('feats_label')+'</div><div class="flist">'+vis.map(function(f){return '<button type="button" class="tog sm" data-act="feat" data-p="'+p+'" data-f="'+f+'" aria-pressed="'+(st.sel===f)+'">'+bj(function(l){return (o.features.indexOf(f)+1)+'. '+tr('f_'+f+'_n',l);})+'</button>';}).join('')+'</div></div>';
+    } else if(p==='learn'){ h='<div class="card note">'+bi('none_yet')+'</div>'; }
+    fl.innerHTML=h;
+  }
+  var fc=$('#fc-'+p);
+  fc.innerHTML=(st.sel&&vis.indexOf(st.sel)>=0)?featCardHTML(st.sel,p):'';
+  if(grew&&p==='learn'){var last=vis[vis.length-1];$('#live').textContent=tr('f_'+last+'_n','en');}
+}
+function drawScene(p){
+  var st=S[p],su=setupOf(p),pre=isPre(p);
+  var sc=buildScene(su.A,su.B,su.m,st.t,{pre:pre,sel:st.sel});
+  $('#sc-'+p).innerHTML=sc.html;
+  var lg=$('#lg-'+p); var key=sc.view+(su.A==='O'&&su.B==='O'?'oo':'');
+  if(lg.getAttribute('data-k')!==key+S.lang){lg.innerHTML=legendHTML(sc.view);lg.setAttribute('data-k',key+S.lang);}
+  var vn=$('#vn-'+p); var vk=sc.view==='map'?(su.A==='O'&&su.B==='O'?'view_map_oo':'view_map'):'view_cross';
+  if(vn.getAttribute('data-k')!==vk+S.lang){vn.innerHTML=bi(vk);vn.setAttribute('data-k',vk+S.lang);}
+  var sl=$('#sl-'+p); if(sl&&document.activeElement!==sl) sl.value=Math.round(st.t*100);
+  updateFeat(p);
+}
+var RAF=null,ANIMP=null;
+function stopAnim(){if(RAF){cancelAnimationFrame(RAF);RAF=null;}}
+function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+function anim(p,from,done){
+  stopAnim();
+  var st=S[p];
+  if(REDUCED){st.t=1;drawScene(p);if(done)done();return;}
+  var dur=3600*(1-from)+400,t0=performance.now();
+  function step(now){
+    var x=clamp((now-t0)/dur);
+    st.t=from+(1-from)*ease(x); drawScene(p);
+    if(x<1){RAF=requestAnimationFrame(step);}
+    else{RAF=null;st.t=1;drawScene(p);if(done)done();}
+  }
+  RAF=requestAnimationFrame(step);
+}
+function syncBuilder(p){
+  var st=S[p];
+  $$('#bld-'+p+' [data-act="crust"]').forEach(function(b){b.setAttribute('aria-pressed',String(st[b.getAttribute('data-side')]===b.getAttribute('data-v')));});
+  $$('#bld-'+p+' [data-act="motion"]').forEach(function(b){b.setAttribute('aria-pressed',String(st.m===b.getAttribute('data-v')));});
+  $$('#bld-'+p+' [data-facts]').forEach(function(el){el.innerHTML=bi('facts_'+st[el.getAttribute('data-facts')]);});
+}
+function renderLearn(){
+  var st=S.learn;syncBuilder('learn');
+  var o=boundaryOutcome(st.A,st.B,st.m);
+  $('#res-learn').innerHTML='<div class="card"><div class="tline">'+bj(function(l){return tr('type_is',l)+' '+tr('type_'+o.type,l);})+'</div><p style="margin:.4rem 0 0">'+bi(o.sumKey)+spkj(function(l){return tr('type_'+o.type,l)+'. '+tr(o.sumKey,l);})+'</p></div>';
+  drawScene('learn');updateFeat('learn',true);
+}
+function renderPred(){
+  var st=S.pred,sc=SC[st.i],A=sc[0],B=sc[1],m=sc[2];
+  $('#pr-head').innerHTML=bi('scn',{n:st.i+1,m:SC.length});
+  var nm=function(c,l){return tr(c==='O'?'oceanic':'continental',l);};
+  $('#pr-setup').innerHTML=
+   '<span class="chip">'+bj(function(l){return tr('plateA',l)+': '+nm(A,l);})+'</span>'+
+   '<span class="chip">'+bj(function(l){return tr('plateB',l)+': '+nm(B,l);})+'</span>'+
+   '<span class="chip">'+bi(m)+'</span>';
+  $$('#pn-pred [data-tn]').forEach(function(el){el.innerHTML=bi('type_'+el.getAttribute('data-tn'));});
+  $$('#pn-pred [data-fn]').forEach(function(el){el.innerHTML=bi('f_'+el.getAttribute('data-fn')+'_n');});
+  $$('#pn-pred [data-act="ptype"]').forEach(function(b){b.setAttribute('aria-pressed',String(st.type===b.getAttribute('data-v')));});
+  $$('#pn-pred [data-act="ppick"]').forEach(function(c){c.checked=st.picks.indexOf(c.getAttribute('data-f'))>=0;c.disabled=st.ran;});
+  $$('#pn-pred [data-act="ptype"]').forEach(function(b){b.disabled=st.ran;});
+  $('#pr-btns').innerHTML=st.ran?'<button type="button" class="btn ghost" data-act="pagain">'+bi('again')+'</button>':'<button type="button" class="btn" data-act="prun">'+bi('run')+'</button>';
+  $('#slr-pred').hidden=!st.ran;
+  $('#pr-msg').hidden=true;
+  $('#pr-cmp').innerHTML=st.cmp?compareHTML():'';
+  drawScene('pred');updateFeat('pred',true);
+}
+function compareHTML(){
+  var st=S.pred,sc=SC[st.i],o=boundaryOutcome(sc[0],sc[1],sc[2]),parts=[],h='<div class="card cmp"><h4>'+bi('cmp_h')+'</h4>';
+  var tOK=st.type===o.type;
+  var f0=function(l){return (tOK?'✓ ':'✗ ')+tr(tOK?'type_match':'type_nomatch',l);};parts.push(f0);
+  h+='<div class="line '+(tOK?'okt':'not')+'"><b>'+bj(f0)+'</b></div>';
+  var all=tOK;
+  st.picks.forEach(function(f){
+    var ok=o.features.indexOf(f)>=0; if(!ok) all=false;
+    var f1=function(l){return (ok?'✓ ':'✗ ')+tr('f_'+f+'_n',l)+' — '+tr(ok?'m_ok':'m_no',l);};parts.push(f1);
+    h+='<div class="line '+(ok?'okt':'not')+'"><b>'+bj(f1)+'</b>';
+    if(!ok){var f2=function(l){return tr('hint_generic',l,{f:function(ll){return tr('f_'+f+'_n',ll);}});};parts.push(f2);h+='<div class="hint">'+bj(f2)+'</div>';}
+    h+='</div>';
+  });
+  var miss=o.features.filter(function(f){return st.picks.indexOf(f)<0;}).length;
+  if(miss){all=false;var f3=function(l){return tr('missed_n',l,{n:miss});};parts.push(f3);h+='<div class="line">'+bj(f3)+'</div>';}
+  if(all){var f4=function(l){return tr('all_match',l);};parts.push(f4);h+='<div class="line okt"><b>'+bj(f4)+'</b></div>';}
+  h+=spkj(function(l){return parts.map(function(f){return f(l);}).join(' ');})+'</div>';
+  return h;
+}
+function checkGoal(g,A,B,m){
+  var o=boundaryOutcome(A,B,m);
+  var miss=g.must.filter(function(f){return o.features.indexOf(f)<0;});
+  var extra=(g.not||[]).filter(function(f){return o.features.indexOf(f)>=0;});
+  var crustOK=!g.both||(A===g.both&&B===g.both);
+  var ok=!miss.length&&!extra.length&&crustOK,hint=null;
+  if(!ok){
+    if(miss.length){
+      var f=miss[0],ft=FEATS[f].type;
+      if(ft&&ft!==o.type) hint=function(l){return tr('type_hint',l,{f:function(ll){return tr('f_'+f+'_n',ll);},t:function(ll){return tr('type_'+o.type,ll);}});};
+      else hint=function(l){return tr('crust_hint',l);};
+    } else if(extra.length){ var e=extra[0]; hint=function(l){return tr('extra_hint',l,{f:function(ll){return tr('f_'+e+'_n',ll);}});}; }
+    else hint=function(l){return tr('both_hint',l);};
+  }
+  return {ok:ok,o:o,hint:hint};
+}
+function checkMission(M,A,B,m){
+  var o=boundaryOutcome(A,B,m),pair=[A,B].sort().join('');
+  var ok=(m===M.m&&pair===M.pair),hint=null;
+  if(!ok) hint=function(l){return tr(m!==M.m?'mission_motion_hint':'mission_crust_hint',l);};
+  return {ok:ok,o:o,hint:hint};
+}
+function fbHTML(p){
+  var st=S[p],r=st.res; if(!r) return '';
+  if(r.need) return '<div class="fb no" role="status"><div class="fline">'+bi('pick_motion')+'</div></div>';
+  var PT=[];
+  if(r.ok){
+    PT.push({h:1,f:function(l){return '✓ '+tr(p==='goal'?'goal_ok':'mission_ok',l);}});
+    PT.push({f:function(l){return tr('type_'+r.o.type,l)+'. '+tr(r.o.sumKey,l);}});
+    if(p==='world'){var M=MISSIONS[st.i];PT.push({f:function(l){return tr('plates_l',l)+' '+M.plates;}});}
+  } else {
+    PT.push({h:1,f:function(l){return '✗ '+tr('goal_no',l);}});
+    PT.push({f:function(l){return tr('made',l,{t:function(ll){return tr('type_'+r.o.type,ll);}});}});
+    PT.push({f:r.hint});
+  }
+  return '<div class="fb '+(r.ok?'ok':'no')+'">'+PT.map(function(x){return '<div class="'+(x.h?'fhead':'fline')+'">'+bj(x.f)+'</div>';}).join('')+spkj(function(l){return PT.map(function(x){return x.f(l);}).join(' ');})+'</div>';
+}
+function renderQuest(p){
+  var st=S[p],isW=p==='world',th='';
+  if(!isW){
+    th='<div class="tnav"><button type="button" class="btn sm ghost" data-act="qnav" data-p="goal" data-d="-1">'+bi('prev')+'</button><strong>'+bi('goal_n',{n:st.i+1,m:GOALS.length})+'</strong><button type="button" class="btn sm ghost" data-act="qnav" data-p="goal" data-d="1">'+bi('next')+'</button></div><p class="goaltxt">'+bi(GOALS[st.i].k)+spkj(function(l){return tr(GOALS[st.i].k,l);})+'</p>';
+  } else {
+    th='<div class="mlist">'+MISSIONS.map(function(M,i){return '<button type="button" class="tog sm" data-act="mpick" data-i="'+i+'" aria-pressed="'+(i===st.i)+'">'+bi(M.k+'_n')+'</button>';}).join('')+'</div>';
+    var M2=MISSIONS[st.i];
+    th+='<div class="clue"><b>'+bi('clue_l')+'</b><p>'+bi(M2.k+'_c')+spkj(function(l){return tr(M2.k+'_c',l);})+'</p></div>';
+  }
+  $('#task-'+p).innerHTML=th;
+  syncBuilder(p);
+  $('#fb-'+p).innerHTML=fbHTML(p);
+  $('#slr-'+p).hidden=!st.ran;
+  drawScene(p);updateFeat(p,true);
+}
+function resetRun(p){
+  stopAnim();var st=S[p];st.ran=false;st.t=0;st.sel=null;
+  if(p==='goal'||p==='world')st.res=null;
+  if(p==='pred'){st.cmp=false;}
+  renderPanel(p);
+}
+function renderPanel(p){
+  if(p==='learn')renderLearn();else if(p==='pred')renderPred();else renderQuest(p);
+}
+function renderAll(){
+  applyI18n(document);
+  ['learn','pred','goal','world'].forEach(renderPanel);
+  $$('.tab').forEach(function(b){var on=b.getAttribute('data-t')===S.tab;b.setAttribute('aria-selected',String(on));b.setAttribute('tabindex',on?'0':'-1');});
+}
+function showTab(t){
+  stopAnim();S.tab=t;
+  ['learn','pred','goal','world'].forEach(function(n){$('#pn-'+n).hidden=(n!==t);});
+  $$('.tab').forEach(function(b){var on=b.getAttribute('data-t')===t;b.setAttribute('aria-selected',String(on));b.setAttribute('tabindex',on?'0':'-1');});
+}
+
+/* ================= events ================= */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]'); 
+  var bdg=e.target.closest('.bdg');
+  if(bdg){var sc=bdg.closest('.scene');var p0=sc.getAttribute('data-p');S[p0].sel=bdg.getAttribute('data-feat');drawScene(p0);updateFeat(p0,true);return;}
+  if(!el) return;
+  var act=el.getAttribute('data-act'),p=el.getAttribute('data-p'),st=p?S[p]:null;
+  if(act==='tab'){showTab(el.getAttribute('data-t'));return;}
+  if(act==='say'){var f=SAY[el.getAttribute('data-id')];if(f)say(f('en'),f(S.lang));return;}
+  if(act==='crust'){stopAnim();st[el.getAttribute('data-side')]=el.getAttribute('data-v');st.sel=null;if(p==='learn')renderLearn();else resetRun(p);return;}
+  if(act==='motion'){stopAnim();st.m=el.getAttribute('data-v');st.sel=null;if(p==='learn')renderLearn();else resetRun(p);return;}
+  if(act==='play'){if(st.t>=.99)st.t=0;anim('learn',st.t);return;}
+  if(act==='reset'){stopAnim();st.t=0;st.sel=null;drawScene('learn');updateFeat('learn',true);return;}
+  if(act==='replay'){anim(p,0);return;}
+  if(act==='feat'){st.sel=(st.sel===el.getAttribute('data-f'))?null:el.getAttribute('data-f');drawScene(p);updateFeat(p,true);return;}
+  if(act==='show'){drawScene(p);var s=$('#sc-'+p);if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});return;}
+  if(act==='ptype'){S.pred.type=el.getAttribute('data-v');$$('#pn-pred [data-act="ptype"]').forEach(function(b){b.setAttribute('aria-pressed',String(b===el));});$('#pr-msg').hidden=true;return;}
+  if(act==='pnav'){var n=SC.length;S.pred.i=(S.pred.i+parseInt(el.getAttribute('data-d'),10)+n)%n;S.pred.type=null;S.pred.picks=[];resetRun('pred');return;}
+  if(act==='prun'){
+    if(!S.pred.type){var msg=$('#pr-msg');msg.innerHTML='<div class="fline">'+bi('run_need')+'</div>';msg.hidden=false;return;}
+    S.pred.ran=true;S.pred.sel=null;renderPred();
+    anim('pred',0,function(){S.pred.cmp=true;$('#pr-cmp').innerHTML=compareHTML();});return;
+  }
+  if(act==='pagain'){S.pred.type=null;S.pred.picks=[];resetRun('pred');return;}
+  if(act==='qnav'){var n2=GOALS.length;S.goal.i=(S.goal.i+parseInt(el.getAttribute('data-d'),10)+n2)%n2;resetRun('goal');return;}
+  if(act==='mpick'){S.world.i=parseInt(el.getAttribute('data-i'),10);resetRun('world');return;}
+  if(act==='check'){
+    if(!st.m){st.res={need:true};$('#fb-'+p).innerHTML=fbHTML(p);return;}
+    st.res=(p==='goal')?checkGoal(GOALS[st.i],st.A,st.B,st.m):checkMission(MISSIONS[st.i],st.A,st.B,st.m);
+    st.ran=true;st.sel=null;st.t=0;
+    $('#fb-'+p).innerHTML=fbHTML(p);$('#slr-'+p).hidden=false;
+    anim(p,0);return;
+  }
+});
+document.addEventListener('change',function(e){
+  var el=e.target;
+  if(el.getAttribute&&el.getAttribute('data-act')==='ppick'){
+    var f=el.getAttribute('data-f'),a=S.pred.picks,i=a.indexOf(f);
+    if(el.checked&&i<0)a.push(f);if(!el.checked&&i>=0)a.splice(i,1);
+  }
+});
+document.addEventListener('input',function(e){
+  var el=e.target;
+  if(el.type==='range'&&el.getAttribute('data-p')){stopAnim();var p=el.getAttribute('data-p');S[p].t=el.value/100;drawScene(p);}
+});
+document.addEventListener('keydown',function(e){
+  var bdg=e.target.closest&&e.target.closest('.bdg');
+  if(bdg&&(e.key==='Enter'||e.key===' ')){e.preventDefault();bdg.dispatchEvent(new MouseEvent('click',{bubbles:true}));return;}
+  if(e.target.classList&&e.target.classList.contains('tab')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
+    var tabs=$$('.tab'),i=tabs.indexOf(e.target),n=tabs.length,j=(i+(e.key==='ArrowRight'?1:-1)+n)%n;
+    tabs[j].focus();showTab(tabs[j].getAttribute('data-t'));
+  }
+});
+var drag=null;
+document.addEventListener('pointerdown',function(e){
+  var sc=e.target.closest&&e.target.closest('.scene');if(!sc||e.target.closest('.bdg'))return;
+  var p=sc.getAttribute('data-p');if(p!=='learn'&&!S[p].ran)return;
+  stopAnim();drag={p:p,x:e.clientX,t:S[p].t,w:sc.getBoundingClientRect().width};
+  try{sc.setPointerCapture(e.pointerId);}catch(err){}
+});
+document.addEventListener('pointermove',function(e){
+  if(!drag)return;
+  S[drag.p].t=clamp(drag.t+(e.clientX-drag.x)/(drag.w*.6));drawScene(drag.p);
+});
+function endDrag(){drag=null;}
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+
+$('#langSel').addEventListener('change',function(e){S.lang=e.target.value;$('#speechNote').innerHTML='';renderAll();});
+$('#readChk').addEventListener('change',function(e){S.read=e.target.checked;renderAll();});
+if('speechSynthesis' in window){window.speechSynthesis.onvoiceschanged=function(){};}
+
+mountPanels();renderAll();showTab('learn');
+window.PBL={T:T,boundaryOutcome:boundaryOutcome,FEATS:FEATS,ORDER:ORDER,SC:SC,GOALS:GOALS,MISSIONS:MISSIONS,checkGoal:checkGoal,checkMission:checkMission};
+})();
+</script>
+</body>
+</html>
