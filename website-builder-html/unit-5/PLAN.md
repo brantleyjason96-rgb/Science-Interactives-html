@@ -47,7 +47,7 @@ The first five sites include all four must-finish sites, plus W7, which reuses t
 | 1 | W9 Break, Move or Drop? | Jan 11 | Nothing | 3. Draft (tests in progress) |
 | 2 | W4 Weathering Chamber | Jan 11 | W9 look, embed test | 3. Draft (tests in progress) |
 | 3 | W2 Stream Table Lab | Jan 18 | Tray lab settings (found) | 3. Draft (tests in progress) |
-| 4 | W7 Sediment Drop | Jan 25 | W9 river and lake pictures | 4. Tests (paper sheets approved) |
+| 4 | W7 Sediment Drop | Jan 25 | W9 river and lake pictures | 3. Draft (tests in progress) |
 | 5 | W1 Rock Cycle Lab | Feb 8 | Sample photos | 1. Spec (in review) |
 | 6 | W15 Unit 5 Hub | When four sites are ready | Four class-ready sites | Not started |
 | 7 | W3 Ice Over Michigan | Jan 25 | Checked map sources | Not started |
