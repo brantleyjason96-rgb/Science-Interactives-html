@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rock Cycle Lab</title>
+<meta name="claude:search" content="Interactive 8th grade Earth Science lab on the rock cycle. Students choose a rock, apply melting, cooling, weathering and erosion, deposition, compaction and cementation, or heat and pressure, and find that a rock can take many paths. Also known as a rock cycle simulator.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1c21);--ink:light-dark(#12242b,#eef5f6);--soft:light-dark(#4a5d64,#b4c5ca);
+--head:light-dark(#0b4454,#08303c);--panel:light-dark(#e3eff0,#17303a);--line:light-dark(#71888f,#7d979f);
+--act:light-dark(#0a5a86,#8fd0f2);--actink:light-dark(#fff,#07212e);--field:light-dark(#fff,#0e1c21);
+--ok:light-dark(#14622f,#8fdca6);--no:light-dark(#96260f,#ffb39f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--head);color:#fff;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:7px max(20px,calc((100vw - 1320px)/2 + 20px))}
+h1{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:0;font-weight:750;flex:1 1 auto}
+ol.steps{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:15px}
+.steps li{padding:3px 0;border-bottom:3px solid transparent}
+.steps li[aria-current]{border-color:#fff;font-weight:700}
+main{max-width:1320px;margin:auto;padding:6px 20px 2px}
+#work{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+h2{font-size:20px;line-height:1.25;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:6px}
+.tools{display:flex;gap:10px}
+.say{display:flex;gap:10px;align-items:flex-start}.say>:first-child{flex:1}
+.small{color:var(--soft);font-size:15px;line-height:1.35;margin:0}
+button{font:inherit;font-weight:650;min-height:44px;padding:6px 16px;border-radius:9px;border:2px solid var(--act);background:transparent;color:var(--act);cursor:pointer}
+button.main{background:var(--act);color:var(--actink);width:100%;min-height:50px;font-size:18px}
+button.spk{width:44px;padding:0;flex:none;display:grid;place-items:center}
+button[aria-disabled=true]{opacity:.55;cursor:default}
+header button{border-color:#fff;color:#fff}
+:focus-visible{outline:3px solid light-dark(#b3005e,#ffd1ea);outline-offset:3px}
+header :focus-visible{outline-color:#fff}
+[tabindex="-1"]:focus{outline:0}
+.scene{position:relative}
+#pic{display:block;width:100%;aspect-ratio:640/250;border-radius:10px;background:#4a96a0}
+.lab{position:absolute;padding:2px 8px;border-radius:6px;background:rgba(8,20,26,.72);color:#fff;font-size:15px;line-height:1.25;font-weight:650;white-space:nowrap}
+.under{display:grid;gap:8px 22px;margin-top:10px}
+.under{grid-template:"pic name map" auto "pic one map" minmax(72px,auto) "note note map" 1fr/128px minmax(0,1fr) 410px;gap:0 12px}
+#rock{grid-area:pic;width:128px;height:96px;border-radius:8px;border:1px solid var(--line)}
+#sname{grid-area:name;font-size:17px;line-height:1.2;margin:0 0 3px}#sone{grid-area:one}
+#note{grid-area:note;margin-top:8px}
+#map{grid-area:map;position:relative;width:410px;height:172px}#map svg{position:absolute;inset:0;overflow:visible}
+#map .node{position:absolute;width:112px;height:32px;min-height:0;padding:0;display:grid;place-items:center;font-size:15px;line-height:1;font-weight:650;border:2px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);white-space:nowrap}
+#map button.node{border-color:var(--act);color:var(--act);background:var(--field)}
+#map .node.here{background:var(--act);border-color:var(--act);color:var(--actink)}
+.tag{width:26px;height:26px;flex:none;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;line-height:1}
+.used{margin-left:auto;font-size:15px;font-weight:650;color:var(--ok);white-space:nowrap}
+.paths{margin:0 0 10px;padding:0;list-style:none;font-size:15px;line-height:1.3;display:grid;gap:5px}
+form{background:var(--panel);border-radius:12px;padding:12px 14px}
+form h2{font-size:19px}
+#qs{margin-top:4px}
+fieldset{border:0;margin:0;padding:0}
+#fs{margin:10px 0 12px}
+label,.pick{display:flex;gap:10px;align-items:center;width:100%;min-height:46px;padding:5px 12px;background:var(--field);border:2px solid var(--line);border-radius:9px;cursor:pointer;color:var(--ink);text-align:left;font-weight:400}
+label:has(:checked),.pick[aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act);font-weight:650}
+fieldset:disabled label,fieldset:disabled .pick{cursor:default}
+input{width:19px;height:19px;margin:0;flex:none;accent-color:var(--act)}
+.list{display:grid;gap:8px}
+.fb{min-height:64px;margin-top:10px}.fb p{margin:0;line-height:1.4}.fb p+p{margin-top:6px}.fb b{color:var(--no)}.fb.ok b{color:var(--ok)}
+#opts label{min-height:42px;padding:3px 10px;line-height:1.15}.list{gap:6px}#fs{margin:8px 0}
+button.main{min-height:46px}.fb{margin-top:8px}
+@media(max-width:1100px){#work{gap:14px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}form{padding:10px 12px}.fb{font-size:16px}
+.under{grid-template:"pic map" auto "name map" 1fr "one one" auto "note note" auto/minmax(0,1fr) 410px}#rock{width:100%;height:auto;aspect-ratio:4/3}#sname{margin-top:5px;font-size:16px}#sone{margin-top:8px}#note{margin-top:4px}
+form h2{font-size:18px}#fs{margin:8px 0}#opts label{min-height:40px}.list{gap:6px}button.main{min-height:46px}.fb{margin-top:8px}label:has(:checked){font-weight:400}.used b{display:none}#opts label{font-size:15px;gap:7px;padding:3px 8px}.lab{font-size:14px}}
+@media(max-width:760px){#work{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><h1 data-t="title"></h1><ol class="steps" id="steps"></ol><button id="reset" type="button"></button></header>
+<main>
+ <section id="work">
+  <div>
+   <div class="top"><h2 id="name" tabindex="-1"></h2><div class="tools"><button id="again" type="button" data-t="again" hidden></button><button id="replay" type="button" data-t="replay" hidden></button><button class="spk" type="button" data-say="pic"></button></div></div>
+   <div class="scene"><canvas id="pic" width="960" height="375" role="img"></canvas><span class="lab" style="left:1.5%;top:4%" data-t="surface"></span><span class="lab" style="left:1.5%;bottom:4%" data-t="deep"></span></div>
+   <div class="under"><canvas id="rock" width="256" height="192" role="img"></canvas><h3 id="sname"></h3><p class="small" id="sone"></p><p class="small" id="note" data-t="note"></p><div id="map" role="group"></div></div>
+  </div>
+  <form id="form">
+   <div class="say"><div><h2 id="qt" tabindex="-1"></h2><p class="small" id="qs"></p></div><button class="spk" type="button" data-say="q"></button></div>
+   <fieldset id="fs" aria-labelledby="qt"><div id="opts"></div></fieldset>
+   <button class="main" id="go" type="button"></button>
+   <div class="say fb" id="fbrow"><div id="fb" aria-live="polite"></div><button class="spk" type="button" data-say="fb" hidden></button></div>
+  </form>
+ </section>
+ <p class="small" id="voice" role="status"></p>
+</main>
+<script>
+/* ===== RULES ===== */
+__RULES__
+/* ===== TEXT for the page. The change sentences and hints are in the rules above. ===== */
+const TEXT={en:{
+title:'Rock Cycle Lab',s0:'Explore',s1:'Predict',s2:'Missions',s3:'Two paths',replay:'Replay',again:'Restart this path',
+reset:'Start over',resetSure:'Press again to erase your work',speak:'Read aloud',noVoice:'This device has no voice for this language. Please read the text.',
+surface:'Earth’s surface',deep:'Deep inside Earth',next:'Next',yes:'Yes.',no:'Not yet.',notyet:'This does not fit yet.',running:'Running',check:'Check answer',pick:'Choose one answer first.',pickP:'Choose a process first.',
+note:'The picture is not to scale. Real changes can take thousands to millions of years.',one:'This is one example. Not all (type) looks like this.',drawing:'Drawing',photo:'Photo',looking:'Up close',
+map:'Map of your changes',mapNone:'No changes yet.',choose:'Start with',to:'to',by:'by',
+eQ:'Choose a material on the map. Then choose a process.',eS:'Use all five processes to make a change.',run:'Run the process',used:'Used',power:'What powers it:',eDone:'You used all five processes. Next, predict.',
+pQ:'(start) goes through (process). What will it become?',pS:'Prediction (n) of 4',pRun:'Run it',match:'Your prediction matches the result.',diff:'The result is different from your prediction. What did you notice?',wQ:'What powers (process)?',wS:'Think about where this happens.',
+mQ:'Turn (start) into (target).',mS:'Mission (n) of 2. Use the fewest steps.',steps:'Steps:',best:'You did it in the fewest steps.',more:'You reached the target in (n) steps. It can be done in (best). Try again.',retry:'Try again',
+tQ:'Turn (start) into (target).',tS1:'Path 1. Make any path.',tS2:'Path 2. Make a different path. New steps are dashed.',first:'You made one path. Now find a different one.',find:'Find a different path',same:'That is the same path. Try a different first process.',two:'You made two different paths. Compare them.',path:'Path',
+cQ:'What do your two paths show?',c0:'Rocks always change in the same order.',c1:'A rock can take different paths.',c2:'A rock can change only once.',cNo:'Look at the steps in each path. Are they the same?',cYes:'A rock can take different paths.',
+end:'A rock can take many paths. Now play the rock cycle board game. Complete your paper sheet.',
+w_magma:'Magma is melted rock under the ground.',w_igneous:'Igneous rock forms when melted rock cools and hardens.',w_sedimentary:'Sedimentary rock forms when sediment is pressed and stuck together.',w_metamorphic:'Metamorphic rock forms when heat and pressure change a solid rock.',w_sediment:'Sediment is small pieces of rock.'
+}};
+const VOICE={en:'en',es:'es',ht:'ht',ar:'ar'};let lang='en';
+const T=(k,o={})=>{let v=TEXT[lang][k];if(v===undefined)throw Error('Missing text: '+k);for(const q in o)v=v.replace(`(${q})`,o[q]);return v};
+</script>
+<script>const TEXDATA=__TEX__,PHOTOS=__PHOTOS__;</script>
+<script>
+__ENGINE__
+__CRUST__
+</script>
+<script>
+{/* ===== PAGE ===== */
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)'),low=t=>TYPES[t].toLowerCase(),P=Object.keys(PROCESSES),LET={melt:'M',cool:'C',erode:'W',build:'D',heat:'H'};
+let S,raf=0,busy=false,sure=0;
+// links: changes shown on the map. path: processes used since the path began.
+const fresh=()=>{S={step:0,mode:'explore',at:START.igneous,last:null,used:{},links:[],round:0,mission:0,path:[],first:null,firstLinks:null}};
+
+/* --- picture --- */
+const label=()=>{const l=S.last;$('pic').setAttribute('aria-label',(l?`${PROCESSES[l.p]}. ${SAMPLES[l.a][1]} ${T('to')} ${SAMPLES[l.b][1].toLowerCase()}. `:'')+`${T('looking')}: ${SAMPLES[S.at][1].toLowerCase()}.`)};
+const still=()=>{cancelAnimationFrame(raf);crust($('pic'),{a:S.at});label()};
+function play(l,after){cancelAnimationFrame(raf);const end=()=>{setBusy(false);still();$('replay').hidden=calm.matches;after?.()};if(calm.matches)return end();
+ setBusy(true);$('go').textContent=T('running');const ms=[4800,3800,2800,2800][S.step],t0=performance.now(),f=q=>{const t=Math.max(0,q-t0)/ms;if(t>=1)return end();crust($('pic'),{...l,t});raf=requestAnimationFrame(f)};f(t0)}
+function setBusy(b){busy=b;$('fs').disabled=b||!!S.lock;for(const k of['go','replay','again'])$(k).setAttribute('aria-disabled',b);$('map').querySelectorAll('button').forEach(e=>e.setAttribute('aria-disabled',b))}
+function card(){const[t,n]=SAMPLES[S.at],rock=!['magma','sediment'].includes(t),k=T(PH[S.at]?'photo':'drawing');sampleCard($('rock'),S.at);$('name').textContent=TYPES[t];$('sname').textContent=n;$('sone').textContent=rock?T('one',{type:low(t)}):T('w_'+t);$('rock').setAttribute('aria-label',`${k}: ${n}`);$('sone').textContent=`${k}. `+$('sone').textContent}
+
+/* --- map: the same places as the game board. Arrows appear only after a change. --- */
+const AT={magma:[205,17],igneous:[56,86],metamorphic:[205,86],sedimentary:[354,86],sediment:[205,155]};
+// Each arrow has its own route and a place for its process letter, so none of them cross.
+const ROUTE={'igneous,magma':['M50 69L140 14',95,42],'magma,igneous':['M170 34L108 65',141,49],'metamorphic,magma':['M205 69V43',221,53],'sedimentary,magma':['M360 69L270 14',315,42],
+ 'igneous,metamorphic':['M113 86H140',130,72],'sedimentary,metamorphic':['M297 86H270',280,72],'igneous,sediment':['M52 103L141 146',96,124],'metamorphic,sediment':['M188 103V130',173,119],
+ 'metamorphic,metamorphic':['M222 103C222 128 250 128 250 111',236,122],'sedimentary,sediment':['M382 103L270 161',340,125],'sediment,sedimentary':['M261 147L320 110',290,129],'sediment,sediment':['M148 154C118 148 118 172 140 166',122,160]};
+function map(){const pick=S.mode==='explore',here=SAMPLES[S.at][0],seen=new Map();S.links.forEach(l=>{const k=l.a+','+l.b;if(!seen.has(k))seen.set(k,l)});let v='';
+ for(const[k,l]of seen){const[d,x,y]=ROUTE[k];v+=`<path d="${d}"${l.d?' stroke-dasharray="6 4"':''} marker-end="url(#ah)"/><circle cx="${x}" cy="${y}" r="9.5" fill="var(--bg)" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" stroke="none" fill="currentColor" font-size="14" font-weight="700">${LET[l.p]}</text>`}
+ const f=document.activeElement?.dataset?.m;
+ $('map').innerHTML=`<svg width="410" height="172" viewBox="0 0 410 172" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><defs><marker id="ah" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>${v}</svg>`+Object.keys(AT).map(k=>{const st=`style="left:${AT[k][0]-56}px;top:${AT[k][1]-16}px"`,c=`class="node${k===here?' here':''}"`,n=TYPES[k].replace(' rock','');return pick?`<button type="button" ${c} ${st} data-m="${k}" aria-pressed="${k===here}" aria-label="${T('choose')} ${low(k)}">${n}</button>`:`<span ${c} ${st}>${n}</span>`}).join('');
+ $('map').setAttribute('aria-label',T('map')+'. '+([...seen.values()].map(l=>`${TYPES[l.a]} ${T('to')} ${low(l.b)} ${T('by')} ${PROCESSES[l.p].toLowerCase()}`).join('. ')||T('mapNone')));if(f)$('map').querySelector(`[data-m="${f}"]`)?.focus()}
+$('map').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;stopVoice();S.at=START[b.dataset.m];S.last=null;$('replay').hidden=true;say('',T('w_'+b.dataset.m));refresh()};
+const refresh=()=>{still();card();map()};
+
+/* --- controls --- */
+const radios=(n,L)=>`<div class="list">${L.map(([v,t,g,u])=>`<label>${`<input type="radio" name="${n}" id="${n}-${v}" value="${v}">`}${g?`<span class="tag" aria-hidden="true">${g}</span>`:''}<span>${t}</span>${u?`<span class="used">✓ <b>${T('used')}</b></span>`:''}</label>`).join('')}</div>`;
+const procs=()=>radios('p',P.map(p=>[p,PROCESSES[p],LET[p],S.step===0&&S.used[p]]));
+const val=n=>$('form').querySelector(`input[name="${n}"]:checked`)?.value;
+function say(kind,...m){m=m.filter(Boolean);$('fb').innerHTML=m.map((x,i)=>`<p>${kind&&!i?`<b>${kind}</b> `:''}${x}</p>`).join('');$('fbrow').classList.toggle('ok',kind===T('yes'));$('fbrow').querySelector('.spk').hidden=!m.length}
+const ask=(q,s='')=>{$('qt').textContent=q;$('qs').textContent=s},button=a=>{$('go').hidden=!a;$('go').textContent=a||''},lock=b=>{S.lock=b;$('fs').disabled=b};
+function head(){$('steps').innerHTML=[0,1,2,3].map(i=>`<li${i===S.step?' aria-current="step"':''}>${T('s'+i)}</li>`).join('')}
+function show(focus){stopVoice();setBusy(false);lock(false);say('');head();S.last=null;S.links=[];$('replay').hidden=$('again').hidden=true;[explore,predict,mission,paths][S.step]();refresh();if(focus){$('name').focus({preventScroll:true});scrollTo(0,0)}}
+function question(mode,q,s,opts){S.mode=mode;lock(false);say('');ask(q,s);$('opts').innerHTML=opts;button(T('check'));$('qt').focus({preventScroll:true})}
+const done=(mode,...m)=>{lock(true);S.mode=mode;button(T('next'));say(T('yes'),...m)};
+$('opts').onchange=()=>say('');
+$('opts').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('go').click()}};
+$('form').onsubmit=e=>e.preventDefault();
+// Run one process on the sample. A process that does not fit changes nothing.
+function apply(p,after){const a=S.at,r=run(a,p);if(r.kind==='hint'){S.last=null;$('replay').hidden=true;still();return say(T('notyet'),r.text)}
+ say('');S.last={a,b:r.to,p};play(S.last,()=>{S.at=r.to;S.links.push({a:typeOf(a),b:typeOf(r.to),p,d:S.first&&S.step===3?1:0});S.path.push(p);refresh();after(r)})}
+const count=()=>`${T('steps')} ${S.path.length}`;
+
+function explore(){S.mode='explore';S.at=START.igneous;ask(T('eQ'),T('eS'));$('opts').innerHTML=procs();button(T('run'))}
+function predict(){const[t,p]=PREDICT[S.round];S.mode='predict';S.at=START[t];S.path=[];ask(T('pQ',{start:TYPES[t],process:PROCESSES[p].toLowerCase()}),T('pS',{n:S.round+1}));$('opts').innerHTML=radios('r',Object.keys(TYPES).map(k=>[k,TYPES[k]]));button(T('pRun'))}
+function goal([a,b],s){S.at=START[a];S.path=[];ask(T('mQ',{start:low(a),target:low(b)}),s);$('opts').innerHTML=procs();button(T('run'));$('again').hidden=false}
+function mission(){S.mode='mission';goal(MISSIONS[S.mission],T('mS',{n:S.mission+1}))}
+function paths(){S.mode='paths';goal(PATHS,T(S.first?'tS2':'tS1'))}
+// Begin the same path again. Path 1 stays on the map while students look for path 2.
+function restart(){stopVoice();lock(false);say('');S.last=null;$('replay').hidden=true;S.links=S.step===3&&S.first?[...S.firstLinks]:[];(S.step===3?paths:mission)();refresh()}
+const names=p=>p.map(x=>PROCESSES[x]).join(' → ');
+
+const GO={
+ explore(){const p=val('p');if(!p)return say('',T('pickP'));apply(p,r=>{if(r.kind==='change')S.used[p]=1;$('opts').innerHTML=procs();$('p-'+p).checked=true;button(T('run'));const all=P.every(k=>S.used[k]);say('',r.text,`${T('power')} ${POWER[ENERGY[p]]}.`,all&&T('eDone'));if(all){lock(true);S.mode='explored';map();button(T('next'))}})},
+ explored(){S.step=1;show(true)},
+ predict(){const g=val('r');if(!g)return say('',T('pick'));const p=PREDICT[S.round][1];apply(p,r=>{lock(true);S.mode='predicted';button(T('next'));say('',r.text,T(g===typeOf(r.to)?'match':'diff'))})},
+ predicted(){const p=PREDICT[S.round][1];question('power',T('wQ',{process:PROCESSES[p].toLowerCase()}),T('wS'),radios('w',Object.entries(POWER)))},
+ power(){const w=val('w'),p=PREDICT[S.round][1];if(!w)return say('',T('pick'));if(w!==ENERGY[p])return say(T('no'),ENERGY_HINT[p]);done('powered',ENERGY_YES[p].replace(/^Yes\. /,''))},
+ powered(){if(S.round<3)S.round++;else S.step=2;show(true)},
+ mission(){const p=val('p');if(!p)return say('',T('pickP'));const m=MISSIONS[S.mission];apply(p,r=>{button(T('run'));if(typeOf(r.to)!==m[1])return say('',r.text,count());$('again').hidden=true;const n=S.path.length,best=shortest(...m)[0].length;lock(true);
+  if(n>best){S.mode='retry';button(T('retry'));return say('',r.text,T('more',{n,best}))}done('missionDone',r.text,T('best'));})},
+ retry(){restart();$('qt').focus({preventScroll:true})},
+ missionDone(){if(!S.mission)S.mission=1;else S.step=3;show(true)},
+ paths(){const p=val('p');if(!p)return say('',T('pickP'));apply(p,r=>{button(T('run'));if(typeOf(r.to)!==PATHS[1])return say('',r.text,count());$('again').hidden=true;lock(true);
+  if(!S.first){S.first=[...S.path];S.firstLinks=[...S.links];S.mode='retry';button(T('find'));return say('',r.text,T('first'))}
+  if(!differ(START[PATHS[0]],S.first,S.path)){S.mode='retry';button(T('retry'));return say('',r.text,T('same'))}
+  S.mode='compare';button(T('next'));say('',r.text,T('two'))})},
+ compare(){question('show2',T('cQ'),'',`<ul class="paths"><li><b>${T('path')} 1:</b> ${names(S.first)}</li><li><b>${T('path')} 2:</b> ${names(S.path)}</li></ul>`+radios('c',[[0,T('c0')],[1,T('c1')],[2,T('c2')]]))},
+ show2(){const c=val('c');if(!c)return say('',T('pick'));if(c!=='1')return say(T('no'),T('cNo'));lock(true);S.mode='end';button('');say(T('yes'),T('cYes'),T('end'));$('name').focus({preventScroll:true})}};
+$('go').onclick=()=>{if(busy)return;stopVoice();GO[S.mode]()};
+$('replay').onclick=()=>{if(busy||!S.last)return;const a=$('go').textContent,h=$('go').hidden;play(S.last,()=>{$('go').textContent=a;$('go').hidden=h})};
+$('again').onclick=()=>{if(!busy)restart()};
+const rlabel=()=>{$('reset').textContent=T(sure?'resetSure':'reset')};
+$('reset').onclick=()=>{if(!sure){sure=1;rlabel();return}sure=0;rlabel();cancelAnimationFrame(raf);fresh();show(true)};
+$('reset').onblur=()=>{sure=0;rlabel()};
+
+/* Read-aloud uses the device's own voices. */
+const synth=window.speechSynthesis;function stopVoice(){synth?.cancel();$('voice').textContent=''}
+const words={q:()=>[$('qt').textContent,$('qs').textContent,...[...$('opts').querySelectorAll('li,label')].map(e=>(e.tagName==='LI'?e.textContent.replaceAll('→',', then'):e.querySelector('span:not(.tag)').textContent)+'.')].join(' '),fb:()=>[...$('fb').children].map(p=>p.textContent).join(' '),
+ pic:()=>[$('name').textContent+'.',$('pic').getAttribute('aria-label'),$('sone').textContent,$('note').textContent,$('map').getAttribute('aria-label')].join(' ')};
+synth?.getVoices();
+document.querySelectorAll('.spk').forEach(b=>{b.setAttribute('aria-label',T('speak'));b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+ b.onclick=()=>{stopVoice();const v=synth?.getVoices().find(v=>v.lang.toLowerCase().startsWith(VOICE[lang]));if(!v){$('voice').textContent=T('noVoice');return}const u=new SpeechSynthesisUtterance(words[b.dataset.say]());u.voice=v;u.lang=v.lang;u.rate=.9;synth.speak(u)}});
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+fresh();rlabel();Promise.all([loadTex(),loadPhotos()]).then(()=>{bakeMaterials();show(false);document.body.dataset.ready=1});
+}
+</script>
+</body>
+</html>

@@ -12,6 +12,7 @@
 | [Weathering Chamber](weathering-chamber/weathering-chamber-source.html) (W4) | Choose a rock, climate and years, then compare the results | English draft approved; Chromebook check needed |
 | [Stream Table Lab](stream-table-lab/stream-table-lab-source.html) (W2) | Plan a fair test, change slope or water flow, then explain where the sand settles | English draft approved; Chromebook check needed |
 | [Sediment Drop](sediment-drop/sediment-drop-source.html) (W7) | Send floods into a lake, see where each size settles, then decode mystery layers | English draft approved; Chromebook check needed |
+| [Rock Cycle Lab](rock-cycle-lab/rock-cycle-lab-source.html) (W1) | Change rocks with five processes, reach targets in the fewest steps, and compare two paths | English draft in review; rock photos needed |
 
 ## Worksheets
 
