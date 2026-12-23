@@ -535,6 +535,16 @@
   {
    "unit": 5,
    "kind": "Lab",
+   "address": "rain-to-river-delta",
+   "title": "Rain to River Delta",
+   "students_do": "Change the rain, rock or time. Track each trial.",
+   "students_learn": "Explain how rivers wear away rock and build new land",
+   "worksheet": "W16_Rain_to_River_Delta",
+   "file": "unit-5/rain-to-river-delta/rain-to-river-delta-source.html"
+  },
+  {
+   "unit": 5,
+   "kind": "Lab",
    "address": "sediment-drop",
    "look": ["unit-5", "sediment-drop"],
    "title": "Sediment Drop",
