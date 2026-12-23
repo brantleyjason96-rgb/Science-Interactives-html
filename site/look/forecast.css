@@ -1,0 +1,15 @@
+header{border:0;padding:6px max(20px,calc((100vw - 1360px)/2 + 20px)) 0;position:static}header h1{font-size:27px;font-weight:700}header label{font-size:15px}#themeBtn{display:none}
+header select{border:2px solid #111;border-radius:3px;min-height:44px}
+@band nav#st;
+nav#st{flex-wrap:wrap;gap:4px 8px;background:#fff;padding:4px max(20px,calc((100vw - 1360px)/2 + 20px)) 29px}
+@step nav#st button;
+nav#st button{min-height:44px;font-size:15px;padding:4px 10px}
+@now nav#st button[aria-current=step];
+.sep{display:none!important}
+main{max-width:1360px;padding-inline:20px}
+.btn{border:2px solid #111;border-radius:3px;min-height:44px;font-weight:700}.btn[aria-pressed=true]{background:#111;color:#fff}
+.panel,.card{border:2px solid #111;border-radius:0}h2{font-size:20px;font-weight:700}
+@speak .say;
+.fb.ok{--i:var(--icon-check)}.fb.no{--i:var(--icon-again)}
+@mark .fb.ok, .fb.no;
+nav#st button{flex-direction:row;flex-wrap:nowrap}

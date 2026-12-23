@@ -1,0 +1,3 @@
+#tab1{--i:var(--icon-learn)}#tab2{--i:var(--icon-compare)}#tab3{--i:var(--icon-test)}#tab4{--i:var(--icon-compare)}#tab5{--i:var(--icon-predict)}#tab6{--i:var(--icon-turnin)}
+@speak .say;
+.tab:disabled{color:#555}input[type=range]{accent-color:#111}.wrap h1,.wrap h2{font-weight:700}table th{background:#f1f1ef}

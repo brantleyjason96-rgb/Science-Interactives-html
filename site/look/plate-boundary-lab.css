@@ -1,0 +1,12 @@
+.app{max-width:1360px;padding:6px 20px 28px}header{margin:0;align-items:center}h1{font-size:27px;font-weight:700}h2{font-size:20px;font-weight:700}
+@band .tabs;
+.tabs{flex-wrap:wrap;gap:4px 8px;margin-bottom:10px}
+@step .tab;
+@now .tab[aria-selected="true"];
+.tab{min-height:44px}
+#tab-learn{--i:var(--icon-build)}#tab-pred{--i:var(--icon-predict)}#tab-goal{--i:var(--icon-test)}#tab-world{--i:var(--icon-explain)}
+details.sup{border:2px solid #111;border-radius:3px;background:#fff;font-weight:700}
+.scene{border:2px solid #111}.grp{border:2px solid #111}
+.fb.ok .fhead{--i:var(--icon-check)}.fb.no .fhead{--i:var(--icon-again)}
+@mark .fb.ok .fhead, .fb.no .fhead;
+:root:root{--panel:#fff}.scene svg{--accent:#1a56db}

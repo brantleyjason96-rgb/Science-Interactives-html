@@ -1,0 +1,20 @@
+:root:root{--space:#fff;--panel2:#f1f1ef;--gold:#111;--atm:#2f6fa8;--hyd:#0b7285;--bio:#2f7d32;--geo:#a0561b}
+body{background:#fff}
+.app{max-width:1360px}
+.brand h1{font-size:27px;font-weight:700}.brand h1 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#111}.brand p{font-size:15px;letter-spacing:0}
+.pill,.btn-ghost{border:2px solid #111;background:#fff}
+@band ol.steps;
+ol.steps{display:flex;flex-wrap:wrap;gap:4px 8px}
+@step .steps li;
+.steps .n,.steps .ic{display:none}.steps .lbl{display:inline}
+@now .steps li.on;
+.steps li:nth-child(1){--i:var(--icon-learn)}.steps li:nth-child(2){--i:var(--icon-predict)}.steps li:nth-child(3){--i:var(--icon-test)}.steps li:nth-child(4){--i:var(--icon-explain)}
+
+.zone,.panel,.sheet{border:2px solid #111;border-radius:0}.zlabel,.panel h3{letter-spacing:0;font-size:15px}.panel h3{color:#111}
+.tile-main{background:#fff;border-radius:3px}.tn,.word small,.legend,.stk small,.stk b,.break,.chip,.seg button,.tray-h span,.earth-label{font-size:14px}
+.say{background:#fff}
+.btn-go,.chip.on,.tag.gold,.word .see{background:#111;color:#fff}.btn,.btn-go{border:2px solid #111;border-radius:3px;box-shadow:none}.btn-go:disabled{background:#808080;color:#fff}
+.word .see{border-radius:3px;font-size:14px}.exit{background:#fff}.exit input{background:#fff;border:2px solid #808080}.seg button.on{background:#111;color:#fff}
+.card{background:#fff}.blank{color:#111}.modal{background:#0009}
+.scene,.vcanvas{border-radius:0}.fx{color:#fff}
+:root:root{--on-gold:#fff}#vClose{color:#fff!important}.panel p{font-size:max(14px,.9em)}
