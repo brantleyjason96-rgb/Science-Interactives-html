@@ -12,7 +12,7 @@ Say: “Read `website-builder-html/unit-5/PLAN.md` and continue with Next steps.
 - **This repository is public.** Never add answer keys, student information or the full build spec. `.gitignore` blocks the key files.
 - **Change a page:** edit its `src` folder, run `python3 src/build.py` from the activity folder, then run its tests.
 - **Test a page:** from this folder, run `node tests/break-move-or-drop.test.js chromebook` (also `keyboard`, `narrow`, `calm`, `rules`, `speed`) and `node tests/weathering-chamber.test.js` or `node tests/stream-table-lab.test.js` (add `slow` for speed). They need Playwright with Chromium.
-- **Build paper sheets:** run `node paper-sheets/build.js` from the activity folder. It makes the student sheets and puts the PDFs in the `worksheets` folder. It also makes the key if that activity’s `teacher-key.js` from the teacher-only zip is in its `paper-sheets` folder. Move the key files out again before you commit. W2 and W7 are different: their keys stay outside the repo. Run `KEY=/path/to/teacher-key.js node stream-table-lab/paper-sheets/build.js` (or `sediment-drop`).
+- **Build paper sheets:** run `node paper-sheets/build.js` from the activity folder. It makes the student sheets and puts the PDFs in the `worksheets` folder. It also makes the key if that activity’s `teacher-key.js` from the teacher-only zip is in its `paper-sheets` folder. Move the key files out again before you commit. W1, W2 and W7 are different: their keys stay outside the repo. Run `KEY=/path/to/teacher-key.js node stream-table-lab/paper-sheets/build.js` (or `sediment-drop` or `rock-cycle-lab`).
 - **New paper sheets:** use the shared layout in `paper-kit/kit.js`. See `break-move-or-drop/paper-sheets/build.js` for an example.
 - **Private previews:** all three pages also have private claude.ai links in the teacher’s account: “Break, Move or Drop?”, “Weathering Chamber” and “Stream Table Lab.” Update those when a page changes.
 
@@ -48,7 +48,7 @@ The first five sites include all four must-finish sites, plus W7, which reuses t
 | 2 | W4 Weathering Chamber | Jan 11 | W9 look, embed test | 3. Draft (tests in progress) |
 | 3 | W2 Stream Table Lab | Jan 18 | Tray lab settings (found) | 3. Draft (tests in progress) |
 | 4 | W7 Sediment Drop | Jan 25 | W9 river and lake pictures | 3. Draft (tests in progress) |
-| 5 | W1 Rock Cycle Lab | Feb 8 | Sample photos | 2. Rules (draft in review) |
+| 5 | W1 Rock Cycle Lab | Feb 8 | Sample photos | 3. Draft (tests in progress) |
 | 6 | W15 Unit 5 Hub | When four sites are ready | Four class-ready sites | Not started |
 | 7 | W3 Ice Over Michigan | Jan 25 | Checked map sources | Not started |
 | 8 | W5 Crystal Cooler | Feb 1 | Sample photos | Not started |
@@ -672,7 +672,7 @@ Students do all four steps **twice**, with a different variable each time. A thi
 
 ### W1 Rock Cycle Lab
 
-**Status:** spec and rules approved Dec 23. English draft waiting for review, with drawings in place of the four rock photos.
+**Status:** spec and rules approved Dec 23. English draft approved Dec 23, with drawings until the four rock photos arrive. Paper sheets waiting for review.
 
 **Goal:** model how any rock can become another, and name the energy behind each change.
 
@@ -759,6 +759,8 @@ The rules follow the board game’s Rules Table: 10 changes, 2 stays and 13 hint
 - The four rocks are drawings labeled “Drawing.” Add a photo to `rock-cycle-lab/src/photos` and run `build.py` to replace one.
 - It passed 160 of 160 page checks, plus 16 speed checks. It still needs the school checks.
 - Files: `rock-cycle-lab/src`. Tests: `node tests/rock-cycle-lab.test.js` (add `slow` for speed).
+
+**Paper sheets:** made Dec 23. Gen Ed is 2 pages and ML is 4, with the same 7 questions. The standard on them is MS-ESS2-1. The key matched the live activity on 29 of 29 checks. It stays outside the repo.
 
 **Site tests**
 
@@ -919,7 +921,8 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 - [x] **W7 English draft:** approved.
 - [x] **W1 spec:** approved, with its three defaults.
 - [x] **W1 rules table:** approved.
-- [ ] **W1 English draft:** approve or change it, and send the four rock photos.
+- [x] **W1 English draft:** approved.
+- [ ] **W1 paper sheets:** review both versions.
 - [ ] **Embed test:** does W9 paste into Google Sites and run smoothly on a student Chromebook?
 
 **Needed later**
@@ -935,4 +938,5 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 1. The teacher reviews the W9 and W4 paper sheets and keys.
 2. The teacher tests W9, W4, W2 and W7 in Google Sites on a student Chromebook. If W9 is slow, Claude speeds up its slowest scenes.
 3. A fluent speaker checks the ML key words, especially Arabic and Haitian Creole.
-4. The teacher reviews the W1 English draft and sends the four rock photos. Claude then adds the photos and makes the paper sheets and key.
+4. The teacher reviews the W1 paper sheets and sends the four rock photos. Claude then adds the photos.
+5. The teacher decides when Rock Cycle Lab goes on the classroom website (`site/labs.json`, rules in `site/RULES.md`).

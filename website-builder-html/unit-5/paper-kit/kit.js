@@ -18,10 +18,10 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:19px;margin
 [lang=ar]{font:16px/22px AR,serif;text-align:right}.key td,.key th{padding:3px 6px}.ans li{margin-bottom:5px}.ans{margin:4px 0 0;padding-left:22px}.a{font-weight:700}`;
 const L=n=>'<div class="ln"></div>'.repeat(n),bl=w=>`<span class="bl" style="width:${w}px"></span>`,opts=a=>`<div class="opts">${a.map(x=>`<span><u></u>${x}</span>`).join('')}</div>`,q=(n,h)=>`<div class="q"><b>${n}.</b><div>${h}</div></div>`,part=(l,t)=>`<div class="part"><span>PART ${l}</span>${t}</div>`,cap=t=>`<p class="cap">${t}</p>`,frame=(...a)=>a.map(t=>`<p class="frame">${t}</p>`).join('');
 const strata=s=>`<div class="strata ${s?'short':''}"><b></b><b></b><b></b></div>`;
-module.exports=(T,can)=>{
+module.exports=(T,can,std='MS-ESS2-2')=>{
 const first=`<div class="hd"><span>Name<i></i></span><span>Date<i style="min-width:90px"></i></span><span>Hour<i></i></span></div><h1>${T}</h1>${strata()}<div class="gray"><b>I can</b> ${can}</div>`;
 const run2=`<div class="hd"><b>${T}</b><span style="flex:1;justify-content:flex-end">Name<i style="flex:0 0 260px"></i></span></div>${strata(1)}`;
-const pages=(ps,label,over)=>ps.map((h,i)=>`<section class="page"><div class="body">${i?(label==='Teacher Key, do not copy'?`<b>${T}${T.endsWith('?')?'':':'} Teacher Key</b>${strata(1)}`:run2):''}${h}</div><div class="ft"><span>Unit 5 | MS-ESS2-2</span><span>${label}</span><span>${over&&i%2===0&&i<ps.length-1?'Turn over | ':''}Page ${i+1} of ${ps.length}</span></div></section>`).join('');
+const pages=(ps,label,over)=>ps.map((h,i)=>`<section class="page"><div class="body">${i?(label==='Teacher Key, do not copy'?`<b>${T}${T.endsWith('?')?'':':'} Teacher Key</b>${strata(1)}`:run2):''}${h}</div><div class="ft"><span>Unit 5 | ${std}</span><span>${label}</span><span>${over&&i%2===0&&i<ps.length-1?'Turn over | ':''}Page ${i+1} of ${ps.length}</span></div></section>`).join('');
 const doc=(t,b)=>`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${t}</title><style>${css}</style></head><body>${b}</body></html>`;
 const cer=(a,b,h)=>`<div class="cer"><div>${a}<small>${b}</small></div><div>${h}</div></div>`;
 // files: [[name, html]]. Writes the HTML in dir and the PDF in ../worksheets (a key stays in dir), and stops if a page runs over or a cell is too wide.

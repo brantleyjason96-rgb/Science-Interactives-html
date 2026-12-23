@@ -12,7 +12,7 @@
 | [Weathering Chamber](weathering-chamber/weathering-chamber-source.html) (W4) | Choose a rock, climate and years, then compare the results | English draft approved; Chromebook check needed |
 | [Stream Table Lab](stream-table-lab/stream-table-lab-source.html) (W2) | Plan a fair test, change slope or water flow, then explain where the sand settles | English draft approved; Chromebook check needed |
 | [Sediment Drop](sediment-drop/sediment-drop-source.html) (W7) | Send floods into a lake, see where each size settles, then decode mystery layers | English draft approved; Chromebook check needed |
-| [Rock Cycle Lab](rock-cycle-lab/rock-cycle-lab-source.html) (W1) | Change rocks with five processes, reach targets in the fewest steps, and compare two paths | English draft in review; rock photos needed |
+| [Rock Cycle Lab](rock-cycle-lab/rock-cycle-lab-source.html) (W1) | Change rocks with five processes, reach targets in the fewest steps, and compare two paths | English draft approved; rock photos and Chromebook check needed |
 
 ## Worksheets
 
@@ -24,6 +24,7 @@ All student worksheets are PDFs in the [worksheets](worksheets) folder. Print on
 | Weathering Chamber | [PDF](worksheets/W4_Weathering_Chamber_Gen_Ed.pdf) | [PDF](worksheets/W4_Weathering_Chamber_ML.pdf) |
 | Stream Table Lab | [PDF](worksheets/W2_Stream_Table_Lab_Gen_Ed.pdf) | [PDF](worksheets/W2_Stream_Table_Lab_ML.pdf) |
 | Sediment Drop | [PDF](worksheets/W7_Sediment_Drop_Gen_Ed.pdf) | [PDF](worksheets/W7_Sediment_Drop_ML.pdf) |
+| Rock Cycle Lab | [PDF](worksheets/W1_Rock_Cycle_Lab_Gen_Ed.pdf) | [PDF](worksheets/W1_Rock_Cycle_Lab_ML.pdf) |
 
 The ML key word translations still need a fluent speaker's check before printing.
 
