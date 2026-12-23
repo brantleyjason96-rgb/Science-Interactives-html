@@ -11,6 +11,7 @@
 | [Break, Move or Drop?](break-move-or-drop/break-move-or-drop-source.html) (W9) | Look at 15 scenes, choose the evidence, then name the process | English draft approved; Chromebook check needed |
 | [Weathering Chamber](weathering-chamber/weathering-chamber-source.html) (W4) | Choose a rock, climate and years, then compare the results | English draft approved; Chromebook check needed |
 | [Stream Table Lab](stream-table-lab/stream-table-lab-source.html) (W2) | Plan a fair test, change slope or water flow, then explain where the sand settles | English draft approved; Chromebook check needed |
+| [Sediment Drop](sediment-drop/sediment-drop-source.html) (W7) | Send floods into a lake, see where each size settles, then decode mystery layers | English draft in review |
 
 ## Paper sheets
 

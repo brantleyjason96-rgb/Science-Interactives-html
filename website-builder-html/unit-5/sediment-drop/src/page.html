@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sediment Drop</title>
+<meta name="claude:search" content="Interactive 8th grade Earth Science lab on deposition, sorting and layers. Students send slow, medium and fast floods into a lake, see where gravel, sand, silt and clay settle, build a delta with three layers, and decode mystery cores. Also known as a delta or sediment layers simulator.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1c21);--ink:light-dark(#12242b,#eef5f6);--soft:light-dark(#4a5d64,#b4c5ca);
+--head:light-dark(#0b4454,#08303c);--panel:light-dark(#e3eff0,#17303a);--line:light-dark(#71888f,#7d979f);
+--act:light-dark(#0a5a86,#8fd0f2);--actink:light-dark(#fff,#07212e);--field:light-dark(#fff,#0e1c21);
+--ok:light-dark(#14622f,#8fdca6);--no:light-dark(#96260f,#ffb39f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--head);color:#fff;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:7px max(20px,calc((100vw - 1320px)/2 + 20px))}
+h1{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:0;font-weight:750;flex:1 1 auto}
+ol.steps{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:15px}
+.steps li{padding:3px 0;border-bottom:3px solid transparent}
+.steps li[aria-current]{border-color:#fff;font-weight:700}
+main{max-width:1320px;margin:auto;padding:8px 20px 4px}
+#work{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+h2{font-size:20px;line-height:1.25;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:6px}
+.tools{display:flex;gap:10px}
+.say{display:flex;gap:10px;align-items:flex-start}.say>:first-child{flex:1}
+.small{color:var(--soft);font-size:15px;line-height:1.35;margin:0}
+button{font:inherit;font-weight:650;min-height:44px;padding:6px 16px;border-radius:9px;border:2px solid var(--act);background:transparent;color:var(--act);cursor:pointer}
+button.main{background:var(--act);color:var(--actink);width:100%;min-height:50px;font-size:18px}
+button.spk{width:44px;padding:0;flex:none;display:grid;place-items:center}
+button[aria-disabled=true]{opacity:.55;cursor:default}
+header button{border-color:#fff;color:#fff}
+:focus-visible{outline:3px solid light-dark(#b3005e,#ffd1ea);outline-offset:3px}
+header :focus-visible{outline-color:#fff}
+[tabindex="-1"]:focus{outline:0}
+.scene{position:relative}
+#pic{display:block;width:100%;aspect-ratio:640/250;border-radius:10px;background:#4a96a0}
+#places{position:absolute;inset:auto 0 4px;height:36px}
+#places>*{position:absolute;top:0;height:34px;min-height:0;padding:0 4px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.1;font-weight:650;color:#fff;white-space:nowrap;border:0;background:none}
+#places.on>span{background:rgba(8,20,26,.72);border-radius:7px}
+#places>button{background:rgba(8,20,26,.72);border:2px solid #fff;border-radius:7px}
+#places>button[aria-pressed=true]{background:#fff;color:#111}
+#places>button:focus-visible{outline-color:#ffd1ea;outline-offset:1px}
+.under{display:grid;gap:8px 22px;margin-top:10px}
+.under.cores{grid-template-columns:minmax(0,1fr) auto}
+#cores{display:block;height:164px;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.3}caption{text-align:left;font-weight:650;padding-bottom:5px}
+th,td{border:1px solid var(--line);padding:2px 8px;text-align:left;white-space:nowrap;width:20%}thead th{background:var(--panel)}tbody th{font-weight:400}
+form{background:var(--panel);border-radius:12px;padding:12px 14px}
+form h2{font-size:19px}
+#qs{margin-top:4px}
+fieldset{border:0;margin:0;padding:0}
+#fs{margin:10px 0 12px}
+label,.pick{display:flex;gap:10px;align-items:center;width:100%;min-height:46px;padding:5px 12px;background:var(--field);border:2px solid var(--line);border-radius:9px;cursor:pointer;color:var(--ink);text-align:left;font-weight:400}
+label:has(:checked),.pick[aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act);font-weight:650}
+fieldset:disabled label,fieldset:disabled .pick{cursor:default}
+input{width:19px;height:19px;margin:0;flex:none;accent-color:var(--act)}
+.list{display:grid;gap:8px}
+.list canvas{width:54px;height:30px;border-radius:5px;margin-left:auto;flex:none;border:1px solid var(--line)}
+.num{width:28px;height:28px;flex:none;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;line-height:1}
+.pick[aria-pressed=true] .num{background:var(--act);border-color:var(--act);color:var(--actink)}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chips label{min-height:42px;padding:4px 8px;gap:7px;font-size:16px;line-height:1.15}
+.grp{margin-bottom:10px}.grp:last-child{margin-bottom:0}.grp legend{font-weight:650;font-size:16px;padding:0;margin-bottom:5px}
+.fb{min-height:64px;margin-top:10px}.fb p{margin:0;line-height:1.4}.fb p+p{margin-top:6px}.fb b{color:var(--no)}.fb.ok b{color:var(--ok)}
+@media(max-width:1100px){#work{gap:14px}form{padding:10px 12px}.fb{font-size:16px}#cores{height:176px}
+th,td{font-size:15px;padding:2px 6px}.chips label{font-size:15px;padding:3px 6px;gap:5px}#places>*{font-size:14px;padding:0 2px}}
+@media(max-width:760px){#work{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><h1 data-t="title"></h1><ol class="steps" id="steps"></ol><button id="reset" type="button"></button></header>
+<main>
+ <section id="work">
+  <div>
+   <div class="top"><h2 id="name" tabindex="-1"></h2><div class="tools"><button id="view" type="button" hidden></button><button id="replay" type="button" data-t="replay" hidden></button><button class="spk" type="button" data-say="pic"></button></div></div>
+   <div class="scene"><canvas id="pic" width="960" height="375" role="img"></canvas><div id="places"></div></div>
+   <div class="under" id="under"><div id="data"></div><canvas id="cores" role="img" hidden></canvas></div>
+  </div>
+  <form id="form">
+   <div class="say"><div><h2 id="qt" tabindex="-1"></h2><p class="small" id="qs"></p></div><button class="spk" type="button" data-say="q"></button></div>
+   <fieldset id="fs" aria-labelledby="qt"><div id="opts"></div></fieldset>
+   <button class="main" id="go" type="button"></button>
+   <div class="say fb" id="fbrow"><div id="fb" aria-live="polite"></div><button class="spk" type="button" data-say="fb" hidden></button></div>
+  </form>
+ </section>
+ <p class="small" id="voice" role="status"></p>
+</main>
+<script>
+/* ===== RULES ===== */
+__RULES__
+/* ===== TEXT for the page. The flood sentences are in the rules above. ===== */
+const TEXT={en:{
+title:'Sediment Drop',s0:'Predict',s1:'Sort',s2:'Layers',s3:'Mystery',replay:'Replay',above:'See from above',side:'See from the side',
+reset:'Start over',resetSure:'Press again to erase your work',speak:'Read aloud',noVoice:'This device has no voice for this language. Please read the text.',
+scene:'A river flows into a lake',place:'River and lake',next:'Next',yes:'Yes.',no:'Not yet.',running:'Running',check:'Check answer',pick:'Choose one answer first.',
+note:'This is a model. The grains and layers are drawn larger than real life.',mix:'Every flood carries the same amount of gravel, sand, silt and clay.',
+oQ:'Which size will drop first? Choose the sizes in order, from first to last.',oS:'Sediment is small pieces of rock, such as gravel, sand, silt and clay.',oUndo:'To change your order, press a size again.',oPick:'Put all four sizes in order.',oGo:'Let’s test your prediction.',
+rQ:'Run one flood at each river speed.',rS:'Each flood starts with a clean lake. After a flood, choose a place on the picture to look closer.',speed:'River speed',run1:'Start the flood',rPick:'Choose a river speed first.',rRep:'You already ran this speed. Choose a different one.',
+cap:'Where most of each size ended up',nothing:'Nothing settled',and:'and',float:'Clay is still floating',
+match:'Your prediction matches the results.',diff:'The results are different from your prediction. What did you notice?',
+aQ:'Which size drops first?',look:'Look at the table.',aNo:'Look at the table. Which size stopped closest to the river’s start?',aYes:'Larger grains need faster water, so they drop first.',dep:'When moving sediment drops and settles, it is called deposition.',
+bQ:'When the river is faster, the sediment moves ___.',farther:'Farther',less:'Less far',same:'The same distance',bNo:'Pick one size. Compare the slow row and the fast row.',bYes:'Faster water carries sediment farther.',
+lQ:'Choose a speed for each flood.',lS:'Use at least two different speeds. The core shows the layers in the middle of the lake. A core is a tall, thin sample that shows layers.',flood:'Flood',first:'first',last:'last',run3:'Start the floods',lEmpty:'Choose a speed for all three floods.',lSame:'Use at least two different speeds, so you can compare the layers.',of:'of',
+delta:'You built a delta. A delta is sediment dropped where a river slows and meets a lake or the sea.',
+top:'Top layer',mid:'Middle layer',bot:'Bottom layer',cQ:'Which layer is the oldest?',cS:'Look at the core.',cNo:'Which layer had to be there before the others could land on it?',cYes:'New layers land on top, so the bottom layer is the oldest.',
+dQ:'Which layer came from the fastest flood?',dNo:'Look at the grain size in each layer. What can faster water carry?',dYes:'Only faster water can carry larger grains this far.',tie:'Two floods were equally fast. Both layers have the same grains.',
+yours:'Your core',mystery:'Mystery core',mQ:'Which river speeds made this core?',mS:'This core is from the middle of a different lake. Choose the speed of each flood, then test your answer.',
+mYes:'Your layers match. Larger grains came from a faster river.',mFlip:'Which layer had to be there first?',mDiff:'Compare the grains in each layer. Which layers are different?',
+end:'You decoded both cores. Over millions of years, layers like these can become sedimentary rock. Complete your paper sheet.',lay:'Layers from bottom to top'
+}};
+const VOICE={en:'en',es:'es',ht:'ht',ar:'ar'};let lang='en';
+const T=k=>{const v=TEXT[lang][k];if(v===undefined)throw Error('Missing text: '+k);return v};
+</script>
+<script>const TEXDATA=__TEX__;</script>
+<script>
+__ENGINE__
+__LAKE__
+</script>
+<script>
+{/* ===== PAGE ===== */
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)'),MIX=[1,3,0,2]; // MIX: the order the sizes are listed in the prediction
+let S,raf=0,busy=false,sure=0;
+const fresh=()=>{S={step:0,mode:'order',order:[],rows:[],floods:[],pick:[],place:1,core:0,top:false}};
+const list=a=>a.map((k,i)=>i?SIZES[k].toLowerCase():SIZES[k]).join(` ${T('and')} `);
+
+/* --- picture --- */
+function draw(now,t,end){const sort=S.step===1;lake($('pic'),{floods:S.floods,now,t,end,place:sort?S.place:null,label:sort&&end&&S.floods.length?list(mainAt(S.floods[0],S.place))||T('nothing'):'',core:S.step>1,top:S.top,float:end&&PARTS[S.floods.at(-1)]?.[3][4]>=5?T('float'):''});
+ $('pic').setAttribute('aria-label',T('scene')+'.'+(!end||!S.floods.length?'':sort?` ${T('speed')}: ${SPEEDS[S.floods[0]]}. ${[0,1,2,3].map(p=>`${PLACES[p]}: ${list(mainAt(S.floods[0],p))||T('nothing')}`).join('. ')}.${S.floods[0]===2?' '+T('float')+'.':''}`:` ${T('lay')}: ${list(S.floods.map(coreSize)).replaceAll(' '+T('and')+' ',', ')}.`))}
+const still=()=>{cancelAnimationFrame(raf);const n=S.floods.length;draw(Math.max(0,n-1),n?1:0,!!n)};
+function places(live){$('places').innerHTML=[0,1,2,3].map(p=>{const l=(EDGE[p]+4)/W*100,w=(EDGE[p+1]-EDGE[p]-8)/W*100,st=`style="left:${l}%;width:${w}%"`;return live?`<button type="button" ${st} data-p="${p}" aria-pressed="${p===S.place}">${PLACES[p]}</button>`:`<span ${st}>${PLACES[p]}</span>`}).join('')}
+$('places').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;S.place=+b.dataset.p;$('places').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));still()};
+function play(ms,after){cancelAnimationFrame(raf);const n=S.floods.length,end=()=>{setBusy(false);still();$('replay').hidden=calm.matches;after?.()};if(calm.matches)return end();
+ setBusy(true);if(S.step===1)places(false);const t0=performance.now(),f=q=>{const e=Math.max(0,q-t0)/ms,i=Math.floor(e);if(i>=n)return end();$('go').textContent=n>1?`${T('flood')} ${i+1} ${T('of')} ${n}`:T('running');draw(i,e-i,false);raf=requestAnimationFrame(f)};f(t0)}
+function setBusy(b){busy=b;$('fs').disabled=b||!!S.lock;for(const k of['go','replay','view'])$(k).setAttribute('aria-disabled',b)}
+const MS=()=>[0,5000,3600,2600][S.step];
+
+/* --- table and cores --- */
+function data(){const m=S.step===1,c=S.step>1;$('under').classList.toggle('cores',c);
+ $('data').innerHTML=(m?`<table><caption>${T('cap')}</caption><thead><tr><th scope="col">${T('speed')}</th>${SIZES.map(k=>`<th scope="col">${k}</th>`).join('')}</tr></thead><tbody>${SPEEDS.map((n,s)=>`<tr><th scope="row">${n}</th>${SIZES.map((_,k)=>`<td>${S.rows.includes(s)?PLACES[most(s,k)]:'&nbsp;'}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'')+`<p class="small"${m?' style="margin-top:8px"':''}>${T('note')}${S.step<2?' '+(m?'':T('mix')):''}</p>`;
+ $('cores').hidden=!c;if(c)cores()}
+function cores(){const mine={title:T('yours'),f:S.built||null},L=S.step===2?[mine]:[{title:`${T('mystery')} ${'AB'[S.core]}`,f:CORES[S.core]},mine];$('cores').style.width=L.length*150+'px';drawCores($('cores'),L,16);
+ $('cores').setAttribute('aria-label',L.filter(q=>q.f).map(q=>`${q.title}. ${T('lay')}: ${q.f.map(s=>SIZES[coreSize(s)]).join(', ')}.`).join(' '))}
+
+/* --- controls --- */
+const pics=()=>$('opts').querySelectorAll('canvas').forEach(c=>sizePic(c,+c.dataset.k)),pic=k=>`<canvas width="108" height="60" data-k="${k}" aria-hidden="true"></canvas>`;
+const radios=(n,L)=>`<div class="list">${L.map(([v,t,k])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}"><span>${t}</span>${k===undefined?'':pic(k)}</label>`).join('')}</div>`;
+const chips=(n,lg,sel)=>`<fieldset class="grp"><legend>${lg}</legend><div class="chips">${SPEEDS.map((t,i)=>`<label><input type="radio" name="${n}" id="${n}-${i}" value="${i}"${sel===i?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
+const val=n=>$('form').querySelector(`input[name="${n}"]:checked`)?.value;
+function say(kind,...m){m=m.filter(Boolean);$('fb').innerHTML=m.map((x,i)=>`<p>${kind&&!i?`<b>${kind}</b> `:''}${x}</p>`).join('');$('fbrow').classList.toggle('ok',kind===T('yes'));$('fbrow').querySelector('.spk').hidden=!m.length}
+const ask=(q,s='')=>{$('qt').textContent=q.replace(' ___','\u00a0___');$('qs').textContent=s},button=a=>{$('go').hidden=!a;$('go').textContent=a||''},lock=b=>{S.lock=b;$('fs').disabled=b};
+const floodRows=()=>[0,1,2].map(i=>chips('f'+i,`${T('flood')} ${i+1}${i===1?'':` (${T(i?'last':'first')})`}`,S.pick[i])).join('');
+const viewBtn=()=>{$('places').classList.toggle('on',S.top);$('view').textContent=T(S.top?'side':'above')};
+function head(){$('name').textContent=S.step===3?`${T('mystery')} ${'AB'[S.core]}`:T('place');$('steps').innerHTML=[0,1,2,3].map(i=>`<li${i===S.step?' aria-current="step"':''}>${T('s'+i)}</li>`).join('')}
+function show(focus){stopVoice();setBusy(false);lock(false);say('');head();S.floods=[];S.built=null;S.top=false;$('replay').hidden=$('view').hidden=true;places(false);[order,sort,layers,mystery][S.step]();data();still();if(focus){$('name').focus({preventScroll:true});scrollTo(0,0)}}
+// Ask a new question on the same picture
+function question(mode,q,s,opts){S.mode=mode;lock(false);say('');ask(q,s);$('opts').innerHTML=opts;pics();button(T('check'));$('qt').focus({preventScroll:true})}
+const done=(mode,...m)=>{lock(true);S.mode=mode;button(T('next'));say(T('yes'),...m)};
+
+function order(){S.mode='order';ask(T('oQ'),T('oS'));paint();button(T('next'))}
+function paint(id){$('opts').innerHTML=`<div class="list">${MIX.map(k=>{const n=S.order.indexOf(k);return`<button type="button" class="pick" id="o-${k}" data-o="${k}" aria-pressed="${n>=0}"><span class="num">${n<0?'':n+1}</span><span>${SIZES[k]}</span>${pic(k)}</button>`}).join('')}</div><p class="small" style="margin-top:8px">${T('oUndo')}</p>`;pics();if(id)$(id).focus()}
+$('opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=+b.dataset.o,i=S.order.indexOf(k);i<0?S.order.push(k):S.order.splice(i,1);say('',S.order.length===4?T('oGo'):'');paint(b.id)};
+function sort(){S.mode='sort';ask(T('rQ'),T('rS'));$('opts').innerHTML=chips('s',T('speed'));button(T('run1'))}
+function layers(){S.mode='build';S.pick=[];ask(T('lQ'),T('lS'));$('opts').innerHTML=floodRows();button(T('run3'))}
+function mystery(){S.mode='solve';S.pick=[];ask(T('mQ'),T('mS'));$('opts').innerHTML=floodRows();button(T('run3'))}
+$('opts').onchange=e=>{const m=/^f(\d)$/.exec(e.target.name);if(m)S.pick[+m[1]]=+e.target.value;say('')};
+$('opts').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('go').click()}};
+$('form').onsubmit=e=>e.preventDefault();
+const layerOpts=n=>radios(n,[[2,T('top')],[1,T('mid')],[0,T('bot')]]);
+const ready=()=>[0,1,2].every(i=>S.pick[i]!==undefined)||(say('',T('lEmpty')),false);
+const runThree=after=>{say('');S.top=false;viewBtn();S.built=null;cores();S.floods=[...S.pick];play(MS(),()=>{S.built=[...S.floods];cores();button(T('run3'));after()})};
+
+const GO={
+ order(){if(S.order.length<4)return say('',T('oPick'));S.step=1;show(true)},
+ sort(){const v=val('s');if(v===undefined)return say('',T('rPick'));if(S.rows.includes(+v))return say('',T('rRep'));say('');S.floods=[+v];
+  play(MS(),()=>{places(true);S.rows.push(+v);data();button(T('run1'));if(S.rows.length<3)return say('',WHY[v]);lock(true);S.mode='sorted';button(T('next'));say('',WHY[v],T(S.order.every((k,i)=>k===i)?'match':'diff'))})},
+ sorted(){question('size',T('aQ'),T('look'),radios('a',SIZES.map((n,k)=>[k,n,k])))},
+ size(){const a=val('a');if(!a)return say('',T('pick'));if(a!=='0')return say(T('no'),T('aNo'));done('sized',T('aYes'),T('dep'))},
+ sized(){question('dist',T('bQ'),T('look'),radios('b',['farther','less','same'].map(k=>[k,T(k)])))},
+ dist(){const b=val('b');if(!b)return say('',T('pick'));if(b!=='farther')return say(T('no'),T('bNo'));done('toLayers',T('bYes'))},
+ toLayers(){S.step=2;show(true)},
+ build(){if(!ready())return;if(new Set(S.pick).size<2)return say('',T('lSame'));runThree(()=>{lock(true);S.mode='built';button(T('next'));say('',T('delta'));$('view').hidden=false})},
+ built(){question('old',T('cQ'),T('cS'),layerOpts('c'))},
+ old(){const c=val('c');if(!c)return say('',T('pick'));if(c!=='0')return say(T('no'),T('cNo'));done('aged',T('cYes'))},
+ aged(){question('quick',T('dQ'),T('cS'),layerOpts('d'))},
+ quick(){const d=val('d'),F=fastest(S.built);if(!d)return say('',T('pick'));if(!F.includes(+d))return say(T('no'),T('dNo'));done('toMystery',T('dYes'),F.length>1&&T('tie'))},
+ toMystery(){S.step=3;show(true)},
+ solve(){if(!ready())return;runThree(()=>{const r=compareCore(CORES[S.core],S.built);if(r!=='match')return say(T('no'),T(r==='flip'?'mFlip':'mDiff'));if(!S.core)return done('nextCore',T('mYes'));lock(true);button('');say(T('yes'),T('mYes'),T('end'));$('name').focus({preventScroll:true})})},
+ nextCore(){S.core=1;show(true)}};
+$('go').onclick=()=>{if(busy)return;stopVoice();GO[S.mode]()};
+$('replay').onclick=()=>{if(busy)return;const a=$('go').textContent,p=S.step===1;S.top=false;viewBtn();play(MS(),()=>{$('go').textContent=a;if(p)places(true)})};
+$('view').onclick=()=>{if(busy)return;S.top=!S.top;viewBtn();still()};
+const rlabel=()=>{$('reset').textContent=T(sure?'resetSure':'reset')};
+$('reset').onclick=()=>{if(!sure){sure=1;rlabel();return}sure=0;rlabel();cancelAnimationFrame(raf);fresh();show(true)};
+$('reset').onblur=()=>{sure=0;rlabel()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>S.step>1&&cores());
+
+/* Read-aloud uses the device's own voices. */
+const synth=window.speechSynthesis;function stopVoice(){synth?.cancel();$('voice').textContent=''}
+const words={q:()=>[$('qt').textContent,$('qs').textContent,...[...$('opts').querySelectorAll('legend,label span,.pick span:not(.num),p')].map(e=>e.textContent+(e.tagName==='LEGEND'?':':e.tagName==='P'?'':'.'))].join(' ').replace(/___/g,'blank'),fb:()=>[...$('fb').children].map(p=>p.textContent).join(' '),
+ pic:()=>[$('name').textContent+'.',$('pic').getAttribute('aria-label'),S.step>1&&$('cores').getAttribute('aria-label'),$('data').querySelector('p').textContent].filter(Boolean).join(' ')};
+synth?.getVoices();
+document.querySelectorAll('.spk').forEach(b=>{b.setAttribute('aria-label',T('speak'));b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+ b.onclick=()=>{stopVoice();const v=synth?.getVoices().find(v=>v.lang.toLowerCase().startsWith(VOICE[lang]));if(!v){$('voice').textContent=T('noVoice');return}const u=new SpeechSynthesisUtterance(words[b.dataset.say]());u.voice=v;u.lang=v.lang;u.rate=.9;synth.speak(u)}});
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+fresh();rlabel();viewBtn();loadTex().then(()=>{show(false);document.body.dataset.ready=1});
+}
+</script>
+</body>
+</html>

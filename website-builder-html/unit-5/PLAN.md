@@ -34,7 +34,7 @@ Say: “Read `website-builder-html/unit-5/PLAN.md` and continue with Next steps.
 - **W9:** built in English. The scenes are approved and the rusting note is in. It passed 50 of 50 automated checks. The paper sheets and key are made and waiting for review. It still needs the school checks.
 - **W4:** the spec, rules and English draft are approved. It passed 96 of 96 automated checks. The paper sheet and answer key are made and waiting for review. Checkpoint 4 still needs the school checks.
 - **W2:** the spec, rules and English draft are approved (sand only for now). It passed 95 of 95 page checks, plus 6 speed checks. The paper sheets are approved. It still needs the school checks.
-- **W7:** the spec is approved. The rules table is waiting for checkpoint 2.
+- **W7:** the spec and rules are approved. The English draft passed 136 of 136 page checks, plus 6 speed checks, and is waiting for checkpoint 3.
 - **All other sites:** not started.
 - **Biggest open question:** W9 is about 350 KB. Test it in a Google Sites embed on a student Chromebook before converting other sites to realistic scenes.
 
@@ -47,7 +47,7 @@ The first five sites include all four must-finish sites, plus W7, which reuses t
 | 1 | W9 Break, Move or Drop? | Jan 11 | Nothing | 3. Draft (tests in progress) |
 | 2 | W4 Weathering Chamber | Jan 11 | W9 look, embed test | 3. Draft (tests in progress) |
 | 3 | W2 Stream Table Lab | Jan 18 | Tray lab settings (found) | 3. Draft (tests in progress) |
-| 4 | W7 Sediment Drop | Jan 25 | W9 river and lake pictures | 1. Spec (rules in review) |
+| 4 | W7 Sediment Drop | Jan 25 | W9 river and lake pictures | 2. Rules (draft in review) |
 | 5 | W1 Rock Cycle Lab | Feb 8 | Board game rules, sample photos | Not started |
 | 6 | W15 Unit 5 Hub | When four sites are ready | Four class-ready sites | Not started |
 | 7 | W3 Ice Over Michigan | Jan 25 | Checked map sources | Not started |
@@ -546,7 +546,7 @@ Students do all four steps **twice**, with a different variable each time. A thi
 
 ### W7 Sediment Drop
 
-**Status:** spec approved Dec 22. Rules table waiting for checkpoint 2.
+**Status:** spec approved Dec 22, rules approved Dec 23. English draft waiting for checkpoint 3.
 
 **Goal:** predict where different sediments settle, and use layers as evidence of how fast a river was moving.
 
@@ -622,7 +622,15 @@ Students do all four steps **twice**, with a different variable each time. A thi
 - **Simple layers:** real layers are often mixed, and fine mud settles between floods. The model shows the main size from each flood.
 - **Clay:** real clay often clumps and sinks sooner. The model leaves this out.
 
-**Rules table:** waiting for checkpoint 2. It has answers, so it is only in the teacher’s private build spec.
+**Rules table:** approved Dec 23. It has answers, so it is only in the teacher’s private build spec.
+
+**Built in the draft (Dec 23)**
+
+- The magnifier works in the Sort step. Students press a place on the picture to look closer.
+- “See from above” appears in the Layers step after the three floods.
+- The cores name the grain in each layer, so students do not have to tell silt from clay by eye.
+- Layers in the river are drawn thicker than their real share so students can see them.
+- Files: `sediment-drop/src`. Tests: `node tests/sediment-drop.test.js` (add `slow` for speed).
 
 **Ideas to add later:** changing the sediment mix, more than three floods, and a dry year with no flood.
 
@@ -830,7 +838,8 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 - [x] **W2 English draft:** approved, with sand only.
 - [ ] **Paper sheets:** review W9 and W4, both versions. W2 is approved.
 - [x] **W7 spec:** approved, with the three changes.
-- [ ] **W7 rules table:** approve or change it.
+- [x] **W7 rules table:** approved.
+- [ ] **W7 English draft:** approve or change it.
 - [ ] **Embed test:** does W9 paste into Google Sites and run smoothly on a student Chromebook?
 
 **Needed later**
@@ -846,4 +855,4 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 1. The teacher reviews the W9 and W4 paper sheets and keys.
 2. The teacher tests W9, W4 and W2 in Google Sites on a student Chromebook. If W9 is slow, Claude speeds up its slowest scenes.
 3. A fluent speaker checks the ML key words, especially Arabic and Haitian Creole.
-4. The teacher reviews the W7 rules table. Claude then builds the W7 English draft.
+4. The teacher reviews the W7 English draft. Claude then makes its paper sheets and key.
