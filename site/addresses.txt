@@ -20,6 +20,7 @@ nitrogen-passport
 nitrogen-passport-word-help
 plate-boundary-lab
 plate-tectonics-practice
+rock-cycle-lab
 sea-breeze-land-breeze
 seasons-lab
 sediment-drop
