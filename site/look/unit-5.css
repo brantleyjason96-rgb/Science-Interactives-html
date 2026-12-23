@@ -1,0 +1,20 @@
+/* The Unit 5 labs share one layout: #work holds the picture on the left and one question on the right. */
+body{line-height:1.4}
+body>header{position:relative;background:#fff;color:#111;gap:6px 18px;padding:5px max(20px,calc((100vw - 1320px)/2 + 20px)) 25px}
+body>header::after{content:"";position:absolute;inset:auto 0 0;height:21px;background:var(--band)}
+h1{font-size:27px;font-weight:700}
+h2,label:has(:checked),button,.name,.grp legend{font-weight:700}
+ol.steps{flex-wrap:wrap;gap:4px 8px;line-height:1.15}
+.steps li,.steps li[aria-current]{display:flex;gap:6px;align-items:center;padding:4px 9px;border:0;border-radius:3px}
+.steps li[aria-current]{background:#111;color:#fff}
+.steps li::before{content:"";width:24px;height:24px;flex:none;background:currentColor;-webkit-mask:var(--i) center/24px no-repeat;mask:var(--i) center/24px no-repeat}
+button,header button{border-color:#111;color:#111;border-radius:3px}
+button.main{color:#fff}
+form{border:2px solid #111;border-radius:0}
+label,.pick{border-radius:3px}
+canvas,#pic{border-radius:0}
+.track{border-radius:0}
+header :focus-visible{outline-color:#b3005e}
+/* The result line starts with "Yes." or "Not yet." Each also gets its own mark. */
+.fb b::before{content:"";display:inline-block;width:20px;height:20px;margin-right:5px;vertical-align:-4px;background:currentColor;-webkit-mask:var(--mark) center/20px no-repeat;mask:var(--mark) center/20px no-repeat}
+.fb{--mark:var(--icon-again)}.fb.ok{--mark:var(--icon-check)}

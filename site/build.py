@@ -1,6 +1,7 @@
 # Checks labs.json against the site rules, then builds the website in ../docs.
 # GitHub Pages publishes ../docs. Run: python3 site/build.py
 import hashlib, html, json, pathlib, re, shutil, sys
+from urllib.parse import quote
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
@@ -47,6 +48,8 @@ def check():
         rule(sum(k in a for k in ('file', 'google_page', 'link')) == 1, 'needs exactly one of "file", "google_page" or "link"')
         rule('work' in a or 'worksheet' in a, 'say how students turn it in ("work" or "worksheet")')
         rule((HERE / 'assets/pics' / f'{picture(a)}.jpg').exists(), f'picture {picture(a)}.jpg is not in site/assets/pics')
+        for f in a.get('look', []):
+            rule((HERE / f'look/{f}.css').exists(), f'look {f}.css is not in site/look')
         for f in ([a['file']] if 'file' in a else []) + a.get('extra_files', []):
             rule((SRC / f).exists(), f'cannot find {f}')
         if 'file' in a and (SRC / a['file']).exists():
@@ -170,9 +173,26 @@ def rooms():
         page(f'{u["folder"]}/index.html', f'Unit {n}: {u["name"]}', f'<div class="split"><div class="unit" {color(n)}><div class="title"><b>{n}</b><div><h1>{e(u["name"])}</h1><p>{e(u["learn"])}</p>{PIN if n == NOW else ""}</div>{icon(n, "../")}</div>{body}</div>{tabs(n, "../")}</div>', 'Labs')
 
 
-def lab_page(src, title, back, back_text):
+def strata(t, a):
+    """Puts the shared look (site/look) on a lab. Only styles are added, so its rules, words and steps stay the same."""
+    icons = json.loads((HERE / 'look/icons.json').read_text(encoding='utf-8'))
+    names = ''.join(f'--icon-{k}:url("data:image/svg+xml,' + quote(f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>{v}</svg>", safe=" ='/:") + '");' for k, v in icons.items())
+    css = ("@font-face{font-family:'Atkinson Hyperlegible Next';src:url(../../assets/atkinson-hyperlegible-next.woff2);font-weight:200 800;font-display:swap}\n:root{" + names + '}\n'
+           + ''.join((HERE / f'look/{f}.css').read_text(encoding='utf-8') for f in ['strata'] + a['look']))
+    # One light look for everyone, so a lab's own dark version never turns on.
+    t = re.sub(r'\(prefers-color-scheme:\s*dark\)', '(width < 0px)', t)
+    t = re.sub(r'\[data-theme=(["\']?)dark\1\]', '[data-theme="off"]', t)
+    # Last, so it wins: after the final <style> that is part of the page, not one written inside a script.
+    scripts = [m.span() for m in re.finditer(r'<script\b[\s\S]*?</script>', t, re.I)]
+    i = max(m.end() for m in re.finditer(r'</style>', t, re.I) if not any(x < m.start() < y for x, y in scripts))
+    return t[:i] + f'<style>/* added by site/build.py: the shared look */\n{css}</style>\n' + t[i:]
+
+
+def lab_page(a, src, title, back, back_text):
     """The lab is the page itself, never inside a frame, because Chrome cannot translate a frame."""
     t = src.read_text(encoding='utf-8')
+    if a.get('look'):
+        t = strata(t, a)
     if not re.match(r'\s*<!doctype', t, re.I):
         t = '<!DOCTYPE html>\n' + t
     if not re.search(r'<html', t, re.I):
@@ -183,7 +203,7 @@ def lab_page(src, title, back, back_text):
         t = re.sub(r'(<html[^>]*>)', r'\1<meta charset="utf-8">', t, count=1, flags=re.I)
     bar = f'''<script>/* added by site/build.py: the way back to the unit room */
 (function(){{var d=document,a=d.createElement('a');a.href={json.dumps(back)};a.textContent={json.dumps(back_text)};a.id='site-back';
-a.style.cssText='display:block;box-sizing:border-box;margin:0;background:#111;color:#fff;font:600 17px/1.3 Verdana,sans-serif;padding:8px 18px;text-decoration:underline;position:static;text-align:left';
+a.style.cssText='display:block;box-sizing:border-box;margin:0;background:#111;color:#fff;font:600 17px/1.3 "Atkinson Hyperlegible Next",Verdana,sans-serif;padding:8px 18px;text-decoration:underline;position:static;text-align:left';
 d.documentElement.insertBefore(a,d.body);var s=d.createElement('style');s.textContent='@media print{{#site-back{{display:none!important}}}}';d.head.appendChild(s)}})();</script>'''
     i = t.lower().rfind('</body>')
     return t[:i] + bar + t[i:] if i > 0 else t + bar
@@ -204,7 +224,7 @@ def labs():
         if 'file' not in a:
             (out / 'index.html').write_text(go_page(t, a.get('link') or GOOGLE + a['google_page']), encoding='utf-8')
             continue
-        (out / 'index.html').write_text(lab_page(SRC / a['file'], a['title'], f'../../{u["folder"]}/index.html', f'Back to Unit {a["unit"]}'), encoding='utf-8')
+        (out / 'index.html').write_text(lab_page(a, SRC / a['file'], a['title'], f'../../{u["folder"]}/index.html', f'Back to Unit {a["unit"]}'), encoding='utf-8')
         (out / 'lab.html').write_text(go_page(t, './'), encoding='utf-8')  # an older address
         for f in a.get('extra_files', []):
             shutil.copy(SRC / f, out)
