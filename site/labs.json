@@ -547,6 +547,7 @@
    "unit": 5,
    "kind": "Lab",
    "address": "rock-cycle-lab",
+   "look": ["unit-5", "rock-cycle-lab"],
    "title": "Rock Cycle Lab",
    "students_do": "Change a rock five ways. Find different paths.",
    "students_learn": "Model how any rock can become another",
