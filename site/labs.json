@@ -546,6 +546,17 @@
   {
    "unit": 5,
    "kind": "Lab",
+   "address": "rock-cycle-lab",
+   "look": ["unit-5", "rock-cycle-lab"],
+   "title": "Rock Cycle Lab",
+   "students_do": "Change a rock five ways. Find different paths.",
+   "students_learn": "Model how any rock can become another",
+   "worksheet": "W1_Rock_Cycle_Lab",
+   "file": "unit-5/rock-cycle-lab/rock-cycle-lab-source.html"
+  },
+  {
+   "unit": 5,
+   "kind": "Lab",
    "address": "ice-over-michigan",
    "title": "Ice Over Michigan",
    "students_do": "Move a glacier. Find out how ice shaped Michigan.",

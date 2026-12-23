@@ -1,0 +1,5 @@
+.steps li:nth-child(1){--i:var(--icon-learn)}
+.steps li:nth-child(2){--i:var(--icon-predict)}
+.steps li:nth-child(3){--i:var(--icon-build)}
+.steps li:nth-child(4){--i:var(--icon-compare)}
+#rock{border-radius:0}.lab,#map .node{border-radius:3px}
