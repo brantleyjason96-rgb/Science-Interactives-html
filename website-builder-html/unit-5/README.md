@@ -13,6 +13,7 @@
 | [Stream Table Lab](stream-table-lab/stream-table-lab-source.html) (W2) | Plan a fair test, change slope or water flow, then explain where the sand settles | English draft approved; Chromebook check needed |
 | [Sediment Drop](sediment-drop/sediment-drop-source.html) (W7) | Send floods into a lake, see where each size settles, then decode mystery layers | English draft approved; Chromebook check needed |
 | [Rock Cycle Lab](rock-cycle-lab/rock-cycle-lab-source.html) (W1) | Change rocks with five processes, reach targets in the fewest steps, and compare two paths | English draft approved; rock photos and Chromebook check needed |
+| [Crystal Cooler](crystal-cooler/crystal-cooler-source.html) (W5) | Cool melted rock in three places, find the crystal size pattern, then solve three mystery rocks | Chromebook check needed |
 | [Ice Over Michigan](ice-over-michigan/ice-over-michigan-source.html) (W3) | Move, pause and melt a glacier, match each landform to its cause, then explain a real Michigan landform | English and paper sheets approved; Chromebook check needed |
 | [Rain to River Delta](rain-to-river-delta/rain-to-river-delta-source.html) (W16) | Change the rain, rock or time, run trials, and compare every trial in a table | English approved; Chromebook check needed |
 
@@ -27,10 +28,11 @@ All student worksheets are PDFs in the [worksheets](worksheets) folder. Print on
 | Stream Table Lab | [PDF](worksheets/W2_Stream_Table_Lab_Gen_Ed.pdf) | [PDF](worksheets/W2_Stream_Table_Lab_ML.pdf) |
 | Sediment Drop | [PDF](worksheets/W7_Sediment_Drop_Gen_Ed.pdf) | [PDF](worksheets/W7_Sediment_Drop_ML.pdf) |
 | Rock Cycle Lab | [PDF](worksheets/W1_Rock_Cycle_Lab_Gen_Ed.pdf) | [PDF](worksheets/W1_Rock_Cycle_Lab_ML.pdf) |
+| Crystal Cooler | [PDF](worksheets/W5_Crystal_Cooler_Gen_Ed.pdf) | [PDF](worksheets/W5_Crystal_Cooler_ML.pdf) |
 | Ice Over Michigan (3 pages, ML 4) | [PDF](worksheets/W3_Ice_Over_Michigan_Gen_Ed.pdf) | [PDF](worksheets/W3_Ice_Over_Michigan_ML.pdf) |
 | Rain to River Delta | [PDF](worksheets/W16_Rain_to_River_Delta_Gen_Ed.pdf) | [PDF](worksheets/W16_Rain_to_River_Delta_ML.pdf) |
 
-The ML key word translations still need a fluent speaker's check before printing. The Ice Over Michigan and Rain to River Delta ML sheets have a blank “My language” column instead, until the translations are checked. Ice Over Michigan also has Spanish, Haitian Creole and Arabic drafts, hidden from students until each language is added to `REVIEWED` in `src/text.js`.
+The ML key word translations still need a fluent speaker's check before printing. The Ice Over Michigan, Rain to River Delta and Crystal Cooler ML sheets have a blank “My language” column instead, until the translations are checked. Ice Over Michigan and Crystal Cooler also have Spanish, Haitian Creole and Arabic drafts, hidden from students until each language is added to `REVIEWED` in `src/text.js`.
 
 Answer keys are not stored here, because this repository is public. To rebuild the sheets, run `node paper-sheets/build.js` from the activity's folder. The PDFs go to `worksheets`.
 

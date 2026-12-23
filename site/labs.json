@@ -567,6 +567,16 @@
    "file": "unit-5/rock-cycle-lab/rock-cycle-lab-source.html"
   },
   {
+    "unit": 5,
+    "kind": "Lab",
+    "address": "crystal-cooler",
+    "title": "Crystal Cooler",
+    "students_do": "Cool melted rock in three places. Compare the crystals.",
+    "students_learn": "Use crystal size as evidence of where a rock cooled",
+    "worksheet": "W5_Crystal_Cooler",
+    "file": "unit-5/crystal-cooler/crystal-cooler-source.html"
+  },
+  {
    "unit": 5,
    "kind": "Lab",
    "address": "ice-over-michigan",
