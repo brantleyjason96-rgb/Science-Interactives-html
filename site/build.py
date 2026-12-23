@@ -1,6 +1,6 @@
 # Checks labs.json against the site rules, then builds the website in ../docs.
 # GitHub Pages publishes ../docs. Run: python3 site/build.py
-import html, json, pathlib, re, shutil, sys
+import hashlib, html, json, pathlib, re, shutil, sys
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
@@ -17,6 +17,7 @@ ACTS = SITE['activities']
 NOW = SITE['current_unit']
 NAME = "Mr. Brantley's Science Classroom"
 e = html.escape
+LOOK = 'site.css?v=' + hashlib.md5((HERE / 'assets/site.css').read_bytes()).hexdigest()[:8]  # new styles reach returning visitors
 
 
 def picture(a):
@@ -73,8 +74,8 @@ def page(path, title, body, here='', js=''):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><link rel="icon" href="{up}assets/icons/unit-2.png"><link rel="stylesheet" href="{up}assets/site.css"></head><body>
-<header class="top"><a class="brand" href="{up}index.html"><span translate="no">Mr. Brantley's</span> Science Classroom</a><nav aria-label="Main">{nav}</nav></header>
+<title>{e(title)}</title><link rel="icon" href="{up}assets/icons/unit-2.png"><link rel="stylesheet" href="{up}assets/{LOOK}"></head><body>
+<header class="top"><a class="brand" href="{up}index.html">Mr.&nbsp;Brantley's Science Classroom</a><nav aria-label="Main">{nav}</nav></header>
 <main>{body}</main>{js}</body></html>
 ''', encoding='utf-8')
 
@@ -131,10 +132,10 @@ def card(a, up, small=False):
 
 def home():
     rows = ''.join(f'<a class="row" href="{u["folder"]}/index.html" {color(n)}><b>{n}</b><span><strong>{e(u["name"])}</strong><span>{e(u["learn"])}</span>{PIN if n == NOW else ""}</span>{icon(n)}</a>' for n, u in UNITS.items())
-    daily = ''.join(f'<a class="btn" href="{GOOGLE}{d["google_page"]}" target="_blank" rel="noopener">{e(d["title"])}</a>' for d in SITE['every_day'])
-    page('index.html', NAME, f'''<div class="frame welcome"><section {color(NOW)}><h1><span class="keep" translate="no">Mr. Brantley's</span> Science Classroom</h1><p>8th grade Earth Science</p><a class="btn big" href="labs/index.html">Go to the labs</a></section>
+    daily = ''.join(f'<a class="btn" href="{GOOGLE}{d["google_page"]}" target="_blank" rel="noopener" translate="no">{e(d["title"])}</a>' for d in SITE['every_day'])
+    page('index.html', NAME, f'''<div class="frame welcome"><section {color(NOW)}><h1>Mr.&nbsp;Brantley's Science Classroom</h1><p>8th grade Earth Science</p><a class="btn big" href="labs/index.html">Go to the labs</a></section>
 <div class="view" {color(NOW)}><img src="assets/pics/hero.jpg" alt="A tall, striped rock cliff in a green field."></div>
-<section><h2>Every day</h2><p>Start class and finish class here.</p>{daily}</section><section><h2>Resources</h2><p>Word wall, notes and worksheets.</p><a class="btn" href="resources.html">Open Resources</a></section><section><h2>Team Scores</h2><p>See which team is leading.</p><a class="btn" href="scores.html">See the scores</a></section></div>
+<section><h2>Every day</h2><p>Start class and finish class here.</p>{daily}</section><section><h2>Resources</h2><p>Word wall, notes and worksheets.</p><a class="btn" href="resources.html">Go to Resources</a></section><section><h2>Team Scores</h2><p>See which team is leading.</p><a class="btn" href="scores.html">See the scores</a></section></div>
 <h2 class="big">What we will learn this year</h2><div class="frame year">{rows}</div>''', 'Home')
 
 
@@ -191,7 +192,7 @@ d.documentElement.insertBefore(a,d.body);var s=d.createElement('style');s.textCo
 def go_page(title, link):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta http-equiv="refresh" content="0;url={link}"><link rel="stylesheet" href="../../assets/site.css"></head><body>
+<title>{title}</title><meta http-equiv="refresh" content="0;url={link}"><link rel="stylesheet" href="../../assets/{LOOK}"></head><body>
 <main><h1>{title}</h1><p><a class="btn" href="{link}">Open {title}</a></p></main></body></html>
 '''
 
