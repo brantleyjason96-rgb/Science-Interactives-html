@@ -50,7 +50,7 @@ The first five sites include all four must-finish sites, plus W7, which reuses t
 | 4 | W7 Sediment Drop | Jan 25 | W9 river and lake pictures | 3. Draft (tests in progress) |
 | 5 | W1 Rock Cycle Lab | Feb 8 | Sample photos | 3. Draft (tests in progress) |
 | 6 | W15 Unit 5 Hub | When four sites are ready | Four class-ready sites | Not started |
-| 7 | W3 Ice Over Michigan | Jan 25 | Checked map sources | Not started |
+| Next | W3 Ice Over Michigan | Jan 25 | Spec approval; sources checked | 1. Spec (in review) |
 | 8 | W5 Crystal Cooler | Feb 1 | Sample photos | Not started |
 | 9 | W8 Rock Detective | Feb 1 | Rock sample list and photos | Not started |
 | 10 | W6 Squeeze and Heat | Feb 8 | W1 look, sample photos | Not started |
@@ -527,22 +527,114 @@ Students do all four steps **twice**, with a different variable each time. A thi
 
 ### W3 Ice Over Michigan
 
-**Goal:** connect glacial erosion and deposition to landforms students know.
+**Status:** spec written Dec 23, waiting for approval.
+
+**Goal:** connect glacial erosion and deposition to landforms in Michigan.
 
 - **Layout:** Lab.
-- **Pictures:** realistic ice and landforms beside a simple, sourced map.
-- **Students control:** the position of the ice front, and the match between landform and cause.
-- **Flow:** move the ice forward, pause it, melt it back, inspect the land, then explain one Michigan feature.
-- **Left out:** exact ice positions by year, unless a checked source supports them.
+- **When to use it:** the week of Jan 25, after the glacier scrape lab. The lab shows that gritty ice scratches clay. This site shows what that does to a whole state.
+- **Standard:** MS-ESS2-2.
+- **Pictures:** a realistic side view of land and ice, with north on the left and south on the right. A simple map of Michigan appears in the last step.
+- **Students control:** the climate, which moves the front of the ice.
+- **Left out:** ice positions by year, names of ice lobes, earlier ice ages, drumlins, outwash, the rise of the land after the ice, timers and points.
+
+**Proposed changes from the first plan**
+
+| First plan | Now | Why |
+| --- | --- | --- |
+| Students slide the ice front | Students choose **colder, steady** or **warmer**, and the front moves | Students see the cause. A ridge forms when flow and melting balance, not because someone stopped the ice |
+| Landforms not listed | Four: **scratches, lake basin, moraine, kettle lake** | Two come from erosion and two from deposition |
+| Explain one Michigan feature | Match four real Michigan places, then explain one on paper | Every place has a state or university source |
+
+**Controls**
+
+| Control | Choices |
+| --- | --- |
+| Climate | Colder (the front moves south), steady (the front stays in place), warmer (the front melts back north) |
+| Buttons | Run, replay, look under the ice, next, start over |
+
+**What students see**
+
+- Rocks inside the ice always move south, toward the front. This is true even while the front melts back north.
+- **Colder:** the ice covers the land. Rocks stuck in the bottom scratch the bedrock. The ice deepens an old river valley.
+- **Steady:** the ice keeps bringing rock to the front and drops it there. A ridge grows.
+- **Warmer:** the front melts back. A block of ice breaks off and is buried. Later it melts, the ground sinks, and water fills the hole. Meltwater also helps fill the deep basin.
+- Notes stay on screen: “This is a model. It is not to scale. Real ice took thousands of years.”
+
+**Flow**
+
+| Step | Students do | They move on when |
+| --- | --- | --- |
+| 1. Predict | Answer one question: “The front melts back north. Which way does the ice inside move?” | They have chosen an answer |
+| 2. Move the ice | Run all three climates. Watch the rocks in the ice and check the prediction. | The ice has covered the land, stayed in place once, and melted away |
+| 3. Read the land | Choose each of the four landforms. Name the process (erosion or deposition), then the cause. | All four are matched |
+| 4. Find it in Michigan | Match four real places on the map to the four landforms. | All four are matched |
+
+**Feedback**
+
+- A prediction is never marked wrong. The page says whether it matches what happened.
+- If the ice melts back before it ever stays in place, no ridge forms. A hint asks what the ice does when the front stays still. Students can run it again.
+- A wrong process gets a hint: “Did the ice take rock away here, or drop it here?” A wrong cause gets a hint to replay that moment.
+- A wrong place gets one more clue about what people see there. It never names the landform.
+
+**Michigan places**
+
+| Place | What people see there | Source |
+| --- | --- | --- |
+| The Great Lakes | Deep, wide basins full of water | S1, S4 |
+| Calumet, Upper Peninsula | Long, straight lines in solid rock, all pointing about the same way | S5 |
+| Tekonsha | A long, low ridge of mixed rock and soil | S2 |
+| Irish Hills | Many small lakes in hilly land | S3 |
+
+**Sources to cite on the page**
+
+- **S1:** Michigan Geological Survey, [A Glacier Passed This Way](https://www.michigan.gov/-/media/Project/Websites/egle/Documents/Programs/GRMD/Catalog/10/NSAGLAC.pdf). Ice covered all of Michigan, and moved into old river valleys and made them deeper and wider.
+- **S2:** Michigan State University, [Moraines](https://project.geo.msu.edu/geogmich/moraines.html). Ridges form where the front stays in place while the ice keeps bringing sediment. Names the Sturgis, Tekonsha and Kalamazoo moraines.
+- **S3:** State of Michigan, Bergquist, [The Glacial History and Development of Michigan](https://www.michigan.gov/-/media/Project/Websites/egle/Documents/Programs/GRMD/Catalog/09/Glacial-History-Bergquist.pdf). Buried ice blocks melt and leave kettles, as in the Irish Hills.
+- **S4:** Larson and Schaetzl, 2001, [Origin and Evolution of the Great Lakes](https://people.geo.msu.edu/schaetzl/PDFs/Larson-Great_lakes.pdf). The basins come from repeated ice erosion along older valleys and weaker rock.
+- **S5:** Michigan Tech, [Calumet Glacial Striations](https://www.geo.mtu.edu/MiTEP/EarthCache/CalumetStriations/).
+- **S6:** Michigan State University, [Wisconsin Ice](https://project.geo.msu.edu/geogmich/wisconsin_ice.html). The last ice melted back from Michigan about 15,000 to 9,500 years ago. Scratches show the direction the ice moved.
+
+The page will use its own words and drawings. The two MSU web pages do not allow copying.
+
+**Key words, explained where they first appear**
+
+- **Glacier:** a large mass of ice that moves slowly over land.
+- **Striations:** scratches in rock made by rocks dragged under a glacier.
+- **Basin:** a large, low bowl in the land where water collects.
+- **Moraine:** a ridge of rock and soil dropped by a glacier.
+- **Kettle lake:** a lake in a hole left by a melted block of ice.
+
+**Last screen:** “Ice shaped the land here. Next time you see a hill or a small lake, ask what left it there.”
+
+**Paper sheet:** the prediction, a before and after drawing of the land, a table of four landforms with process and cause, and a claim with evidence and reasoning about one Michigan place: “The ___ formed because ___.”
+
+**Science ideas the rules table must follow**
+
+- Ice flows from north to south the whole time. Only the front moves back, because it melts faster than new ice arrives.
+- Scratches run in the direction the ice moved, and only where ice has been.
+- A moraine needs time with the front in one place. A longer stay makes a larger ridge.
+- A kettle lake needs three things in order: a block breaks off, sediment buries it, and it melts.
+- The basin was a low river valley before the ice came. The ice made it deeper, and meltwater helped fill it.
+- Rock is counted: what the ice drops came from land it passed over.
+
+**Check closely**
+
+- **“The glacier moved back north.”** This is the main mix-up. The front melts back, but ice never flows backward.
+- **Scratches and weathering:** the unit word list puts abrasion under weathering. Here, scratches are matched to erosion, because the ice wears rock away and carries it off. The teacher key will explain both.
+- **Scratches are often hidden.** In much of Michigan, about 200 to 300 feet of loose sediment covers the bedrock (S1). The model leaves some bedrock bare so students can see it.
+- **One ice sheet in the model.** The real ice advanced and melted back many times.
 
 **Site tests**
 
-- [ ] Scratches appear only where ice has been.
-- [ ] Ice keeps flowing toward its front even while the front melts back.
-- [ ] A ridge (moraine) forms where the front pauses.
+- [ ] Rocks in the ice move south in all three climates.
+- [ ] Scratches appear only where ice has been, and line up with the ice movement.
+- [ ] A moraine forms only where the front stays in place, and grows with time.
 - [ ] A kettle lake appears only after a buried ice block melts.
 - [ ] Great Lakes text says ice deepened existing low areas and meltwater helped fill them.
-- [ ] Map and dates cite a geological survey or state source.
+- [ ] No hint names the answer.
+- [ ] Every Michigan place and date has a source on the page.
+- [ ] The map has no ice positions by year.
 
 ### W7 Sediment Drop
 
@@ -672,7 +764,7 @@ Students do all four steps **twice**, with a different variable each time. A thi
 
 ### W1 Rock Cycle Lab
 
-**Status:** spec and rules approved Dec 23. English draft approved Dec 23, with drawings until the four rock photos arrive. Paper sheets waiting for review.
+**Status:** spec and rules approved Dec 23. English draft approved Dec 23, with drawings until the four rock photos arrive. Paper sheets approved Dec 23.
 
 **Goal:** model how any rock can become another, and name the energy behind each change.
 
@@ -915,14 +1007,15 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 
 - [x] **W9 review:** scenes approved, with the rusting note.
 - [x] **W2 English draft:** approved, with sand only.
-- [ ] **Paper sheets:** review W9 and W4, both versions. W2 and W7 are approved.
+- [ ] **Paper sheets:** review W9 and W4, both versions. W1, W2 and W7 are approved.
 - [x] **W7 spec:** approved, with the three changes.
 - [x] **W7 rules table:** approved.
 - [x] **W7 English draft:** approved.
 - [x] **W1 spec:** approved, with its three defaults.
 - [x] **W1 rules table:** approved.
 - [x] **W1 English draft:** approved.
-- [ ] **W1 paper sheets:** review both versions.
+- [x] **W1 paper sheets:** approved.
+- [ ] **W3 spec:** approve or change it, with its three choices: climate buttons, two new key words, and the four Michigan places.
 - [ ] **Embed test:** does W9 paste into Google Sites and run smoothly on a student Chromebook?
 
 **Needed later**
@@ -936,7 +1029,8 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 ## Next steps
 
 1. The teacher reviews the W9 and W4 paper sheets and keys.
-2. The teacher tests W9, W4, W2 and W7 in Google Sites on a student Chromebook. If W9 is slow, Claude speeds up its slowest scenes.
+2. The teacher tests W9, W4, W2, W7 and W1 in Google Sites on a student Chromebook. If W9 is slow, Claude speeds up its slowest scenes.
 3. A fluent speaker checks the ML key words, especially Arabic and Haitian Creole.
-4. The teacher reviews the W1 paper sheets and sends the four rock photos. Claude then adds the photos.
+4. The teacher sends the four rock photos for W1. Claude then adds them.
 5. The teacher decides when Rock Cycle Lab goes on the classroom website (`site/labs.json`, rules in `site/RULES.md`).
+6. The teacher reviews the W3 spec. Claude then writes the W3 rules table. W3 comes before the hub, because the classroom website already lists the Unit 5 labs.
