@@ -59,4 +59,4 @@ const K=path.join(__dirname,'teacher-key.js'),key=fs.existsSync(K)?require(K)({R
 
 (async()=>{const b=await chromium.launch();await Promise.all([['Gen_Ed',gen],['ML',ml],...(key?[['Teacher_Key',key]]:[])].map(async([n,h])=>{const p=await b.newPage({viewport:{width:816,height:1056}});await p.setContent(h);await p.evaluate(()=>document.fonts.ready);
  const m=await p.evaluate(()=>[...document.querySelectorAll('.page')].map(s=>({bottom:Math.round(s.querySelector('.body').getBoundingClientRect().bottom-s.getBoundingClientRect().top),wide:[...s.querySelectorAll('.body *')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth&&!e.closest('svg')).map(e=>e.textContent.slice(0,30))})));console.log(n,JSON.stringify(m));
- const f=path.join(__dirname,`W4_Weathering_Chamber_${n}`);fs.writeFileSync(f+'.html',h);await p.pdf({path:f+'.pdf',preferCSSPageSize:true,printBackground:true})}));await b.close()})()
+ const f=path.join(__dirname,`W4_Weathering_Chamber_${n}`);fs.writeFileSync(f+'.html',h);await p.pdf({path:(/Key/.test(n)?f:path.join(__dirname,'../../worksheets',`W4_Weathering_Chamber_${n}`))+'.pdf',preferCSSPageSize:true,printBackground:true})}));await b.close()})()

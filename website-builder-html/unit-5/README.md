@@ -11,17 +11,22 @@
 | [Break, Move or Drop?](break-move-or-drop/break-move-or-drop-source.html) (W9) | Look at 15 scenes, choose the evidence, then name the process | English draft approved; Chromebook check needed |
 | [Weathering Chamber](weathering-chamber/weathering-chamber-source.html) (W4) | Choose a rock, climate and years, then compare the results | English draft approved; Chromebook check needed |
 | [Stream Table Lab](stream-table-lab/stream-table-lab-source.html) (W2) | Plan a fair test, change slope or water flow, then explain where the sand settles | English draft approved; Chromebook check needed |
-| [Sediment Drop](sediment-drop/sediment-drop-source.html) (W7) | Send floods into a lake, see where each size settles, then decode mystery layers | English draft in review |
+| [Sediment Drop](sediment-drop/sediment-drop-source.html) (W7) | Send floods into a lake, see where each size settles, then decode mystery layers | English draft approved; Chromebook check needed |
 
-## Paper sheets
+## Worksheets
 
-| Activity | Gen Ed | ML |
+All student worksheets are PDFs in the [worksheets](worksheets) folder. Print on letter paper, black and white, both sides (flip on the long edge).
+
+| Activity | Gen Ed (2 pages) | ML (4 pages) |
 | --- | --- | --- |
-| Break, Move or Drop? | [PDF](break-move-or-drop/paper-sheets/W9_Break_Move_or_Drop_Gen_Ed.pdf) | [PDF](break-move-or-drop/paper-sheets/W9_Break_Move_or_Drop_ML.pdf) (key word translations need a fluent speaker's check) |
-| Weathering Chamber | [PDF](weathering-chamber/paper-sheets/W4_Weathering_Chamber_Gen_Ed.pdf) | [PDF](weathering-chamber/paper-sheets/W4_Weathering_Chamber_ML.pdf) (key word translations need a fluent speaker's check) |
-| Stream Table Lab | [PDF](stream-table-lab/paper-sheets/W2_Stream_Table_Lab_Gen_Ed.pdf) | [PDF](stream-table-lab/paper-sheets/W2_Stream_Table_Lab_ML.pdf) (key word translations need a fluent speaker's check) |
+| Break, Move or Drop? | [PDF](worksheets/W9_Break_Move_or_Drop_Gen_Ed.pdf) | [PDF](worksheets/W9_Break_Move_or_Drop_ML.pdf) |
+| Weathering Chamber | [PDF](worksheets/W4_Weathering_Chamber_Gen_Ed.pdf) | [PDF](worksheets/W4_Weathering_Chamber_ML.pdf) |
+| Stream Table Lab | [PDF](worksheets/W2_Stream_Table_Lab_Gen_Ed.pdf) | [PDF](worksheets/W2_Stream_Table_Lab_ML.pdf) |
+| Sediment Drop | [PDF](worksheets/W7_Sediment_Drop_Gen_Ed.pdf) | [PDF](worksheets/W7_Sediment_Drop_ML.pdf) |
 
-Answer keys are not stored here, because this repository is public. To rebuild the sheets, run `node paper-sheets/build.js` from the activity's folder.
+The ML key word translations still need a fluent speaker's check before printing.
+
+Answer keys are not stored here, because this repository is public. To rebuild the sheets, run `node paper-sheets/build.js` from the activity's folder. The PDFs go to `worksheets`.
 
 ## Add one to Google Sites
 

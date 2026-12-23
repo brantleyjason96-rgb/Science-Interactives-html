@@ -12,7 +12,7 @@ Say: “Read `website-builder-html/unit-5/PLAN.md` and continue with Next steps.
 - **This repository is public.** Never add answer keys, student information or the full build spec. `.gitignore` blocks the key files.
 - **Change a page:** edit its `src` folder, run `python3 src/build.py` from the activity folder, then run its tests.
 - **Test a page:** from this folder, run `node tests/break-move-or-drop.test.js chromebook` (also `keyboard`, `narrow`, `calm`, `rules`, `speed`) and `node tests/weathering-chamber.test.js` or `node tests/stream-table-lab.test.js` (add `slow` for speed). They need Playwright with Chromium.
-- **Build paper sheets:** run `node paper-sheets/build.js` from the activity folder. It makes the student sheets. It also makes the key if that activity’s `teacher-key.js` from the teacher-only zip is in its `paper-sheets` folder. Move the key files out again before you commit. W2 is different: its key stays outside the repo. Run `KEY=/path/to/teacher-key.js node stream-table-lab/paper-sheets/build.js`.
+- **Build paper sheets:** run `node paper-sheets/build.js` from the activity folder. It makes the student sheets and puts the PDFs in the `worksheets` folder. It also makes the key if that activity’s `teacher-key.js` from the teacher-only zip is in its `paper-sheets` folder. Move the key files out again before you commit. W2 and W7 are different: their keys stay outside the repo. Run `KEY=/path/to/teacher-key.js node stream-table-lab/paper-sheets/build.js` (or `sediment-drop`).
 - **New paper sheets:** use the shared layout in `paper-kit/kit.js`. See `break-move-or-drop/paper-sheets/build.js` for an example.
 - **Private previews:** all three pages also have private claude.ai links in the teacher’s account: “Break, Move or Drop?”, “Weathering Chamber” and “Stream Table Lab.” Update those when a page changes.
 
@@ -34,7 +34,7 @@ Say: “Read `website-builder-html/unit-5/PLAN.md` and continue with Next steps.
 - **W9:** built in English. The scenes are approved and the rusting note is in. It passed 50 of 50 automated checks. The paper sheets and key are made and waiting for review. It still needs the school checks.
 - **W4:** the spec, rules and English draft are approved. It passed 96 of 96 automated checks. The paper sheet and answer key are made and waiting for review. Checkpoint 4 still needs the school checks.
 - **W2:** the spec, rules and English draft are approved (sand only for now). It passed 95 of 95 page checks, plus 6 speed checks. The paper sheets are approved. It still needs the school checks.
-- **W7:** the spec and rules are approved. The English draft passed 136 of 136 page checks, plus 6 speed checks, and is waiting for checkpoint 3.
+- **W7:** the spec and rules are approved. The English draft passed 136 of 136 page checks, plus 6 speed checks, and is approved. The paper sheets and key are made and waiting for review. It still needs the school checks.
 - **All other sites:** not started.
 - **Biggest open question:** W9 is about 350 KB. Test it in a Google Sites embed on a student Chromebook before converting other sites to realistic scenes.
 
@@ -47,7 +47,7 @@ The first five sites include all four must-finish sites, plus W7, which reuses t
 | 1 | W9 Break, Move or Drop? | Jan 11 | Nothing | 3. Draft (tests in progress) |
 | 2 | W4 Weathering Chamber | Jan 11 | W9 look, embed test | 3. Draft (tests in progress) |
 | 3 | W2 Stream Table Lab | Jan 18 | Tray lab settings (found) | 3. Draft (tests in progress) |
-| 4 | W7 Sediment Drop | Jan 25 | W9 river and lake pictures | 2. Rules (draft in review) |
+| 4 | W7 Sediment Drop | Jan 25 | W9 river and lake pictures | 3. Draft (paper sheets in review) |
 | 5 | W1 Rock Cycle Lab | Feb 8 | Board game rules, sample photos | Not started |
 | 6 | W15 Unit 5 Hub | When four sites are ready | Four class-ready sites | Not started |
 | 7 | W3 Ice Over Michigan | Jan 25 | Checked map sources | Not started |
@@ -546,7 +546,7 @@ Students do all four steps **twice**, with a different variable each time. A thi
 
 ### W7 Sediment Drop
 
-**Status:** spec approved Dec 22, rules approved Dec 23. English draft waiting for checkpoint 3.
+**Status:** spec approved Dec 22, rules and English draft approved Dec 23. Paper sheets waiting for review.
 
 **Goal:** predict where different sediments settle, and use layers as evidence of how fast a river was moving.
 
@@ -623,6 +623,8 @@ Students do all four steps **twice**, with a different variable each time. A thi
 - **Clay:** real clay often clumps and sinks sooner. The model leaves this out.
 
 **Rules table:** approved Dec 23. It has answers, so it is only in the teacher’s private build spec.
+
+**Paper sheets:** made Dec 23. Gen Ed is 2 pages and ML is 4, with the same 8 questions.
 
 **Built in the draft (Dec 23)**
 
@@ -836,10 +838,10 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 
 - [x] **W9 review:** scenes approved, with the rusting note.
 - [x] **W2 English draft:** approved, with sand only.
-- [ ] **Paper sheets:** review W9 and W4, both versions. W2 is approved.
+- [ ] **Paper sheets:** review W9, W4 and W7, both versions. W2 is approved.
 - [x] **W7 spec:** approved, with the three changes.
 - [x] **W7 rules table:** approved.
-- [ ] **W7 English draft:** approve or change it.
+- [x] **W7 English draft:** approved.
 - [ ] **Embed test:** does W9 paste into Google Sites and run smoothly on a student Chromebook?
 
 **Needed later**
@@ -852,7 +854,7 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 
 ## Next steps
 
-1. The teacher reviews the W9 and W4 paper sheets and keys.
+1. The teacher reviews the W9, W4 and W7 paper sheets and keys.
 2. The teacher tests W9, W4 and W2 in Google Sites on a student Chromebook. If W9 is slow, Claude speeds up its slowest scenes.
 3. A fluent speaker checks the ML key words, especially Arabic and Haitian Creole.
-4. The teacher reviews the W7 English draft. Claude then makes its paper sheets and key.
+4. Claude writes the W1 spec, after the W7 sheets are approved.
