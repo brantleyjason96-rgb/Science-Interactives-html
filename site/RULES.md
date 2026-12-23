@@ -11,7 +11,7 @@ Everything on it comes from one list: [labs.json](labs.json). The build checks t
 | Students test or explore it | Its unit room, under Labs | Lab |
 | Students play it or make something | Its unit room, under Games and projects | Game or Project |
 | Flashcards, practice or a study guide | Its unit room, under Study | Review |
-| A worksheet | Under Notes and worksheets, and in Resources | `worksheet` |
+| A worksheet | Under Notes and worksheets, and in Resources | `worksheet`. Save the PDFs in `website-builder-html/unit-N/worksheets`, as `Name_Gen_Ed.pdf` and `Name_ML.pdf`. |
 | New words | The unit's flashcard set. The word wall fills itself from `word_sets` | |
 | Something you use every day | The Every day box on the home page. Keep it to two | `every_day` |
 | Only teachers need it | For teachers | `teacher_files` |
@@ -50,6 +50,10 @@ Every lab uses one design: black, white and gray, a square outline, the three-li
 - Change `site/look/strata.css` to change every lab at once. Change a lab's own file to fix one lab.
 - Four short lines draw the shared parts: `@band header;` (the band), `@step .tab;` (a step with its icon), `@now .tab.on;` (the current step) and `@mark .right, .wrong;` (check and try-again marks). `@speak .btn;` makes a speaker button. Pick an icon with `--i:var(--icon-predict)`. The icons are in `site/look/icons.json`.
 - Look files hold only styles. Rules, words and steps stay in the lab's own file. The build also raises lettering under 14px to 14px and turns off a lab's dark version.
+
+## Add read-aloud to a lab
+
+If a lab cannot read its words aloud, add `"read_aloud": true` to its entry in `labs.json`. The build adds a Listen button to the lab's header. While Listen is on, a tap reads the words and does not press anything.
 
 ## Start a new unit
 

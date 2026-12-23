@@ -58,7 +58,7 @@ def check():
             rule('script.google.com' not in text, 'this file sends student work to a private sheet. Keep it on the Google Site')
             rule('studyisland.com' not in text, 'this file uses Study Island content. Keep it on the Google Site')
         for v in ('Gen_Ed', 'ML') if 'worksheet' in a else ():
-            rule((SRC / f'unit-5/worksheets/{a["worksheet"]}_{v}.pdf').exists(), f'cannot find the {v} worksheet')
+            rule((SRC / f'unit-{a["unit"]}/worksheets/{a["worksheet"]}_{v}.pdf').exists(), f'cannot find the {v} worksheet')
     # Addresses are permanent, because they are in Google Classroom posts and emails.
     used = HERE / 'addresses.txt'
     old = set(used.read_text().split()) if used.exists() else set()
@@ -251,6 +251,8 @@ def lab_page(a, src, title, back, back_text):
 (function(){{var d=document,a=d.createElement('a');a.href={json.dumps(back)};a.textContent={json.dumps(back_text)};a.id='site-back';
 a.style.cssText='display:block;box-sizing:border-box;margin:0;background:#111;color:#fff;font:600 17px/1.3 "Atkinson Hyperlegible Next",Verdana,sans-serif;padding:4px 18px;text-decoration:underline;position:static;text-align:left';
 d.documentElement.insertBefore(a,d.body);var s=d.createElement('style');s.textContent='@media print{{#site-back{{display:none!important}}}}';d.head.appendChild(s)}})();</script>'''
+    if a.get('read_aloud'):
+        bar += '<script>' + (SRC / 'shared/read-aloud.js').read_text(encoding='utf-8') + '</script>'
     i = t.lower().rfind('</body>')
     return t[:i] + bar + t[i:] if i > 0 else t + bar
 
@@ -277,7 +279,7 @@ def labs():
         if 'worksheet' in a:
             (DOCS / 'worksheets').mkdir(exist_ok=True)
             for v in ('Gen_Ed', 'ML'):
-                shutil.copyfile(SRC / f'unit-5/worksheets/{a["worksheet"]}_{v}.pdf', DOCS / f'worksheets/{a["worksheet"]}_{v}.pdf')
+                shutil.copyfile(SRC / f'unit-{a["unit"]}/worksheets/{a["worksheet"]}_{v}.pdf', DOCS / f'worksheets/{a["worksheet"]}_{v}.pdf')
 
 
 def read_words():

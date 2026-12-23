@@ -1172,6 +1172,7 @@ function renderMEClassify(){
   tabStart:{en:"Start", es:"Inicio", ht:"Kòmanse", ar:"البداية"},
   tabS1:{en:"1. Spheres", es:"1. Esferas", ht:"1. Sfè", ar:"1. الأغلفة"},
   tabS2:{en:"2. Interactions", es:"2. Interacciones", ht:"2. Entèraksyon", ar:"2. التفاعلات"},
+  tabS3:{en:"3. Matter & Energy", es:"3. Materia y Energía", ht:"3. Matyè ak Enèji", ar:"3. المادة والطاقة"},
   tabS4:{en:"4. Cycles", es:"4. Ciclos", ht:"4. Sik", ar:"4. الدورات"},
   tabS5:{en:"5. Earth as a System", es:"5. La Tierra como sistema", ht:"5. Latè kòm sistèm", ar:"5. الأرض كنظام"},
   startTitle:{en:"Check Your Study Guide", es:"Revisa tu guía de estudio", ht:"Verifye gid etid ou", ar:"راجع دليل الدراسة"},
@@ -1784,7 +1785,7 @@ function scheduleMeta(){ if(metaTimer) return; metaTimer = setTimeout(function()
 /* =========================================================
    HEADER / NAV / START
    ========================================================= */
-var TAB_KEYS = {start:"tabStart", s1:"tabS1", s2:"tabS2", s3:"tabME", s4:"tabS4", s5:"tabS5", finish:"tabFinish"};
+var TAB_KEYS = {start:"tabStart", s1:"tabS1", s2:"tabS2", s3:"tabS3", s4:"tabS4", s5:"tabS5", finish:"tabFinish"};
 function applyUIStrings(){
   document.getElementById("appTitle").textContent = ui("appTitle").en;
   document.getElementById("langLabel").textContent = ui("langLabel").en;

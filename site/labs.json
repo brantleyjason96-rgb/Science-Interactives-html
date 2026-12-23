@@ -235,7 +235,7 @@
    "title": "Unit 2 Study Guide Check",
    "students_do": "Finish your paper study guide. Then check it here.",
    "students_learn": "Check and fix a paper study guide",
-   "work": "Paper study guide",
+   "worksheet": "U2_Study_Guide",
    "file": "unit-2-review/unit-2-review-source.html"
   },
   {
@@ -291,7 +291,7 @@
    "title": "Sand, Water & Sea Breezes",
    "students_do": "Heat sand and water. Use your data to explain beach winds.",
    "students_learn": "Explain land and sea breezes",
-   "work": "Paper worksheet",
+   "worksheet": "U3_Sand_Water_Sea_Breezes",
    "file": "from-google-site/sand-water-sea-breezes.html"
   },
   {
@@ -411,6 +411,7 @@
    "kind": "Review",
    "address": "unit-3-review",
    "look": ["unit-3-review"],
+   "read_aloud": true,
    "title": "Weather Study Guide",
    "students_do": "Review for the weather test.",
    "students_learn": "Review the weather unit",
@@ -447,10 +448,11 @@
    "kind": "Lab",
    "address": "mapping-earthquakes",
    "look": ["mapping-earthquakes"],
+   "read_aloud": true,
    "title": "Mapping Earthquakes",
    "students_do": "Map real earthquakes. Look for a pattern.",
    "students_learn": "Use earthquake data to find plate boundaries",
-   "work": "Paper worksheet",
+   "worksheet": "U4_Mapping_Earthquakes",
    "file": "mapping-earthquakes/mapping-earthquakes-source.html",
    "extra_files": [
     "mapping-earthquakes/leaflet.js"
@@ -464,7 +466,7 @@
    "title": "Plate Boundary Lab",
    "students_do": "Choose two plates. Move them and see what forms.",
    "students_learn": "Predict what forms at each plate boundary",
-   "work": "Paper worksheet",
+   "worksheet": "U4_Plate_Boundary_Lab",
    "file": "from-google-site/plate-boundary-lab.html"
   },
   {

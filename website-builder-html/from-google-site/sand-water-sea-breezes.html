@@ -2069,34 +2069,12 @@ button.pill.pv:hover { border-color: var(--accent); }
     return function () { clearTimeout(tm); };
   };
 
-  /* ---------- teacher mode (#teacher) ---------- */
-  App.screens.teacher = function (main) {
-    var code = App.S.code || M.makeCode();
-    main.innerHTML = '<div class="wrap teacher"><h1>Teacher key</h1><p>Type a student\'s run code to see exactly what their thermometers show and the answers their screen expects.</p>' +
-      '<div class="row"><input id="tc" class="big" maxlength="4" autocapitalize="characters" value="' + App.esc(code) + '" style="max-width:140px"><button class="btn primary" id="tg">Show key</button><button class="btn" id="tb">Back to lab</button></div><div id="tk"></div></div>';
-    function show() {
-      var c = M.cleanCode(App.$('#tc').value), p = M.params(c), ex = M.expected(p), g = M.defaultGap(p), sw = M.switches(g);
-      var h = '<h2>Run code ' + c + '</h2><p>Room ' + f1(p.room) + ' °C. Lamp ' + f1(p.dist || 22.5) + ' cm.</p><table class="tk"><tr><th>Min</th><th>Lamp</th><th>Sand °C</th><th>Water °C</th></tr>';
-      ex.series.forEach(function (r) { h += '<tr><td>' + r.t + '</td><td>' + r.lamp + '</td><td>' + f1(r.sand) + '</td><td>' + f1(r.water) + '</td></tr>'; });
-      h += '</table><p><b>Rise (0 to 10 min):</b> sand ' + f1(ex.riseSand) + ', water ' + f1(ex.riseWater) + '. <b>Drop (10 to 20 min):</b> sand ' + f1(ex.dropSand) + ', water ' + f1(ex.dropWater) + '. Ratio ' + f1(ex.ratio) + '.</p>';
-      var b3 = M.breezeAt(15, g), b2 = M.breezeAt(2, g);
-      h += '<h2>Breeze tab</h2><p>Default heating gap ' + f1(g) + '. 3 PM: land ' + f1(b3.land) + ', sea ' + f1(b3.sea) + ' = ' + b3.kind + ' breeze (wind toward ' + b3.to + '). 2 AM: land ' + f1(b2.land) + ', sea ' + f1(b2.sea) + ' = ' + b2.kind + ' breeze (wind toward ' + b2.to + ').</p>';
-      h += '<p>Wind switches: ' + sw.map(function (s) { return 'about ' + f1(s.hour) + ' h (to ' + s.to + ' breeze)'; }).join('; ') + '.</p>';
-      h += '<p>Hinge answer: C. Compare table: sea breeze = land / land / land; land breeze = sea / sea / sea.</p>';
-      App.$('#tk').innerHTML = h;
-    }
-    App.$('#tg').onclick = show; App.$('#tb').onclick = function () { location.hash = ''; App.render(); };
-    show(); App.bar({}); App.$('#bar').innerHTML = '';
-  };
 })();
 ;
 (function () {
   'use strict';
-  var PREVIEW_ENABLED = true;  /* set to false to lock preview mode off for good */
-  function route() { App.preview = true; if (false) { /* teacher key is off: this copy is on a public site */ } else if (App.S.step === 'teacher') App.S.step = 'start'; }
-  window.addEventListener('hashchange', function () { route(); App.render(); });
-  App.preview = true;
-  App.S.step = 'start'; route();
+  App.preview = false;  /* true lets anyone skip to any step */
+  App.S.step = 'start';
   App.applyTheme(); App.render();
 })();
 </script></body></html>
