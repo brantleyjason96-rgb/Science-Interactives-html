@@ -48,7 +48,7 @@ The first five sites include all four must-finish sites, plus W7, which reuses t
 | 2 | W4 Weathering Chamber | Jan 11 | W9 look, embed test | 3. Draft (tests in progress) |
 | 3 | W2 Stream Table Lab | Jan 18 | Tray lab settings (found) | 3. Draft (tests in progress) |
 | 4 | W7 Sediment Drop | Jan 25 | W9 river and lake pictures | 3. Draft (tests in progress) |
-| 5 | W1 Rock Cycle Lab | Feb 8 | Sample photos | 1. Spec (in review) |
+| 5 | W1 Rock Cycle Lab | Feb 8 | Sample photos | 2. Rules (in review) |
 | 6 | W15 Unit 5 Hub | When four sites are ready | Four class-ready sites | Not started |
 | 7 | W3 Ice Over Michigan | Jan 25 | Checked map sources | Not started |
 | 8 | W5 Crystal Cooler | Feb 1 | Sample photos | Not started |
@@ -672,7 +672,7 @@ Students do all four steps **twice**, with a different variable each time. A thi
 
 ### W1 Rock Cycle Lab
 
-**Status:** spec written Dec 23, waiting for approval.
+**Status:** spec approved Dec 23. Rules table waiting for approval.
 
 **Goal:** model how any rock can become another, and name the energy behind each change.
 
@@ -683,7 +683,7 @@ Students do all four steps **twice**, with a different variable each time. A thi
 - **Students control:** the starting material and one process at a time.
 - **Left out:** a fixed circle, dice and luck, exact temperatures and depths, crystal size (W5), layers in metamorphic rock (W6), timers and points.
 
-**Proposed changes from the first plan**
+**Approved changes from the first plan**
 
 | First plan | Now | Why |
 | --- | --- | --- |
@@ -698,7 +698,7 @@ The rules follow the board game’s Rules Table: 10 changes, 2 stays and 13 hint
 | Step | Students do | They move on when |
 | --- | --- | --- |
 | 1. Explore | Choose a starting material, then a process. Watch what happens. The path is recorded on a map. | They have made a change with each of the five processes |
-| 2. Predict | For four new pairs, predict the result, run it, then choose what powers it. | They have run all four and named each energy source |
+| 2. Predict | For four set pairs, predict the result, run it, then choose what powers it. | They have run all four and named each energy source |
 | 3. Missions | Reach a target in the fewest steps: igneous rock to sedimentary rock, then sediment to igneous rock. | They have finished both in the fewest steps |
 | 4. Two paths | Go from sedimentary rock to metamorphic rock in two different ways, then compare the paths. | They have made two different paths and chosen what the paths show |
 
@@ -745,11 +745,9 @@ The rules follow the board game’s Rules Table: 10 changes, 2 stays and 13 hint
 - **Simple steps:** real sediment can be buried and changed without a clear stop as sedimentary rock. The model treats each change as a separate step.
 - **Getting to the surface:** rock that formed deep underground must be lifted up before it can weather. The weathering scene says so in one sentence.
 
-**Decisions**
+**Decided Dec 23:** use the board game’s process names and its “stays sediment” rule, show quartzite after sandstone, and use photos of the classroom samples. If one is missing, use a labeled public domain photo.
 
-1. Use the board game’s process names and its “stays sediment” rule? Default: yes.
-2. Use quartzite after sandstone? Default: yes, which needs a fourth rock photo.
-3. Photos of the classroom samples, or labeled public domain photos? Default: classroom samples.
+**Rules table:** waiting for approval. It has answers, so it is only in the teacher’s private build spec.
 
 **Site tests**
 
@@ -908,7 +906,8 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 - [x] **W7 spec:** approved, with the three changes.
 - [x] **W7 rules table:** approved.
 - [x] **W7 English draft:** approved.
-- [ ] **W1 spec:** approve or change it, including its three decisions.
+- [x] **W1 spec:** approved, with its three defaults.
+- [ ] **W1 rules table:** approve or change it.
 - [ ] **Embed test:** does W9 paste into Google Sites and run smoothly on a student Chromebook?
 
 **Needed later**
@@ -924,4 +923,4 @@ Languages and reviewers affect every site. Until an item is decided, the plan us
 1. The teacher reviews the W9 and W4 paper sheets and keys.
 2. The teacher tests W9, W4, W2 and W7 in Google Sites on a student Chromebook. If W9 is slow, Claude speeds up its slowest scenes.
 3. A fluent speaker checks the ML key words, especially Arabic and Haitian Creole.
-4. The teacher reviews the W1 spec and takes the four rock photos. Claude then writes the W1 rules table.
+4. The teacher reviews the W1 rules table and sends the four rock photos. Claude then builds the W1 English draft.
