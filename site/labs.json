@@ -1,0 +1,46 @@
+{
+  "current_unit": 5,
+  "units": [
+    {"number": 1, "name": "Beginning of the year", "folder": "unit-1", "picture": "unit-1-science-skills"},
+    {"number": 2, "name": "Earth's Systems", "folder": "unit-2", "picture": "unit-2-earth-systems"},
+    {"number": 3, "name": "Weather", "folder": "unit-3", "picture": "unit-3-weather"},
+    {"number": 4, "name": "Plate Tectonics", "folder": "unit-4", "picture": "unit-4-plate-tectonics"},
+    {"number": 5, "name": "Changes to Earth's Surface", "folder": "unit-5", "picture": "unit-5-rocks"},
+    {"number": 6, "name": "Geologic Time", "folder": "unit-6", "picture": "unit-6-geologic-time"},
+    {"number": 7, "name": "Energy Resources", "folder": "unit-7", "picture": "unit-7-energy"},
+    {"number": 8, "name": "Space", "folder": "unit-8", "picture": "unit-8-space"}
+  ],
+  "activities": [
+    {"unit": 1, "kind": "Lab", "address": "mass-and-volume", "title": "Mass & Volume Lab", "students_do": "Measure objects with a balance and water.", "students_learn": "Measure mass and volume", "work": "PDF from the lab", "file": "mass-volume-lab/mass-volume-lab-source.html"},
+
+    {"unit": 2, "kind": "Game", "address": "carbon-passport", "title": "Carbon Passport", "students_do": "Roll the die. Follow carbon around Earth.", "students_learn": "Trace carbon through the carbon cycle", "work": "Copied trip log", "file": "cycle-passport-games/carbon-passport.html"},
+    {"unit": 2, "kind": "Game", "address": "nitrogen-passport", "title": "Nitrogen Passport", "students_do": "Roll the die. Follow nitrogen around Earth.", "students_learn": "Trace nitrogen through the nitrogen cycle", "work": "Copied trip log", "file": "cycle-passport-games/nitrogen-passport.html"},
+    {"unit": 2, "kind": "Game", "address": "nitrogen-passport-word-help", "title": "Nitrogen Passport: word help", "students_do": "Same game. Tap a word to see a picture and its meaning.", "students_learn": "Trace nitrogen, with extra language support", "work": "Copied trip log", "file": "cycle-passport-games/nitrogen-passport-ml.html"},
+    {"unit": 2, "kind": "Game", "address": "earth-systems-bingo", "title": "Earth Systems Bingo", "students_do": "Listen to your teacher. Find it on your board.", "students_learn": "Name the two spheres that interact", "work": "Finished board", "file": "earth-systems-bingo/earth-systems-bingo-source.html"},
+    {"unit": 2, "kind": "Review", "address": "unit-2-review", "title": "Unit 2 Study Guide Check", "students_do": "Finish your paper study guide. Then check it here.", "students_learn": "Check and fix a paper study guide", "work": "Paper study guide", "file": "unit-2-review/unit-2-review-source.html"},
+
+    {"unit": 3, "kind": "Lab", "address": "highs-and-lows", "title": "Highs and Lows", "students_do": "Learn what H and L mean on a weather map.", "students_learn": "Read high and low pressure on a map", "work": "PDF from the Turn In tab", "file": "pressure-systems-source.html"},
+    {"unit": 3, "kind": "Lab", "address": "fronts-on-the-move", "title": "Fronts on the Move", "students_do": "Watch weather fronts move.", "students_learn": "Describe how fronts change the weather", "work": "See the lab page", "picture": "fronts", "google_page": "new-fronts-work"},
+    {"unit": 3, "kind": "Lab", "address": "land-and-sea-breeze", "title": "Land and Sea Breeze", "students_do": "Find out why wind changes at the beach.", "students_learn": "Explain land and sea breezes", "work": "See the lab page", "picture": "breeze", "google_page": "land-and-sea-breeze"},
+    {"unit": 3, "kind": "Lab", "address": "lake-effect-snow", "title": "Lake Effect Snow Forecaster", "students_do": "Read real weather data. Decide if it will snow.", "students_learn": "Forecast lake effect snow from data", "work": "PDF from the Turn In tab", "file": "lake-effect-lab/lake-effect-source.html"},
+    {"unit": 3, "kind": "Project", "address": "weekend-forecast", "title": "Weekend Forecast", "students_do": "Use real data to predict the weekend weather.", "students_learn": "Make a forecast and support it with data", "work": "See the lab page", "picture": "unit-3-weather", "google_page": "weekend-weather-forcast"},
+    {"unit": 3, "kind": "Project", "address": "weather-map", "title": "Weather Map", "students_do": "Look up the weather for your city.", "students_learn": "Gather data for a city forecast", "work": "Weather presentation", "picture": "weather-map", "google_page": "weather-map"},
+    {"unit": 3, "kind": "Project", "address": "weather-presentation-rubric", "title": "Weather Presentation Rubric", "students_do": "See how your presentation is graded.", "students_learn": "Check a presentation against the rubric", "work": "Weather presentation", "picture": "project", "google_page": "unit-3-weather/weather-presentation-rubric"},
+    {"unit": 3, "kind": "Review", "address": "unit-3-review", "title": "Unit 3 Study Guide", "students_do": "Review for the weather test.", "students_learn": "Review the weather unit", "work": "Study guide", "picture": "review", "google_page": "unit-3-weather/study-guide"},
+
+    {"unit": 4, "kind": "Lab", "address": "mapping-earthquakes", "title": "Mapping Earthquakes", "students_do": "Map real earthquakes. Look for a pattern.", "students_learn": "Use earthquake data to find plate boundaries", "work": "Paper worksheet", "file": "mapping-earthquakes/mapping-earthquakes-source.html", "extra_files": ["mapping-earthquakes/leaflet.js"]},
+    {"unit": 4, "kind": "Lab", "address": "plate-boundary-lab", "title": "Plate Boundary Lab", "students_do": "Choose two plates. Move them and see what forms.", "students_learn": "Predict what forms at each plate boundary", "work": "Paper worksheet", "picture": "unit-4-plate-tectonics", "google_page": "plate-boudary-lab"},
+
+    {"unit": 5, "kind": "Lab", "address": "mechanical-weathering", "title": "Mechanical Weathering", "students_do": "See how rock breaks into smaller pieces.", "students_learn": "Explain how rock breaks without changing", "work": "See the lab page", "picture": "mechanical-weathering", "google_page": "unit-5-changes-to-earth-surface/mechanical-weathering"},
+    {"unit": 5, "kind": "Lab", "address": "break-move-or-drop", "title": "Break, Move or Drop?", "students_do": "Watch a scene. Name what is happening.", "students_learn": "Tell weathering, erosion and deposition apart", "worksheet": "W9_Break_Move_or_Drop", "file": "unit-5/break-move-or-drop/break-move-or-drop-source.html"},
+    {"unit": 5, "kind": "Lab", "address": "weathering-chamber", "title": "Weathering Chamber", "students_do": "Choose a rock and a climate. See how the rock breaks down.", "students_learn": "Explain what changes how much rock weathers", "worksheet": "W4_Weathering_Chamber", "file": "unit-5/weathering-chamber/weathering-chamber-source.html"},
+    {"unit": 5, "kind": "Lab", "address": "stream-table-lab", "title": "Stream Table Lab", "students_do": "Change the slope or the water. Measure what moves.", "students_learn": "Run a fair test on moving water", "worksheet": "W2_Stream_Table_Lab", "file": "unit-5/stream-table-lab/stream-table-lab-source.html"},
+    {"unit": 5, "kind": "Lab", "address": "sediment-drop", "title": "Sediment Drop", "students_do": "Send a flood into a lake. See where each size settles.", "students_learn": "Predict where different grain sizes settle", "worksheet": "W7_Sediment_Drop", "file": "unit-5/sediment-drop/sediment-drop-source.html"},
+
+    {"unit": 8, "kind": "Lab", "address": "moon-and-solar-system", "title": "Astronomy Lab", "students_do": "Explore Moon phases, eclipses and the solar system.", "students_learn": "Model Moon phases, eclipses and the solar system", "work": "PDF from the Turn In tab", "file": "astronomy-lab/astronomy-lab-source.html"},
+    {"unit": 8, "kind": "Lab", "address": "seasons-lab", "title": "Sun Angle & Seasons Lab", "students_do": "Move the Sun. Find out why we have seasons.", "students_learn": "Explain seasons with sun angle and tilt", "work": "PDF from the Turn In tab", "file": "seasons-lab/seasons-lab-source.html"}
+  ],
+  "teacher_pages": [
+    {"title": "Earth Systems Bingo caller wheel", "google_page": "unit-2-earth-systems/teacher-bingo"}
+  ]
+}
