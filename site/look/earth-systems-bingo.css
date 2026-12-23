@@ -1,0 +1,7 @@
+@band #startTitle, .topbar;
+h1{font-size:27px;font-weight:700}#startTitle{margin-bottom:12px}
+#start.card{border:0;padding-block:10px}
+.wrap{max-width:1360px}
+button,select,input{border-width:2px}button{font-weight:700}
+@speak .speak;
+.muted{font-size:max(14px,.85em)}

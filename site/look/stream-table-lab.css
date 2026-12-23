@@ -1,0 +1,4 @@
+.steps li:nth-child(1){--i:var(--icon-build)}
+.steps li:nth-child(2){--i:var(--icon-predict)}
+.steps li:nth-child(3){--i:var(--icon-test)}
+.steps li:nth-child(4){--i:var(--icon-explain)}

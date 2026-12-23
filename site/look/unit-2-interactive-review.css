@@ -1,0 +1,1 @@
+.tabs button:nth-of-type(1){--i:var(--icon-learn)}.tabs button:nth-of-type(2){--i:var(--icon-compare)}.tabs button:nth-of-type(3){--i:var(--icon-test)}.tabs button:nth-of-type(4){--i:var(--icon-explain)}.tabs button:nth-of-type(5){--i:var(--icon-practice)}.tabs button:nth-of-type(6){--i:var(--icon-turnin)}

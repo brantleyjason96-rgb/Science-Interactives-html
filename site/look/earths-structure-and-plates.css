@@ -1,0 +1,15 @@
+:root:root{--fs-small:15px;--fs-min:14px}
+@band .app-header;
+.app-header{padding:5px 20px 27px}.app-header h1{font-size:27px;font-weight:700;line-height:1.1}
+@step .step-btn;
+.step-btn .num{display:none}.step-btn{min-height:44px}
+@now .step-btn[aria-current="step"];
+.step-btn[data-step="1"]{--i:var(--icon-learn)}.step-btn[data-step="2"]{--i:var(--icon-test)}.step-btn[data-step="3"]{--i:var(--icon-compare)}.step-btn[data-step="4"]{--i:var(--icon-turnin)}
+
+.header-controls select{border:2px solid #111;border-radius:3px;min-height:44px}
+.btn{border:2px solid #111;font-weight:700;min-height:44px;background:#fff}.btn-primary{background:#111}h2{font-size:20px;font-weight:700}
+.item-pill[aria-current="true"]{background:#111;color:#fff}
+#themeToggle{display:none}.u4-stage{--accent:#2b6cb0}
+.speaker-btn{width:44px;height:44px;border:2px solid #111;border-radius:3px;background:#fff}.speaker-btn svg{width:24px;height:24px}
+:root:root{--fs-min:14px;--fs-secondary:max(14px,.82em)}
+.step-btn[aria-current="step"] .bi-alt{color:inherit}

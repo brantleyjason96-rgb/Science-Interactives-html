@@ -1,0 +1,2 @@
+nav#st button:nth-of-type(1){--i:var(--icon-build)}nav#st button:nth-of-type(2){--i:var(--icon-test)}nav#st button:nth-of-type(3){--i:var(--icon-predict)}nav#st button:nth-of-type(4){--i:var(--icon-turnin)}
+.btn[aria-pressed=true] .l2{color:inherit}

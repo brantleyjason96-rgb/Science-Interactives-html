@@ -173,19 +173,65 @@ def rooms():
         page(f'{u["folder"]}/index.html', f'Unit {n}: {u["name"]}', f'<div class="split"><div class="unit" {color(n)}><div class="title"><b>{n}</b><div><h1>{e(u["name"])}</h1><p>{e(u["learn"])}</p>{PIN if n == NOW else ""}</div>{icon(n, "../")}</div>{body}</div>{tabs(n, "../")}</div>', 'Labs')
 
 
+ICON = 'content:"";display:inline-block;width:24px;height:24px;flex:none;background:currentColor;-webkit-mask:var(--i) center/24px no-repeat;mask:var(--i) center/24px no-repeat'
+SHORT = {  # the shared parts a look file can ask for in one line, such as "@band header;"
+    'band': '{0}{{position:relative;overflow:visible;border-bottom:0;padding-bottom:29px}}{0}::after{{content:"";position:absolute;left:50%;right:auto;top:auto;bottom:0;width:100vw;height:21px;margin:0 0 0 -50vw;background:var(--band)}}',
+    'step': '{0}{{display:flex;gap:6px;align-items:center;padding:4px 10px;border:0;border-radius:3px;background:none;color:#111;font-size:15px;font-weight:400;opacity:1}}{0}::before{{' + ICON + '}}',
+    'now': '{0}{{background:#111;color:#fff;font-weight:700}}{0} .l2{{color:inherit}}',
+    'speak': '{0}{{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:2px solid #111;border-radius:3px;background:#fff;color:#111;display:inline-grid;place-items:center;font-size:0;--i:var(--icon-speaker)}}{0}::before{{' + ICON + '}}',
+    'mark': '{0}::before{{' + ICON.replace('24px', '20px') + ';margin-inline-end:5px;vertical-align:-4px}}',
+}
+
+
+def look_css(name):
+    t = (HERE / f'look/{name}.css').read_text(encoding='utf-8')
+
+    def part(m):
+        return ''.join(SHORT[m[1]].format(s.strip()) for s in m[2].split(',')) + '\n'
+    return re.sub(r'^@(' + '|'.join(SHORT) + r') ([^;]+);\n', part, t, flags=re.M)
+
+
+def readable(rule):
+    """No words smaller than 14px. Sizes that depend on the words around them get 14px as a floor."""
+    def size(m):
+        n, unit = float(m[2]), m[3]
+        small = 0 < n < {'px': 14, 'rem': .875, 'em': 1}[unit]
+        return m[0] if not small else m[1] + (f'max(14px,{m[2]}em)' if unit == 'em' else '14px')
+    rule = re.sub(r'max\((?:\d|1[0-3])(?:\.\d+)?px,', 'max(14px,', rule)
+    return re.sub(r'(\bfont(?:-size)?:\s*(?:(?:normal|bold|italic|\d{3})\s+)*)(\d*\.?\d+)(px|rem|em)\b', size, rule)
+
+
 def strata(t, a):
     """Puts the shared look (site/look) on a lab. Only styles are added, so its rules, words and steps stay the same."""
     icons = json.loads((HERE / 'look/icons.json').read_text(encoding='utf-8'))
     names = ''.join(f'--icon-{k}:url("data:image/svg+xml,' + quote(f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>{v}</svg>", safe=" ='/:") + '");' for k, v in icons.items())
     css = ("@font-face{font-family:'Atkinson Hyperlegible Next';src:url(../../assets/atkinson-hyperlegible-next.woff2);font-weight:200 800;font-display:swap}\n:root{" + names + '}\n'
-           + ''.join((HERE / f'look/{f}.css').read_text(encoding='utf-8') for f in ['strata'] + a['look']))
+           + ''.join(look_css(f) for f in ['strata'] + a['look']))
+    # Pages that a lab keeps inside itself as text get the same look.
+    t = re.sub(r'\b((?:FRONTS|TRACKER)_HTML\s*=\s*)("(?:[^"\\]|\\.)*")', lambda m: m[1] + json.dumps(strata(json.loads(m[2]), {'look': ['kit', a['address'] + '-inside']}), ensure_ascii=False).replace('</', '<\\/'), t)
     # One light look for everyone, so a lab's own dark version never turns on.
     t = re.sub(r'\(prefers-color-scheme:\s*dark\)', '(width < 0px)', t)
     t = re.sub(r'\[data-theme=(["\']?)dark\1\]', '[data-theme="off"]', t)
+    # Flat and square: no shadows, pills, round panels or all-capital labels in the lab's own styles. Circles (50%) stay.
+    def flat(m):
+        s = re.sub(r'border-radius:\s*(\d+)px(?=\s*[;}!])', lambda r: 'border-radius:' + ('0' if 11 < int(r[1]) < 26 else '3px'), m[0])
+        s = re.sub(r'box-shadow:(?!\s*inset)[^;}]*', 'box-shadow:none', s)
+        s = re.sub(r'body\.dark\b', 'body.off', s)
+        s = re.sub(r'text-transform:\s*uppercase', 'text-transform:none', s)
+        paper = []  # printed sheets keep their own sizes
+        for p in re.finditer(r'@media print\s*\{', s):
+            i, depth = p.end(), 1
+            while depth and i < len(s):
+                depth += {'{': 1, '}': -1}.get(s[i], 0)
+                i += 1
+            paper.append((p.start(), i))
+        return re.sub(r'([^{}]*)\{([^{}]*)\}', lambda r: r[0] if any(x <= r.start(2) < y for x, y in paper) or re.search(r'\bfill:', r[2]) or re.search(r'\b(svg|text|tspan)\b', r[1]) else r[1] + '{' + readable(r[2]) + '}', s)
+    scripts = [m.span() for m in re.finditer(r'<script\b[\s\S]*?</script>', t, re.I)]
+    t = re.sub(r'<style\b[\s\S]*?</style>', lambda m: m[0] if any(x < m.start() < y for x, y in scripts) else flat(m), t, flags=re.I)
     # Last, so it wins: after the final <style> that is part of the page, not one written inside a script.
     scripts = [m.span() for m in re.finditer(r'<script\b[\s\S]*?</script>', t, re.I)]
     i = max(m.end() for m in re.finditer(r'</style>', t, re.I) if not any(x < m.start() < y for x, y in scripts))
-    return t[:i] + f'<style>/* added by site/build.py: the shared look */\n{css}</style>\n' + t[i:]
+    return t[:i] + f'<style media="screen">/* added by site/build.py: the shared look. Printed pages keep the lab\'s own print styles. */\n{css}</style>\n' + t[i:]
 
 
 def lab_page(a, src, title, back, back_text):
@@ -203,7 +249,7 @@ def lab_page(a, src, title, back, back_text):
         t = re.sub(r'(<html[^>]*>)', r'\1<meta charset="utf-8">', t, count=1, flags=re.I)
     bar = f'''<script>/* added by site/build.py: the way back to the unit room */
 (function(){{var d=document,a=d.createElement('a');a.href={json.dumps(back)};a.textContent={json.dumps(back_text)};a.id='site-back';
-a.style.cssText='display:block;box-sizing:border-box;margin:0;background:#111;color:#fff;font:600 17px/1.3 "Atkinson Hyperlegible Next",Verdana,sans-serif;padding:8px 18px;text-decoration:underline;position:static;text-align:left';
+a.style.cssText='display:block;box-sizing:border-box;margin:0;background:#111;color:#fff;font:600 17px/1.3 "Atkinson Hyperlegible Next",Verdana,sans-serif;padding:4px 18px;text-decoration:underline;position:static;text-align:left';
 d.documentElement.insertBefore(a,d.body);var s=d.createElement('style');s.textContent='@media print{{#site-back{{display:none!important}}}}';d.head.appendChild(s)}})();</script>'''
     i = t.lower().rfind('</body>')
     return t[:i] + bar + t[i:] if i > 0 else t + bar

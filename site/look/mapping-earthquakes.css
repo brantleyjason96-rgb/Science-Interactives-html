@@ -1,0 +1,10 @@
+body{font-family:var(--strata-font)}
+@band header;
+header{padding:4px 20px 25px}header h1{font-size:27px;font-weight:700}
+@step nav#tabs button;
+nav#tabs button{min-height:44px}
+@now nav#tabs button[aria-selected=true];
+#tabMap{--i:var(--icon-test)}#tabPlates{--i:var(--icon-learn)}#tabCrust{--i:var(--icon-compare)}
+button{border:2px solid #111;font-weight:700;border-radius:3px}aside h2{font-size:17px;letter-spacing:0;color:#111}aside{border-right:2px solid #111}
+input{accent-color:#111}
+:root:root{--panel:#fff}.leaflet-control-zoom a{border-radius:0}

@@ -9,5 +9,6 @@
  "practice": "<path d='M4 20l1-5L16 4l4 4L9 19ZM13.5 6.5l4 4'/>",
  "turnin": "<path d='M13 3H5v18h14V9ZM13 3v6h6M12 18v-6M9.5 14.5L12 12l2.5 2.5'/>",
  "again": "<path d='M5 12a7 7 0 1 0 2-5M7 3v4h4' stroke-width='3'/>",
- "check": "<path d='M4 13l5 5L20 6' stroke-width='3'/>"
+ "check": "<path d='M4 13l5 5L20 6' stroke-width='3'/>",
+ "speaker": "<path d='M3 9v6h4l6 5V4L7 9z' fill='#000' stroke='none'/><path d='M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12'/>"
 }

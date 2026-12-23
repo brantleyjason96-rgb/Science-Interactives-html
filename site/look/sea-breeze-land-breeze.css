@@ -1,0 +1,12 @@
+.lab-shell{max-width:1360px}.app-wrap{padding-top:6px}.topbar h1{font-size:27px;font-weight:700}.topbar p{font-size:15px}.brand-mark,#theme-toggle{display:none!important}
+.tabs{margin-top:0}
+#learn-tab{--i:var(--icon-learn)}#practice-tab{--i:var(--icon-practice)}#turnin-tab{--i:var(--icon-turnin)}
+.topbar{padding-block:0 4px;margin:0;border:0}
+.btn.selected,#support-toggle[aria-pressed="true"]{background:#111;color:#fff;border:2px solid #111;padding:6px 14px}
+.progress-pill{border-radius:3px;border:2px solid #808080}.progress-pill.current{background:#111;color:#fff;border-color:#111}
+@speak .say;
+.feedback.good,.feedback.bad{border:2px solid #111;--i:var(--icon-check)}.feedback.bad{--i:var(--icon-again)}
+@mark .feedback.good, .feedback.bad;
+.diagram{--accent:#c2501c}
+#arrowhead path,#practice-head path{transform:scale(.55);transform-origin:7px 4px}
+.diagram text{paint-order:stroke;stroke:#fff9;stroke-width:3px}.diagram text.on-water,.diagram.night text{stroke:#0006}

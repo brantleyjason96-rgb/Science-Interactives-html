@@ -6,13 +6,12 @@ h1,h2,h3,.btn,.tab,.pbadge,.acenter{font-weight:700;letter-spacing:0}
 .tools label{font-size:15px}#themeBtn{display:none}
 .hero h2{font-size:27px;letter-spacing:0}.panel h2,.maphead h2{font-size:20px}
 /* steps: a black tag marks the current one */
-.tabs{position:relative;flex-wrap:wrap;overflow:visible;gap:4px 8px;border:0;padding-bottom:29px;margin-bottom:10px}
-.tabs::after{content:"";position:absolute;left:50%;width:100vw;margin-left:-50vw;bottom:0;height:21px;background:var(--band)}
-.tab{gap:6px;padding:4px 10px;min-height:44px;border:0;border-radius:3px;color:#111;font-size:15px;font-weight:400}
-.tab[aria-selected="true"]{background:#111;color:#fff;font-weight:700}
-.tab::before{content:"";width:24px;height:24px;flex:none;background:currentColor;-webkit-mask:var(--i) center/24px no-repeat;mask:var(--i) center/24px no-repeat}
+@band .tabs;
+.tabs{flex-wrap:wrap;gap:4px 8px;margin-bottom:10px}
+@step .tab;
+.tab{min-height:44px}
+@now .tab[aria-selected="true"], .tab.active;
 #tab-learn{--i:var(--icon-learn)}#tab-practice{--i:var(--icon-practice)}#tab-turnin{--i:var(--icon-turnin)}
-.tab[aria-selected="true"] .l2{color:inherit}
 /* shapes: square panels and pictures, 3 px on things you press */
 .panel,.mapbox,.pcard,.vcard,.mission,.sum,.tcard,.rdbox,.rule,.explain,.sysnote,.hint,.simbox,.fig,.map,.vcard .pic,.rule .ico,.actions,.toast{border-radius:0}
 .panel{border:2px solid #111}.simbox,.fig,.map{border:2px solid #111}

@@ -1,0 +1,14 @@
+@band header#top;
+#top .logo{display:none}#top .bt{font-size:27px;font-weight:700;line-height:1.1}#top .bs{font-size:15px}
+@step .steps li;
+@now .steps li.cur;
+.steps li .sn{display:none}.steps{margin-top:0}
+.steps li:nth-child(1){--i:var(--icon-learn)}.steps li:nth-child(2){--i:var(--icon-test)}.steps li:nth-child(3){--i:var(--icon-practice)}.steps li:nth-child(4){--i:var(--icon-turnin)}
+
+.tl{display:none}.tool,.tbtn{border:2px solid #111;min-height:44px;font-weight:700}
+.tbtn.on{background:#111;color:#fff}.tbtn.on::after{background:#fff;color:#111;font-size:14px;letter-spacing:0}
+.btn{border:2px solid #111;font-weight:700}h1,h2,h3{font-weight:700}
+.card{border:2px solid #111}
+.fb.ok{--i:var(--icon-check)}.fb.bad{--i:var(--icon-again)}
+@mark .fb.ok, .fb.bad;
+input:not([type=checkbox]),select,textarea{background:#fff}main .card,.hero{border:2px solid #111}.arr{--accent:#0a6680}

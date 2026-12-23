@@ -1,0 +1,2 @@
+nav#st button:nth-of-type(1){--i:var(--icon-learn)}nav#st button:nth-of-type(2){--i:var(--icon-test)}nav#st button:nth-of-type(3){--i:var(--icon-compare)}nav#st button:nth-of-type(4){--i:var(--icon-explain)}nav#st button:nth-of-type(5){--i:var(--icon-turnin)}
+main{max-width:none;padding-inline:0}

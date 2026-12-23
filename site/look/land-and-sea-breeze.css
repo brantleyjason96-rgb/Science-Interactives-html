@@ -1,0 +1,12 @@
+.themebtn{display:none}.top{border:0}.brand span{font-size:27px;font-weight:700}.brand svg{display:none}h1,h2,h3{font-weight:700}
+.wrap{max-width:1360px}
+@band #head;
+.pvbanner{background:#f1f1ef;color:#111;font-weight:400;font-size:15px;padding:3px}
+@step .stepper .pill;
+@now .stepper .pill.now;
+.pill .n{display:none}
+.card{border:2px solid #111}.btn{border:2px solid #111;font-weight:700;border-radius:3px}
+.speak{width:44px;height:44px;border:2px solid #111;border-radius:3px;background:#fff;color:#111}.speak svg{width:24px;height:24px}
+.bar{border-top:2px solid #111}
+svg{--accent:#5a3fd6}.speak svg{--accent:#111}
+.stepper .pill{--i:var(--icon-learn)}.stepper>:nth-child(2) .pill{--i:var(--icon-predict)}.stepper>:nth-child(3) .pill,.stepper>:nth-child(4) .pill{--i:var(--icon-test)}.stepper>:nth-child(5) .pill{--i:var(--icon-compare)}.stepper>:nth-child(6) .pill{--i:var(--icon-explain)}.stepper>:nth-child(7) .pill{--i:var(--icon-turnin)}
