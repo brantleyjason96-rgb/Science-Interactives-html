@@ -523,6 +523,16 @@
    "file": "unit-5/rock-cycle-lab/rock-cycle-lab-source.html"
   },
   {
+   "unit": 5,
+   "kind": "Lab",
+   "address": "ice-over-michigan",
+   "title": "Ice Over Michigan",
+   "students_do": "Move a glacier. Find out how ice shaped Michigan.",
+   "students_learn": "Explain how glaciers shape land by erosion and deposition",
+   "worksheet": "W3_Ice_Over_Michigan",
+   "file": "unit-5/ice-over-michigan/ice-over-michigan-source.html"
+  },
+  {
    "unit": 7,
    "kind": "Lab",
    "address": "moon-and-solar-system",
