@@ -251,6 +251,8 @@ def lab_page(a, src, title, back, back_text):
 (function(){{var d=document,a=d.createElement('a');a.href={json.dumps(back)};a.textContent={json.dumps(back_text)};a.id='site-back';
 a.style.cssText='display:block;box-sizing:border-box;margin:0;background:#111;color:#fff;font:600 17px/1.3 "Atkinson Hyperlegible Next",Verdana,sans-serif;padding:4px 18px;text-decoration:underline;position:static;text-align:left';
 d.documentElement.insertBefore(a,d.body);var s=d.createElement('style');s.textContent='@media print{{#site-back{{display:none!important}}}}';d.head.appendChild(s)}})();</script>'''
+    if a.get('read_aloud'):
+        bar += '<script>' + (SRC / 'shared/read-aloud.js').read_text(encoding='utf-8') + '</script>'
     i = t.lower().rfind('</body>')
     return t[:i] + bar + t[i:] if i > 0 else t + bar
 

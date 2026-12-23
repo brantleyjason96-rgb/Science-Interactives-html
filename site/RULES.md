@@ -51,6 +51,10 @@ Every lab uses one design: black, white and gray, a square outline, the three-li
 - Four short lines draw the shared parts: `@band header;` (the band), `@step .tab;` (a step with its icon), `@now .tab.on;` (the current step) and `@mark .right, .wrong;` (check and try-again marks). `@speak .btn;` makes a speaker button. Pick an icon with `--i:var(--icon-predict)`. The icons are in `site/look/icons.json`.
 - Look files hold only styles. Rules, words and steps stay in the lab's own file. The build also raises lettering under 14px to 14px and turns off a lab's dark version.
 
+## Add read-aloud to a lab
+
+If a lab cannot read its words aloud, add `"read_aloud": true` to its entry in `labs.json`. The build adds a Listen button to the lab's header. While Listen is on, a tap reads the words and does not press anything.
+
 ## Start a new unit
 
 Change `current_unit` in `labs.json` and build again. That moves "We are here."

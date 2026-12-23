@@ -101,20 +101,23 @@ table.dt th{background:#eef2fb}
 .srow{display:grid;grid-template-columns:82px 1fr 84px;gap:6px;align-items:center;margin:6px 0}
 .bd{margin-left:auto;font-size:.75rem;font-weight:800;background:#eef1f6;color:#667;border-radius:99px;padding:2px 10px}
 .bd.ok{background:#dff5e6;color:#0f6b36}
+nav a[aria-current]{background:var(--ink);color:#fff}
+.turn{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+@media screen{main>section.card:not(.here){display:none}}
 nav a.ok::after{content:' ✓';color:#188a4a}
 .tooling{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 14px;font-size:.93rem}
 @media(max-width:560px){.cm{height:560px}.tools button{padding:5px 8px;font-size:.88rem}.cm .nd{font-size:.78rem;padding:3px 6px;white-space:normal;max-width:30%;text-align:center}}
 @media(max-width:560px){h2{font-size:1.2rem}header h1{font-size:1.4rem}}
-@media print{nav,#prog,.tools,.row button,.qitem .opts,.no-print,button{display:none!important}
+@media print{nav,.turn,#prog,.tools,.row button,.qitem .opts,.no-print,button{display:none!important}
  body{background:#fff}section.card{break-inside:auto;box-shadow:none}.stage{break-inside:avoid}.stage .model{display:none!important}}
 </style></head><body>
 <header class="top"><div class="wrap">
 <h1>🌦️ Weather Map Study Guide</h1>
 <p>High &amp; Low pressure · fronts · windward &amp; leeward · land &amp; sea breeze · ocean currents · air masses · weather vs climate</p>
-<p><b>Test: next Friday.</b> This guide is not a list to memorize. You will predict, play with, draw and explain each idea until you could teach it.</p>
+<p>This guide is not a list to memorize. You will predict, play with, draw and explain each idea until you could teach it.</p>
 <div class="name">Name: <input id="who" placeholder="type your name" aria-label="Your name"> <button onclick="print()">🖨️ Print / save PDF</button> <button id="rst" onclick="resetAll()">Start over</button></div>
 </div></header>
-<nav id="nav"></nav>
+<nav id="nav" data-listen></nav>
 <div id="prog"></div>
 <main>
 
@@ -124,7 +127,7 @@ nav a.ok::after{content:' ✓';color:#188a4a}
 <div class="big"><b>Rules that make it work:</b>
 <ol style="margin:6px 0 0"><li><b>Draw first, then compare.</b> You get much more out of "Show model answer" after you have tried it yourself. Then use a <i>different color</i> to fix what you missed.</li>
 <li><b>Wrong answers are good.</b> Read the "why" box. If you can't say why the other choices are wrong, you don't know it yet.</li>
-<li><b>Go in any order.</b> Nothing is locked. Use the menu at the top to jump to any section. Section numbers and headings match your <b>paper packet</b>.</li>
+<li><b>Go in any order.</b> Nothing is locked. Each section has its own page. Use the menu at the top to pick one. Section numbers and headings match your <b>paper packet</b>.</li>
 <li><b>Ask "because?"</b> every time. Every test idea is a cause-and-effect chain, and the chain is the thing to learn.</li></ol></div>
 <details class="how" open><summary>🖊️ Drawing tools: how they work</summary><div class="tooling">
 <div>✏️ <b>Pen</b>: press and drag to draw.</div><div>➡️ <b>Arrow</b>: press at the tail, drag to the tip, let go.</div>
@@ -943,6 +946,19 @@ let exSeen=0;
 $$('[data-c]').forEach(e=>{const k=e.dataset.c;if(k==='ex'&&exSeen++)return;if(!(k==='spin'&&e.dataset.mode==='high')&&!(k==='sk')&&k!=='qz')e.insertAdjacentHTML('beforebegin',howBox(k));MOUNT[k](e)});
 $$('main section.card').forEach(x=>{const h=$('h2',x);if(h&&x.id!=='how')h.insertAdjacentHTML('beforeend','<span class="bd"></span>')});
 $('#nav').innerHTML=[['how','Start'],['s1','1 High/Low'],['s2','2 Wind'],['s3','3 Stations'],['s4','4 Air masses'],['s5','5 Fronts'],['s6','6 Mountains'],['s7','7 Breezes'],['s8','8 Currents'],['s9','9 Weather/Climate'],['s10','10 Concept map']].map(([i,l])=>`<a href="#${i}">${l}</a>`).join('');
+/* One section at a time. Printing still prints every section. */
+const PAGES=$$('main section.card').map(x=>x.id);
+$('.foot').insertAdjacentHTML('beforebegin','<div class="turn"><button id="goBack" type="button">Back</button><button id="goNext" type="button" class="pri">Next section</button></div>');
+function openPage(id,move){
+ if(!PAGES.includes(id))id=PAGES[0];const i=PAGES.indexOf(id);
+ $$('main section.card').forEach(x=>x.classList.toggle('here',x.id===id));
+ $$('nav a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#goBack').disabled=!i;$('#goNext').disabled=i===PAGES.length-1;
+ if(move){const h=$('#'+id+' h2');h.tabIndex=-1;h.focus({preventScroll:true});const t=$('header.top');scrollTo(0,t.offsetTop+t.offsetHeight)}}
+const turnTo=n=>{location.hash='#'+PAGES[PAGES.indexOf($('main section.here').id)+n]};
+$('#goBack').onclick=()=>turnTo(-1);$('#goNext').onclick=()=>turnTo(1);
+addEventListener('hashchange',()=>openPage(location.hash.slice(1),true));
+openPage(location.hash.slice(1));
 const who=$('#who');who.value=get('who','');who.oninput=()=>set('who',who.value);
 stats();
 </script></body></html>
