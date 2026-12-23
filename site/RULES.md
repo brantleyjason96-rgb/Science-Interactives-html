@@ -11,7 +11,7 @@ Everything on it comes from one list: [labs.json](labs.json). The build checks t
 | Students test or explore it | Its unit room, under Labs | Lab |
 | Students play it or make something | Its unit room, under Games and projects | Game or Project |
 | Flashcards, practice or a study guide | Its unit room, under Study | Review |
-| A worksheet | Under Notes and worksheets, and in Resources | `worksheet` |
+| A worksheet | Under Notes and worksheets, and in Resources | `worksheet`. Save the PDFs in `website-builder-html/unit-N/worksheets`, as `Name_Gen_Ed.pdf` and `Name_ML.pdf`. |
 | New words | The unit's flashcard set. The word wall fills itself from `word_sets` | |
 | Something you use every day | The Every day box on the home page. Keep it to two | `every_day` |
 | Only teachers need it | For teachers | `teacher_files` |
