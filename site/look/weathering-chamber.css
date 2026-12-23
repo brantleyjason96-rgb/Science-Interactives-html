@@ -1,0 +1,3 @@
+.steps li:nth-child(1){--i:var(--icon-predict)}.steps li:nth-child(2){--i:var(--icon-test)}.steps li:nth-child(3){--i:var(--icon-compare)}.steps li:nth-child(4){--i:var(--icon-build)}
+#pics canvas{border:2px solid #111}
+.grp{margin-bottom:5px}.grp legend{margin-bottom:2px}.fb{margin-top:6px}#form button.main,#form button.alt{min-height:44px}form{padding:8px 12px}

@@ -41,6 +41,16 @@ Everything on it comes from one list: [labs.json](labs.json). The build checks t
 
 Use `file` for a lab stored here, `link` for one on another public site, and `google_page` for one that stays on the Google Site.
 
+## Give a lab the shared look
+
+Every lab uses one design: black, white and gray, a square outline, the three-line band under the header, the same step icons, and rust for the second language. The picture brings the color.
+
+- A lab that is already built in this design needs nothing.
+- For any other lab, add `"look"` to its entry in `labs.json`, such as `"look": ["unit-5", "stream-table-lab"]`. Each name is a file in `site/look`. The build adds `strata.css` first, then those files in order.
+- Change `site/look/strata.css` to change every lab at once. Change a lab's own file to fix one lab.
+- Four short lines draw the shared parts: `@band header;` (the band), `@step .tab;` (a step with its icon), `@now .tab.on;` (the current step) and `@mark .right, .wrong;` (check and try-again marks). `@speak .btn;` makes a speaker button. Pick an icon with `--i:var(--icon-predict)`. The icons are in `site/look/icons.json`.
+- Look files hold only styles. Rules, words and steps stay in the lab's own file. The build also raises lettering under 14px to 14px and turns off a lab's dark version.
+
 ## Start a new unit
 
 Change `current_unit` in `labs.json` and build again. That moves "We are here."

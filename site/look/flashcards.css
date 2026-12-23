@@ -1,0 +1,10 @@
+.app{max-width:1360px}.eyebrow,.brand-mark{display:none!important}.deck-title{font-size:27px!important;font-weight:700}
+@band .tabs;
+.tabs{flex-wrap:wrap;gap:4px 8px;margin-bottom:10px}
+@step .tab;
+.tab{min-height:44px}
+@now .tab[aria-selected="true"];
+#tab-cards{--i:var(--icon-learn)}#tab-learn{--i:var(--icon-practice)}#tab-match{--i:var(--icon-compare)}#tab-test{--i:var(--icon-explain)}
+.btn-ghost{border:2px solid #111;min-height:44px;font-weight:700}.face{border:2px solid #111;border-radius:0}
+.drawer{border-left:2px solid #111}
+.drawer input,.drawer select{width:100%;min-width:0}.drawer label,.drawer div{min-width:0}

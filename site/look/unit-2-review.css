@@ -1,0 +1,16 @@
+.app{max-width:1360px;padding-inline:20px}
+header.top{background:#fff;color:#111;padding:6px 0}header.top h1{font-size:27px;font-weight:700;color:#111}#langLabel{font-size:15px;color:#555;opacity:1}
+.lang-btn{background:#fff;color:#111;border:2px solid #111;border-radius:3px;min-height:44px;font-size:16px;font-weight:700}
+.lang-btn.active{background:#111;color:#fff}
+@band .tabs;
+.tabs{flex-wrap:wrap;gap:4px 8px;margin-bottom:12px}
+@step .tabs button;
+.tabs button{min-height:44px}
+@now .tabs button.active;
+.tabs button.active .tab-count{color:#fff}.tab-count{font-size:14px;margin:0}
+.card{border:2px solid #111;border-radius:0}.section-title{color:#111;font-size:20px;font-weight:700}h3{color:#111}
+@speak .speaker-btn;
+nav.tabs button{border:0;border-radius:3px;background:#fff}nav.tabs button.active{background:#111}
+.vcyc,.cyc-num{background:#111!important;color:#fff!important}
+nav.tabs{padding-bottom:29px}.feedback.correct,.feedback.incorrect{background:#fff;border:2px solid #111;border-radius:0}.feedback.correct{--i:var(--icon-check)}.feedback.incorrect{--i:var(--icon-again)}
+@mark .feedback.correct, .feedback.incorrect;

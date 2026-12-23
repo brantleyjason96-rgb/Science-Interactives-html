@@ -1,0 +1,4 @@
+body{font-size:17px;margin-top:10px}select,button{border:2px solid #111;border-radius:3px;background:#fff;min-height:44px;font-weight:700;padding:5px 15px}
+@band h1;
+h1{font-size:27px;margin-bottom:12px}h2{font-size:20px}th{background:#f1f1ef}th,td{border:2px solid #111}
+@media print{h1::after{display:none}h1{padding:0}}
